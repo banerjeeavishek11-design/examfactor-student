@@ -3,66 +3,35 @@ module.exports = {
     'jest/globals': true,
   },
   root: true,
-  extends: [
-    '@react-native',
-    'eslint:recommended',
-    'plugin:prettier/recommended',
-    'plugin:import/recommended',
-    'plugin:react/recommended',
-    'plugin:react/jsx-runtime',
-  ],
-  parser: '@typescript-eslint/parser',
-  ignorePatterns: ['plugins/**/*', 'metro.config.js'],
-  parserOptions: {
-    ecmaFeatures: {
-      jsx: true,
-    },
-    ecmaVersion: 'latest',
-    sourceType: 'module',
-    tsconfigRootDir: '.',
-    project: ['./tsconfig.json'],
-  },
-  settings: {
-    'import/resolver': {
-      node: {
-        extensions: ['.ts', '.tsx'],
-      },
-      typescript: {},
-    },
-    react: {
-      version: '18.x',
-    },
-  },
+  extends: '@react-native-community',
+  parser: '@babel/eslint-parser',
   rules: {
-    '@typescript-eslint/no-unused-vars': 'error',
-    'global-require': 0,
     'react-hooks/exhaustive-deps': 'off',
     quotes: ['error', 'single'],
-    'object-curly-spacing': ['error', 'always'],
-    'array-bracket-spacing': ['error', 'never'],
+    'object-curly-spacing': ['warn', 'always'],
+    'array-bracket-spacing': ['warn', 'never'],
     'react/require-default-props': ['error'],
     'react/default-props-match-prop-types': ['error'],
     'react/sort-prop-types': ['error'],
-    'react/no-array-index-key': 'off',
-    'no-tabs': 'off',
-    'no-void': 'off',
-    'react/jsx-props-no-spreading': 'off',
-    'import/prefer-default-export': 'off',
-    'import/no-extraneous-dependencies': ['error', { devDependencies: true }],
-    'react/display-name': 'off',
-    'prettier/prettier': [
-      'error',
+    'react/no-unstable-nested-components': [
+      'warn',
       {
-        // printWidth: 80,
-        // endOfLine: 'lf',
-        // tabWidth: 2,
-        // indentStyle: 'space',
-        // useTabs: true,
-        // arrowParens: 'avoid',
-        // bracketSameLine: false,
-        singleQuote: true,
-        trailingComma: 'all',
+        allowAsProps: true,
       },
     ],
+    'prettier/prettier': [
+      'off',
+      {
+        'no-inline-styles': false,
+      },
+    ],
+    'react-native/no-inline-styles': 0,
+    'no-shadow': 'off',
+    '@typescript-eslint/no-shadow': 'error',
+  },
+  settings: {
+    'import/resolver': {
+      'babel-module': {},
+    },
   },
 };
