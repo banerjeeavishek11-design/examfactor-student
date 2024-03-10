@@ -44,7 +44,7 @@ export default function <C>({ Colors, Gutters, Layout }: CommonParams<C>) {
     paddingTop: '3%',
     marginTop: '5%',
     // borderColor:'red'
-  }
+  };
 
   return StyleSheet.create({
     base,

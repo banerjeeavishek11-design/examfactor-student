@@ -8,10 +8,10 @@ export type MainParamsList = {
 export type ApplicationStackParamList = {
   Startup: undefined;
   Main: NavigatorScreenParams<MainParamsList>;
-  UnauthorizedStack:NavigatorScreenParams<MainParamsList>;
-  Login:NavigatorScreenParams<MainParamsList>;
-  Category:NavigatorScreenParams<MainParamsList>;
-  AuthorizecStack:NavigatorScreenParams<MainParamsList>;
+  UnauthorizedStack: NavigatorScreenParams<MainParamsList>;
+  Login: NavigatorScreenParams<MainParamsList>;
+  Category: NavigatorScreenParams<MainParamsList>;
+  AuthorizecStack: NavigatorScreenParams<MainParamsList>;
 };
 
 export type ApplicationScreenProps =

@@ -1,4 +1,5 @@
 /** @type {import('ts-jest').JestConfigWithTsJest} */
+/* presets: ['module:module:@react-native/babel-preset'], */
 module.exports = {
   presets: ['module:metro-react-native-babel-preset'],
   plugins: [

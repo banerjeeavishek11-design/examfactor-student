@@ -6,17 +6,23 @@ type Props = {
   height?: number | string;
   width?: number | string;
   mode?: 'contain' | 'cover' | 'stretch' | 'repeat' | 'center';
-  leftAlign?:Boolean
+  leftAlign?: Boolean;
 };
 
-const Brand = ({ height, width, mode,leftAlign }: Props) => {
+const Brand = ({ height, width, mode, leftAlign }: Props) => {
   const { Layout, Images } = useTheme();
 
   return (
-    <View testID={'brand-img-wrapper'} style={{justifyContent:'center',alignItems:leftAlign?'flex-start':'center' }}>
+    <View
+      testID={'brand-img-wrapper'}
+      style={{
+        justifyContent: 'center',
+        alignItems: leftAlign ? 'flex-start' : 'center',
+      }}
+    >
       <Image
         testID={'brand-img'}
-        style={{height:64,width:64,}}
+        style={{ height: 64, width: 64 }}
         source={Images.logo}
         resizeMode={mode}
       />

@@ -26,7 +26,6 @@ import {
 } from '../../services/studentService';
 import { notifyMessage } from '../../utils/error-toast-API';
 import { showViewReport } from '../../store/viewReportData';
-import { useSafeAreaFrame } from 'react-native-safe-area-context';
 
 const Report = () => {
   const { Layout, Images, Fonts } = useTheme();

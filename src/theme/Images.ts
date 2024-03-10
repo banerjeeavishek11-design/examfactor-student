@@ -43,8 +43,8 @@ export default function ({}: ThemeVariables) {
       coninreceived: require('./assets/images/coinincrease.png'),
       coinexpenditure: require('./assets/images/coindecrease.png'),
       coinIcon: require('./assets/images/coinIcon.png'),
-      verticalLine:require('./assets/images/verticalline.png'),
-      coinShareStar:require('./assets/images/coinsharestar.png')
+      verticalLine: require('./assets/images/verticalline.png'),
+      coinShareStar: require('./assets/images/coinsharestar.png'),
     },
     assessment: {
       seeAllArrow: require('./assets/images/seeallarrow.png'),
@@ -54,8 +54,8 @@ export default function ({}: ThemeVariables) {
       clearResponse: require('./assets/images/clearresponse.png'),
       finishTestTick: require('./assets/images/finishTest.png'),
       viewInstructions: require('./assets/images/viewinstructions.png'),
-      live:require('./assets/images/live.png'),
-      completedMock:require('./assets/images/completedmock.png'),
+      live: require('./assets/images/live.png'),
+      completedMock: require('./assets/images/completedmock.png'),
     },
     instructions: {
       attempted: require('./assets/images/attempted.png'),
@@ -104,11 +104,11 @@ export default function ({}: ThemeVariables) {
       cardBackground: require('./assets/images/carouselbackground.png'),
       referUnion: require('./assets/images/referUnion.png'),
       referRightArrow: require('./assets/images/right-icon.png'),
-      optiontick:require('./assets/images/optiontick.png'),
-      bookIcon: require('./assets/images/bookIcon.png')
+      optiontick: require('./assets/images/optiontick.png'),
+      bookIcon: require('./assets/images/bookIcon.png'),
     },
-    reportTab:{
-      landingReport:require('./assets/images/reporttab.png')
+    reportTab: {
+      landingReport: require('./assets/images/reporttab.png'),
     },
     story: {
       story1: require('./assets/images/story1.png'),
@@ -134,9 +134,9 @@ export default function ({}: ThemeVariables) {
       smileEmoji: require('./assets/images/smileemoji.png'),
       sadEmoji: require('./assets/images/sademoji.png'),
       discountPercentage: require('./assets/images/discountstroke.png'),
-      feebback:require('./assets/images/feedback.png'),
-      down:require('./assets/images/Down.png'),
-      success:require('./assets/images/Success.png')
+      feebback: require('./assets/images/feedback.png'),
+      down: require('./assets/images/Down.png'),
+      success: require('./assets/images/Success.png'),
     },
     report: {
       score: require('./assets/images/score.png'),
@@ -159,13 +159,13 @@ export default function ({}: ThemeVariables) {
       couponDiscount: require('./assets/images/discount_icon.png'),
       paymentFailed: require('./assets/images/payment_failed.png'),
     },
-    scholarShipTest:{
-      scholarshipInstruction:require('./assets/images/scholarshipInstruction.png'),
-      estimitedTime:require('./assets/images/estimitedTime.png'),
-      type:require('./assets/images/type.png'),
-      description:require('./assets/images/description.png'),
-      trophy:require('./assets/images/trophy.png'),
-      scholarsshipVector:require('./assets/images/scholarshipVector.png')
-    }
+    scholarShipTest: {
+      scholarshipInstruction: require('./assets/images/scholarshipInstruction.png'),
+      estimitedTime: require('./assets/images/estimitedTime.png'),
+      type: require('./assets/images/type.png'),
+      description: require('./assets/images/description.png'),
+      trophy: require('./assets/images/trophy.png'),
+      scholarsshipVector: require('./assets/images/scholarshipVector.png'),
+    },
   };
 }

@@ -63,7 +63,7 @@ export default function ({ MetricsSizes }: ThemeVariables): Gutters {
           paddingHorizontal: value,
         },
       }),
-      {},
-    ) as Gutters,
+      {}
+    ) as Gutters
   );
 }

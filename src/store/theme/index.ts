@@ -15,7 +15,7 @@ const slice = createSlice({
     },
     setDefaultTheme: (
       state,
-      { payload: { theme, darkMode } }: ThemePayload,
+      { payload: { theme, darkMode } }: ThemePayload
     ) => {
       if (!state.theme) {
         if (typeof theme !== 'undefined') {

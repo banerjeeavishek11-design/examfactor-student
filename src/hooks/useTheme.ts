@@ -24,10 +24,10 @@ export default function () {
 
   // Get current theme from the store
   const currentTheme = useSelector(
-    (state: { theme: ThemeState }) => state.theme.theme,
+    (state: { theme: ThemeState }) => state.theme.theme
   );
   const isDark = useSelector(
-    (state: { theme: ThemeState }) => state.theme.darkMode,
+    (state: { theme: ThemeState }) => state.theme.darkMode
   );
   const darkMode = isDark === null ? colorScheme === 'dark' : isDark;
 
@@ -90,7 +90,7 @@ export default function () {
     darkMode,
     baseTheme,
     formatTheme(themeVariables, partialTheme || {}),
-    formatTheme(themeVariables, partialDarkTheme || {}),
+    formatTheme(themeVariables, partialDarkTheme || {})
   );
 }
 
@@ -99,7 +99,7 @@ export default function () {
  */
 const formatTheme = <F, G, I, L, C>(
   variables: ThemeVariables,
-  theme: Partial<Theme<F, G, I, L, C>>,
+  theme: Partial<Theme<F, G, I, L, C>>
 ) => {
   return Object.entries(theme).reduce((acc, [name, generate]) => {
     return {
@@ -115,7 +115,7 @@ const formatTheme = <F, G, I, L, C>(
  */
 const mergeVariables = (
   themeConfig: Partial<ThemeVariables>,
-  darkThemeConfig: Partial<ThemeVariables>,
+  darkThemeConfig: Partial<ThemeVariables>
 ) => {
   return Object.entries(DefaultVariables).reduce((acc, [group, vars]) => {
     const theme:
@@ -143,14 +143,14 @@ const buildTheme = <F, G, I, L, C>(
   darkMode: boolean,
   baseTheme: Theme<F, G, I, L, C>,
   themeConfig: Partial<Theme<F, G, I, L, C>>,
-  darkThemeConfig: Partial<Theme<F, G, I, L, C>>,
+  darkThemeConfig: Partial<Theme<F, G, I, L, C>>
 ) => {
   return {
     ...mergeTheme(baseTheme, themeConfig, darkThemeConfig),
     darkMode,
     NavigationTheme: mergeNavigationTheme(
       darkMode ? DarkTheme : DefaultTheme,
-      baseTheme.NavigationColors,
+      baseTheme.NavigationColors
     ),
   };
 };
@@ -161,7 +161,7 @@ const buildTheme = <F, G, I, L, C>(
 const mergeTheme = <F, G, I, L, C>(
   baseTheme: Theme<F, G, I, L, C>,
   theme: Partial<Theme<F, G, I, L, C>>,
-  darkTheme: Partial<Theme<F, G, I, L, C>>,
+  darkTheme: Partial<Theme<F, G, I, L, C>>
 ) =>
   Object.entries(baseTheme).reduce(
     (acc, [key, value]) => ({
@@ -172,7 +172,7 @@ const mergeTheme = <F, G, I, L, C>(
         ...((darkTheme as any)[key] || {}),
       },
     }),
-    baseTheme,
+    baseTheme
   ) as typeof baseTheme;
 
 /**
@@ -184,7 +184,7 @@ const mergeTheme = <F, G, I, L, C>(
  */
 const mergeNavigationTheme = (
   reactNavigationTheme: ThemeNavigationTheme,
-  overrideColors: Partial<ThemeNavigationColors>,
+  overrideColors: Partial<ThemeNavigationColors>
 ) => ({
   ...reactNavigationTheme,
   colors: {

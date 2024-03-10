@@ -14,7 +14,7 @@ i18n.use(initReactI18next).init({
         ...acc,
         [key]: value,
       }),
-      {},
+      {}
     ),
   },
   lng: 'en',

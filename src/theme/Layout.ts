@@ -2,7 +2,7 @@ import { StyleSheet } from 'react-native';
 import { ThemeVariables } from '../../@types/theme';
 import { Colors } from './Variables';
 
-export default function ({ }: ThemeVariables) {
+export default function ({}: ThemeVariables) {
   return StyleSheet.create({
     /* Column Layouts */
     col: {
@@ -85,11 +85,11 @@ export default function ({ }: ThemeVariables) {
       alignSelf: 'stretch',
     },
     display: {
-      display: 'flex'
+      display: 'flex',
     },
     container: {
       flex: 1,
-      backgroundColor: Colors.screenBackgroundColor
+      backgroundColor: Colors.screenBackgroundColor,
     },
     paddingForFullScreen: {
       // paddingLeft: '4%',
@@ -102,7 +102,7 @@ export default function ({ }: ThemeVariables) {
       padding: '4%',
     },
     textAlignCenter: {
-      textAlign: 'center'
+      textAlign: 'center',
     },
 
     /* Sizes Layouts */
@@ -123,7 +123,7 @@ export default function ({ }: ThemeVariables) {
       height: '100%',
     },
     autoHeight: {
-      height: 'auto'
+      height: 'auto',
     },
     /* Operation Layout */
     mirror: {
