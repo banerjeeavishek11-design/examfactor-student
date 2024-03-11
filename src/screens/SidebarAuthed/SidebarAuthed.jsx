@@ -295,9 +295,9 @@ const SidebarUnAuthed = (props) => {
         });
         AsyncStorage.removeItem('accessToken');
         setLoading(false);
-        notifyMessage('Login required');
+        // notifyMessage('Login required');
       } else {
-        notifyMessage('Something went wrong while logging out');
+        // notifyMessage('Something went wrong while logging out');
         navigation.goBack();
       }
     }
