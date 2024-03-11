@@ -64,3 +64,4 @@ export { default as ReportRevewBottomSheet } from './CustomBottomSheet/ReportRev
 export { default as ShareYourAchivementsBottomSheet } from './CustomBottomSheet/ShareYourAchivementBottomSheet';
 export { default as RadioButton } from './RadioButton/RadioButton';
 export { default as HeaderCoin } from './HeaderCoin/HeaderCoin';
+export { default as ForgotPasswordBottomSheet } from './CustomBottomSheet/ForgotPasswordBottomSheet';

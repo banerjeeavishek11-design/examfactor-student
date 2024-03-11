@@ -15,7 +15,7 @@ import AntDesign from 'react-native-vector-icons/AntDesign';
 
 import React, { useState } from 'react';
 import { Colors } from '../../theme/Variables';
-import { PrimaryGradient } from '../../components';
+import { ForgotPasswordBottomSheet, PrimaryGradient } from '../../components';
 import { useTheme } from '../../hooks';
 import { useForm, Controller } from 'react-hook-form';
 
@@ -27,6 +27,7 @@ const LoginScreen = () => {
     mobileNumber: '',
   });
   const [isLoading, setIsLoading] = useState(false);
+  const [showForgotPassword, setShowForgotPassword] = useState(false);
 
   const { Fonts, Images, Layout } = useTheme();
 
@@ -226,7 +227,7 @@ const LoginScreen = () => {
               </TouchableWithoutFeedback>
             </KeyboardAvoidingView>
             <View style={{ marginTop: '4%', marginLeft: '5%' }}>
-              <TouchableOpacity>
+              <TouchableOpacity onPress={() => setShowForgotPassword(true)}>
                 <Text
                   style={{
                     fontSize: 16,
@@ -334,6 +335,10 @@ const LoginScreen = () => {
           </View>
         </View>
       </TouchableWithoutFeedback>
+      <ForgotPasswordBottomSheet
+        visible={showForgotPassword}
+        closeModal={setShowForgotPassword}
+      />
     </View>
   );
 };
