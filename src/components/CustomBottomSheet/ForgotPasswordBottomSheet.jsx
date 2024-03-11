@@ -158,16 +158,15 @@ const ForgotPasswordBottomSheet = ({ visible, closeModal }) => {
                             marginVertical: '5%',
                           },
                         ]}
+                        onPress={() => {
+                          closeModal();
+                        }}
                       >
-                        <TouchableOpacity
+                        <View
                           style={[
                             styles.submitButton,
                             Layout.justifyContentCenter,
                           ]}
-                          onPress={() => {
-                            handleSubmit();
-                            closeModal();
-                          }}
                         >
                           <View
                             style={[
@@ -197,7 +196,7 @@ const ForgotPasswordBottomSheet = ({ visible, closeModal }) => {
                               style={{ top: 1 }}
                             />
                           </View>
-                        </TouchableOpacity>
+                        </View>
                       </TouchableOpacity>
                     </View>
                   );

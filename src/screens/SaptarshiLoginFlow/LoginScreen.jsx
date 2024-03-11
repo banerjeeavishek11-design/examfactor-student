@@ -337,7 +337,7 @@ const LoginScreen = () => {
       </TouchableWithoutFeedback>
       <ForgotPasswordBottomSheet
         visible={showForgotPassword}
-        closeModal={setShowForgotPassword}
+        closeModal={() => setShowForgotPassword(false)}
       />
     </View>
   );
