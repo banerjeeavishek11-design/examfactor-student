@@ -56,19 +56,20 @@ const AuthorizecStack = () => {
         },
         swipeEnabled: false,
       }}
-      drawerContent={(props) => <SideBarAuthedScreen {...props} />}
+      // drawerContent={(props) => <SideBarAuthedScreen {...props} />}
     >
       {/* <Stack.Navigator  screenOptions={{ headerShown: false }}> */}
       <Stack.Screen
-        name='BottomTabNavigator'
+        name="BottomTabNavigator"
         component={BottomTabNavigator}
         options={{
           drawerLabelStyle: { fontWeight: 'bold', fontSize: 16 },
           drawerContentContainerStyle: { paddingVertical: 20 },
         }}
       />
+
       <Stack.Screen
-        name='Home'
+        name="Home"
         component={Home}
         options={{
           drawerLabelStyle: { fontWeight: 'bold', fontSize: 16 },
@@ -76,7 +77,7 @@ const AuthorizecStack = () => {
         }}
       />
       <Stack.Screen
-        name='LandingAssessment'
+        name="LandingAssessment"
         component={LandingAssessment}
         options={{
           drawerLabelStyle: { fontWeight: 'bold', fontSize: 16 },
@@ -84,7 +85,7 @@ const AuthorizecStack = () => {
         }}
       />
       <Stack.Screen
-        name='LandingPractice'
+        name="LandingPractice"
         component={LandingPractice}
         options={{
           drawerLabelStyle: { fontWeight: 'bold', fontSize: 16 },

@@ -18,6 +18,7 @@ import { Colors } from '../../theme/Variables';
 import { ForgotPasswordBottomSheet, PrimaryGradient } from '../../components';
 import { useTheme } from '../../hooks';
 import { useForm, Controller } from 'react-hook-form';
+import { DrawerActions, useNavigation } from '@react-navigation/native';
 
 const LoginScreen = () => {
   const [textInputValues, setTextInputValues] = useState({
@@ -28,7 +29,7 @@ const LoginScreen = () => {
   });
   const [isLoading, setIsLoading] = useState(false);
   const [showForgotPassword, setShowForgotPassword] = useState(false);
-
+  const navigation = useNavigation();
   const { Fonts, Images, Layout } = useTheme();
 
   const {
@@ -47,7 +48,9 @@ const LoginScreen = () => {
   };
 
   //handle login submit using username and password
-  const handleUsernameLogin = async (data) => {};
+  const handleUsernameLogin = async (data) => {
+    navigation.navigate('Profile');
+  };
 
   const openPrivacyPolicy = () => {
     Linking.openURL('https://www.examfactor.com/privacy-policy/');
@@ -106,9 +109,9 @@ const LoginScreen = () => {
                   <Controller
                     name="username"
                     control={control}
-                    rules={{
-                      required: 'This field is required',
-                    }}
+                    // rules={{
+                    //   required: 'This field is required',
+                    // }}
                     render={({ field: { onChange, onBlur, value } }) => (
                       <View
                         style={[
@@ -164,12 +167,12 @@ const LoginScreen = () => {
                   <Controller
                     name="password"
                     control={control}
-                    rules={{
-                      required: {
-                        value: true,
-                        message: 'this feild is required',
-                      },
-                    }}
+                    // rules={{
+                    //   required: {
+                    //     value: true,
+                    //     message: 'this feild is required',
+                    //   },
+                    // }}
                     render={({ field: { onChange, onBlur, value } }) => (
                       <View
                         style={[

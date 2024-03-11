@@ -75,32 +75,32 @@ const EditProfileDetailsBottomSheet = (props) => {
   }, [profile]);
 
   const handleSubmit = async (values) => {
-    const dataToSend = {
-      ...values,
-      dob: moment(selectedDate, 'DD-MM-YYYY').toDate(),
-      dobDisplay: selectedDate,
-    };
-    const accessToken = await AsyncStorage.getItem('accessToken');
-    await editMyProfile(accessToken, dataToSend)
-      .then((res) => {
-        console.log('submit res', res.data);
-        getMyProfileDetails();
-        setEditProfileDetailsBottomSheet(false);
-      })
-      .catch((error) => {
-        console.log('errorFromEditProfile', error);
-        if (error?.response?.status === 401 || error.code === 'invalid_grant') {
-          navigation.reset({
-            index: 0,
-            routes: [{ name: 'Login' }],
-          });
-          AsyncStorage.removeItem('accessToken');
-          setLoading(false);
-          notifyMessage('Login required');
-        } else {
-          notifyMessage('Something went wrong while updating');
-        }
-      });
+    // const dataToSend = {
+    //   ...values,
+    //   dob: moment(selectedDate, 'DD-MM-YYYY').toDate(),
+    //   dobDisplay: selectedDate,
+    // };
+    // const accessToken = await AsyncStorage.getItem('accessToken');
+    // await editMyProfile(accessToken, dataToSend)
+    //   .then((res) => {
+    //     console.log('submit res', res.data);
+    //     getMyProfileDetails();
+    //     setEditProfileDetailsBottomSheet(false);
+    //   })
+    //   .catch((error) => {
+    //     console.log('errorFromEditProfile', error);
+    //     if (error?.response?.status === 401 || error.code === 'invalid_grant') {
+    //       navigation.reset({
+    //         index: 0,
+    //         routes: [{ name: 'Login' }],
+    //       });
+    //       AsyncStorage.removeItem('accessToken');
+    //       setLoading(false);
+    //       notifyMessage('Login required');
+    //     } else {
+    //       notifyMessage('Something went wrong while updating');
+    //     }
+    //   });
   };
 
   const hideDatePicker = () => {
@@ -115,7 +115,7 @@ const EditProfileDetailsBottomSheet = (props) => {
     <View style={styles.container}>
       <Modal
         visible={editProfileDetailsBottomSheet}
-        animationType='slide'
+        animationType="slide"
         transparent={true}
         avoidKeyboard={true}
       >
@@ -136,14 +136,14 @@ const EditProfileDetailsBottomSheet = (props) => {
               onPress={handleSlideDown}
               style={{ position: 'absolute', top: -35, left: '98%' }}
             >
-              <AntDesign name='close' size={24} color='gray' />
+              <AntDesign name="close" size={24} color="gray" />
             </TouchableOpacity>
             <View style={styles.center}>
               <TouchableOpacity
                 style={styles.slideIndicator}
                 onPress={handleSlideDown}
               >
-                <AntDesign name='minus' size={24} color='#2F2B3A' />
+                <AntDesign name="minus" size={24} color="#2F2B3A" />
               </TouchableOpacity>
             </View>
             <View style={{ marginTop: '5%', paddingBottom: '4%' }}>
@@ -182,8 +182,8 @@ const EditProfileDetailsBottomSheet = (props) => {
                             paddingLeft: '3%',
                           },
                         ]}
-                        placeholder='Enter your full name'
-                        placeholderTextColor='#94939B'
+                        placeholder="Enter your full name"
+                        placeholderTextColor="#94939B"
                         onChangeText={handleChange('fullName')}
                         value={values.fullName}
                       />
@@ -205,9 +205,9 @@ const EditProfileDetailsBottomSheet = (props) => {
                                 paddingLeft: '3%',
                               },
                             ]}
-                            keyboardType='phone-pad'
-                            placeholder='Select your date of birth'
-                            placeholderTextColor='#94939B'
+                            keyboardType="phone-pad"
+                            placeholder="Select your date of birth"
+                            placeholderTextColor="#94939B"
                             value={selectedDate}
                             editable={false}
                           />
@@ -216,7 +216,7 @@ const EditProfileDetailsBottomSheet = (props) => {
                           onPress={() => setShowDatePicker(true)}
                         >
                           <AntDesign
-                            name='calendar'
+                            name="calendar"
                             size={20}
                             style={{ marginLeft: '2%', color: 'white' }}
                           />
@@ -242,7 +242,7 @@ const EditProfileDetailsBottomSheet = (props) => {
                         )} */}
                       <DateTimePickerModal
                         isVisible={showDatePicker}
-                        mode='date'
+                        mode="date"
                         onConfirm={(date) => {
                           setSelectedDate(moment(date).format('DD-MM-YYYY'));
                           setShowDatePicker(false);
@@ -355,8 +355,8 @@ const EditProfileDetailsBottomSheet = (props) => {
                             paddingLeft: '3%',
                           },
                         ]}
-                        placeholder='City'
-                        placeholderTextColor='#94939B'
+                        placeholder="City"
+                        placeholderTextColor="#94939B"
                         onChangeText={handleChange('city')}
                         value={values.city}
                       />
@@ -377,8 +377,8 @@ const EditProfileDetailsBottomSheet = (props) => {
                             paddingLeft: '3%',
                           },
                         ]}
-                        placeholder='Email'
-                        placeholderTextColor='#94939B'
+                        placeholder="Email"
+                        placeholderTextColor="#94939B"
                         onChangeText={handleChange('email')}
                         value={values.email}
                       />
@@ -399,9 +399,9 @@ const EditProfileDetailsBottomSheet = (props) => {
                             paddingLeft: '3%',
                           },
                         ]}
-                        keyboardType='phone-pad'
-                        placeholder='Parents/Guardian number'
-                        placeholderTextColor='#94939B'
+                        keyboardType="phone-pad"
+                        placeholder="Parents/Guardian number"
+                        placeholderTextColor="#94939B"
                         onChangeText={(text) => {
                           const cleanedText = text.replace(/[^0-9]/g, '');
                           if (cleanedText.length <= 10) {
@@ -427,8 +427,8 @@ const EditProfileDetailsBottomSheet = (props) => {
                             paddingLeft: '3%',
                           },
                         ]}
-                        placeholder='Address'
-                        placeholderTextColor='#94939B'
+                        placeholder="Address"
+                        placeholderTextColor="#94939B"
                         onChangeText={handleChange('address')}
                         value={values.address}
                       />
@@ -479,7 +479,7 @@ const EditProfileDetailsBottomSheet = (props) => {
                               SAVE
                             </Text>
                             <AntDesign
-                              name='arrowright'
+                              name="arrowright"
                               size={20}
                               style={{ marginLeft: '2%' }}
                             />
