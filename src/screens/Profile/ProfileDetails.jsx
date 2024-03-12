@@ -40,9 +40,9 @@ const ProfileDetails = () => {
   const [editAcademicDetailsBottomSheet, setEditAcademicDetailsBottomSheet] =
     useState(false);
 
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
   const [profile, setprofile] = useState();
-  const [isLoading, setIsLoading] = useState(true);
+  const [isLoading, setIsLoading] = useState(false);
   const [studentId, setStudentId] = useState(null);
 
   const goToProfileScreen = () => {
@@ -415,7 +415,16 @@ const ProfileDetails = () => {
                 >
                   Phone number
                 </Text>
-                {isPhoneNumber(studentId) ? (
+                <Text
+                  style={[
+                    Fonts.fontSizeTiny,
+                    Fonts.fontWeightSmall,
+                    { color: Colors.white },
+                  ]}
+                >
+                  +91 9876543210
+                </Text>
+                {/* {isPhoneNumber(studentId) ? (
                   <Text
                     style={[
                       Fonts.fontSizeTiny,
@@ -423,12 +432,11 @@ const ProfileDetails = () => {
                       { color: Colors.white },
                     ]}
                   >
-                    {/* {profile?.phoneNumber || studentId || "-"} */}
                     +91 {studentId}
                   </Text>
                 ) : (
                   <Text style={{ color: Colors.white }}>{'-'}</Text>
-                )}
+                )} */}
               </View>
             </View>
           </View>
@@ -569,7 +577,38 @@ const ProfileDetails = () => {
                         { color: Colors.white },
                       ]}
                     >
-                      {profile?.fullName || '--'}
+                      {/* {profile?.fullName || '--'} */}
+                      Viney Dua
+                    </Text>
+                  </View>
+                  <Divider style={{ marginTop: '4%' }} />
+                  <View
+                    style={[
+                      Layout.display,
+                      Layout.row,
+                      Layout.justifyContentBetween,
+                      Layout.alignItemsCenter,
+                      { marginTop: '4%' },
+                    ]}
+                  >
+                    <Text
+                      style={[
+                        Fonts.fontSizeTiny,
+                        Fonts.fontWeightSmall,
+                        { color: Colors.white, opacity: Opacity.opacity },
+                      ]}
+                    >
+                      User ID
+                    </Text>
+                    <Text
+                      style={[
+                        Fonts.fontSizeTiny,
+                        Fonts.fontWeightSmall,
+                        { color: Colors.white },
+                      ]}
+                    >
+                      {/* {profile?.fullName || '--'} */}
+                      viney.dua@davcps.com
                     </Text>
                   </View>
                   <Divider style={{ marginTop: '4%' }} />
@@ -598,7 +637,8 @@ const ProfileDetails = () => {
                         { color: Colors.white },
                       ]}
                     >
-                      {formattedDate || '--'}
+                      {/* {formattedDate || '--'} */}
+                      18
                     </Text>
                   </View>
                   <Divider style={{ marginTop: '4%' }} />
@@ -627,7 +667,8 @@ const ProfileDetails = () => {
                         { color: Colors.white },
                       ]}
                     >
-                      {profile?.gender || '--'}
+                      {/* {profile?.gender || '--'} */}
+                      Male
                     </Text>
                   </View>
                   <Divider style={{ marginTop: '4%' }} />
@@ -656,7 +697,8 @@ const ProfileDetails = () => {
                         { color: Colors.white },
                       ]}
                     >
-                      {profile?.city || '--'}
+                      {/* {profile?.city || '--'} */}
+                      New Delhi
                     </Text>
                   </View>
                   <Divider style={{ marginTop: '4%' }} />
@@ -720,7 +762,8 @@ const ProfileDetails = () => {
                           { color: Colors.white, textAlign: 'right' },
                         ]}
                       >
-                        {profile?.email ? maskEmail(profile.email) : '--'}
+                        {/* {profile?.email ? maskEmail(profile.email) : '--'} */}
+                        vin****a@gmail.com
                       </Text>
                     </View>
                   </View>
@@ -750,7 +793,8 @@ const ProfileDetails = () => {
                         { color: Colors.white },
                       ]}
                     >
-                      {encryptNumber(profile?.guardianNumber) || '--'}
+                      {/* {encryptNumber(profile?.guardianNumber) || '--'} */}
+                      9*****3210
                     </Text>
                   </View>
                   <Divider style={{ marginTop: '4%' }} />
@@ -773,7 +817,7 @@ const ProfileDetails = () => {
                         Address
                       </Text>
                     </View>
-                    <View style={{ width: '65%' }}>
+                    <View style={{ width: '60%' }}>
                       <Text
                         style={[
                           Fonts.fontSizeTiny,
@@ -781,7 +825,8 @@ const ProfileDetails = () => {
                           { color: Colors.white, textAlign: 'right' },
                         ]}
                       >
-                        {profile?.address || '--'}
+                        {/* {profile?.address || '--'} */}
+                        A22 DLF One, Golf Course Road, Gurgaon
                       </Text>
                     </View>
                   </View>
@@ -859,7 +904,8 @@ const ProfileDetails = () => {
                         { color: Colors.white, textAlign: 'right' },
                       ]}
                     >
-                      {profile?.academic?.school || '--'}
+                      {/* {profile?.academic?.school || '--'} */}
+                      DAV Centenary Public School, Rohtak
                     </Text>
                   </View>
                 </View>
@@ -889,7 +935,8 @@ const ProfileDetails = () => {
                       { color: Colors.white },
                     ]}
                   >
-                    {profile?.academic?.coachingClass || '--'}
+                    {/* {profile?.academic?.coachingClass || '--'} */}
+                    Aakash Institute
                   </Text>
                 </View>
                 <Divider style={{ marginTop: '4%' }} />
@@ -918,7 +965,8 @@ const ProfileDetails = () => {
                       { color: Colors.white },
                     ]}
                   >
-                    {profile?.academic?.targetYear || '--'}
+                    {/* {profile?.academic?.targetYear || '--'} */}
+                    2023
                   </Text>
                 </View>
                 <Divider style={{ marginTop: '4%' }} />
@@ -947,7 +995,8 @@ const ProfileDetails = () => {
                       { color: Colors.white },
                     ]}
                   >
-                    {profile?.academic?.currentGrade || '--'}
+                    {/* {profile?.academic?.currentGrade || '--'} */}
+                    12th
                   </Text>
                 </View>
               </View>
