@@ -113,14 +113,14 @@ const Home = ({ route }) => {
   const [profileData, setProfileData] = useState();
 
   useEffect(() => {
-    fetchMyProfileDetails();
-    showSocialProofText();
-    getCouponDetailsByToken();
-    getDayStreakDetailsByToken();
-    loadPlans();
-    getScholarShipTestResultDetailsByStudentId();
-    const tabPath = '/post-login/HomeTab';
-    userActivity(tabPath);
+    // fetchMyProfileDetails();
+    // showSocialProofText();
+    // getCouponDetailsByToken();
+    // getDayStreakDetailsByToken();
+    // loadPlans();
+    // getScholarShipTestResultDetailsByStudentId();
+    // const tabPath = '/post-login/HomeTab';
+    // userActivity(tabPath);
   }, []);
 
   useEffect(() => {
@@ -153,54 +153,54 @@ const Home = ({ route }) => {
     }
   }, [socialProofText]);
 
-  useEffect(() => {
-    if (refreshing) {
-      getCouponDetailsByToken();
-      getDayStreakDetailsByToken();
-      loadPlans();
-      getScholarShipTestResultDetailsByStudentId();
-      fetchCoinDetails();
-    }
-  }, [refreshing]);
+  // useEffect(() => {
+  //   if (refreshing) {
+  //     getCouponDetailsByToken();
+  //     getDayStreakDetailsByToken();
+  //     loadPlans();
+  //     getScholarShipTestResultDetailsByStudentId();
+  //     fetchCoinDetails();
+  //   }
+  // }, [refreshing]);
 
-  useFocusEffect(
-    React.useCallback(() => {
-      getScholarShipTestResultDetailsByStudentId();
-      fetchCoinDetails();
-    }, [])
-  );
+  // useFocusEffect(
+  //   React.useCallback(() => {
+  //     getScholarShipTestResultDetailsByStudentId();
+  //     fetchCoinDetails();
+  //   }, [])
+  // );
 
-  useEffect(() => {
-    const getAssessments = async () => {
-      let parameters = {
-        page: 0,
-        size: 1,
-        summary: true,
-        mode: 'ALL',
-        assessmentType: 'SCHOLARSHIP_TEST',
-        state: 'PUBLISHED',
-      };
-      const accessToken = await AsyncStorage.getItem('accessToken');
-      await getAssessmentsData(accessToken, parameters)
-        .then((res) => {
-          // setAssessmentId(res.data.content[0]?.id);
-        })
-        .catch((error) => {
-          if (error.code === 'invalid_grant') {
-            console.log('assessmentsErr', error, error.code);
-            navigation.reset({
-              index: 0,
-              routes: [{ name: 'Login' }],
-            });
-            AsyncStorage.removeItem('accessToken');
-            notifyMessage('Login required');
-          } else {
-            notifyMessage('Something went wrong while fetching coupon details');
-          }
-        });
-    };
-    getAssessments();
-  }, [refreshing]);
+  // useEffect(() => {
+  //   const getAssessments = async () => {
+  //     let parameters = {
+  //       page: 0,
+  //       size: 1,
+  //       summary: true,
+  //       mode: 'ALL',
+  //       assessmentType: 'SCHOLARSHIP_TEST',
+  //       state: 'PUBLISHED',
+  //     };
+  //     const accessToken = await AsyncStorage.getItem('accessToken');
+  //     await getAssessmentsData(accessToken, parameters)
+  //       .then((res) => {
+  //         // setAssessmentId(res.data.content[0]?.id);
+  //       })
+  //       .catch((error) => {
+  //         if (error.code === 'invalid_grant') {
+  //           console.log('assessmentsErr', error, error.code);
+  //           navigation.reset({
+  //             index: 0,
+  //             routes: [{ name: 'Login' }],
+  //           });
+  //           AsyncStorage.removeItem('accessToken');
+  //           notifyMessage('Login required');
+  //         } else {
+  //           notifyMessage('Something went wrong while fetching coupon details');
+  //         }
+  //       });
+  //   };
+  //   getAssessments();
+  // }, [refreshing]);
 
   useEffect(() => {
     if (!isInitialRender.current) {
@@ -239,12 +239,12 @@ const Home = ({ route }) => {
       active: true,
       categoryId: selectedGoals[0].categoryName,
       examId: selectedGoals[0].exams[0].examId,
-      couponType:'GENERAL_DISCOUNT'
+      couponType: 'GENERAL_DISCOUNT',
     };
     const accessToken = await AsyncStorage.getItem('accessToken');
     await getCouponDetails(accessToken, params)
       .then((res) => {
-        console.log("res from coupon",res.data)
+        console.log('res from coupon', res.data);
         // let filteredCoupon = res.data.content.filter(
         //   (ele) => ele.couponType === 'GENERAL_DISCOUNT'
         // );
@@ -431,19 +431,19 @@ const Home = ({ route }) => {
       });
   };
 
-  useEffect(() => {
-    const couponValidityDate = new Date(
-      scholarShipResult?.scholarshipCouponValidity
-    );
-    console.log('couponValidityDate', couponValidityDate);
-    const currentDate = new Date();
+  // useEffect(() => {
+  //   const couponValidityDate = new Date(
+  //     scholarShipResult?.scholarshipCouponValidity
+  //   );
+  //   console.log('couponValidityDate', couponValidityDate);
+  //   const currentDate = new Date();
 
-    setIsCouponValid(currentDate < couponValidityDate);
-  }, [scholarShipResult?.scholarshipCouponValidity]);
+  //   setIsCouponValid(currentDate < couponValidityDate);
+  // }, [scholarShipResult?.scholarshipCouponValidity]);
 
-  const originalDate = scholarShipResult?.scholarshipCouponValidity;
-  const parsedDate = moment(originalDate);
-  const formattedDate = parsedDate.format('MMM D, YYYY');
+  // const originalDate = scholarShipResult?.scholarshipCouponValidity;
+  // const parsedDate = moment(originalDate);
+  // const formattedDate = parsedDate.format('MMM D, YYYY');
 
   const onRefresh = React.useCallback(() => {
     setRefreshing(true);
@@ -488,7 +488,7 @@ const Home = ({ route }) => {
 
   return (
     <View style={[Layout.container]}>
-      <StatusBar backgroundColor='#0D0D1B' barStyle='light-content' />
+      <StatusBar backgroundColor="#0D0D1B" barStyle="light-content" />
       <View style={{ backgroundColor: '#0D0D1B' }}>
         <Header
           goToCoinScreen={goToCoinScreen}
@@ -496,28 +496,44 @@ const Home = ({ route }) => {
           refresh={refreshing}
         />
       </View>
-      <CoinEarnModal
+      {/* <CoinEarnModal
         visible={showModal}
         onClose={() => setShowModal(false)}
         addCoinMsg={showFetchCoinDetails.addCoinMsg}
         addCoin={showFetchCoinDetails.addCoin}
         coinExpiryDate={showFetchCoinDetails.coinExpiryDate}
-      />
+      /> */}
       <ScrollView
         refreshControl={
           <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
         }
       >
-        <View style={[Layout.paddingForFullScreen, { paddingBottom: '15%' }]}>
-          <View>
+        <View
+          style={[
+            Layout.paddingForFullScreen,
+            {
+              paddingBottom: '15%',
+            },
+          ]}
+        >
+          <Text
+            style={{
+              fontSize: 40,
+              color: Colors.white,
+              textAlign: 'center',
+              marginTop: '70%',
+            }}
+          >
+            In Progress...🐵
+          </Text>
+          {/* <View>
             <NewStory />
-          </View>
-          {text.length ? (
+          </View> */}
+          {/* {text.length ? (
             <View
               style={[
                 styles.memberTookTestCard,
                 Layout.fullWidth,
-                // Layout.paddingForCard,
                 {
                   paddingHorizontal: '4%',
                 },
@@ -555,14 +571,14 @@ const Home = ({ route }) => {
                 </View>
               </View>
             </View>
-          ) : null}
-          <View style={{ marginTop: '6%', alignItems: 'center' }}>
+          ) : null} */}
+          {/* <View style={{ marginTop: '6%', alignItems: 'center' }}>
             <SubjectDetailsCarousel
               refresh={refreshing}
               openPayment={openMakePaymentBottomSheet}
             />
-          </View>
-          <View
+          </View> */}
+          {/* <View
             style={[
               Layout.display,
               Layout.row,
@@ -600,16 +616,16 @@ const Home = ({ route }) => {
                 />
               </View>
             </TouchableOpacity>
-          </View>
+          </View> */}
           <View>
             {/* <SubjectPreparednessCarousel
               refresh={refreshing}
               setSelectedSubjectCode={setSelectedSubjectCode}
             /> */}
-            <TestSubjectPreparednessCarousel
+            {/* <TestSubjectPreparednessCarousel
               refresh={refreshing}
               setSelectedSubjectCode={setSelectedSubjectCode}
-            />
+            /> */}
           </View>
           {/* <View
             style={[
@@ -689,12 +705,11 @@ const Home = ({ route }) => {
               </View>
             </View>
           </View> */}
-
+          {/* 
           <View
             style={[
               styles.scholarshipTestcard,
               Layout.fullWidth,
-              // Layout.autoHeight,
               Layout.paddingForCard,
               { minHeight: 104 },
             ]}
@@ -853,9 +868,9 @@ const Home = ({ route }) => {
                 </View>
               )}
             </View>
-          </View>
+          </View> */}
 
-          <View style={{ marginTop: '8%' }}>
+          {/* <View style={{ marginTop: '8%' }}>
             <TouchableOpacity
               onPress={() => setreferAndEarnBottomsheetVisible(true)}
             >
@@ -883,11 +898,6 @@ const Home = ({ route }) => {
                   <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge]}>
                     Refer & Earn 100 coins
                   </Text>
-                  {/* <FontAwesome5
-                    name='arrow-right-long'
-                    color={'black'}
-                    size={20}
-                  /> */}
                   <Image
                     style={{ width: 23, height: 12 }}
                     source={Images.homeScreen.referRightArrow}
@@ -899,13 +909,12 @@ const Home = ({ route }) => {
                 </Text>
               </LinearGradient>
             </TouchableOpacity>
-          </View>
+          </View> */}
 
-          <View
+          {/* <View
             style={[
               styles.daystreakView,
               Layout.fullWidth,
-              // Layout.autoHeight,
               Layout.paddingForCard,
               { minHeight: 192 },
             ]}
@@ -1027,8 +1036,8 @@ const Home = ({ route }) => {
                 Earn 50 coins on 7 day streak
               </Text>
             </View>
-          </View>
-          <View
+          </View> */}
+          {/* <View
             style={[
               styles.planCard,
               Layout.fullWidth,
@@ -1112,8 +1121,8 @@ const Home = ({ route }) => {
                 </View>
               </View>
             </View>
-          </View>
-
+          </View> */}
+          {/* 
           <Text
             style={[
               Fonts.fontSizeTiny,
@@ -1126,23 +1135,11 @@ const Home = ({ route }) => {
             ]}
           >
             OFFERS
-          </Text>
-          <ScrollView horizontal showsHorizontalScrollIndicator={false}>
+          </Text> */}
+          {/* <ScrollView horizontal showsHorizontalScrollIndicator={false}>
             {couponsDetails?.map((item, i) => (
               <View style={styles.offersCard} key={i}>
                 <View onPress={() => goToCouponsDetailsScreen(item.code)}>
-                  {/* <View style={[styles.offersSmallCard, Layout.autoWidth]}>
-                    <Text
-                      style={[
-                        Fonts.fontSizeSmall,
-                        Fonts.fontWeightLarge,
-                        Layout.textAlignCenter,
-                        { color: Colors.offersSmallCardTextColor },
-                      ]}
-                    >
-                      {item.couponType}
-                    </Text>
-                  </View> */}
                   <LinearGradient
                     start={{ x: 0.0, y: 0 }}
                     end={{ x: 1, y: 1 }}
@@ -1212,9 +1209,9 @@ const Home = ({ route }) => {
                 </View>
               </View>
             ))}
-          </ScrollView>
+          </ScrollView> */}
 
-          <View
+          {/* <View
             style={[
               styles.reedemCard,
               Layout.fullWidth,
@@ -1284,8 +1281,8 @@ const Home = ({ route }) => {
                 </View>
               </View>
             </View>
-          </View>
-          <View
+          </View> */}
+          {/* <View
             style={[
               Layout.display,
               Layout.rowHCenter,
@@ -1322,12 +1319,12 @@ const Home = ({ route }) => {
                 />
               </View>
             </TouchableOpacity>
-          </View>
-          <View style={{ marginTop: '2%' }}>
+          </View> */}
+          {/* <View style={{ marginTop: '2%' }}>
             <TestimonialsCarousel rating={rating} refresh={refreshing} />
-          </View>
+          </View> */}
 
-          <View
+          {/* <View
             style={[
               Layout.display,
               Layout.row,
@@ -1345,32 +1342,12 @@ const Home = ({ route }) => {
             >
               BLOGS
             </Text>
-            {/* <TouchableOpacity>
-              <View
-                style={[Layout.display, Layout.row, Layout.alignItemsCenter]}
-              >
-                <Text
-                  style={[
-                    Fonts.fontWeightTiny,
-                    Fonts.fontWeightLarge,
-                    { color: Colors.buttonTextColor, marginRight: 5 },
-                  ]}
-                >
-                  SEE ALL
-                </Text>
-                <Image
-                  style={{ width: 7, height: 11 }}
-                  source={Images.assessment.seeAllArrow}
-                  resizeMode="contain"
-                />
-              </View>
-            </TouchableOpacity> */}
-          </View>
+          </View> */}
 
-          <View style={{ marginTop: '2%' }}>
+          {/* <View style={{ marginTop: '2%' }}>
             <Blogscarousel />
-          </View>
-          <Text
+          </View> */}
+          {/* <Text
             style={[
               Fonts.fontSizeTiny,
               Fonts.fontWeightSmall,
@@ -1378,19 +1355,18 @@ const Home = ({ route }) => {
               {
                 color: Colors.white,
                 opacity: Opacity.opacity,
-                // marginTop: "3%",
               },
             ]}
           >
             Made with ❤️ in India
-          </Text>
+          </Text> */}
         </View>
       </ScrollView>
-      <ReferandearnBottomsheet
+      {/* <ReferandearnBottomsheet
         setreferAndEarnBottomsheetVisible={setreferAndEarnBottomsheetVisible}
         referAndEarnBottomsheetVisible={referAndEarnBottomsheetVisible}
-      />
-      <ChangeYourCategoryBottomSheet
+      /> */}
+      {/* <ChangeYourCategoryBottomSheet
         setchangeYourCategoryBottomsheetVisible={
           setchangeYourCategoryBottomsheetVisible
         }
@@ -1398,19 +1374,19 @@ const Home = ({ route }) => {
           changeYourCategoryBottomsheetVisible
         }
         text={'Change your goal'}
-      />
-      <CoinRedemptionBottomSheet
+      /> */}
+      {/* <CoinRedemptionBottomSheet
         setCoinRedemptionBottomSheetVisible={
           setCoinRedemptionBottomSheetVisible
         }
         coinRedemptionBottomSheetVisible={coinRedemptionBottomSheetVisible}
-      />
-      <MakepaymentBottomSheet
+      /> */}
+      {/* <MakepaymentBottomSheet
         setmakePaymentBottomSheetVisible={setmakePaymentBottomSheetVisible}
         makePaymentBottomSheetVisible={makePaymentBottomSheetVisible}
         keyFeature={'PRACTICE'}
-      />
-      <SelectOptionBeforeMakePaymentBottomSheet
+      /> */}
+      {/* <SelectOptionBeforeMakePaymentBottomSheet
         setselectOptionBeforeMakePaymentBottomSheetVisibleVisible={
           setselectOptionBeforeMakePaymentBottomSheetVisibleVisible
         }
@@ -1418,22 +1394,22 @@ const Home = ({ route }) => {
           selectOptionBeforeMakePaymentBottomSheetVisible
         }
         keyFeature={'PRACTICE'}
-      />
-      <AutoProfileBottomSheet
+      /> */}
+      {/* <AutoProfileBottomSheet
         setShowAutoProfileBottomSheet={setShowAutoProfileBottomSheet}
         showAutoProfileBottomSheet={showAutoProfileBottomSheet}
         fetchMyProfileDetails={fetchMyProfileDetails}
         fetchCoinDetails={fetchCoinDetails}
         profile={profileData}
-      />
-      <ScholarShipTestAllSubjectBottomSheet
+      /> */}
+      {/* <ScholarShipTestAllSubjectBottomSheet
         setOpenScholarShipTestAllSubjectBottomSheetVisible={
           setOpenScholarShipTestAllSubjectBottomSheetVisible
         }
         openScholarShipTestAllSubjectBottomSheetVisible={
           openScholarShipTestAllSubjectBottomSheetVisible
         }
-      />
+      /> */}
     </View>
   );
 };
