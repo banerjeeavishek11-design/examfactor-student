@@ -31,19 +31,20 @@ import {
 } from '../../services/studentService';
 import { getProductsData } from '../../services/productService';
 import Toast from 'react-native-toast-message';
+import { subjectList, roadData } from '../../data';
 
 const NeoJourney = () => {
   const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
   const scrollViewRef = useRef(null);
-  const [activeButton, setActiveButton] = useState('button2');
+  const [activeButton, setActiveButton] = useState('button1');
   const [makePaymentBottomSheetVisible, setmakePaymentBottomSheetVisible] =
     useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [chapLoading, setChapLoading] = useState(false);
   const [payLoading, setPayLoading] = useState(false);
   const [topicList, setTopicList] = useState([]);
-  const [roadChapList, setRoadChapList] = useState([]);
+  const [roadChapList, setRoadChapList] = useState(roadData);
   const [selectedTopic, setSelectedTopic] = useState();
   const [chapListIndex, setChapListIndex] = useState(0);
   const [chapList, setChapList] = useState([]);
@@ -57,9 +58,13 @@ const NeoJourney = () => {
     (state) => state.myGoalData.chooseMyGoalDataContainer
   );
 
-  const [selectedSubject, setSelectedSubject] = useState(
-    selectedGoals[0]?.exams[0]?.subjects[0]
-  );
+  // const [selectedSubject, setSelectedSubject] = useState(
+  //   selectedGoals[0]?.exams[0]?.subjects[0]
+  // );
+  const [selectedSubject, setSelectedSubject] = useState({
+    subjectId: 1,
+    subject: 'Physics',
+  });
 
   useFocusEffect(
     React.useCallback(() => {
@@ -136,40 +141,38 @@ const NeoJourney = () => {
   useEffect(() => {
     if (selectedSubject?.subjectId) {
       setChapList([]);
-      getChapterList();
-      getProductsList();
+      // getChapterList();
+      // getProductsList();
     }
   }, [selectedSubject]);
 
   useEffect(() => {
-    if (chapList[chapListIndex]?.unitId) {
-      chapList[chapListIndex].chapters.sort(
-        (a, b) => a.displaySeq - b.displaySeq
-      );
-      const tpList = chapList[chapListIndex]?.chapters.map((val) => {
-        return {
-          ...val,
-          status: '',
-          resumeId: '',
-        };
-      });
-      setTopicList(tpList);
-      setSelectedTopic({
-        ...chapList[chapListIndex].chapters[0],
-        status: '',
-        resumeId: '',
-      });
-      const roadData = tpList.map((val, index) => ({
-        id: val.chapterId,
-        name: val.displayNames[0].name,
-        completed: false,
-        isStarted: index === 0 ? true : false,
-      }));
-
-      setRoadChapList(roadData);
-
-      getDiagnosticsDetailsByUnitId(tpList);
-    }
+    // if (chapList[chapListIndex]?.unitId) {
+    //   chapList[chapListIndex].chapters.sort(
+    //     (a, b) => a.displaySeq - b.displaySeq
+    //   );
+    //   const tpList = chapList[chapListIndex]?.chapters.map((val) => {
+    //     return {
+    //       ...val,
+    //       status: '',
+    //       resumeId: '',
+    //     };
+    //   });
+    //   setTopicList(tpList);
+    //   setSelectedTopic({
+    //     ...chapList[chapListIndex].chapters[0],
+    //     status: '',
+    //     resumeId: '',
+    //   });
+    //   const roadData = tpList.map((val, index) => ({
+    //     id: val.chapterId,
+    //     name: val.displayNames[0].name,
+    //     completed: false,
+    //     isStarted: index === 0 ? true : false,
+    //   }));
+    //   setRoadChapList(roadData);
+    //   getDiagnosticsDetailsByUnitId(tpList);
+    // }
   }, [chapList, chapListIndex]);
 
   const getProductsList = async () => {
@@ -355,10 +358,6 @@ const NeoJourney = () => {
     }
   };
 
-  useEffect(() => {
-    console.log('selected topic', selectedTopic);
-  }, [selectedTopic]);
-
   const showSelectedTopic = (chapterId) => {
     const temp = topicList.find((ele) => ele.chapterId === chapterId);
     if (temp) {
@@ -406,7 +405,7 @@ const NeoJourney = () => {
                 </Text>
               </View>
             </TouchableOpacity>
-            <HeaderCoin />
+            {/* <HeaderCoin /> */}
           </View>
           <ScrollView
             ref={scrollViewRef}
@@ -414,42 +413,41 @@ const NeoJourney = () => {
             showsHorizontalScrollIndicator={false}
           >
             <View style={[Layout.row, { marginTop: '2%', marginBottom: '2%' }]}>
-              {selectedSubject?.subjectId &&
-                selectedGoals[0].exams[0].subjects.map((ele, i) => (
-                  <TouchableOpacity
-                    key={ele.subject}
+              {subjectList.map((ele, i) => (
+                <TouchableOpacity
+                  key={ele.subject}
+                  style={[
+                    styles.button,
+                    {
+                      borderColor: Colors.buttonBorderColor,
+                      borderWidth:
+                        ele.subjectId === selectedSubject.subjectId ? 1 : 0,
+                    },
+                  ]}
+                  // onPress={() => {
+                  //   handleButtonPress(ele, i);
+                  // }}
+                >
+                  <Text
                     style={[
-                      styles.button,
-                      {
-                        borderColor: Colors.buttonBorderColor,
-                        borderWidth:
-                          ele.subjectId === selectedSubject.subjectId ? 1 : 0,
-                      },
+                      ele.subjectId === selectedSubject.subjectId
+                        ? styles.activeButton
+                        : styles.buttonText,
+                      Fonts.fontWeightLarge,
                     ]}
-                    onPress={() => {
-                      handleButtonPress(ele, i);
-                    }}
                   >
-                    <Text
-                      style={[
-                        ele.subjectId === selectedSubject.subjectId
-                          ? styles.activeButton
-                          : styles.buttonText,
-                        Fonts.fontWeightLarge,
-                      ]}
-                    >
-                      {ele.subject}
-                    </Text>
-                  </TouchableOpacity>
-                ))}
+                    {ele.subject}
+                  </Text>
+                </TouchableOpacity>
+              ))}
             </View>
           </ScrollView>
           {isLoading || payLoading ? null : (
             <View style={[Layout.rowHCenter, Layout.justifyContentBetween]}>
               <TouchableOpacity
-                onPress={() => handleChapterChangePress('left')}
-                disabled={chapListIndex === 0}
-                style={{ opacity: chapListIndex === 0 ? 0.5 : 1 }}
+              // onPress={() => handleChapterChangePress('left')}
+              // disabled={chapListIndex === 0}
+              // style={{ opacity: chapListIndex === 0 ? 0.5 : 1 }}
               >
                 <AntDesign name="arrowleft" color={'#27D4FA'} size={20} />
               </TouchableOpacity>
@@ -461,15 +459,16 @@ const NeoJourney = () => {
                   { color: Colors.white, width: '80%' },
                 ]}
               >
-                Unit {chapListIndex + 1}:{' '}
-                {chapList[chapListIndex]?.displayNames[0].name}
+                {/* Unit {chapListIndex + 1}:{' '}
+                {chapList[chapListIndex]?.displayNames[0].name} */}
+                Unit 1: Motion, Force and Work
               </Text>
               <TouchableOpacity
-                onPress={() => handleChapterChangePress('right')}
-                style={{
-                  opacity: chapListIndex === chapList.length - 1 ? 0.5 : 1,
-                }}
-                disabled={chapListIndex === chapList.length - 1}
+              // onPress={() => handleChapterChangePress('right')}
+              // style={{
+              //   opacity: chapListIndex === chapList.length - 1 ? 0.5 : 1,
+              // }}
+              // disabled={chapListIndex === chapList.length - 1}
               >
                 <AntDesign name="arrowright" color={'#27D4FA'} size={20} />
               </TouchableOpacity>
@@ -515,8 +514,9 @@ const NeoJourney = () => {
                       { color: Colors.white },
                     ]}
                   >
-                    Ch {selectedTopic?.displaySeq}:{' '}
-                    {selectedTopic?.displayNames[0]?.name}
+                    {/* Ch {selectedTopic?.displaySeq}:{' '}
+                    {selectedTopic?.displayNames[0]?.name} */}
+                    Ch 3: Gravitation
                   </Text>
                   <Text
                     numberOfLines={2}
@@ -530,14 +530,16 @@ const NeoJourney = () => {
                       },
                     ]}
                   >
-                    {selectedTopic?.chapterDesc}
+                    {/* {selectedTopic?.chapterDesc} */}
+                    Laws of Planetary Revolution
                   </Text>
                 </View>
                 <View>
                   <Circularprogressbar
-                    progress={Math.round(
-                      selectedTopic?.completionPercentage ?? 0
-                    )}
+                    // progress={Math.round(
+                    //   selectedTopic?.completionPercentage ?? 0
+                    // )}
+                    progress={25}
                   />
                 </View>
               </View>
@@ -556,26 +558,36 @@ const NeoJourney = () => {
                     onPress={handleStartNeoJourney}
                     style={{
                       opacity: selectedTopic?.status === 'COMPLETED' ? 0.5 : 1,
+                      marginTop: 5,
                     }}
                   >
-                    <PrimaryGradient
+                    {/* <PrimaryGradient
                       styleProp={[
                         styles.enrollBtn,
                         Layout.alignItemsCenter,
                         Layout.justifyContentCenter,
                       ]}
                     >
-                      <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge]}>
-                        {attemptCount === 3 && !isSubscribe
-                          ? 'Buy Now'
-                          : selectedTopic?.resumeId
-                          ? 'RESUME JOURNEY'
-                          : 'START YOUR JOURNEY'}
-                      </Text>
-                    </PrimaryGradient>
+                    </PrimaryGradient> */}
+                    <Text
+                      style={[
+                        Fonts.fontSizeTiny,
+                        Fonts.fontWeightLarge,
+                        {
+                          color: Colors.buttonBorderColor,
+                        },
+                      ]}
+                    >
+                      {/* {attemptCount === 3 && !isSubscribe
+                        ? 'Buy Now'
+                        : selectedTopic?.resumeId
+                        ? 'RESUME JOURNEY'
+                        : 'START YOUR JOURNEY'} */}
+                      START YOUR JOURNEY
+                    </Text>
                   </TouchableOpacity>
                 </View>
-                {isSubscribe ? null : (
+                {/* {isSubscribe ? null : (
                   <View>
                     <Text
                       style={[
@@ -603,7 +615,7 @@ const NeoJourney = () => {
                       attempts remaining
                     </Text>
                   </View>
-                )}
+                )} */}
               </View>
             </View>
 
@@ -646,7 +658,8 @@ const NeoJourney = () => {
                         { color: Colors.textGray },
                       ]}
                     >
-                      {selectedTopic?.maxCountDiagnostic} mins per chapter{' '}
+                      {/* {selectedTopic?.maxCountDiagnostic} mins per chapter{' '} */}
+                      10-30 mins per chapter
                     </Text>
                   ) : (
                     <Text
@@ -663,22 +676,6 @@ const NeoJourney = () => {
                 </View>
                 <View style={[Layout.row]}>
                   <TouchableOpacity
-                    onPress={() => handleButtonClick('button2')}
-                    style={[
-                      styles.button1,
-                      activeButton === 'button2' && styles.activeButton1,
-                    ]}
-                  >
-                    <Image
-                      source={Images.practiceJourney.menuStepper}
-                      style={[
-                        styles.buttonImage,
-                        { width: 25, height: 25 },
-                        activeButton === 'button2' && { tintColor: '#27D4FA' },
-                      ]}
-                    />
-                  </TouchableOpacity>
-                  <TouchableOpacity
                     onPress={() => handleButtonClick('button1')}
                     style={[
                       styles.button1,
@@ -691,6 +688,22 @@ const NeoJourney = () => {
                         styles.buttonImage,
                         { width: 25, height: 25 },
                         activeButton === 'button1' && { tintColor: '#27D4FA' },
+                      ]}
+                    />
+                  </TouchableOpacity>
+                  <TouchableOpacity
+                    onPress={() => handleButtonClick('button2')}
+                    style={[
+                      styles.button1,
+                      activeButton === 'button2' && styles.activeButton1,
+                    ]}
+                  >
+                    <Image
+                      source={Images.practiceJourney.menuStepper}
+                      style={[
+                        styles.buttonImage,
+                        { width: 25, height: 25 },
+                        activeButton === 'button2' && { tintColor: '#27D4FA' },
                       ]}
                     />
                   </TouchableOpacity>
@@ -728,7 +741,7 @@ const NeoJourney = () => {
               </View>
             </View>
             {/* weak and strong areas */}
-            <View
+            {/* <View
               style={[
                 Layout.fullWidth,
                 Layout.paddingForCard,
@@ -813,9 +826,9 @@ const NeoJourney = () => {
                   style={{ marginLeft: '6%' }}
                 />
               </TouchableOpacity>
-            </View>
+            </View> */}
 
-            <View
+            {/* <View
               style={[
                 Layout.fullWidth,
                 Layout.paddingForCard,
@@ -888,12 +901,12 @@ const NeoJourney = () => {
                   50 coins on unit completion
                 </Text>
               </View>
-            </View>
+            </View> */}
           </View>
         </ScrollView>
       )}
 
-      {isLoading || chapLoading || payLoading ? null : isSubscribe ? null : (
+      {/* {isLoading || chapLoading || payLoading ? null : isSubscribe ? null : (
         <View
           style={[
             styles.buttomView,
@@ -957,7 +970,7 @@ const NeoJourney = () => {
             </PrimaryGradient>
           </TouchableOpacity>
         </View>
-      )}
+      )} */}
 
       <MakepaymentBottomSheet
         setmakePaymentBottomSheetVisible={setmakePaymentBottomSheetVisible}
