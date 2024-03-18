@@ -31,7 +31,7 @@ import {
 } from '../../services/studentService';
 import { getProductsData } from '../../services/productService';
 import Toast from 'react-native-toast-message';
-import { subjectList, roadData } from '../../data';
+import { subjectList, roadData, stepperData } from '../../data';
 
 const NeoJourney = () => {
   const { Layout, Images, Fonts } = useTheme();
@@ -43,7 +43,7 @@ const NeoJourney = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [chapLoading, setChapLoading] = useState(false);
   const [payLoading, setPayLoading] = useState(false);
-  const [topicList, setTopicList] = useState([]);
+  const [topicList, setTopicList] = useState(stepperData);
   const [roadChapList, setRoadChapList] = useState(roadData);
   const [selectedTopic, setSelectedTopic] = useState();
   const [chapListIndex, setChapListIndex] = useState(0);
@@ -724,16 +724,17 @@ const NeoJourney = () => {
                 {activeButton === 'button2' && (
                   <View>
                     <UnitProgressChapterStepper
-                      list={topicList?.map((ele) => {
-                        return {
-                          id: ele.chapterId,
-                          name: ele.displayNames[0].name,
-                          description: ele.chapterDesc,
-                          completedStatus: ele.status === 'COMPLETED' ? 1 : 0,
-                          topics: ele.topics,
-                          status: ele.status,
-                        };
-                      })}
+                      // list={topicList?.map((ele) => {
+                      //   return {
+                      //     id: ele.chapterId,
+                      //     name: ele.displayNames[0].name,
+                      //     description: ele.chapterDesc,
+                      //     completedStatus: ele.status === 'COMPLETED' ? 1 : 0,
+                      //     topics: ele.topics,
+                      //     status: ele.status,
+                      //   };
+                      // })}
+                      list={topicList}
                       handlePress={showSelectedTopic}
                     />
                   </View>
