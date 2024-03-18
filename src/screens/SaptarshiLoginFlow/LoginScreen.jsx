@@ -49,7 +49,10 @@ const LoginScreen = () => {
 
   //handle login submit using username and password
   const handleUsernameLogin = async (data) => {
-    navigation.navigate('Profile');
+    navigation.reset({
+      index: 0,
+      routes: [{ name: 'AuthorizecStack' }],
+    });
   };
 
   const openPrivacyPolicy = () => {

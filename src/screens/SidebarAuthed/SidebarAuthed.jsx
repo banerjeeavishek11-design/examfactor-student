@@ -84,18 +84,18 @@ const SidebarUnAuthed = (props) => {
     (state) => state.myGoalData.chooseMyGoalDataContainer
   );
 
-  // const isDrawerOpen = useDrawerStatus() === 'open';
+  const isDrawerOpen = useDrawerStatus() === 'open';
 
-  // useEffect(() => {
-  // if (isDrawerOpen) {
-  //   getMyProfileDetails();
-  //   loadPlans();
-  //   getProductDetails();
-  // }
-  // }, [isDrawerOpen]);
+  useEffect(() => {
+    if (isDrawerOpen) {
+      // getMyProfileDetails();
+      // loadPlans();
+      // getProductDetails();
+    }
+  }, [isDrawerOpen]);
 
   const closeDrawer = () => {
-    // navigation.dispatch(DrawerActions.closeDrawer());
+    navigation.dispatch(DrawerActions.closeDrawer());
   };
 
   const goToProfileDetailsScreen = () => {

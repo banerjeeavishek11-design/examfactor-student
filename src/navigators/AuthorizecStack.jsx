@@ -56,7 +56,7 @@ const AuthorizecStack = () => {
         },
         swipeEnabled: false,
       }}
-      // drawerContent={(props) => <SideBarAuthedScreen {...props} />}
+      drawerContent={(props) => <SideBarAuthedScreen {...props} />}
     >
       {/* <Stack.Navigator  screenOptions={{ headerShown: false }}> */}
       <Stack.Screen

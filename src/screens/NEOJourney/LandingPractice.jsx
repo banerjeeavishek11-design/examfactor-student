@@ -24,8 +24,8 @@ const LandingPractice = () => {
   ] = React.useState(false);
 
   useEffect(() => {
-    const tabPath = '/post-login/PracticeTab';
-    userActivity(tabPath);
+    // const tabPath = '/post-login/PracticeTab';
+    // userActivity(tabPath);
   }, []);
 
   const openCategoryBottomSheet = () => {
@@ -58,16 +58,16 @@ const LandingPractice = () => {
       />
       <View style={[Layout.paddingForFullScreen]}>
         <ScrollView>
-          {/* Neo Journey */}
+          {/* Practice */}
           <LinearGradient
             start={{ x: 0.0, y: 0.0 }}
             end={{ x: 1.0, y: 0.0 }}
-            colors={["#2F406D", "#22222D"]}
+            colors={['#2E554E', '#22222D']}
             style={[
               Layout.paddingForFullScreen,
               Layout.fullWidth,
               {
-                height: "auto",
+                height: 'auto',
                 borderRadius: 14,
                 paddingLeft: 0,
                 paddingRight: 0,
@@ -79,7 +79,88 @@ const LandingPractice = () => {
               style={[
                 Layout.row,
                 Layout.justifyContentBetween,
-                { paddingLeft: "4%", paddingRight: "4%" },
+                { paddingLeft: '4%', paddingRight: '4%' },
+              ]}
+            >
+              <Image
+                style={{ width: 54, height: 54 }}
+                source={Images.practiceJourney.chapterWise}
+                resizeMode="contain"
+              />
+            </View>
+            <View
+              style={{ marginTop: '3%', paddingLeft: '4%', paddingRight: '4%' }}
+            >
+              <Text
+                style={[
+                  Fonts.fontSizeRegular,
+                  Fonts.fontWeightLarge,
+                  { color: Colors.white },
+                ]}
+              >
+                Home Work
+              </Text>
+              <Text
+                style={[
+                  Fonts.fontSizeTiny,
+                  Fonts.fontWeightSmall,
+                  {
+                    color: Colors.white,
+                    opacity: Opacity.opacity,
+                  },
+                ]}
+              >
+                Learning Paths : Step-by-step paths to mastery
+              </Text>
+            </View>
+            <TouchableOpacity
+              activeOpacity={1}
+              style={[
+                styles.enrollBtn,
+                Layout.row,
+                Layout.alignItemsCenter,
+                Layout.justifyContentBetween,
+                Layout.paddingForCard,
+                { backgroundColor: Colors.CardBackgroundColor },
+              ]}
+              onPress={handleStartChapterWise}
+            >
+              <Text
+                style={[
+                  Fonts.fontSizeTiny,
+                  Fonts.fontWeightLarge,
+                  { color: Colors.buttonBackgroundColor },
+                ]}
+              >
+                START HOME WORK
+              </Text>
+              <AntDesign name="arrowright" color={'#27D4FA'} size={20} />
+            </TouchableOpacity>
+          </LinearGradient>
+
+          {/* Neo Journey */}
+          <LinearGradient
+            start={{ x: 0.0, y: 0.0 }}
+            end={{ x: 1.0, y: 0.0 }}
+            colors={['#2F406D', '#22222D']}
+            style={[
+              Layout.paddingForFullScreen,
+              Layout.fullWidth,
+              {
+                height: 'auto',
+                borderRadius: 14,
+                paddingLeft: 0,
+                paddingRight: 0,
+                paddingBottom: 0,
+                marginTop: 20,
+              },
+            ]}
+          >
+            <View
+              style={[
+                Layout.row,
+                Layout.justifyContentBetween,
+                { paddingLeft: '4%', paddingRight: '4%' },
               ]}
             >
               <Image
@@ -87,12 +168,12 @@ const LandingPractice = () => {
                 source={Images.practiceJourney.neoJourney}
                 resizeMode="contain"
               />
-              <View style={{ alignItems: "flex-end" }}>
+              {/* <View style={{ alignItems: 'flex-end' }}>
                 <View
                   style={[
                     {
-                      justifyContent: "center",
-                      backgroundColor: "#4A4A5A",
+                      justifyContent: 'center',
+                      backgroundColor: '#4A4A5A',
                       width: 120,
                       height: 25,
                       borderRadius: 3,
@@ -105,8 +186,8 @@ const LandingPractice = () => {
                       Fonts.fontWeightLarge,
                       {
                         color: Colors.white,
-                        textAlign: "center",
-                        justifyContent: "center",
+                        textAlign: 'center',
+                        justifyContent: 'center',
                         top: 1,
                       },
                     ]}
@@ -123,10 +204,10 @@ const LandingPractice = () => {
                 >
                   Customized for exam due in May'23
                 </Text>
-              </View>
+              </View> */}
             </View>
             <View
-              style={{ marginTop: "3%", paddingLeft: "4%", paddingRight: "4%" }}
+              style={{ marginTop: '3%', paddingLeft: '4%', paddingRight: '4%' }}
             >
               <Text
                 style={[
@@ -135,7 +216,7 @@ const LandingPractice = () => {
                   { color: Colors.white },
                 ]}
               >
-                NEO - Your preparation buddy!
+                Diagnostic buddy!
               </Text>
               <Text
                 style={[
@@ -165,88 +246,9 @@ const LandingPractice = () => {
                   { color: Colors.buttonBackgroundColor },
                 ]}
               >
-                START YOUR NEO JOURNEY
+                START DIAGNOSTIC TEST
               </Text>
-              <AntDesign name="arrowright" color={"#27D4FA"} size={20} />
-            </TouchableOpacity>
-          </LinearGradient>
-
-          {/* Practice */}
-          <LinearGradient
-            start={{ x: 0.0, y: 0.0 }}
-            end={{ x: 1.0, y: 0.0 }}
-            colors={['#2E554E', '#22222D']}
-            style={[
-              Layout.paddingForFullScreen,
-              Layout.fullWidth,
-              {
-                height: 'auto',
-                borderRadius: 14,
-                paddingLeft: 0,
-                paddingRight: 0,
-                paddingBottom: 0,
-                marginTop: 20,
-              },
-            ]}
-          >
-            <View
-              style={[
-                Layout.row,
-                Layout.justifyContentBetween,
-                { paddingLeft: '4%', paddingRight: '4%' },
-              ]}
-            >
-              <Image
-                style={{ width: 54, height: 54 }}
-                source={Images.practiceJourney.chapterWise}
-                resizeMode='contain'
-              />
-            </View>
-            <View
-              style={{ marginTop: '3%', paddingLeft: '4%', paddingRight: '4%' }}
-            >
-              <Text
-                style={[
-                  Fonts.fontSizeRegular,
-                  Fonts.fontWeightLarge,
-                  { color: Colors.white },
-                ]}
-              >
-                Chapter-wise preparation
-              </Text>
-              <Text
-                style={[
-                  Fonts.fontSizeTiny,
-                  Fonts.fontWeightSmall,
-                  { color: Colors.white, opacity: Opacity.opacity },
-                ]}
-              >
-                Work on all or just your weak chapters identified in the NEO
-                journey
-              </Text>
-            </View>
-            <TouchableOpacity
-              activeOpacity={1}
-              style={[
-                styles.enrollBtn,
-                Layout.row,
-                Layout.alignItemsCenter,
-                Layout.justifyContentBetween,
-                Layout.paddingForCard,
-                { backgroundColor: Colors.CardBackgroundColor },
-              ]}
-              onPress={handleStartChapterWise}
-            >
-              <Text
-                style={[
-                  Fonts.fontSizeTiny,
-                  Fonts.fontWeightLarge,
-                  { color: Colors.buttonBackgroundColor },
-                ]}
-              >
-                START CHAPTER-WISE
-              </Text>
-              <AntDesign name='arrowright' color={'#27D4FA'} size={20} />
+              <AntDesign name="arrowright" color={'#27D4FA'} size={20} />
             </TouchableOpacity>
           </LinearGradient>
         </ScrollView>
