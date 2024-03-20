@@ -31,6 +31,7 @@ import {
   SelectOptionBeforeMakePaymentBottomSheet,
   AutoProfileBottomSheet,
   ScholarShipTestAllSubjectBottomSheet,
+  SubjectPreparednessCard,
 } from '../../components';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import { useNavigation, useFocusEffect } from '@react-navigation/native';
@@ -138,7 +139,8 @@ const Home = ({ route }) => {
   }, [text]);
 
   useEffect(() => {
-    if (socialProofText) {
+    //socialProofText is true
+    if (true) {
       setText([
         `${
           socialProofText?.questionAttempted || ''
@@ -516,20 +518,9 @@ const Home = ({ route }) => {
             },
           ]}
         >
-          <Text
-            style={{
-              fontSize: 40,
-              color: Colors.white,
-              textAlign: 'center',
-              marginTop: '70%',
-            }}
-          >
-            In Progress...🐵
-          </Text>
-          {/* <View>
-            <NewStory />
-          </View> */}
-          {/* {text.length ? (
+          
+          
+          {text.length ? (
             <View
               style={[
                 styles.memberTookTestCard,
@@ -571,20 +562,17 @@ const Home = ({ route }) => {
                 </View>
               </View>
             </View>
-          ) : null} */}
-          {/* <View style={{ marginTop: '6%', alignItems: 'center' }}>
-            <SubjectDetailsCarousel
-              refresh={refreshing}
-              openPayment={openMakePaymentBottomSheet}
-            />
-          </View> */}
-          {/* <View
+          ) : null}
+
+          
+
+          <View
             style={[
               Layout.display,
               Layout.row,
               Layout.justifyContentBetween,
               Layout.alignItemsCenter,
-              { marginTop: '-4%' },
+              {marginTop: 15}
             ]}
           >
             <View style={{ width: '70%' }}>
@@ -616,17 +604,21 @@ const Home = ({ route }) => {
                 />
               </View>
             </TouchableOpacity>
-          </View> */}
+          </View>
+
           <View>
             {/* <SubjectPreparednessCarousel
               refresh={refreshing}
               setSelectedSubjectCode={setSelectedSubjectCode}
             /> */}
-            {/* <TestSubjectPreparednessCarousel
+            <SubjectPreparednessCard/>
+             {/* <TestSubjectPreparednessCarousel
               refresh={refreshing}
               setSelectedSubjectCode={setSelectedSubjectCode}
             /> */}
           </View>
+
+          
           {/* <View
             style={[
               styles.subjectAchiveScoreView,
@@ -911,7 +903,7 @@ const Home = ({ route }) => {
             </TouchableOpacity>
           </View> */}
 
-          {/* <View
+          <View
             style={[
               styles.daystreakView,
               Layout.fullWidth,
@@ -941,7 +933,7 @@ const Home = ({ route }) => {
                     { color: Colors.white },
                   ]}
                 >
-                  {dayStreak?.streakCount} day streak
+                  5 day streak
                 </Text>
                 <Text
                   style={[
@@ -950,7 +942,7 @@ const Home = ({ route }) => {
                     { color: Colors.streakTextColor },
                   ]}
                 >
-                  Longest streak: {dayStreak?.longestCount} days
+                  Longest streak: 10 days
                 </Text>
               </View>
             </View>
@@ -962,29 +954,8 @@ const Home = ({ route }) => {
               ]}
             >
               {dayStreak?.streaks.map((ele, index) => (
-                <View key={index}>
-                  {ele.completed ? (
-                    <View style={[Layout.alignItemsCenter]}>
-                      <View
-                        style={[
-                          styles.circleIcon1,
-                          Layout.justifyContentCenter,
-                          Layout.alignItemsCenter,
-                        ]}
-                      >
-                        <AntDesign name='check' color='black' size={18} />
-                      </View>
-                      <Text
-                        style={[
-                          Fonts.fontSizeSmall,
-                          Fonts.fontWeightSmall,
-                          { color: Colors.dayStreakTextColor, top: 5 },
-                        ]}
-                      >
-                        {ele.day.charAt(0)}
-                      </Text>
-                    </View>
-                  ) : (
+                <View>
+                  
                     <View style={[Layout.alignItemsCenter]}>
                       <View
                         style={[
@@ -1000,10 +971,10 @@ const Home = ({ route }) => {
                           { color: Colors.textGray, top: 5 },
                         ]}
                       >
-                        {ele.day.charAt(0)}
+                        10
                       </Text>
                     </View>
-                  )}
+                  
                 </View>
               ))}
             </View>
@@ -1036,7 +1007,7 @@ const Home = ({ route }) => {
                 Earn 50 coins on 7 day streak
               </Text>
             </View>
-          </View> */}
+          </View>
           {/* <View
             style={[
               styles.planCard,
@@ -1282,7 +1253,7 @@ const Home = ({ route }) => {
               </View>
             </View>
           </View> */}
-          {/* <View
+          <View
             style={[
               Layout.display,
               Layout.rowHCenter,
@@ -1299,30 +1270,51 @@ const Home = ({ route }) => {
             >
               TESTIMONIALS
             </Text>
-            <TouchableOpacity
-              onPress={() => navigation.navigate('TestimonialScreen')}
-            >
-              <View style={[Layout.display, Layout.rowHCenter]}>
-                <Text
-                  style={[
-                    Fonts.fontWeightTiny,
-                    Fonts.fontWeightLarge,
-                    { color: Colors.buttonTextColor, marginRight: 5 },
-                  ]}
-                >
-                  SEE ALL
-                </Text>
-                <Image
-                  style={{ width: 7, height: 11 }}
-                  source={Images.assessment.seeAllArrow}
-                  resizeMode='contain'
-                />
+            
+          </View>
+          
+          
+          <View style={{ marginTop: '2%' }}>
+            {/* <TestimonialsCarousel rating={20} refresh={refreshing} /> */}
+            <View style={[
+              Layout.fullWidth,
+             {
+              backgroundColor: Colors.CardBackgroundColor,
+              height: 172,
+              borderRadius: 12,
+              padding: 20
+             }
+              
+            ]}>
+              <View style={{
+                height: 56,
+                width: 56,
+                borderRadius: 28,
+                backgroundColor: Colors.textGray800,
+                justifyContent: 'center'
+              }}>
+                <Image source={Images.homeScreen.toDo} style={{height: 30, width: 30, resizeMode: 'contain', alignSelf: 'center'}}/>
               </View>
-            </TouchableOpacity>
-          </View> */}
-          {/* <View style={{ marginTop: '2%' }}>
-            <TestimonialsCarousel rating={rating} refresh={refreshing} />
-          </View> */}
+               <Text
+              style={[
+                Fonts.fontSizeExtraSmall,
+                Fonts.fontWeightLarge,
+                { color: Colors.white, marginTop: '2%' },
+              ]}
+            >
+              See Details 
+            </Text>
+            <Text
+              style={[
+               
+                Fonts.fontSizeSmall,
+                { color: Colors.white, opacity: Opacity.opacity },
+              ]}
+            >
+              Know your details on one click and get all information
+            </Text>
+            </View>
+          </View>
 
           {/* <View
             style={[

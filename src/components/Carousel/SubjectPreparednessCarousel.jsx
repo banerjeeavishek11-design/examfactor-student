@@ -20,6 +20,8 @@ import { notifyMessage } from '../../utils/error-toast-API';
 const { width } = Dimensions.get('window');
 const ITEM_LENGTH = width * 0.92;
 
+
+
 const SubjectPreparednessCarousel = ({ refresh, setSelectedSubjectCode }) => {
   // const isFocused = useIsFocused();
   const [subjectData, setSubjectData] = React.useState([]);
@@ -82,10 +84,12 @@ const SubjectPreparednessCarousel = ({ refresh, setSelectedSubjectCode }) => {
     return temp;
   };
 
+  
+
 
   return (
     <View>
-      {loader ? (
+      {/* {loader ? (
         <View
           style={{
             height: 300,
@@ -96,7 +100,7 @@ const SubjectPreparednessCarousel = ({ refresh, setSelectedSubjectCode }) => {
         >
           <ActivityIndicator />
         </View>
-      ) : (
+      ) : ( */}
         <View style={styles.container}>
           <FlatList
             data={subjectData}
@@ -110,7 +114,7 @@ const SubjectPreparednessCarousel = ({ refresh, setSelectedSubjectCode }) => {
                     alignItems: 'center',
                   }}
                 >
-                  <SubjectPreparednessCard item={item} />
+                  <SubjectPreparednessCard />
                 </View>
               );
             }}
@@ -151,7 +155,7 @@ const SubjectPreparednessCarousel = ({ refresh, setSelectedSubjectCode }) => {
             })}
           </View>
         </View>
-      )}
+      {/* )} */}
     </View>
   );
 };

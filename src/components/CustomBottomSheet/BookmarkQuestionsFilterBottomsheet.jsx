@@ -29,6 +29,42 @@ const BookmarkQuestionsFilterBottomsheet = (props) => {
   } = props;
   const { Layout, Images, Fonts } = useTheme();
 
+  const chapters = [
+    {
+      id: 1,
+      topic: "Introduction to Electric Feild",
+      subtopics: [
+        { id: 1, sub: "Lorem ipsum dolor sit amet." },
+        { id: 2, sub: "Lorem ipsum dolor sit." },
+        { id: 3, sub: "Lorem ipsum dolor sit amet." },
+        { id: 4, sub: "Lorem, ipsum dolor." },
+        { id: 5, sub: "Lorem ipsum dolor sit." },
+      ],
+    },
+    {
+      id: 2,
+      topic: "T2: Electric Feild",
+      subtopics: [
+        { id: 1, sub: "Lorem ipsum dolor sit amet." },
+        { id: 2, sub: "Lorem ipsum dolor sit." },
+        { id: 3, sub: "Lorem ipsum dolor sit amet." },
+        { id: 4, sub: "Lorem, ipsum dolor." },
+        { id: 5, sub: "Lorem ipsum dolor sit." },
+      ],
+    },
+    {
+      id: 3,
+      topic: "Magnetic feild",
+      subtopics: [
+        { id: 1, sub: "Lorem ipsum dolor sit amet." },
+        { id: 2, sub: "Lorem ipsum dolor sit." },
+        { id: 3, sub: "Lorem ipsum dolor sit amet." },
+        { id: 4, sub: "Lorem, ipsum dolor." },
+        { id: 5, sub: "Lorem ipsum dolor sit." },
+      ],
+    },
+  ];
+
 
 
   const handleSlideDown = () => {
@@ -97,7 +133,7 @@ const BookmarkQuestionsFilterBottomsheet = (props) => {
             </View>
             <ScrollView showsVerticalScrollIndicator={false}>
               <View>
-                {allChapterWithTopics?.map((item) => {
+                {chapters?.map((item) => {
                   return (
                     <View
                       key={item.chapterCode}
@@ -119,9 +155,9 @@ const BookmarkQuestionsFilterBottomsheet = (props) => {
                           { color: Colors.white },
                         ]}
                       >
-                        {item?.chapterDesc}
+                        {item?.topic}
                       </Text>
-                      {item.bookmarkTopics.map((topic) => (
+                      {item.subtopics.map((topic) => (
                         <View
                           key={topic.topicCode}
                           style={[
@@ -139,7 +175,7 @@ const BookmarkQuestionsFilterBottomsheet = (props) => {
                                 { color: Colors.streakTextColor },
                               ]}
                             >
-                              {topic?.topicDesc}
+                              {topic?.sub}
                             </Text>
                           </View>
 
@@ -215,7 +251,7 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     justifyContent: 'center',
-    alignItems: 'center',
+    alignItems: 'flex-end',
   },
   modalContainer: {
     flex: 1,
@@ -223,7 +259,7 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(0, 0, 0, 0.9)',
   },
   bottomSheetContent: {
-    // height: 500,
+    height: 500,
     borderTopLeftRadius: 10,
     borderTopRightRadius: 10,
     borderTopWidth: 2,

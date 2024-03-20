@@ -72,6 +72,13 @@ const BookmarkedQuestionSolution = () => {
     return content;
   };
 
+  const answer = [
+    { id: "A", answer: "0.5m/s", correct: false },
+    { id: "B", answer: "5m/s", correct: true },
+    { id: "C", answer: "50m/s", correct: false },
+    { id: "D", answer: "100m/s", correct: false },
+  ];
+
   return (
     <View style={[Layout.container]}>
       <ScrollView>
@@ -122,7 +129,7 @@ const BookmarkedQuestionSolution = () => {
           )}
           <View style={{ marginTop: 15 }}>
             {questions &&
-              questions.answerChoices.map((item, index) => {
+              answer.map((item, index) => {
                 const id = item.id;
                 return (
                   <View key={id}>
@@ -168,7 +175,7 @@ const BookmarkedQuestionSolution = () => {
                               },
                             ]}
                           >
-                            {renderOption(item.answerChoiceContents)}
+                            {item?.answer}
                           </View>
                           <View
                             style={{

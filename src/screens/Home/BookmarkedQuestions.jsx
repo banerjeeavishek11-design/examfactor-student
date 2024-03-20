@@ -36,6 +36,35 @@ import { colors } from 'react-native-elements';
 
 const BookmarkedQuestions = () => {
   const { Layout, Images, Fonts } = useTheme();
+
+
+  const demoData = [
+    {
+      id: 1,
+      question: 'question'
+    },
+    {
+      id: 2,
+      question: 'question'
+    },
+    {
+      id: 3,
+      question: 'question'
+    },
+    {
+      id: 4,
+      question: 'question'
+    },
+    {
+      id: 5,
+      question: 'question'
+    },
+    {
+      id: 6,
+      question: 'question'
+    },
+  ]
+
   const navigation = useNavigation();
   const route = useRoute();
   const { selectedSubject } = route.params;
@@ -133,31 +162,32 @@ const BookmarkedQuestions = () => {
   };
 
   const goToFilterScreen = async () => {
-    setIsLoading(true);
-    const accessToken = await AsyncStorage.getItem('accessToken');
-    await getChaptersWithTopics(accessToken, subjectIdOfBookmarkSubject)
-      .then((res) => {
-        setAllChapterWithTopics(res.data);
-        setBookmarkQuestionsFilterBottomsheetVisible(true);
-        setIsLoading(false);
-      })
-      .catch((error) => {
-        setIsLoading(false);
-        if (error.code === 'invalid_grant') {
-          console.log('Bookmark Questions Error', error, error.code);
-          navigation.reset({
-            index: 0,
-            routes: [{ name: 'Login' }],
-          });
-          AsyncStorage.removeItem('accessToken');
-          notifyMessage('Login required');
-        } else {
-          notifyMessage(
-            'Something went wrong while fetching Filtered Chapters'
-          );
-        }
-        console.log('errorFromFetchDetails', error);
-      });
+    // setIsLoading(true);
+    // const accessToken = await AsyncStorage.getItem('accessToken');
+    // await getChaptersWithTopics(accessToken, subjectIdOfBookmarkSubject)
+    //   .then((res) => {
+    //     setAllChapterWithTopics(res.data);
+    //     setBookmarkQuestionsFilterBottomsheetVisible(true);
+    //     setIsLoading(false);
+    //   })
+    //   .catch((error) => {
+    //     setIsLoading(false);
+    //     if (error.code === 'invalid_grant') {
+    //       console.log('Bookmark Questions Error', error, error.code);
+    //       navigation.reset({
+    //         index: 0,
+    //         routes: [{ name: 'Login' }],
+    //       });
+    //       AsyncStorage.removeItem('accessToken');
+    //       notifyMessage('Login required');
+    //     } else {
+    //       notifyMessage(
+    //         'Something went wrong while fetching Filtered Chapters'
+    //       );
+    //     }
+    //     console.log('errorFromFetchDetails', error);
+    //   });
+    setBookmarkQuestionsFilterBottomsheetVisible(true);
   };
 
   const removeFromBookmark = async (questionId) => {
@@ -305,7 +335,7 @@ const BookmarkedQuestions = () => {
         >
           <TouchableOpacity onPress={() => navigation.goBack()}>
             <View
-              style={[Layout.row, Layout.alignItemsCenter, { display: 'flex' }]}
+              style={[Layout.row, Layout.alignItemsCenter, { display: 'flex', }]}
             >
               <Image
                 style={{
@@ -322,39 +352,34 @@ const BookmarkedQuestions = () => {
                   style={[
                     Fonts.fontSizeExtraSmall,
                     Fonts.fontWeightLarge,
-                    { color: Colors.streakTextColor, marginLeft: '2%' },
+                    { color: Colors.streakTextColor, marginLeft: '3%' },
                   ]}
                 >
-                  Bookmarked Questions
+                  Bookmarked Questions(Physics)
                 </Text>
               </View>
             </View>
           </TouchableOpacity>
-          {allBookmarkedQuestionsDetails?.length === 0 ? null : (
+          {/* {allBookmarkedQuestionsDetails?.length === 0 ? null : ( */}
             <TouchableOpacity onPress={goToFilterScreen}>
               <FontAwesome name='sliders' color={'#fff'} size={20} />
             </TouchableOpacity>
-          )}
+          {/* )} */}
         </View>
-        <Text
+        {/* <Text
           style={[
             Fonts.fontSizeExtraSmall,
             Fonts.fontWeightLarge,
-            { color: Colors.streakTextColor, marginLeft: '1%' },
+            { color: Colors.streakTextColor, marginLeft: '3%' },
           ]}
         >
-          ({selectedSubject.subject})
-        </Text>
+          Subject
+        </Text> */}
       </View>
-      {isLoading ? (
-        <View style={styles.loader}>
-          <ActivityIndicator
-            size='large'
-            color={Colors.buttonBackgroundColor}
-          />
-        </View>
-      ) : allBookmarkedQuestionsDetails?.length === 0 ? (
-        <View style={[Layout.justifyContentCenter, { flex: 1 }]}>
+
+
+      
+        {/* <View style={[Layout.justifyContentCenter, { flex: 1 }]}>
           <Text
             style={[
               Fonts.fontSizeTiny,
@@ -365,21 +390,9 @@ const BookmarkedQuestions = () => {
           >
             No Bookmarked Questions Found
           </Text>
-        </View>
-      ) : allBookmarkedQuestionsAfterFilter.length === 0 ? (
-        <View style={[Layout.justifyContentCenter, { flex: 1 }]}>
-          <Text
-            style={[
-              Fonts.fontSizeTiny,
-              Fonts.fontWeightLarge,
-              Layout.textAlignCenter,
-              { color: Colors.white },
-            ]}
-          >
-            No Bookmarked Questions Found For This Filter
-          </Text>
-        </View>
-      ) : (
+        </View> */}
+      
+      
         <View style={{ flex: 1, justifyContent: 'space-between' }}>
           <ScrollView
             contentContainerStyle={[
@@ -390,13 +403,13 @@ const BookmarkedQuestions = () => {
           >
             <View style={[Layout.row, Layout.justifyContentBetween]}>
               <View style={{ width: '100%', height: 'auto' }}>
-                {allBookmarkedQuestionsAfterFilter &&
-                  allBookmarkedQuestionsAfterFilter.map((questions, index) => {
-                    const concatenatedData =
-                      questions?.question?.questionContents
-                        .filter((ele) => ele.contentType === 'TEXT')
-                        .map((ele) => ele.data)
-                        .join(' ');
+                {
+                  demoData.map((questions, index) => {
+                    // const concatenatedData =
+                    //   questions?.question?.questionContents
+                    //     .filter((ele) => ele.contentType === 'TEXT')
+                    //     .map((ele) => ele.data)
+                    //     .join(' ');
                     return (
                       <View
                         key={questions.questionId}
@@ -415,24 +428,28 @@ const BookmarkedQuestions = () => {
                           style={[
                             Layout.row,
                             Layout.justifyContentBetween,
-                            { width: '100%' },
+                            {
+                              // backgroundColor: 'red',
+                              
+                            }
                           ]}
                         >
-                          <View>
+                          <View style={{width: '95%'}}>
                             <Text
                               style={[
                                 Fonts.fontSizeTiny,
-                                Fonts.fontWeightLarge,
-                                { color: Colors.white, left: 7 },
+                                Fonts.fontSizeSmall,
+                                { color: Colors.white, left: 7,  },
                               ]}
                             >
-                              {index + 1} . {questions?.question?.topic}
+                              {/* {1} . {questions?.question?.topic} */}
+                             {questions?.id} . A block of mass 2 kg is moving with a speed of 5 m/s on a frictionless surface. It collides with a stationary block of mass 3 kg. After the collision, the two blocks stick together. What is their common velocity?
                             </Text>
                           </View>
 
                           <TouchableOpacity
                             onPress={() =>
-                              removeFromBookmark(questions.questionId)
+                              removeFromBookmark(questions.id)
                             }
                           >
                             <Tripledot
@@ -453,20 +470,20 @@ const BookmarkedQuestions = () => {
                             },
                           ]}
                         >
-                          {questions?.question?.subTopic}
+                          {/* topic */}
                         </Text>
                         <View pointerEvents='none'>
-                          <MathJax
+                          {/* <MathJax
                             mathJaxOptions={mmlOptions}
                             html={`<div>${concatenatedData}</div>`}
                             style={[mathjaxStyles.mathjaxContainer]}
-                          />
+                          /> */}
                         </View>
                         <TouchableOpacity
                           style={[Layout.rowHCenter, { width: '50%' }]}
-                          onPress={() =>
-                            goToSolutionScreen(questions?.question)
-                          }
+                          // onPress={() =>
+                          //   goToSolutionScreen(questions?.question)
+                          // }
                         >
                           <Text
                             style={[
@@ -516,7 +533,7 @@ const BookmarkedQuestions = () => {
             setIsLoading={setIsLoading}
           />
         </View>
-      )}
+       
     </View>
   );
 };
