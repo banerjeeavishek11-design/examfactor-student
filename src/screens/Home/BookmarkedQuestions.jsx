@@ -481,9 +481,9 @@ const BookmarkedQuestions = () => {
                         </View>
                         <TouchableOpacity
                           style={[Layout.rowHCenter, { width: '50%' }]}
-                          // onPress={() =>
-                          //   goToSolutionScreen(questions?.question)
-                          // }
+                          onPress={() =>
+                            goToSolutionScreen(questions?.question)
+                          }
                         >
                           <Text
                             style={[

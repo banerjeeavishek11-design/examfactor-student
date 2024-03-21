@@ -4,6 +4,7 @@ import { Svg, Path } from 'react-native-svg';
 import { Colors, Opacity } from '../../theme/Variables';
 import { useTheme } from '../../hooks';
 import { useSelector } from 'react-redux';
+
 const ReportsChart = () => {
   const { Layout, Images, Fonts } = useTheme();
   const viewReportDetails = useSelector(
@@ -11,9 +12,9 @@ const ReportsChart = () => {
   );
 
   const questionStatus = {
-    correct: viewReportDetails.correctCount,
-    incorrect: viewReportDetails.incorrectCount,
-    unAttemptedCount: viewReportDetails.unAttemptedCount,
+    correct: 10,
+    incorrect: 20,
+    unAttemptedCount: 25,
   };
   const totalQuestions = Object.values(questionStatus).reduce(
     (sum, value) => sum + value,
@@ -62,14 +63,11 @@ const ReportsChart = () => {
       const pathData = `
             M ${startX} ${startY}
             A ${radius} ${radius} 0 ${largeArcFlag} 1 ${endX} ${endY}
-            L ${centerX + Math.cos(endAngle) * (radius - strokeWidth)} ${
-        centerY + Math.sin(endAngle) * (radius - strokeWidth)
-      }
-            A ${radius - strokeWidth} ${
-        radius - strokeWidth
-      } 0 ${largeArcFlag} 0 ${
-        centerX + Math.cos(startAngle) * (radius - strokeWidth)
-      } ${centerY + Math.sin(startAngle) * (radius - strokeWidth)}
+            L ${centerX + Math.cos(endAngle) * (radius - strokeWidth)} ${centerY + Math.sin(endAngle) * (radius - strokeWidth)
+        }
+            A ${radius - strokeWidth} ${radius - strokeWidth
+        } 0 ${largeArcFlag} 0 ${centerX + Math.cos(startAngle) * (radius - strokeWidth)
+        } ${centerY + Math.sin(startAngle) * (radius - strokeWidth)}
             Z
           `;
 
@@ -101,7 +99,8 @@ const ReportsChart = () => {
                 },
               ]}
             >
-              {viewReportDetails.numberOfQuestions}
+              {/* {viewReportDetails.numberOfQuestions} */}
+              100
             </Text>
             <Text
               style={[
@@ -145,7 +144,7 @@ const ReportsChart = () => {
               },
             ]}
           >
-            Correct ({viewReportDetails.correctCount})
+            Correct (5)
           </Text>
         </View>
         <View style={[Layout.rowHCenter, { left: 10, marginTop: '20%' }]}>
@@ -170,7 +169,7 @@ const ReportsChart = () => {
               },
             ]}
           >
-            Incorrect ({viewReportDetails.incorrectCount})
+            Incorrect (10)
           </Text>
         </View>
         <View style={[Layout.rowHCenter, { left: 10, marginTop: '20%' }]}>
@@ -195,7 +194,7 @@ const ReportsChart = () => {
               },
             ]}
           >
-            Unattempted ({viewReportDetails.unAttemptedCount})
+            Unattempted (50)
           </Text>
         </View>
       </View>
