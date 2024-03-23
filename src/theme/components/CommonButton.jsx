@@ -36,7 +36,8 @@ const CommonButton = ({
 
   return (
     <TouchableOpacity
-      style={[Common.button.commonButton, borderColor]}
+      style={[Common.button.commonButton, borderColor,
+        {paddingBottom:15}]}
       onPress={onPress}
       activeOpacity={onPress ? 0.2 : 1}
     >

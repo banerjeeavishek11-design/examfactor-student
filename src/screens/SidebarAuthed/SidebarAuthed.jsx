@@ -21,9 +21,9 @@ import { TouchableOpacity } from 'react-native-gesture-handler';
 import { useNavigation } from '@react-navigation/native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import appVersion from '../../../package.json';
-import { current } from '../../../env.current.json';
+// import { current } from '../../../env.current.json';
 
-const appEnv = current === 'prod' ? '' : `-${current}`;
+// const appEnv = current === 'prod' ? '' : `-${current}`;
 
 import {
   ReferandearnBottomsheet,
@@ -1224,7 +1224,7 @@ const SidebarUnAuthed = (props) => {
               ]}
             >
               APP VERSION {appVersion.version}
-              {appEnv}
+          
             </Text>
           </View>
         </View>

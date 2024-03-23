@@ -29,6 +29,8 @@ import WebEngage from 'react-native-webengage';
 import { subjectInsightDetails } from '../../services/subjectPreparednessService';
 import { userActivity } from '../../utils/userActivity';
 
+// import chapterData from '../../data/chapterData';
+
 var webengage = new WebEngage();
 const FILTER = {
   ALL: 'all',
@@ -37,16 +39,17 @@ const FILTER = {
 };
 
 const CurrentChapters = () => {
+  const { chaperDetails, chapterName, subjectId, unitId, chapterId } = useRoute().params;
   const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
   const scrollViewRef = useRef(null);
   const [coinCount, setCoinCount] = useState();
-  const [topicData, setTopicData] = useState([]);
+  const [topicData, setTopicData] = useState(chaperDetails);
   const [topicOriginal, setTopicOriginal] = useState([]);
   const [progress, setProgress] = useState([]);
   const [btnText, setBtnText] = useState('START PRACTICE');
   const [duration, setDuration] = useState(0);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
   const [buttons, setButtons] = useState([
     {
       id: FILTER.ALL,
@@ -73,184 +76,191 @@ const CurrentChapters = () => {
   const selectedGoals = useSelector(
     (state) => state.myGoalData.chooseMyGoalDataContainer
   );
-  const { chapterName, subjectId, unitId, chapterId } = useRoute().params;
 
-  useEffect(() => {
-    getTopicsList();
-    const tabPath = `/post-login/PracticeTab/ChapterWisePreparation/CurrentChapters`;
-    userActivity(tabPath);
-  }, []);
+
+
+  // console.log("chaperDetails",chaperDetails);
+  // console.log("chapterName",chapterName);
+  // console.log("topicdata", topicData);
+
+
+  // useEffect(() => {
+  //   getTopicsList();
+  //   const tabPath = `/post-login/PracticeTab/ChapterWisePreparation/CurrentChapters`;
+  //   userActivity(tabPath);
+  // }, []);
 
   // useEffect(() => {
   //   console.log("topic data", topicData);
   // }, [topicData]);
 
-  useEffect(() => {
-    if (topicData.length && progress.practiceSubTopics) {
-      updateTopicsProgress();
-      updateBtnText();
-    }
-  }, [progress]);
+  // useEffect(() => {
+  //   if (topicData.length && progress.practiceSubTopics) {
+  //     updateTopicsProgress();
+  //     updateBtnText();
+  //   }
+  // }, [progress]);
+
 
   const goToCoinScreen = () => {
     navigation.navigate('Coins');
   };
 
   const getTopicsList = async () => {
-    setLoading(true);
-    const accessToken = await AsyncStorage.getItem('accessToken');
-    try {
-      const topicsData = await topicsList(
-        accessToken,
-        subjectId,
-        unitId,
-        chapterId
-      );
-      const progressData = await chapterProgress(
-        accessToken,
-        selectedGoals[0].categoryId,
-        selectedGoals[0].exams[0].examId,
-        subjectId,
-        unitId,
-        chapterId
-      );
-      const insightData = await subjectInsightDetails(accessToken, subjectId);
-      loadTopicsList(
-        topicsData.data,
-        insightData.data.summary.subjectWiseSubTopicInfos
-      );
-      console.log('progress: ', progressData.data);
-      if (progressData.data.content[0]) {
-        console.log('progress data: ', progressData.data.content[0]);
-        setProgress(progressData.data.content[0]);
-      }
-      setLoading(false);
-    } catch (error) {
-      console.log('topic list error', error);
-      if (error?.response?.status === 401 || error.code === 'invalid_grant') {
-        navigation.reset({
-          index: 0,
-          routes: [{ name: 'Login' }],
-        });
-        AsyncStorage.removeItem('accessToken');
-        setLoading(false);
-        notifyMessage('Login required');
-      } else {
-        notifyMessage('Something went wrong while fetching chapters details');
-        navigation.goBack();
-      }
-    }
+    // setLoading(true);
+    // const accessToken = await AsyncStorage.getItem('accessToken');
+    // try {
+    //   const topicsData = await topicsList(
+    //     accessToken,
+    //     subjectId,
+    //     unitId,
+    //     chapterId
+    //   );
+    //   const progressData = await chapterProgress(
+    //     accessToken,
+    //     selectedGoals[0].categoryId,
+    //     selectedGoals[0].exams[0].examId,
+    //     subjectId,
+    //     unitId,
+    //     chapterId
+    //   );
+    //   const insightData = await subjectInsightDetails(accessToken, subjectId);
+    //   loadTopicsList(
+    //     topicsData.data,
+    //     insightData.data.summary.subjectWiseSubTopicInfos
+    //   );
+    //   console.log('progress: ', progressData.data);
+    //   if (progressData.data.content[0]) {
+    //     console.log('progress data: ', progressData.data.content[0]);
+    //     setProgress(progressData.data.content[0]);
+    //   }
+    //   setLoading(false);
+    // } catch (error) {
+    //   console.log('topic list error', error);
+    //   if (error?.response?.status === 401 || error.code === 'invalid_grant') {
+    //     navigation.reset({
+    //       index: 0,
+    //       routes: [{ name: 'Login' }],
+    //     });
+    //     AsyncStorage.removeItem('accessToken');
+    //     setLoading(false);
+    //     notifyMessage('Login required');
+    //   } else {
+    //     notifyMessage('Something went wrong while fetching chapters details');
+    //     navigation.goBack();
+    //   }
+    // }
   };
 
   const resetTopic = async (topicId) => {
-    setLoading(true);
-    const subTopicIdList = topicData
-      .filter((topic) => topic.id === topicId)[0]
-      .data.filter((val) => val.id !== topicId)
-      .map((val) => val.id);
-    const practiceId =
-      progress.id && progress.state === 'INPROGRESS' ? progress.id : 0;
-    const accessToken = await AsyncStorage.getItem('accessToken');
-    try {
-      const res = await resumeQuestion(
-        accessToken,
-        practiceId,
-        subTopicIdList,
-        'reset'
-      );
-      console.log('reset topic data', res);
-      navigateToPracticeAssessment(practiceId, [topicId]);
-      setPracticeTestRefreshBottomSheetVisible(false);
-    } catch (error) {
-      setLoading(false);
-      console.log('reset topic', error);
-      if (error?.response?.status === 401 || error.code === 'invalid_grant') {
-        navigation.reset({
-          index: 0,
-          routes: [{ name: 'Login' }],
-        });
-        AsyncStorage.removeItem('accessToken');
-        setLoading(false);
-        notifyMessage('Login required');
-      } else {
-        notifyMessage(error.response.data.message);
-      }
-    }
-    console.log('topicIdacll');
+    // setLoading(true);
+    // const subTopicIdList = topicData
+    //   .filter((topic) => topic.id === topicId)[0]
+    //   .data.filter((val) => val.id !== topicId)
+    //   .map((val) => val.id);
+    // const practiceId =
+    //   progress.id && progress.state === 'INPROGRESS' ? progress.id : 0;
+    // const accessToken = await AsyncStorage.getItem('accessToken');
+    // try {
+    //   const res = await resumeQuestion(
+    //     accessToken,
+    //     practiceId,
+    //     subTopicIdList,
+    //     'reset'
+    //   );
+    //   console.log('reset topic data', res);
+    //   navigateToPracticeAssessment(practiceId, [topicId]);
+    //   setPracticeTestRefreshBottomSheetVisible(false);
+    // } catch (error) {
+    //   setLoading(false);
+    //   console.log('reset topic', error);
+    //   if (error?.response?.status === 401 || error.code === 'invalid_grant') {
+    //     navigation.reset({
+    //       index: 0,
+    //       routes: [{ name: 'Login' }],
+    //     });
+    //     AsyncStorage.removeItem('accessToken');
+    //     setLoading(false);
+    //     notifyMessage('Login required');
+    //   } else {
+    //     notifyMessage(error.response.data.message);
+    //   }
+    // }
+    // console.log('topicIdacll');
   };
 
   const loadTopicsList = (chap, insights) => {
-    let time = 0;
-    chap.topics.sort((a, b) => a.displaySeq - b.displaySeq);
-    console.log('chap', chap);
-    const temp = chap.topics.map((topic) => {
-      time += topic.topicDuration;
-      const subTemp = topic.subTopics.map((subTopic, i) => {
-        const insightTopic = insights.find(
-          (insight) => insight.subTopicId === subTopic.subTopicId
-        );
-        const weak = insightTopic ? insightTopic.weak : true;
-        return {
-          name: subTopic.displayNames[0].name,
-          id: subTopic.subTopicId,
-          topicId: '',
-          completedStatus: false,
-          displaySeq: subTopic.displaySeq,
-          weak,
-          // weak:
-          //   i === Math.floor(Math.random() * (5 - 1 + 1)) + 1 ? false : true,
-        };
-      });
-      subTemp.sort((a, b) => a.displaySeq - b.displaySeq);
-      const val = {
-        name: topic.displayNames[0].name,
-        id: topic.topicId,
-        topicId: topic.topicId,
-        completedStatus: false,
-        displaySeq: topic.displaySeq,
-        isSelected: false,
-      };
-      return { id: val.id, data: [val, ...subTemp] };
-    });
-    setDuration(time);
-    setTopicData(temp);
-    setTopicOriginal(temp);
+    // let time = 0;
+    // chap.topics.sort((a, b) => a.displaySeq - b.displaySeq);
+    // console.log('chap', chap);
+    // const temp = chap.topics.map((topic) => {
+    //   time += topic.topicDuration;
+    //   const subTemp = topic.subTopics.map((subTopic, i) => {
+    //     const insightTopic = insights.find(
+    //       (insight) => insight.subTopicId === subTopic.subTopicId
+    //     );
+    //     const weak = insightTopic ? insightTopic.weak : true;
+    //     return {
+    //       name: subTopic.displayNames[0].name,
+    //       id: subTopic.subTopicId,
+    //       topicId: '',
+    //       completedStatus: false,
+    //       displaySeq: subTopic.displaySeq,
+    //       weak,
+    //       // weak:
+    //       //   i === Math.floor(Math.random() * (5 - 1 + 1)) + 1 ? false : true,
+    //     };
+    //   });
+    //   subTemp.sort((a, b) => a.displaySeq - b.displaySeq);
+    //   const val = {
+    //     name: topic.displayNames[0].name,
+    //     id: topic.topicId,
+    //     topicId: topic.topicId,
+    //     completedStatus: false,
+    //     displaySeq: topic.displaySeq,
+    //     isSelected: false,
+    //   };
+    //   return { id: val.id, data: [val, ...subTemp] };
+    // });
+    // setDuration(time);
+    // setTopicData(temp);
+    // setTopicOriginal(temp);
   };
 
   const updateBtnText = () => {
-    if (progress.state === 'INPROGRESS') setBtnText('RESUME PRACTICE');
+    // if (progress.state === 'INPROGRESS') setBtnText('RESUME PRACTICE');
   };
 
   const updateTopicsProgress = () => {
-    const temp = [...topicData];
-    const modTemp = temp.map((val) => {
-      for (let i = 0; i < progress.practiceSubTopics.length; i++) {
-        for (let j = 0; j < val.data.length; j++) {
-          const prog = progress.practiceSubTopics[i];
-          if (val.data[j].id === prog.topicId && prog.completed) {
-            val.data[j].completedStatus = true;
-          }
-          if (val.data[j].id === prog.subTopicId && prog.completed) {
-            val.data[j].completedStatus = true;
-          }
-        }
-      }
-      return val;
-    });
-    modTemp.sort((a, b) => a.id.localeCompare(b.id));
-    setTopicData(modTemp);
-    setTopicOriginal(modTemp);
+    // const temp = [...topicData];
+    // const modTemp = temp.map((val) => {
+    //   for (let i = 0; i < progress.practiceSubTopics.length; i++) {
+    //     for (let j = 0; j < val.data.length; j++) {
+    //       const prog = progress.practiceSubTopics[i];
+    //       if (val.data[j].id === prog.topicId && prog.completed) {
+    //         val.data[j].completedStatus = true;
+    //       }
+    //       if (val.data[j].id === prog.subTopicId && prog.completed) {
+    //         val.data[j].completedStatus = true;
+    //       }
+    //     }
+    //   }
+    //   return val;
+    // });
+    // modTemp.sort((a, b) => a.id.localeCompare(b.id));
+    // setTopicData(modTemp);
+    // setTopicOriginal(modTemp);
   };
 
   const handleCheckbox = (topicId) => {
-    const temp = JSON.parse(JSON.stringify(topicData));
-    const modTemp = temp.map((val) => {
-      if (val.data[0].id === topicId) {
-        val.data[0].isSelected = !val.data[0].isSelected;
-      }
-      return val;
-    });
-    setTopicData(modTemp);
+    // const temp = JSON.parse(JSON.stringify(topicData));
+    // const modTemp = temp.map((val) => {
+    //   if (val.data[0].id === topicId) {
+    //     val.data[0].isSelected = !val.data[0].isSelected;
+    //   }
+    //   return val;
+    // });
+    // setTopicData(modTemp);
   };
 
   const handleReset = (topicId) => {
@@ -340,22 +350,22 @@ const CurrentChapters = () => {
   };
 
   const navigateToPracticeAssessment = (practiceId, selectedTopics) => {
-    navigation.navigate('Practice', {
-      categoryId: selectedGoals[0].categoryId,
-      examId: selectedGoals[0].exams[0].examId,
-      subjectId,
-      unitId,
-      chapterId,
-      chapterName,
-      practiceId,
-      selectedTopics,
-    });
-    webengage.track('start_practice_clicked', {
-      chapter_name: chapterName,
-      course_name: subjectId,
-      course_url: '',
-      time: new Date(),
-    });
+    // navigation.navigate('Practice', {
+    //   categoryId: selectedGoals[0].categoryId,
+    //   examId: selectedGoals[0].exams[0].examId,
+    //   subjectId,
+    //   unitId,
+    //   chapterId,
+    //   chapterName,
+    //   practiceId,
+    //   selectedTopics,
+    // });
+    // webengage.track('start_practice_clicked', {
+    //   chapter_name: chapterName,
+    //   course_name: subjectId,
+    //   course_url: '',
+    //   time: new Date(),
+    // });
   };
 
   return (
@@ -457,11 +467,11 @@ const CurrentChapters = () => {
                 },
               ]}
             >
-              {topicData?.length ? (
+              {topicData && topicData.length ? (
                 topicData.map((topic) => (
-                  <View key={topic.id} style={{ marginBottom: 10 }}>
+                  <View key={topic.topicid} style={{ marginBottom: 10 }}>
                     <CurrentChapterWiseStepper
-                      data={topic.data}
+                      data={topic}
                       handleCheckbox={handleCheckbox}
                       handleReset={handleReset}
                     />
@@ -471,17 +481,18 @@ const CurrentChapters = () => {
                 <Text
                   style={[
                     {
-                      color: Colors.white,
+                      color: 'white',
                       marginTop: '60%',
+                      textAlign: 'center',
                     },
                     Fonts.fontSizeTiny,
                     Fonts.fontWeightLarge,
-                    Fonts.textCenter,
                   ]}
                 >
-                  No data Available for this filter
+                  No data available for this filter
                 </Text>
               )}
+
             </ScrollView>
             <View
               style={[
