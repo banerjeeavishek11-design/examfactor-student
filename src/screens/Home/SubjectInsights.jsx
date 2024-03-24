@@ -374,6 +374,7 @@ const SubjectInsights = () => {
                 </Text>
               </TouchableOpacity>
             </View> */}
+
           {/* <View
               style={[
                 styles.totalNoOfChaptersCard,
