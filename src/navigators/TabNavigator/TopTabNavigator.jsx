@@ -6,11 +6,7 @@ const Tab = createMaterialTopTabNavigator();
 
 const TopTabNavigator = () => {
     return (
-        // <View>
-        //   <Text style={{color:'white'}}>TopTabNavigator</Text>
-        //   <TodoTab/>
-        //   <CompletedTab/>
-        // </View>
+    
         <Tab.Navigator screenOptions={{
             tabBarActiveTintColor: '#e91e63',
             tabBarLabelStyle: { fontSize: 12 },

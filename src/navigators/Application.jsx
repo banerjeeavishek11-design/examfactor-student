@@ -114,6 +114,9 @@ const ApplicationNavigator = (props) => {
             name="PaymentFailureScreen"
             component={PaymentFailure}
           />
+
+
+
           {/* <Stack.Screen
             name="Profile"
             component={SidebarUnAuthed}
@@ -122,6 +125,8 @@ const ApplicationNavigator = (props) => {
               drawerContentContainerStyle: { paddingVertical: 20 },
             }}
           /> */}
+
+          
           <Stack.Screen name="Category" component={Category} />
           <Stack.Screen name="AuthorizecStack" component={AuthorizecStack} />
           <Stack.Screen

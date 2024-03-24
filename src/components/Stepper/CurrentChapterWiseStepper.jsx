@@ -6,6 +6,7 @@ import FontAwesome from 'react-native-vector-icons/FontAwesome';
 import { useTheme } from '../../hooks';
 import { TouchableOpacity } from 'react-native-gesture-handler';
 import { Colors } from '../../theme/Variables';
+import { color } from 'react-native-elements/dist/helpers';
 
 const ChapterWiseStepper = (data, handleCheckbox, handleReset) => {
   const { Layout, Fonts } = useTheme();
@@ -16,7 +17,7 @@ const ChapterWiseStepper = (data, handleCheckbox, handleReset) => {
 
   const [topicDetails, setTopicDetails] = useState(data.data);
   let i = 0;
-  console.log("current chapter data", topicDetails);
+  console.log("current chapter data", topicDetails.topicchildren);
 
   // const renderName = (ele) => {
   //   if (open) {
@@ -125,102 +126,125 @@ const ChapterWiseStepper = (data, handleCheckbox, handleReset) => {
 
   return (
     <View>
-    <View  style={[
-          Layout.fullWidth,
-          Layout.paddingForCard,
-          Layout.autoHeight,
-          {
-            backgroundColor: Colors.CardBackgroundColor,
-            borderRadius: 14,
-            height:'auto'
-          },
-        ]}
-    >
-      <View style={[{ display: 'flex', marginTop: 10 }, Layout.col]}>
-        <View
-          style={[
-            { display: 'flex' },
-            Layout.row,
-            Layout.justifyContentBetween,
-          ]}
-        >
-          <View style={[{ display: 'flex', width: '95%' }, Layout.row]}>
-            <View style={{ alignItems: 'center' }}>
-              <TouchableOpacity
-              // onPress={() => handleCheckbox(ele.id)}
-              style={[
-                // ele.isSelected ?
-                 styles.checkBox
-                  // : styles.uncheckBox,
-              ]}
-              >
-                <AntDesign name='check' color={'black'} size={15} />
-              </TouchableOpacity>
-            
-            </View>
-            <View
-              style={[
-                Layout.row,
-                Layout.justifyContentBetween,
-                { width: '100%' },
-              ]}
-            >
-              <TouchableOpacity
-                activeOpacity={1}
-                style={{
-                  marginLeft: '5%',
-                  top: -3,
-                  flexDirection: 'row',
-                  gap: 5,
-                  // alignItems: 'center',
-                }}
-              // onPress={toggleOpen}
-              >
-                <Text
+      <View style={[
+        Layout.fullWidth,
+        Layout.paddingForCard,
+        Layout.autoHeight,
+        {
+          backgroundColor: Colors.CardBackgroundColor,
+          borderRadius: 14,
+          height: 'auto'
+        },
+      ]}
+      >
+        <View style={[{ display: 'flex', marginTop: 10 }, Layout.col]}>
+          <View
+            style={[
+              { display: 'flex' },
+              Layout.row,
+              Layout.justifyContentBetween,
+            ]}
+          >
+            <View style={[{ display: 'flex', width: '95%' }, Layout.row]}>
+              <View style={{ alignItems: 'center' }}>
+                <TouchableOpacity
+                  // onPress={() => handleCheckbox(ele.id)}
                   style={[
-                    styles.stepperText,
-                    Fonts.fontSizeTiny,
-                    Fonts.fontWeightSmall,
-                    {
-                      color: '#FFFFFF',
-                      // maxWidth:
-                      //   ele.topicId && ele.completedStatus
-                      //     ? '91%'
-                      //     : '95%',
-                    },
+                    // ele.isSelected ?
+                    styles.checkBox
+                    // : styles.uncheckBox,
                   ]}
                 >
-                  {topicDetails.topicname}
-                </Text>
-                
-              </TouchableOpacity>
+                  <AntDesign name='check' color={'black'} size={15} />
+                </TouchableOpacity>
 
-              <TouchableOpacity
-                style={{ top: -3 }}
-              // onPress={() => handleReset(ele.topicId)}
+              </View>
+              <View
+                style={[
+                  Layout.row,
+                  Layout.justifyContentBetween,
+                  { width: '100%' },
+                ]}
               >
-                <SimpleLineIcons
-                  name='reload'
-                  color={Colors.white}
-                  size={18}
-                />
-              </TouchableOpacity>
+                <TouchableOpacity
+                  activeOpacity={1}
+                  style={{
+                    marginLeft: '5%',
+                    top: -3,
+                    flexDirection: 'row',
+                    gap: 5,
+                    // alignItems: 'center',
+                  }}
+                // onPress={toggleOpen}
+                >
+                  <Text
+                    style={[
+                      styles.stepperText,
+                      Fonts.fontSizeTiny,
+                      Fonts.fontWeightSmall,
+                      {
+                        color: '#FFFFFF',
+                        // maxWidth:
+                        //   ele.topicId && ele.completedStatus
+                        //     ? '91%'
+                        //     : '95%',
+                      },
+                    ]}
+                  >
+                    {topicDetails.topicname}
+                  </Text>
+
+                </TouchableOpacity>
+
+                <TouchableOpacity
+                  style={{ top: -3 }}
+                // onPress={() => handleReset(ele.topicId)}
+                >
+                  <SimpleLineIcons
+                    name='reload'
+                    color={Colors.white}
+                    size={18}
+                  />
+                </TouchableOpacity>
+
+              </View>
 
             </View>
-          
+
           </View>
-       
+
+          {/* {topicDetails.topicchildren.map((ele))}
+          <Text style={{ color: 'white' }}>{ele.subtopicname}</Text> */}
+
+          <Text
+            style={[
+              styles.stepperText,
+              Fonts.fontSizeSmall,
+              Fonts.fontWeightSmall,
+              { color: '#3DD598' }
+              // {
+              //   color: ele.completedStatus ? '#3DD598' : '#96A7AF',
+              // },
+            ]}
+          >{'Rest and Motion'}</Text>
+          <Text
+            style={[
+              styles.stepperText,
+              Fonts.fontSizeSmall,
+              Fonts.fontWeightSmall,
+              { color: '#3DD598' }
+              // {
+              //   color: ele.completedStatus ? '#3DD598' : '#96A7AF',
+              // },
+            ]}
+          >{'Distance and Displacement'}</Text>
+
         </View>
-
-        <Text style={{color:'white'}}>check for subtopic</Text>
-        <Text style={{color:'white'}}>check for subtopic</Text>
-
       </View>
     </View>
-</View>
 
 
-   
+
 
     // <View>
     //   <View
