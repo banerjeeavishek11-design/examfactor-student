@@ -5,4 +5,5 @@ export { default as Gutters } from './Gutters';
 export { default as Images } from './Images';
 export { default as Layout } from './Layout';
 export { default as CommonButton } from './components/CommonButton';
+export { default as CommonButtonTab } from './components/CommonButtonTab';
 export { default as DefaultVariables } from './Variables';

@@ -1224,7 +1224,7 @@ const SidebarUnAuthed = (props) => {
               ]}
             >
               APP VERSION {appVersion.version}
-              
+
             </Text>
           </View>
         </View>
