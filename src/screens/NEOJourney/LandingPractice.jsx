@@ -36,10 +36,10 @@ const LandingPractice = () => {
     navigation.navigate('Coins');
   };
 
-  const handleStartChapterWise = async () => {
-    await analytics().logEvent('practice_tools', {
-      module_name: 'chapter wise',
-    });
+  const handleStartChapterWise =  () => {
+    // await analytics().logEvent('practice_tools', {
+    //   module_name: 'chapter wise',
+    // });
 
     webengage.track('practice_tools', { module_name: 'chapter wise' });
     navigation.navigate('ChapterWisePreparation');

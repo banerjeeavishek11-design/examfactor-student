@@ -1,7 +1,8 @@
-import { StyleSheet, View, Image } from 'react-native';
+import { StyleSheet, View, Image, Text } from 'react-native';
 import React, { useEffect, useState } from 'react';
 import MathJax from '../mathJax/MathJax';
 import QuestionTable from '../Table/QuestionTable';
+import { Colors } from '../../theme/Variables';
 
 const mmlOptions = {
   styles: {
@@ -112,15 +113,24 @@ const ContentParser = ({ content }) => {
   };
 
   return (
-    <View>
+    <>
+      {/* <View>
       {parsed.map((val, index) => {
         return (
           <View key={val.data + index} pointerEvents='none'>
             {getParsedType(val.contentType, val.data)}
           </View>
         );
-      })}
-    </View>
+      })
+      }
+    </View> */}
+      <Text style={{
+        fontSize: 14,
+        color: Colors.white
+      }}>A block of mass 2 kg is moving with a speed of 5 m/s on a frictionless surface. It collides with a stationary block of mass 3 kg. After the collision, the two blocks stick together. What is their common velocity after the collision?</Text>
+
+    </>
+
   );
 };
 

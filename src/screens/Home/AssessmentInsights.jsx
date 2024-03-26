@@ -12,38 +12,47 @@ const AssessmentInsights = () => {
   const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
   const route = useRoute();
-  const { mySubjectInsight } = route.params;
-  console.log("mySubjectInsight", mySubjectInsight);
-  const assessmentType = mySubjectInsight.map((val) => val.productName);
-  const uniqueAssessmentType = Array.from(new Set(assessmentType));
 
-  useEffect(() => {
-    const tabPath = `/post-login/HomeTab/SubjectInsights/TestInsights`;
-    userActivity(tabPath);
-  }, []);
+  const newData = [
+    {
+      id: 1
+    },
+    {
+      id: 2
+    }
+  ]
+  // const { mySubjectInsight } = route.params;
+  // console.log("mySubjectInsight", mySubjectInsight);
+  // const assessmentType = mySubjectInsight.map((val) => val.productName);
+  // const uniqueAssessmentType = Array.from(new Set(assessmentType));
 
-  const newData = uniqueAssessmentType.map((val) => {
-    const assessmentData = mySubjectInsight
-      .filter((ele) => ele.productName === val)
-      .map((res) => {
-        return {
-          assessmentName: res.assessmentName,
-          subtitle: res.subtitle,
-          content: res.content,
-          percentage: res.percentage,
-          score: res.score,
-          fullMark: res.fullMark,
-          id: res.id,
-          assessmentId: res.assessmentId,
-          testEndTimeStamp: res.testEndTimeStamp,
-        };
-      });
-    return {
-      assessmentType: val,
-      assessmentData,
-    };
-  });
-  console.log("newData", newData);
+  // useEffect(() => {
+  //   const tabPath = `/post-login/HomeTab/SubjectInsights/TestInsights`;
+  //   userActivity(tabPath);
+  // }, []);
+
+  // const newData = uniqueAssessmentType.map((val) => {
+  //   const assessmentData = mySubjectInsight
+  //     .filter((ele) => ele.productName === val)
+  //     .map((res) => {
+  //       return {
+  //         assessmentName: res.assessmentName,
+  //         subtitle: res.subtitle,
+  //         content: res.content,
+  //         percentage: res.percentage,
+  //         score: res.score,
+  //         fullMark: res.fullMark,
+  //         id: res.id,
+  //         assessmentId: res.assessmentId,
+  //         testEndTimeStamp: res.testEndTimeStamp,
+  //       };
+  //     });
+  //   return {
+  //     assessmentType: val,
+  //     assessmentData,
+  //   };
+  // });
+  // console.log("newData", newData);
 
   const backToHomeScreen = () => {
     navigation.goBack();
@@ -92,7 +101,7 @@ const AssessmentInsights = () => {
                   { color: Colors.streakTextColor, marginLeft: "3%" },
                 ]}
               >
-                CHAPTER INSIGHTS
+                School Work Insights (Physics)
               </Text>
             </View>
           </TouchableOpacity>
@@ -102,7 +111,7 @@ const AssessmentInsights = () => {
         <ScrollView>
           <View style={[Layout.paddingForFullScreen, { paddingTop: "2%" }]}>
             {newData?.map((ele, i) => (
-              <View key={i} style={{ paddingTop: "2%" }}>
+              <View key={ele.id} style={{ paddingTop: "2%" }}>
                 <Text
                   style={[
                     Fonts.fontSizeTiny,
@@ -110,25 +119,23 @@ const AssessmentInsights = () => {
                     { color: Colors.white, opacity: Opacity.opacity },
                   ]}
                 >
-                  {" "}
-                  {ele?.assessmentType || "-"}
+                  Science  -  Thermodynamics
+                  {/* {ele?.assessmentType || "-"} */}
                 </Text>
-                {ele.assessmentData?.map((item) => {
-                  // Given millisecond timestamp
+                {/* {ele.assessmentData?.map((item) => {
+
                   const timestamp = item?.testEndTimeStamp;
-                  // Create a Date object using the timestamp
+
                   const date = new Date(timestamp);
-                  // Format the date string
+
                   const formattedDate = new Intl.DateTimeFormat("en-US", {
                     month: "long",
                     day: "numeric",
                     year: "numeric",
-                    // hour: "numeric",
-                    // minute: "numeric",
-                    // second: "numeric",
+
                   }).format(date);
 
-                  // Extract time components separately
+
                   const hour = date.getHours();
                   const minute = date.getMinutes();
                   const second = date.getSeconds();
@@ -172,9 +179,7 @@ const AssessmentInsights = () => {
                       >
                         Completed on {formattedDate || "-"}
                       </Text>
-                      {/* <Text>
-                        {hour}:{minute}:{second}
-                      </Text> */}
+
                       <View style={styles.box}>
                         <View
                           style={[
@@ -191,7 +196,8 @@ const AssessmentInsights = () => {
                               { color: Colors.white, opacity: Opacity.opacity },
                             ]}
                           >
-                            {item?.content || "Accuracy Percentage"}
+                           
+                            Accuracy Percentage
                           </Text>
                           <Text
                             style={[
@@ -268,7 +274,142 @@ const AssessmentInsights = () => {
                       </TouchableOpacity>
                     </View>
                   );
-                })}
+                })} */}
+                <View
+                  key={ele.id}
+                  style={[
+                    Layout.fullWidth,
+                    Layout.paddingForCard,
+                    Layout.autoHeight,
+                    {
+                      backgroundColor: Colors.black,
+                      borderRadius: 12,
+                      marginTop: "2%",
+                    },
+                  ]}
+                >
+                  <View style={{ width: "95%" }}>
+                    <Text
+                      style={[
+                        Fonts.fontSizeTiny,
+                        Fonts.fontWeightLarge,
+                        { color: Colors.white },
+                      ]}
+                    >
+                      {/* {item?.assessmentName || "-"} */}
+                      Assesment Name
+                    </Text>
+                  </View>
+                  <Text
+                    style={[
+                      Fonts.fontSizeTiny,
+                      Fonts.fontWeightSmall,
+                      {
+                        color: Colors.white,
+                        marginTop: "2%",
+                        fontFamily: "Poppins-Italic",
+                        opacity: Opacity.opacity,
+                      },
+                    ]}
+                  >
+                    Completed on 25th Feb
+                  </Text>
+
+                  <View style={styles.box}>
+                    <View
+                      style={[
+                        Layout.display,
+                        Layout.row,
+                        Layout.justifyContentBetween,
+                        { paddingHorizontal: 10, top: "4%" },
+                      ]}
+                    >
+                      <Text
+                        style={[
+                          Fonts.fontSizeTiny,
+                          Fonts.fontWeightTiny,
+                          { color: Colors.white, opacity: Opacity.opacity },
+                        ]}
+                      >
+                        {/* {item?.content || "Accuracy Percentage"} */}
+                        Accuracy Percentage
+                      </Text>
+                      <Text
+                        style={[
+                          Fonts.fontSizeTiny,
+                          Fonts.fontWeightTiny,
+                          { color: Colors.white },
+                        ]}
+                      >
+                        {/* {Math.round(item?.percentage * 100) / 100 || "0.00"} */}
+                        82 %
+                      </Text>
+                    </View>
+                    <View style={styles.line} />
+                    <View
+                      style={[
+                        Layout.display,
+                        Layout.row,
+                        Layout.justifyContentBetween,
+                        { paddingHorizontal: 10, top: "13%" },
+                      ]}
+                    >
+                      <Text
+                        style={[
+                          Fonts.fontSizeTiny,
+                          Fonts.fontWeightTiny,
+                          { color: Colors.white, opacity: Opacity.opacity },
+                        ]}
+                      >
+                        Score
+                      </Text>
+                      <Text
+                        style={[
+                          Fonts.fontSizeTiny,
+                          Fonts.fontWeightTiny,
+                          { color: Colors.white },
+                        ]}
+                      >
+                        {/* {item?.score || "0"}/{item.fullMark || "-"} */}
+                        82/100
+                      </Text>
+                    </View>
+                  </View>
+                  <TouchableOpacity
+                    // onPress={() =>
+                    //   goToReportScreen(
+                    //     item?.id,
+                    //     item?.assessmentId,
+                    //     item?.score
+                    //   )
+                    // }
+                    onPress={() => navigation.navigate('ReportScreen')}
+                  >
+                    <View
+                      style={[
+                        Layout.row,
+                        Layout.alignItemsCenter,
+                        { marginTop: "4%" },
+                      ]}
+                    >
+                      <Text
+                        style={[
+                          Fonts.fontSizeTiny,
+                          Fonts.fontWeightLarge,
+                          Layout.textAlignCenter,
+                          { color: Colors.seeAllTextColor },
+                        ]}
+                      >
+                        View Complete Report{" "}
+                      </Text>
+                      <Image
+                        style={{ width: 7, height: 9 }}
+                        source={Images.assessment.seeAllArrow}
+                        resizeMode={"contain"}
+                      />
+                    </View>
+                  </TouchableOpacity>
+                </View>
               </View>
             ))}
           </View>

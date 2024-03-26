@@ -72,6 +72,13 @@ const BookmarkedQuestionSolution = () => {
     return content;
   };
 
+  const answer = [
+    { id: "A", answer: "0.5m/s", correct: false },
+    { id: "B", answer: "5m/s", correct: true },
+    { id: "C", answer: "50m/s", correct: false },
+    { id: "D", answer: "100m/s", correct: false },
+  ];
+
   return (
     <View style={[Layout.container]}>
       <ScrollView>
@@ -109,7 +116,7 @@ const BookmarkedQuestionSolution = () => {
                     { color: Colors.streakTextColor, marginLeft: '5%' },
                   ]}
                 >
-                  Solutions
+                  back
                 </Text>
               </View>
             </TouchableOpacity>
@@ -117,12 +124,14 @@ const BookmarkedQuestionSolution = () => {
 
           {questions && (
             <View pointerEvents='none'>
-              <ContentParser content={questions.questionContents} />
+              <ContentParser
+              //  content={questions.questionContents} 
+              />
             </View>
           )}
           <View style={{ marginTop: 15 }}>
             {questions &&
-              questions.answerChoices.map((item, index) => {
+              answer.map((item, index) => {
                 const id = item.id;
                 return (
                   <View key={id}>
@@ -152,10 +161,10 @@ const BookmarkedQuestionSolution = () => {
                             {index === 0
                               ? 'A'
                               : index === 1
-                              ? 'B'
-                              : index === 2
-                              ? 'C'
-                              : 'D'}
+                                ? 'B'
+                                : index === 2
+                                  ? 'C'
+                                  : 'D'}
                           </Text>
                           <View
                             style={[
@@ -168,7 +177,7 @@ const BookmarkedQuestionSolution = () => {
                               },
                             ]}
                           >
-                            {renderOption(item.answerChoiceContents)}
+                            {item?.answer}
                           </View>
                           <View
                             style={{
@@ -214,6 +223,151 @@ const BookmarkedQuestionSolution = () => {
               Fonts.fontWeightLarge,
               {
                 color: Colors.white,
+                marginTop: "5%",
+                opacity: Opacity.opacity,
+              },
+            ]}
+          >
+            INSIGHTS
+          </Text>
+
+          <View
+            style={[
+              Layout.fullWidth,
+              Layout.paddingForCard,
+              Layout.autoHeight,
+              {
+                backgroundColor: Colors.CardBackgroundColor,
+                borderRadius: 14,
+                marginTop: "5%",
+              },
+            ]}
+          >
+            <View
+              style={[
+                Layout.display,
+                Layout.row,
+                Layout.justifyContentBetween,
+                Layout.alignItemsCenter,
+              ]}
+            >
+              <Text
+                style={[
+                  Fonts.fontSizeTiny,
+                  Fonts.fontWeightSmall,
+                  { color: Colors.white, opacity: Opacity.opacity },
+                ]}
+              >
+                Difficulty Level
+              </Text>
+              <Text
+                style={[
+                  Fonts.fontSizeTiny,
+                  Fonts.fontWeightSmall,
+                  { color: Colors.white, opacity: Opacity.opacity },
+                ]}
+              >
+                {/* {questions?.difficultyLevel} */}
+                Easy
+              </Text>
+            </View>
+            <Divider style={{ marginTop: "4%" }} />
+            <View
+              style={[
+                Layout.display,
+                Layout.row,
+                Layout.justifyContentBetween,
+                Layout.alignItemsCenter,
+                { marginTop: "4%" },
+              ]}
+            >
+              <Text
+                style={[
+                  Fonts.fontSizeTiny,
+                  Fonts.fontWeightSmall,
+                  { color: Colors.white, opacity: Opacity.opacity },
+                ]}
+              >
+                Total user attempts
+              </Text>
+              <Text
+                style={[
+                  Fonts.fontSizeTiny,
+                  Fonts.fontWeightSmall,
+                  { color: Colors.white, opacity: Opacity.opacity },
+                ]}
+              >
+
+                45
+              </Text>
+            </View>
+            <Divider style={{ marginTop: "4%" }} />
+            <View
+              style={[
+                Layout.display,
+                Layout.row,
+                Layout.justifyContentBetween,
+                Layout.alignItemsCenter,
+                { marginTop: "4%" },
+              ]}
+            >
+              <Text
+                style={[
+                  Fonts.fontSizeTiny,
+                  Fonts.fontWeightSmall,
+                  { color: Colors.white, opacity: Opacity.opacity },
+                ]}
+              >
+                Got it right
+              </Text>
+              <Text
+                style={[
+                  Fonts.fontSizeTiny,
+                  Fonts.fontWeightSmall,
+                  { color: Colors.white, opacity: Opacity.opacity },
+                ]}
+              >
+                67%
+              </Text>
+            </View>
+            <Divider style={{ marginTop: "4%" }} />
+            <View
+              style={[
+                Layout.display,
+                Layout.row,
+                Layout.justifyContentBetween,
+                Layout.alignItemsCenter,
+                { marginTop: "4%" },
+              ]}
+            >
+              <Text
+                style={[
+                  Fonts.fontSizeTiny,
+                  Fonts.fontWeightSmall,
+                  { color: Colors.white, opacity: Opacity.opacity },
+                ]}
+              >
+                Time spent
+              </Text>
+              <Text
+                style={[
+                  Fonts.fontSizeTiny,
+                  Fonts.fontWeightSmall,
+                  { color: Colors.white, opacity: Opacity.opacity },
+                ]}
+              >
+
+                1 min 10 secs
+              </Text>
+            </View>
+          </View>
+
+          <Text
+            style={[
+              Fonts.fontSizeTiny,
+              Fonts.fontWeightLarge,
+              {
+                color: Colors.white,
                 marginTop: '5%',
                 opacity: Opacity.opacity,
               },
@@ -238,149 +392,7 @@ const BookmarkedQuestionSolution = () => {
             <ContentParser content={questions.solution} />
           </View>
 
-          {/* <Text
-            style={[
-              Fonts.fontSizeTiny,
-              Fonts.fontWeightLarge,
-              {
-                color: Colors.white,
-                marginTop: "5%",
-                opacity: Opacity.opacity,
-              },
-            ]}
-          >
-            INSIGHTS
-          </Text> */}
 
-          {/* <View
-              style={[
-                Layout.fullWidth,
-                Layout.paddingForCard,
-                Layout.autoHeight,
-                {
-                  backgroundColor: Colors.CardBackgroundColor,
-                  borderRadius: 14,
-                  marginTop: "5%",
-                },
-              ]}
-            >
-              <View
-                style={[
-                  Layout.display,
-                  Layout.row,
-                  Layout.justifyContentBetween,
-                  Layout.alignItemsCenter,
-                ]}
-              >
-                <Text
-                  style={[
-                    Fonts.fontSizeTiny,
-                    Fonts.fontWeightSmall,
-                    { color: Colors.white, opacity: Opacity.opacity },
-                  ]}
-                >
-                  Difficulty Level
-                </Text>
-                <Text
-                  style={[
-                    Fonts.fontSizeTiny,
-                    Fonts.fontWeightSmall,
-                    { color: Colors.white, opacity: Opacity.opacity },
-                  ]}
-                >
-                  {questions?.difficultyLevel}
-                </Text>
-              </View>
-              <Divider style={{ marginTop: "4%" }} />
-              <View
-                style={[
-                  Layout.display,
-                  Layout.row,
-                  Layout.justifyContentBetween,
-                  Layout.alignItemsCenter,
-                  { marginTop: "4%" },
-                ]}
-              >
-                <Text
-                  style={[
-                    Fonts.fontSizeTiny,
-                    Fonts.fontWeightSmall,
-                    { color: Colors.white, opacity: Opacity.opacity },
-                  ]}
-                >
-                  User attempted
-                </Text>
-                <Text
-                  style={[
-                    Fonts.fontSizeTiny,
-                    Fonts.fontWeightSmall,
-                    { color: Colors.white, opacity: Opacity.opacity },
-                  ]}
-                >
-               
-                  --
-                </Text>
-              </View>
-              <Divider style={{ marginTop: "4%" }} />
-              <View
-                style={[
-                  Layout.display,
-                  Layout.row,
-                  Layout.justifyContentBetween,
-                  Layout.alignItemsCenter,
-                  { marginTop: "4%" },
-                ]}
-              >
-                <Text
-                  style={[
-                    Fonts.fontSizeTiny,
-                    Fonts.fontWeightSmall,
-                    { color: Colors.white, opacity: Opacity.opacity },
-                  ]}
-                >
-                  Got it right
-                </Text>
-                <Text
-                  style={[
-                    Fonts.fontSizeTiny,
-                    Fonts.fontWeightSmall,
-                    { color: Colors.white, opacity: Opacity.opacity },
-                  ]}
-                >
-                  --
-                </Text>
-              </View>
-              <Divider style={{ marginTop: "4%" }} />
-              <View
-                style={[
-                  Layout.display,
-                  Layout.row,
-                  Layout.justifyContentBetween,
-                  Layout.alignItemsCenter,
-                  { marginTop: "4%" },
-                ]}
-              >
-                <Text
-                  style={[
-                    Fonts.fontSizeTiny,
-                    Fonts.fontWeightSmall,
-                    { color: Colors.white, opacity: Opacity.opacity },
-                  ]}
-                >
-                  Time spent
-                </Text>
-                <Text
-                  style={[
-                    Fonts.fontSizeTiny,
-                    Fonts.fontWeightSmall,
-                    { color: Colors.white, opacity: Opacity.opacity },
-                  ]}
-                >
-                  
-                  secs
-                </Text>
-              </View>
-            </View> */}
         </View>
       </ScrollView>
     </View>

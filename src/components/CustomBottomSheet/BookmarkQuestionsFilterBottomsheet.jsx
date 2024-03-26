@@ -16,6 +16,7 @@ import Ionicons from 'react-native-vector-icons/Ionicons';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { getbookMarkedQuestionsListAfterSearch } from '../../services/filterChapterService';
 import { notifyMessage } from '../../utils/error-toast-API';
+import chapters from '../../data/NewChapterData';
 
 const BookmarkQuestionsFilterBottomsheet = (props) => {
   const {
@@ -28,6 +29,8 @@ const BookmarkQuestionsFilterBottomsheet = (props) => {
     selectedItem
   } = props;
   const { Layout, Images, Fonts } = useTheme();
+
+
 
 
 
@@ -97,10 +100,10 @@ const BookmarkQuestionsFilterBottomsheet = (props) => {
             </View>
             <ScrollView showsVerticalScrollIndicator={false}>
               <View>
-                {allChapterWithTopics?.map((item) => {
+                {chapters?.map((item) => {
                   return (
                     <View
-                      key={item.chapterCode}
+                      key={item.topic}
                       style={[
                         Layout.fullWidth,
                         Layout.paddingForCard,
@@ -119,11 +122,11 @@ const BookmarkQuestionsFilterBottomsheet = (props) => {
                           { color: Colors.white },
                         ]}
                       >
-                        {item?.chapterDesc}
+                        {item?.topic}
                       </Text>
-                      {item.bookmarkTopics.map((topic) => (
+                      {item.subtopics.map((topic) => (
                         <View
-                          key={topic.topicCode}
+                          key={topic.id}
                           style={[
                             Layout.row,
                             Layout.alignItemsCenter,
@@ -139,7 +142,7 @@ const BookmarkQuestionsFilterBottomsheet = (props) => {
                                 { color: Colors.streakTextColor },
                               ]}
                             >
-                              {topic?.topicDesc}
+                              {topic?.sub}
                             </Text>
                           </View>
 
@@ -153,7 +156,7 @@ const BookmarkQuestionsFilterBottomsheet = (props) => {
                               style={[
                                 styles.checkbox,
                                 selectedItem.includes(topic.topicCode) &&
-                                  styles.checked,
+                                styles.checked,
                               ]}
                             >
                               {selectedItem.includes(topic.topicCode) && (
@@ -215,7 +218,7 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     justifyContent: 'center',
-    alignItems: 'center',
+    alignItems: 'flex-end',
   },
   modalContainer: {
     flex: 1,
@@ -223,7 +226,7 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(0, 0, 0, 0.9)',
   },
   bottomSheetContent: {
-    // height: 500,
+    height: 500,
     borderTopLeftRadius: 10,
     borderTopRightRadius: 10,
     borderTopWidth: 2,

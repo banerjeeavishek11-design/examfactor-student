@@ -107,6 +107,7 @@ export default function ({}: ThemeVariables) {
       referRightArrow: require('./assets/images/right-icon.png'),
       optiontick: require('./assets/images/optiontick.png'),
       bookIcon: require('./assets/images/bookIcon.png'),
+      toDo: require('./assets/images/toDo.png'),
     },
     reportTab: {
       landingReport: require('./assets/images/reporttab.png'),
