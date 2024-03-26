@@ -34,6 +34,7 @@ const SubjectPreparednessCard = ({ item }) => {
         {/* {item ? item.subject : null} */} Exam Subject
       </Text>
       <View style={{ marginTop: '3%' }}>
+        {/* <Concentrix scorePercentage={item ? item?.achievableScore.toFixed(2) : null} /> */}
         <Concentrix scorePercentage={75} />
       </View>
       <Progressbar percentage={60} />

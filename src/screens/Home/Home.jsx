@@ -142,14 +142,11 @@ const Home = ({ route }) => {
     //socialProofText is true
     if (true) {
       setText([
-        `${
-          socialProofText?.questionAttempted || ''
+        `${socialProofText?.questionAttempted || ''
         } questions attempted in last 90 days`,
-        `${
-          socialProofText?.subscriptionPurchased || ''
+        `${socialProofText?.subscriptionPurchased || ''
         } subscription sold in last 90 days`,
-        `${
-          socialProofText?.testAttempted || ''
+        `${socialProofText?.testAttempted || ''
         } tests attempted by learners in last 90 days`,
       ]);
     }
@@ -390,7 +387,7 @@ const Home = ({ route }) => {
 
   const fetchCoinDetailsMsgUpdate = async (accessToken, id, userName) => {
     getCoinDetailsMsgUpdate(accessToken, id, userName)
-      .then((res) => {})
+      .then((res) => { })
       .catch((error) => {
         console.log('errorFromFetchCoinDetails', error);
         if (error.code === 'invalid_grant') {
@@ -518,8 +515,8 @@ const Home = ({ route }) => {
             },
           ]}
         >
-          
-          
+
+
           {text.length ? (
             <View
               style={[
@@ -564,7 +561,7 @@ const Home = ({ route }) => {
             </View>
           ) : null}
 
-          
+
 
           <View
             style={[
@@ -572,7 +569,7 @@ const Home = ({ route }) => {
               Layout.row,
               Layout.justifyContentBetween,
               Layout.alignItemsCenter,
-              {marginTop: 15}
+              { marginTop: 15 }
             ]}
           >
             <View style={{ width: '70%' }}>
@@ -611,14 +608,14 @@ const Home = ({ route }) => {
               refresh={refreshing}
               setSelectedSubjectCode={setSelectedSubjectCode}
             /> */}
-            <SubjectPreparednessCard/>
-             {/* <TestSubjectPreparednessCarousel
+            <SubjectPreparednessCard />
+            {/* <TestSubjectPreparednessCarousel
               refresh={refreshing}
               setSelectedSubjectCode={setSelectedSubjectCode}
             /> */}
           </View>
 
-          
+
           {/* <View
             style={[
               styles.subjectAchiveScoreView,
@@ -933,6 +930,7 @@ const Home = ({ route }) => {
                     { color: Colors.white },
                   ]}
                 >
+                  {/* {dayStreak?.streakCount} */}
                   5 day streak
                 </Text>
                 <Text
@@ -955,26 +953,27 @@ const Home = ({ route }) => {
             >
               {dayStreak?.streaks.map((ele, index) => (
                 <View>
-                  
-                    <View style={[Layout.alignItemsCenter]}>
-                      <View
-                        style={[
-                          styles.circleIcon2,
-                          Layout.justifyContentCenter,
-                          Layout.alignItemsCenter,
-                        ]}
-                      ></View>
-                      <Text
-                        style={[
-                          Fonts.fontSizeSmall,
-                          Fonts.fontWeightSmall,
-                          { color: Colors.textGray, top: 5 },
-                        ]}
-                      >
-                        10
-                      </Text>
-                    </View>
-                  
+
+                  <View style={[Layout.alignItemsCenter]}>
+                    <View
+                      style={[
+                        styles.circleIcon2,
+                        Layout.justifyContentCenter,
+                        Layout.alignItemsCenter,
+                      ]}
+                    ></View>
+                    <Text
+                      style={[
+                        Fonts.fontSizeSmall,
+                        Fonts.fontWeightSmall,
+                        { color: Colors.textGray, top: 5 },
+                      ]}
+                    >
+                      {/* {ele.day.charAt(0)} */}
+                      10
+                    </Text>
+                  </View>
+
                 </View>
               ))}
             </View>
@@ -1270,21 +1269,21 @@ const Home = ({ route }) => {
             >
               TESTIMONIALS
             </Text>
-            
+
           </View>
-          
-          
+
+
           <View style={{ marginTop: '2%' }}>
             {/* <TestimonialsCarousel rating={20} refresh={refreshing} /> */}
             <View style={[
               Layout.fullWidth,
-             {
-              backgroundColor: Colors.CardBackgroundColor,
-              height: 172,
-              borderRadius: 12,
-              padding: 20
-             }
-              
+              {
+                backgroundColor: Colors.CardBackgroundColor,
+                height: 172,
+                borderRadius: 12,
+                padding: 20
+              }
+
             ]}>
               <View style={{
                 height: 56,
@@ -1293,26 +1292,26 @@ const Home = ({ route }) => {
                 backgroundColor: Colors.textGray800,
                 justifyContent: 'center'
               }}>
-                <Image source={Images.homeScreen.toDo} style={{height: 30, width: 30, resizeMode: 'contain', alignSelf: 'center'}}/>
+                <Image source={Images.homeScreen.toDo} style={{ height: 30, width: 30, resizeMode: 'contain', alignSelf: 'center' }} />
               </View>
-               <Text
-              style={[
-                Fonts.fontSizeExtraSmall,
-                Fonts.fontWeightLarge,
-                { color: Colors.white, marginTop: '2%' },
-              ]}
-            >
-              See Details 
-            </Text>
-            <Text
-              style={[
-               
-                Fonts.fontSizeSmall,
-                { color: Colors.white, opacity: Opacity.opacity },
-              ]}
-            >
-              Know your details on one click and get all information
-            </Text>
+              <Text
+                style={[
+                  Fonts.fontSizeExtraSmall,
+                  Fonts.fontWeightLarge,
+                  { color: Colors.white, marginTop: '2%' },
+                ]}
+              >
+                See Details
+              </Text>
+              <Text
+                style={[
+
+                  Fonts.fontSizeSmall,
+                  { color: Colors.white, opacity: Opacity.opacity },
+                ]}
+              >
+                Know your details on one click and get all information
+              </Text>
             </View>
           </View>
 

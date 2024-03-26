@@ -41,27 +41,33 @@ const BookmarkedQuestions = () => {
   const demoData = [
     {
       id: 1,
-      question: 'question'
+      question: 'question',
+      q: 'A block of mass 2 kg is moving with a speed of 5 m/s on a frictionless surface. It collides with a stationary block of mass 3 kg. After the collision, the two blocks stick together. What is their common velocity?'
     },
     {
       id: 2,
-      question: 'question'
+      question: 'question',
+      q: 'A block of mass 2 kg is moving with a speed of 5 m/s on a frictionless surface. It collides with a stationary block of mass 3 kg. After the collision, the two blocks stick together. What is their common velocity?'
     },
     {
       id: 3,
-      question: 'question'
+      question: 'question',
+      q: 'A block of mass 2 kg is moving with a speed of 5 m/s on a frictionless surface. It collides with a stationary block of mass 3 kg. After the collision, the two blocks stick together. What is their common velocity?'
     },
     {
       id: 4,
-      question: 'question'
+      question: 'question',
+      q: 'A block of mass 2 kg is moving with a speed of 5 m/s on a frictionless surface. It collides with a stationary block of mass 3 kg. After the collision, the two blocks stick together. What is their common velocity?'
     },
     {
       id: 5,
-      question: 'question'
+      question: 'question',
+      q: 'A block of mass 2 kg is moving with a speed of 5 m/s on a frictionless surface. It collides with a stationary block of mass 3 kg. After the collision, the two blocks stick together. What is their common velocity?'
     },
     {
       id: 6,
-      question: 'question'
+      question: 'question',
+      q: 'A block of mass 2 kg is moving with a speed of 5 m/s on a frictionless surface. It collides with a stationary block of mass 3 kg. After the collision, the two blocks stick together. What is their common velocity?'
     },
   ]
 
@@ -92,7 +98,7 @@ const BookmarkedQuestions = () => {
   ] = useState(false);
   const [selectedItem, setSelectedItem] = useState([]);
 
-  useEffect(() => {}, [chapTopicList]);
+  useEffect(() => { }, [chapTopicList]);
 
   useEffect(() => {
     const tabPath = `/post-login/HomeTab/SubjectInsights/BookmarkedQuestionsc`;
@@ -241,7 +247,7 @@ const BookmarkedQuestions = () => {
   const allQuestionsContent = () => {
     const qcs = allBookmarkedQuestionsDetails
       ? allBookmarkedQuestionsDetails[currentQuestionIndex]?.question
-          .questionContents
+        .questionContents
       : null;
     if (!qcs) return [];
 
@@ -355,15 +361,16 @@ const BookmarkedQuestions = () => {
                     { color: Colors.streakTextColor, marginLeft: '3%' },
                   ]}
                 >
+                  {/* ({selectedSubject.subject}) */}
                   Bookmarked Questions(Physics)
                 </Text>
               </View>
             </View>
           </TouchableOpacity>
           {/* {allBookmarkedQuestionsDetails?.length === 0 ? null : ( */}
-            <TouchableOpacity onPress={goToFilterScreen}>
-              <FontAwesome name='sliders' color={'#fff'} size={20} />
-            </TouchableOpacity>
+          <TouchableOpacity onPress={goToFilterScreen}>
+            <FontAwesome name='sliders' color={'#fff'} size={20} />
+          </TouchableOpacity>
           {/* )} */}
         </View>
         {/* <Text
@@ -378,8 +385,8 @@ const BookmarkedQuestions = () => {
       </View>
 
 
-      
-        {/* <View style={[Layout.justifyContentCenter, { flex: 1 }]}>
+
+      {/* <View style={[Layout.justifyContentCenter, { flex: 1 }]}>
           <Text
             style={[
               Fonts.fontSizeTiny,
@@ -391,149 +398,149 @@ const BookmarkedQuestions = () => {
             No Bookmarked Questions Found
           </Text>
         </View> */}
-      
-      
-        <View style={{ flex: 1, justifyContent: 'space-between' }}>
-          <ScrollView
-            contentContainerStyle={[
-              Layout.paddingForFullScreen,
-              { paddingBottom: '15%' },
-            ]}
-            overScrollMode='never'
-          >
-            <View style={[Layout.row, Layout.justifyContentBetween]}>
-              <View style={{ width: '100%', height: 'auto' }}>
-                {
-                  demoData.map((questions, index) => {
-                    // const concatenatedData =
-                    //   questions?.question?.questionContents
-                    //     .filter((ele) => ele.contentType === 'TEXT')
-                    //     .map((ele) => ele.data)
-                    //     .join(' ');
-                    return (
+
+
+      <View style={{ flex: 1, justifyContent: 'space-between' }}>
+        <ScrollView
+          contentContainerStyle={[
+            Layout.paddingForFullScreen,
+            { paddingBottom: '15%' },
+          ]}
+          overScrollMode='never'
+        >
+          <View style={[Layout.row, Layout.justifyContentBetween]}>
+            <View style={{ width: '100%', height: 'auto' }}>
+              {
+                demoData.map((questions, index) => {
+                  // const concatenatedData =
+                  //   questions?.question?.questionContents
+                  //     .filter((ele) => ele.contentType === 'TEXT')
+                  //     .map((ele) => ele.data)
+                  //     .join(' ');
+                  return (
+                    <View
+                      key={questions.id}
+                      style={[
+                        Layout.fullWidth,
+                        Layout.paddingForCard,
+                        Layout.autoHeight,
+                        {
+                          backgroundColor: Colors.bottomTabBackgroundColor,
+                          borderRadius: 16,
+                          marginTop: '2%',
+                        },
+                      ]}
+                    >
                       <View
-                        key={questions.questionId}
                         style={[
-                          Layout.fullWidth,
-                          Layout.paddingForCard,
-                          Layout.autoHeight,
+                          Layout.row,
+                          Layout.justifyContentBetween,
                           {
-                            backgroundColor: Colors.bottomTabBackgroundColor,
-                            borderRadius: 16,
-                            marginTop: '2%',
+                            // backgroundColor: 'red',
+
+                          }
+                        ]}
+                      >
+                        <View style={{ width: '95%' }}>
+                          <Text
+                            style={[
+                              Fonts.fontSizeTiny,
+                              Fonts.fontSizeSmall,
+                              { color: Colors.white, left: 7, },
+                            ]}
+                          >
+                            {/* {1} . {questions?.question?.topic} */}
+                            {questions?.id} . {questions?.q}
+                          </Text>
+                        </View>
+
+                        <TouchableOpacity
+                          onPress={() =>
+                            removeFromBookmark(questions.id)
+                          }
+                        >
+                          <Tripledot
+                            name='dots-three-vertical'
+                            color={'#FFFFFF'}
+                            size={20}
+                          />
+                        </TouchableOpacity>
+                      </View>
+                      <Text
+                        style={[
+                          Fonts.fontSizeTiny,
+                          Fonts.fontWeightLarge,
+                          {
+                            color: Colors.white,
+                            left: 7,
+                            fontFamily: 'Poppins-Italic',
                           },
                         ]}
                       >
-                        <View
-                          style={[
-                            Layout.row,
-                            Layout.justifyContentBetween,
-                            {
-                              // backgroundColor: 'red',
-                              
-                            }
-                          ]}
-                        >
-                          <View style={{width: '95%'}}>
-                            <Text
-                              style={[
-                                Fonts.fontSizeTiny,
-                                Fonts.fontSizeSmall,
-                                { color: Colors.white, left: 7,  },
-                              ]}
-                            >
-                              {/* {1} . {questions?.question?.topic} */}
-                             {questions?.id} . A block of mass 2 kg is moving with a speed of 5 m/s on a frictionless surface. It collides with a stationary block of mass 3 kg. After the collision, the two blocks stick together. What is their common velocity?
-                            </Text>
-                          </View>
-
-                          <TouchableOpacity
-                            onPress={() =>
-                              removeFromBookmark(questions.id)
-                            }
-                          >
-                            <Tripledot
-                              name='dots-three-vertical'
-                              color={'#FFFFFF'}
-                              size={20}
-                            />
-                          </TouchableOpacity>
-                        </View>
-                        <Text
-                          style={[
-                            Fonts.fontSizeTiny,
-                            Fonts.fontWeightLarge,
-                            {
-                              color: Colors.white,
-                              left: 7,
-                              fontFamily: 'Poppins-Italic',
-                            },
-                          ]}
-                        >
-                          {/* topic */}
-                        </Text>
-                        <View pointerEvents='none'>
-                          {/* <MathJax
+                        {/* topic */}
+                      </Text>
+                      <View pointerEvents='none'>
+                        {/* <MathJax
                             mathJaxOptions={mmlOptions}
                             html={`<div>${concatenatedData}</div>`}
                             style={[mathjaxStyles.mathjaxContainer]}
                           /> */}
-                        </View>
-                        <TouchableOpacity
-                          style={[Layout.rowHCenter, { width: '50%' }]}
-                          onPress={() =>
-                            goToSolutionScreen(questions?.question)
-                          }
-                        >
-                          <Text
-                            style={[
-                              Fonts.fontSizeSmall,
-                              Fonts.fontWeightSmall,
-                              { color: Colors.buttonBorderColor },
-                            ]}
-                          >
-                            View Solution
-                          </Text>
-                          <Tripledot
-                            name='chevron-small-right'
-                            color={Colors.buttonBorderColor}
-                            size={22}
-                          />
-                        </TouchableOpacity>
                       </View>
-                    );
-                  })}
-              </View>
+                      <TouchableOpacity
+                        style={[Layout.rowHCenter, { width: '50%' }]}
+                        onPress={() =>
+                          goToSolutionScreen(questions?.question)
+                        }
+                      >
+                        <Text
+                          style={[
+                            Fonts.fontSizeSmall,
+                            Fonts.fontWeightSmall,
+                            { color: Colors.buttonBorderColor },
+                          ]}
+                        >
+                          View Solution
+                        </Text>
+                        <Tripledot
+                          name='chevron-small-right'
+                          color={Colors.buttonBorderColor}
+                          size={22}
+                        />
+                      </TouchableOpacity>
+                    </View>
+                  );
+                })}
             </View>
-          </ScrollView>
-          <BookmarkQuestionsFilterBottomsheet
-            setBookmarkQuestionsFilterBottomsheetVisible={
-              setBookmarkQuestionsFilterBottomsheetVisible
-            }
-            bookmarkQuestionsFilterBottomsheetVisible={
-              bookmarkQuestionsFilterBottomsheetVisible
-            }
-            allChapterWithTopics={allChapterWithTopics}
-            selectedSubject={selectedSubject}
-            getBookmarkQuestionsAfterFilter={getBookmarkQuestionsAfterFilter}
-            setChapTopicList={setChapTopicList}
-            chapTopicList={chapTopicList}
-            setSelectedItem={setSelectedItem}
-            selectedItem={selectedItem}
-          />
-          <RemoveBookmarkQuestionBottomSheet
-            setOpenRemoveBookmarkQuestionBottomSheet={
-              setOpenRemoveBookmarkQuestionBottomSheet
-            }
-            openRemoveBookmarkQuestionBottomSheet={
-              openRemoveBookmarkQuestionBottomSheet
-            }
-            bookmarkQuestionId={bookmarkQuestionId}
-            getBookmarkQuestions={getBookmarkQuestions}
-            setIsLoading={setIsLoading}
-          />
-        </View>
-       
+          </View>
+        </ScrollView>
+        <BookmarkQuestionsFilterBottomsheet
+          setBookmarkQuestionsFilterBottomsheetVisible={
+            setBookmarkQuestionsFilterBottomsheetVisible
+          }
+          bookmarkQuestionsFilterBottomsheetVisible={
+            bookmarkQuestionsFilterBottomsheetVisible
+          }
+          allChapterWithTopics={allChapterWithTopics}
+          selectedSubject={selectedSubject}
+          getBookmarkQuestionsAfterFilter={getBookmarkQuestionsAfterFilter}
+          setChapTopicList={setChapTopicList}
+          chapTopicList={chapTopicList}
+          setSelectedItem={setSelectedItem}
+          selectedItem={selectedItem}
+        />
+        <RemoveBookmarkQuestionBottomSheet
+          setOpenRemoveBookmarkQuestionBottomSheet={
+            setOpenRemoveBookmarkQuestionBottomSheet
+          }
+          openRemoveBookmarkQuestionBottomSheet={
+            openRemoveBookmarkQuestionBottomSheet
+          }
+          bookmarkQuestionId={bookmarkQuestionId}
+          getBookmarkQuestions={getBookmarkQuestions}
+          setIsLoading={setIsLoading}
+        />
+      </View>
+
     </View>
   );
 };

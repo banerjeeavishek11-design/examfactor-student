@@ -16,6 +16,7 @@ import Ionicons from 'react-native-vector-icons/Ionicons';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { getbookMarkedQuestionsListAfterSearch } from '../../services/filterChapterService';
 import { notifyMessage } from '../../utils/error-toast-API';
+import chapters from '../../data/NewChapterData';
 
 const BookmarkQuestionsFilterBottomsheet = (props) => {
   const {
@@ -29,41 +30,7 @@ const BookmarkQuestionsFilterBottomsheet = (props) => {
   } = props;
   const { Layout, Images, Fonts } = useTheme();
 
-  const chapters = [
-    {
-      id: 1,
-      topic: "Introduction to Electric Feild",
-      subtopics: [
-        { id: 1, sub: "Lorem ipsum dolor sit amet." },
-        { id: 2, sub: "Lorem ipsum dolor sit." },
-        { id: 3, sub: "Lorem ipsum dolor sit amet." },
-        { id: 4, sub: "Lorem, ipsum dolor." },
-        { id: 5, sub: "Lorem ipsum dolor sit." },
-      ],
-    },
-    {
-      id: 2,
-      topic: "T2: Electric Feild",
-      subtopics: [
-        { id: 1, sub: "Lorem ipsum dolor sit amet." },
-        { id: 2, sub: "Lorem ipsum dolor sit." },
-        { id: 3, sub: "Lorem ipsum dolor sit amet." },
-        { id: 4, sub: "Lorem, ipsum dolor." },
-        { id: 5, sub: "Lorem ipsum dolor sit." },
-      ],
-    },
-    {
-      id: 3,
-      topic: "Magnetic feild",
-      subtopics: [
-        { id: 1, sub: "Lorem ipsum dolor sit amet." },
-        { id: 2, sub: "Lorem ipsum dolor sit." },
-        { id: 3, sub: "Lorem ipsum dolor sit amet." },
-        { id: 4, sub: "Lorem, ipsum dolor." },
-        { id: 5, sub: "Lorem ipsum dolor sit." },
-      ],
-    },
-  ];
+
 
 
 
@@ -136,7 +103,7 @@ const BookmarkQuestionsFilterBottomsheet = (props) => {
                 {chapters?.map((item) => {
                   return (
                     <View
-                      key={item.chapterCode}
+                      key={item.topic}
                       style={[
                         Layout.fullWidth,
                         Layout.paddingForCard,
@@ -159,7 +126,7 @@ const BookmarkQuestionsFilterBottomsheet = (props) => {
                       </Text>
                       {item.subtopics.map((topic) => (
                         <View
-                          key={topic.topicCode}
+                          key={topic.id}
                           style={[
                             Layout.row,
                             Layout.alignItemsCenter,
@@ -189,7 +156,7 @@ const BookmarkQuestionsFilterBottomsheet = (props) => {
                               style={[
                                 styles.checkbox,
                                 selectedItem.includes(topic.topicCode) &&
-                                  styles.checked,
+                                styles.checked,
                               ]}
                             >
                               {selectedItem.includes(topic.topicCode) && (
