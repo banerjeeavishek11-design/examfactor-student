@@ -5,6 +5,7 @@ import {
   Image,
   TouchableOpacity,
   RefreshControl,
+  Alert,
 } from 'react-native';
 import React, { useState, useEffect } from 'react';
 import { Colors } from '../../theme/Variables';
@@ -30,11 +31,11 @@ const Header = ({ goToCoinScreen, openCategoryBottomSheet, refresh }) => {
     // getAllCoin();
   }, []);
 
-  useEffect(() => {
-    if (refresh) {
-      // getAllCoin();
-    }
-  }, [refresh]);
+  // useEffect(() => {
+  //   if (refresh) {
+  //     // getAllCoin();
+  //   }
+  // }, [refresh]);
 
   // const examName = selectedGoals[0].exams[0].exam;
   // const capitalizedExamName =
@@ -135,6 +136,7 @@ const Header = ({ goToCoinScreen, openCategoryBottomSheet, refresh }) => {
           <TouchableOpacity
             style={{ borderColor: 'transparent', borderWidth: 1 }}
             onPress={goToCoinScreen}
+            // onPress={()=> Alert("Go to notifications")}
           >
             <View style={[styles.container]}>
               <View style={styles.badge}>

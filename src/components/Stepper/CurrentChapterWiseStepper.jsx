@@ -17,7 +17,7 @@ const ChapterWiseStepper = (data, handleCheckbox, handleReset) => {
 
   const [topicDetails, setTopicDetails] = useState(data.data);
   let i = 0;
-  console.log("current chapter data", topicDetails.topicchildren);
+  console.log("current chapter datafull", topicDetails);
 
   // const renderName = (ele) => {
   //   if (open) {
@@ -85,66 +85,166 @@ const ChapterWiseStepper = (data, handleCheckbox, handleReset) => {
   // };
 
 
-  // const renderLine = (ele, arr, index) => {
-  //   if (open) {
-  //     return (
-  //       <View
-  //         style={[
-  //           styles.stepperBoxVerticalLine,
-  //           {
-  //             backgroundColor:
-  //               ele.completedStatus &&
-  //                 arr.filter((ele) => ele.completedStatus).length - 1 != index
-  //                 ? '#3DD598'
-  //                 : '#4E4E58',
-  //           },
-  //         ]}
-  //       ></View>
-  //     );
-  //   } else return null;
-  // };
+  const renderLine = (ele, arr, index) => {
+      return (
+        <View
+          style={[
+            styles.stepperBoxVerticalLine,
+            {
+              // backgroundColor:'#4E4E58'
 
-  // const renderSphere = (ele) => {
-  //   if (open) {
-  //     return (
-  //       <View
-  //         style={[
-  //           styles.stepperBox,
-  //           {
-  //             borderColor: !ele.completedStatus ? '#4E4E58' : '#3DD598',
-  //             backgroundColor: !ele.completedStatus ? '#222230' : '#3DD598',
-  //           },
-  //         ]}
-  //       ></View>
-  //     );
-  //   } else return null;
-  // };
+                // ele.completedStatus &&
+                //   arr.filter((ele) => ele.completedStatus).length - 1 != index
+                //   ? '#3DD598'
+                //   : '#4E4E58',
+            },
+          ]}
+        ></View>
+      );
+  };
 
-  // const toggleOpen = () => {
-  //   setOpen((prev) => !prev);
-  // };
+  const renderSphere = () => {
+    return (
+      <View
+        style={[
+          styles.stepperBoxround,
+          {
+            borderColor: '#4E4E58',
+            backgroundColor: 'green',
+          },
+        ]}
+      ></View>
+    );
+  };
+
+  const toggleOpen = () => {
+    setOpen((prev) => !prev);
+  };
 
   return (
-    <View>
-      <View style={[
-        Layout.fullWidth,
-        Layout.paddingForCard,
-        Layout.autoHeight,
-        {
-          backgroundColor: Colors.CardBackgroundColor,
-          borderRadius: 14,
-          height: 'auto'
-        },
-      ]}
-      >
+
+    // <View>
+    //   <View style={[
+    //     Layout.fullWidth,
+    //     Layout.paddingForCard,
+    //     Layout.autoHeight,
+    //     {
+    //       backgroundColor: Colors.CardBackgroundColor,
+    //       borderRadius: 14,
+    //       height: 'auto'
+    //     },
+    //   ]}
+    //   >
+    //     <View style={[{ display: 'flex', marginTop: 10 }, Layout.col]}>
+    //       <View
+    //         style={[
+    //           { display: 'flex' },
+    //           Layout.row,
+    //           Layout.justifyContentBetween,
+    //         ]}
+    //       >
+    //         <View style={[{ display: 'flex', width: '95%' }, Layout.row]}>
+    //           <View style={{ alignItems: 'center' }}>
+    //             <TouchableOpacity
+    //               // onPress={() => handleCheckbox(ele.id)}
+    //               style={[
+    //                 // ele.isSelected ?
+    //                 styles.checkBox
+    //                 // : styles.uncheckBox,
+    //               ]}
+    //             >
+    //               <AntDesign name='check' color={'black'} size={15} />
+    //             </TouchableOpacity>
+
+    //           </View>
+    //           <View
+    //             style={[
+    //               Layout.row,
+    //               Layout.justifyContentBetween,
+    //               { width: '100%' },
+    //             ]}
+    //           >
+    //             <TouchableOpacity
+    //               activeOpacity={1}
+    //               style={{
+    //                 marginLeft: '5%',
+    //                 top: -3,
+    //                 flexDirection: 'row',
+    //                 gap: 5,
+    //                 // alignItems: 'center',
+    //               }}
+    //             // onPress={toggleOpen}
+    //             >
+    //               <Text
+    //                 style={[
+    //                   styles.stepperText,
+    //                   Fonts.fontSizeTiny,
+    //                   Fonts.fontWeightSmall,
+    //                   {
+    //                     color: '#FFFFFF',
+    //                     // maxWidth:
+    //                     //   ele.topicId && ele.completedStatus
+    //                     //     ? '91%'
+    //                     //     : '95%',
+    //                   },
+    //                 ]}
+    //               >
+    //                 {topicDetails.topicname}
+    //               </Text>
+
+    //             </TouchableOpacity>
+
+    //             <TouchableOpacity
+    //               style={{ top: -3 }}
+    //             // onPress={() => handleReset(ele.topicId)}
+    //             >
+    //               <SimpleLineIcons
+    //                 name='reload'
+    //                 color={Colors.white}
+    //                 size={18}
+    //               />
+    //             </TouchableOpacity>
+
+    //           </View>
+
+    //         </View>
+
+    //       </View>
+
+    //       {/* {topicDetails.topicchildren.map((ele))}
+    //       <Text style={{ color: 'white' }}>{ele.subtopicname}</Text> */}
+
+    //       <Text
+    //         style={[
+    //           styles.stepperText,
+    //           Fonts.fontSizeSmall,
+    //           Fonts.fontWeightSmall,
+    //           { color: '#3DD598' }
+    //           // {
+    //           //   color: ele.completedStatus ? '#3DD598' : '#96A7AF',
+    //           // },
+    //         ]}
+    //       >{'Rest and Motion'}</Text>
+    //       <Text
+    //         style={[
+    //           styles.stepperText,
+    //           Fonts.fontSizeSmall,
+    //           Fonts.fontWeightSmall,
+    //           { color: '#3DD598' }
+    //           // {
+    //           //   color: ele.completedStatus ? '#3DD598' : '#96A7AF',
+    //           // },
+    //         ]}
+    //       >{'Distance and Displacement'}</Text>
+
+    //     </View>
+    //   </View>
+    // </View>
+
+    <View style={{ flexDirection: 'row' }}>
+      <View style={[Layout.fullWidth, Layout.paddingForCard, Layout.autoHeight, { backgroundColor: Colors.CardBackgroundColor, borderRadius: 14, height: 'auto', flexDirection: 'row', alignItems: 'center' }]}>
         <View style={[{ display: 'flex', marginTop: 10 }, Layout.col]}>
-          <View
-            style={[
-              { display: 'flex' },
-              Layout.row,
-              Layout.justifyContentBetween,
-            ]}
-          >
+          <View style={[{ display: 'flex' }, Layout.row, Layout.justifyContentBetween]}>
             <View style={[{ display: 'flex', width: '95%' }, Layout.row]}>
               <View style={{ alignItems: 'center' }}>
                 <TouchableOpacity
@@ -157,134 +257,81 @@ const ChapterWiseStepper = (data, handleCheckbox, handleReset) => {
                 >
                   <AntDesign name='check' color={'black'} size={15} />
                 </TouchableOpacity>
-
               </View>
-              <View
-                style={[
-                  Layout.row,
-                  Layout.justifyContentBetween,
-                  { width: '100%' },
-                ]}
-              >
+              <View style={[Layout.row, Layout.justifyContentBetween, { width: '100%' }]}>
                 <TouchableOpacity
                   activeOpacity={1}
-                  style={{
-                    marginLeft: '5%',
-                    top: -3,
-                    flexDirection: 'row',
-                    gap: 5,
-                    // alignItems: 'center',
-                  }}
+                  style={{ marginLeft: '5%', top: -3, flexDirection: 'row', gap: 5 }}
                 // onPress={toggleOpen}
                 >
-                  <Text
-                    style={[
-                      styles.stepperText,
-                      Fonts.fontSizeTiny,
-                      Fonts.fontWeightSmall,
-                      {
-                        color: '#FFFFFF',
-                        // maxWidth:
-                        //   ele.topicId && ele.completedStatus
-                        //     ? '91%'
-                        //     : '95%',
-                      },
-                    ]}
-                  >
+                  <Text style={[styles.stepperText, Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: '#FFFFFF' }]}>
                     {topicDetails.topicname}
                   </Text>
-
                 </TouchableOpacity>
 
-                <TouchableOpacity
-                  style={{ top: -3 }}
-                // onPress={() => handleReset(ele.topicId)}
-                >
-                  <SimpleLineIcons
-                    name='reload'
-                    color={Colors.white}
-                    size={18}
-                  />
+                <TouchableOpacity style={{ top: -3 }}>
+                  <SimpleLineIcons name='reload' color={Colors.white} size={18} />
                 </TouchableOpacity>
-
               </View>
-
             </View>
-
           </View>
 
-          {/* {topicDetails.topicchildren.map((ele))}
-          <Text style={{ color: 'white' }}>{ele.subtopicname}</Text> */}
-
-          <Text
-            style={[
-              styles.stepperText,
-              Fonts.fontSizeSmall,
-              Fonts.fontWeightSmall,
-              { color: '#3DD598' }
-              // {
-              //   color: ele.completedStatus ? '#3DD598' : '#96A7AF',
-              // },
-            ]}
-          >{'Rest and Motion'}</Text>
-          <Text
-            style={[
-              styles.stepperText,
-              Fonts.fontSizeSmall,
-              Fonts.fontWeightSmall,
-              { color: '#3DD598' }
-              // {
-              //   color: ele.completedStatus ? '#3DD598' : '#96A7AF',
-              // },
-            ]}
-          >{'Distance and Displacement'}</Text>
+          {topicDetails && topicDetails.topicchildren && topicDetails.topicchildren.map((ele, index) => (
+  <View key={index} style={[Layout.row, { alignItems: 'center' }]}>
+    {renderSphere()}
+    {index !== 0 && renderLine()}
+    <Text style={[styles.stepperText, Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: '#3DD598' }]}>
+      {ele.subtopicname}
+    </Text>
+  </View>
+))}
 
         </View>
       </View>
     </View>
-
-
-
-
-    // <View>
-    //   <View
-    //     style={[
-    //       Layout.fullWidth,
-    //       Layout.paddingForCard,
-    //       Layout.autoHeight,
-    //       {
-    //         backgroundColor: Colors.CardBackgroundColor,
-    //         borderRadius: 14,
-    //       },
-    //     ]}
-    //   >
-    //     <View style={[{ display: 'flex', width: '95%',backgroundColor:'red' }, Layout.row]}>
-    //       <View style={{ alignItems: 'center' }}>
-    //         <Text
-    //           style={[
-    //             styles.stepperText,
-    //             Fonts.fontSizeTiny,
-    //             Fonts.fontWeightSmall,
-    //             {
-    //               color: '#FFFFFF',
-    //               // maxWidth:
-    //               //   ele.topicId && ele.completedStatus
-    //               //     ? '91%'
-    //               //     : '95%',
-    //             },
-    //           ]}
-
-    //         >{`T${topicDetails.topicid}: ${topicDetails.topicname}`}</Text>
-
-
-    //       </View>
-
-    //     </View>
-
-    //   </View>
-
-    // </View>
   );
+
+
+
+
+  // <View>
+  //   <View
+  //     style={[
+  //       Layout.fullWidth,
+  //       Layout.paddingForCard,
+  //       Layout.autoHeight,
+  //       {
+  //         backgroundColor: Colors.CardBackgroundColor,
+  //         borderRadius: 14,
+  //       },
+  //     ]}
+  //   >
+  //     <View style={[{ display: 'flex', width: '95%',backgroundColor:'red' }, Layout.row]}>
+  //       <View style={{ alignItems: 'center' }}>
+  //         <Text
+  //           style={[
+  //             styles.stepperText,
+  //             Fonts.fontSizeTiny,
+  //             Fonts.fontWeightSmall,
+  //             {
+  //               color: '#FFFFFF',
+  //               // maxWidth:
+  //               //   ele.topicId && ele.completedStatus
+  //               //     ? '91%'
+  //               //     : '95%',
+  //             },
+  //           ]}
+
+  //         >{`T${topicDetails.topicid}: ${topicDetails.topicname}`}</Text>
+
+
+  //       </View>
+
+  //     </View>
+
+  //   </View>
+
+  // </View>
 
 };
 
@@ -299,10 +346,19 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
   },
+  stepperBoxround: {
+    width: 15,
+    height: 15,
+    backgroundColor: 'green',
+    borderRadius: 16,
+    borderWidth: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
   stepperBoxVerticalLine: {
     width: 1.5,
     height: 30,
-    backgroundColor: '#3DD598',
+    // backgroundColor: '#3DD598',
   },
 
   checkBox: {
