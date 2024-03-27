@@ -39,6 +39,7 @@ export default function ({}: ThemeVariables) {
       user: require('./assets/images/user.png'),
       backArrow: require('./assets/images/headerback.png'),
       notification: require('./assets/images/notification_icon.png'),
+      calender:require('./assets/images/calender2X.png')
     },
     coin: {
       coninreceived: require('./assets/images/coinincrease.png'),

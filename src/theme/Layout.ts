@@ -27,6 +27,7 @@ export default function ({}: ThemeVariables) {
     /* Row Layouts */
     row: {
       flexDirection: 'row',
+      alignItems:'center',
     },
     rowReverse: {
       flexDirection: 'row-reverse',

@@ -4,6 +4,7 @@ import { createStackNavigator } from '@react-navigation/stack';
 import { createDrawerNavigator } from '@react-navigation/drawer';
 import BottomTabNavigator from './TabNavigator/BottomTabNavigator';
 import {
+  NotificationTab,
   AppGuideScreen,
   AssessmentInsights,
   BlogsScreen,
@@ -76,6 +77,16 @@ const AuthorizecStack = () => {
           drawerContentContainerStyle: { paddingVertical: 20 },
         }}
       />
+
+      {/* <Stack.Screen
+        name="NotificationTab"
+        component={NotificationTab}
+        options={{
+          drawerLabelStyle: { fontWeight: 'bold', fontSize: 16 },
+          drawerContentContainerStyle: { paddingVertical: 20 },
+        }}
+      /> */}
+      
       <Stack.Screen
         name="LandingAssessment"
         component={LandingAssessment}

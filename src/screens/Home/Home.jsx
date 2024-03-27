@@ -475,9 +475,14 @@ const Home = ({ route }) => {
     }, 3000);
   };
 
+  // const goToCoinScreen = () => {
+  //   navigation.navigate('Coins');
+  // };
+
   const goToCoinScreen = () => {
-    navigation.navigate('Coins');
+    navigation.navigate('NotificationTab');
   };
+
   const goToCouponsDetailsScreen = (couponCode) => {
     // navigation.navigate("CouponsDetails", { couponCode });
   };

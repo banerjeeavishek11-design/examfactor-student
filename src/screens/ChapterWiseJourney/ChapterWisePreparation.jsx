@@ -43,7 +43,7 @@ const ChapterWisePreparation = () => {
   const [searchText, setSearchText] = useState("");
   const routeParams = useRoute().params;
 
-  
+
   const selectedGoals = useSelector(
     (state) => state.myGoalData.chooseMyGoalDataContainer
   );
@@ -392,7 +392,7 @@ const ChapterWisePreparation = () => {
             selectionColor={Colors.buttonTextColor}
           />
 
-          <TopTabNavigator/>
+          <TopTabNavigator />
 
         </View>
         {loading ? (
@@ -417,8 +417,8 @@ const ChapterWisePreparation = () => {
                   <View key={ele.chapterid} style={[Layout.fullWidth, Layout.paddingForCard, { height: 'auto', borderRadius: 4, backgroundColor: Colors.CardBackgroundColor, marginTop: '2%' }]}>
                     <View style={[Layout.rowHCenter, Layout.justifyContentBetween, { width: '100%' }]}>
                       <View style={{ width: '80%' }}>
-                        <Text style={[Fonts.fontSizeLarge, Fonts.fontWeightLarge, { color: Colors.white }]}>{`C${i + 1}: ${ele.chapter}`}</Text>
-                        <Text style={[Fonts.fontSizeTooSmall, Fonts.fontWeightSmall, { color: Colors.streakTextColor }]}>{`Estimate time:${ele.time}`}</Text>
+                        <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightRegular, { color: Colors.white }]}>{`C${i + 1}: ${ele.chapter}`}</Text>
+                        <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.streakTextColor }]}>{`Estimate time:${ele.time}`}</Text>
                       </View>
 
                       <TouchableOpacity
@@ -428,37 +428,50 @@ const ChapterWisePreparation = () => {
                             `C${i + 1}: ${ele.chapter}`
                           )
                         }
-                      // onPress={() =>
-                      //   handleChapterSelect(
-                      //     ele,
-                      //     `C${i + 1}: ${ele.chapter}`
-                      //   )
-                      // }
                       >
                         <AntDesign
                           name="arrowright"
                           color={"#27D4FA"}
                           size={20}
-                        // style={{right:10 }}
                         />
                       </TouchableOpacity>
                     </View>
 
                     {ele.chapterchildren &&
                       ele.chapterchildren.map((el, i) => {
+                        let topicBackgroundColor;
+                        switch (el.status) {
+                          case 'Recently Activated':
+                            topicBackgroundColor = 'green';
+                            topicColor = '#09070E'
+
+                            break;
+                          case 'Reminded':
+                            topicBackgroundColor = '#D6872A';
+                            topicColor = '#FFFFFF'
+                            break;
+                          case 'Pending':
+                            topicBackgroundColor = '#EB5E21';
+                            topicColor = '#FFFFFF'
+
+                            break;
+                          default:
+                            topicBackgroundColor = '#09070E';
+                        }
+
                         return (
-                          <View key={el.topicid} style={[Layout.fullWidth, Layout.paddingForCard, {
-                            marginTop: '4%',
-                            height: 55, borderRadius: 4, backgroundColor: '#09070E'
-                          }]}>
-                            <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.white }]}>{`Topic: ${el.topicname}`}</Text>
-                            <Text style={[Fonts.fontSizeTooSmall, Fonts.fontWeightSmall, { color: Colors.streakTextColor }]}>{el.timestatus}</Text>
+                          <View key={el.topicid} style={[Layout.fullWidth, Layout.paddingForCard, { marginTop: '4%', height: 'auto', borderRadius: 4, backgroundColor: '#09070E', position: 'relative' }]}>
+                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightTiny, { color: Colors.white }]}>Topic: {el.topicname}</Text>
+                            <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.streakTextColor }]}>{el.timestatus}</Text>
+                            <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightRegular, { marginBottom: 4, paddingHorizontal: 5, borderRadius: 4, backgroundColor: topicBackgroundColor, color: topicColor, position: 'absolute', top: -10, left: 10 }]}>
+                              {el.status}
+                            </Text>
                           </View>
-                        )
+                        );
                       })}
                   </View>
-
                 ))}
+
               </View>
 
               {/* <View>

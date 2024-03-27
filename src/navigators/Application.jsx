@@ -51,6 +51,7 @@ import {
   ScholarShipTestResult,
   BookmarkedQuestionSolution,
   SaptarshiLoginScreen,
+  // NotificationTab
   // LoginScreen
 } from '../screens';
 import { useTheme } from '../hooks';
@@ -65,6 +66,7 @@ import { getUserActivity } from '../services/studentService';
 import DiagnosTicsAssessment from '../screens/NEOJourney/DiagnosTicsAssessment';
 import PaymentFailure from '../screens/SaptarshiLoginFlow/PaymentFailure';
 import SidebarUnAuthed from '../screens/SidebarAuthed/SidebarAuthed';
+import NotificationTab from '../screens/Notifications/NotificationTab';
 
 const Stack = createStackNavigator();
 // const Stack = createStackNavigator<ApplicationStackParamList>();
@@ -474,6 +476,9 @@ const ApplicationNavigator = (props) => {
               drawerContentContainerStyle: { paddingVertical: 20 },
             }}
           />
+
+<Stack.Screen name="NotificationTab" component={NotificationTab} />
+
         </Stack.Navigator>
       </NavigationContainer>
     </SafeAreaView>
