@@ -69,7 +69,7 @@ const Header = ({ goToCoinScreen, openCategoryBottomSheet, refresh }) => {
   };
 
   const goToNotificationScreen = () => {
-    navigation.navigate("NotificationTab");
+    navigation.navigate("Notification");
   };
 
   return (
