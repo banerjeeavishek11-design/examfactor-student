@@ -1416,7 +1416,7 @@ const ClassWork = () => {
   const navigation = useNavigation();
   const [selectedSubject, setSelectedSubject] = useState({
     subjectId: 1,
-    subject: "All",
+    subject: "Physics",
   });
   return (
     <View>
@@ -1439,7 +1439,7 @@ const ClassWork = () => {
             horizontal={true}
             showsHorizontalScrollIndicator={false}
           >
-            <View style={[Layout.row, { marginBottom: "2%" }]}>
+            <View style={[Layout.row, { marginTop: "2%", marginBottom: "2%" }]}>
               {subjectList.map((ele, i) => (
                 <TouchableOpacity
                   key={ele.subject}
@@ -1458,7 +1458,7 @@ const ClassWork = () => {
                   <Text
                     style={[
                       ele.subjectId === selectedSubject.subjectId
-                        ? styles.activeButton
+                        ? styles.activeButtonText
                         : styles.buttonText,
                       Fonts.fontWeightLarge,
                     ]}
@@ -1498,7 +1498,7 @@ const ClassWork = () => {
                       marginBottom: "2%",
                     },
                   ]}
-                  onPress={()=>navigation.navigate('Instructions')}
+                  onPress={() => navigation.navigate("Instructions")}
                 >
                   <View>
                     <Text

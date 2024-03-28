@@ -1,4 +1,11 @@
-import { StyleSheet, Text, View, Image, ActivityIndicator } from "react-native";
+import {
+  StyleSheet,
+  Text,
+  View,
+  Image,
+  ActivityIndicator,
+  Pressable,
+} from "react-native";
 import { TouchableOpacity } from "react-native-gesture-handler";
 import React, { useState, useEffect, useRef } from "react";
 import { Colors, Opacity } from "../../theme/Variables";
@@ -9,7 +16,7 @@ import { ScrollView } from "react-native-gesture-handler";
 import { CommonButton } from "../../theme";
 import AntDesign from "react-native-vector-icons/AntDesign";
 import Fontisto from "react-native-vector-icons/Fontisto";
-import { MakepaymentBottomSheet } from "../../components";
+import { Header, MakepaymentBottomSheet } from "../../components";
 import { useSelector } from "react-redux";
 import { chaptersList } from "../../services/practiceService";
 import AsyncStorage from "@react-native-async-storage/async-storage";
@@ -20,16 +27,29 @@ import Cross from "react-native-vector-icons/AntDesign";
 import { userActivity } from "../../utils/userActivity";
 import WebEngage from "react-native-webengage";
 
-import subjectList from '../../data/subjectList'
-import todo from '../../data/todo'
-import completed from '../../data/completed'
+import subjectList from "../../data/subjectList";
+import todo from "../../data/todo";
+import completed from "../../data/completed";
 import { CommonButtonTab } from "../../theme";
 import TopTabNavigator from "../../navigators/TabNavigator/TopTabNavigator";
-
+import { createMaterialTopTabNavigator } from "@react-navigation/material-top-tabs";
+import ToDoTab from "../../navigators/TabNavigator/ToDoTab";
+import CompletedTab from "../../navigators/TabNavigator/CompletedTab";
 
 var webengage = new WebEngage();
 
-const ChapterWisePreparation = () => {
+const Tab = createMaterialTopTabNavigator();
+const S = StyleSheet.create({
+  container: {
+    flexDirection: "row",
+    backgroundColor: "black",
+    alignItems: "center",
+    marginTop: "5%",
+    width: "100%",
+  },
+});
+
+const ChapterWisePreparation = (props) => {
   const { Layout, Images, Fonts, Common } = useTheme();
   const navigation = useNavigation();
   const [makePaymentBottomSheetVisible, setmakePaymentBottomSheetVisible] =
@@ -42,7 +62,6 @@ const ChapterWisePreparation = () => {
   const [loading, setLoading] = useState(false);
   const [searchText, setSearchText] = useState("");
   const routeParams = useRoute().params;
-
 
   const selectedGoals = useSelector(
     (state) => state.myGoalData.chooseMyGoalDataContainer
@@ -179,7 +198,6 @@ const ChapterWisePreparation = () => {
     }
   };
 
-
   const onSearchChapters = (search) => {
     setSearchText(search);
     const searchItem = todo.filter((val) =>
@@ -234,8 +252,6 @@ const ChapterWisePreparation = () => {
   //     time: new Date(),
   //   });
 
-
-
   //call this method to show the payment bottom sheet
   const showPaymentModal = () => {
     setmakePaymentBottomSheetVisible(true);
@@ -250,7 +266,7 @@ const ChapterWisePreparation = () => {
   };
 
   return (
-    <View style={[Layout.container]}>
+    <View>
       <View style={[Layout.paddingForFullScreen]}>
         <View
           style={[
@@ -303,7 +319,6 @@ const ChapterWisePreparation = () => {
               flexDirection: "row",
             }}
           >
-
             {subjectList.map((ele, i) => (
               <TouchableOpacity
                 key={ele.subjectId}
@@ -314,9 +329,9 @@ const ChapterWisePreparation = () => {
                     borderWidth: i === 0 ? 1 : 0,
                   },
                 ]}
-              // onPress={() => {
-              //   handleButtonPress(ele, i);
-              // }}
+                // onPress={() => {
+                //   handleButtonPress(ele, i);
+                // }}
               >
                 <Text
                   style={[
@@ -328,7 +343,6 @@ const ChapterWisePreparation = () => {
                 </Text>
               </TouchableOpacity>
             ))}
-
 
             {/* {selectedSubject?.subjectId &&
               selectedGoals[0].exams[0].subjects.map((ele, i) => (
@@ -358,7 +372,6 @@ const ChapterWisePreparation = () => {
                   </Text>
                 </TouchableOpacity>
               ))} */}
-
           </View>
           {/* // )} */}
         </ScrollView>
@@ -392,195 +405,87 @@ const ChapterWisePreparation = () => {
             selectionColor={Colors.buttonTextColor}
           />
 
-          <TopTabNavigator />
-
-        </View>
-        {loading ? (
-          <View style={[styles.loader]}>
-            <ActivityIndicator
-              size="large"
-              color={Colors.buttonBackgroundColor}
-            />
-          </View>
-        ) : (
-          <ScrollView showsVerticalScrollIndicator={false}>
-
-            <View
-              style={{
-                paddingBottom: "60%",
-              }}
-            >
-
-              <View>
-
-                {chapterList.map((ele, i) => (
-                  <View key={ele.chapterid} style={[Layout.fullWidth, Layout.paddingForCard, { height: 'auto', borderRadius: 4, backgroundColor: Colors.CardBackgroundColor, marginTop: '2%' }]}>
-                    <View style={[Layout.rowHCenter, Layout.justifyContentBetween, { width: '100%' }]}>
-                      <View style={{ width: '80%' }}>
-                        <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightRegular, { color: Colors.white }]}>{`C${i + 1}: ${ele.chapter}`}</Text>
-                        <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.streakTextColor }]}>{`Estimate time:${ele.time}`}</Text>
-                      </View>
-
-                      <TouchableOpacity
-                        onPress={() =>
-                          handleChapterSelect(
-                            ele.chapterchildren,
-                            `C${i + 1}: ${ele.chapter}`
-                          )
-                        }
-                      >
-                        <AntDesign
-                          name="arrowright"
-                          color={"#27D4FA"}
-                          size={20}
-                        />
-                      </TouchableOpacity>
-                    </View>
-
-                    {ele.chapterchildren &&
-                      ele.chapterchildren.map((el, i) => {
-                        let topicBackgroundColor;
-                        switch (el.status) {
-                          case 'Recently Activated':
-                            topicBackgroundColor = 'green';
-                            topicColor = '#09070E'
-
-                            break;
-                          case 'Reminded':
-                            topicBackgroundColor = '#D6872A';
-                            topicColor = '#FFFFFF'
-                            break;
-                          case 'Pending':
-                            topicBackgroundColor = '#EB5E21';
-                            topicColor = '#FFFFFF'
-
-                            break;
-                          default:
-                            topicBackgroundColor = '#09070E';
-                        }
-
-                        return (
-                          <View key={el.topicid} style={[Layout.fullWidth, Layout.paddingForCard, { marginTop: '4%', height: 'auto', borderRadius: 4, backgroundColor: '#09070E', position: 'relative' }]}>
-                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightTiny, { color: Colors.white }]}>Topic: {el.topicname}</Text>
-                            <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.streakTextColor }]}>{el.timestatus}</Text>
-                            <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightRegular, { marginBottom: 4, paddingHorizontal: 5, borderRadius: 4, backgroundColor: topicBackgroundColor, color: topicColor, position: 'absolute', top: -10, left: 10 }]}>
-                              {el.status}
-                            </Text>
-                          </View>
-                        );
-                      })}
-                  </View>
-                ))}
-
-              </View>
-
-              {/* <View>
-                {todo.map(todo => (
-                  <View key={todo.chapterid}>
-                    <Text style={{fontSize:22, color:'white'}}>{todo.chapter}</Text>
-                    <Text style={{fontSize:12, color:'white'}}>{todo.time}</Text>
-
-                    {todo.children && todo.children.map(child => (
-                      <View key={child.topicid}>
-                        <Text style={{fontSize:16, color:'gray'}}>{child.topicname}</Text>
-                        <Text style={{fontSize:16, color:'gray'}}>{child.status}</Text>
-                        <Text style={{fontSize:16, color:'gray'}}>{child.timestatus}</Text>
-                      </View>
-                    ))}
-                  </View>
-                ))}
-              </View> */}
-
-
-
-
-              {/* <View>
-                {chapterList &&
-                  chapterList.map((ele, i) => (
-                    <View key={ele.chapterId}>
-                      <CommonButton
-                        title={`C${i + 1}: ${ele.chapterDesc}`}
-                        timeSubTitle={`Estimated time: ${ele.estimatedDuration} mins `}
-                        icon={
-                          <AntDesign
-                            name="arrowright"
-                            color={"#27D4FA"}
-                            size={20}
-                          // style={{ top: -14 }}
-                          />
-                        }
-                        titleColor={Colors.white}
-                        timeSubTitleColor={Colors.streakTextColor}
-                        onPress={() =>
-                          handleChapterSelect(
-                            ele,
-                            `C${i + 1}: ${ele.chapterDesc}`
-                          )
-                        }
-                      />
-                    </View>
-                  ))}
-              </View>  */}
-              {lockedChapList?.length ? (
-                <View>
-                  <View
-                    style={[
-                      Layout.display,
-                      Layout.row,
-                      Layout.justifyContentBetween,
-                      Layout.alignItemsCenter,
-                      { marginTop: "5%" },
-                    ]}
-                  >
-                    <Text
-                      style={[
-                        Fonts.fontSizeExtraSmall,
-                        Fonts.fontWeightLarge,
-                        { color: Colors.white, opacity: Opacity.opacity },
-                      ]}
-                    >
-                      GET UNLIMITED ACCESS
-                    </Text>
-                    <TouchableOpacity onPress={showPaymentModal}>
-                      <Text
-                        style={[
-                          Fonts.fontWeightTiny,
-                          Fonts.fontWeightLarge,
-                          { color: Colors.buttonTextColor, marginRight: 5 },
-                        ]}
-                      >
-                        UPGRADE NOW
-                      </Text>
-                    </TouchableOpacity>
-                  </View>
-                  {lockedChapList &&
-                    lockedChapList.map((ele) => {
-                      lockedIndex += 1;
-                      return (
-                        <View key={ele.chapterId}>
-                          <CommonButton
-                            title={`C${lockedIndex}: ${ele.chapterDesc}`}
-                            timeSubTitle={`Estimated time: ${ele.estimatedDuration} mins `}
-                            icon={
-                              <Fontisto
-                                name="locked"
-                                color={"#27D4FA"}
-                                size={15}
-                              // style={{ top: -14 }}
-                              />
-                            }
-                            titleColor={Colors.white}
-                            timeSubTitleColor={Colors.streakTextColor}
-                            onPress={showPaymentModal}
-                          />
-                        </View>
-                      );
-                    })}
-                </View>
-              ) : null}
+          {/* TopTabNavigatorCode */}
+          <View
+            style={{
+              alignItems: "center",
+            }}
+          >
+            <View style={[S.container]}>
+              <Pressable
+                style={[
+                  Layout.justifyContentCenter,
+                  Layout.alignItemsCenter,
+                  { width: "50%" },
+                  props.state.index !== 0 && {
+                    borderBottomWidth: 4,
+                    borderBottomColor: Colors.CardBackgroundColor,
+                  },
+                ]}
+                onPress={() => {
+                  props.navigation.jumpTo("TodoTab");
+                }}
+              >
+                <Text
+                  style={[
+                    Fonts.fontSizeTiny,
+                    Fonts.textCenter,
+                    {
+                      fontWeight: props.state.index === 0 ? "700" : "500",
+                      color:
+                        props.state.index === 0
+                          ? Colors.buttonBorderColor
+                          : Colors.white,
+                      lineHeight: 18,
+                      borderBottomWidth: props.state.index === 0 ? 4 : 0,
+                      borderBottomColor: Colors.buttonBorderColor,
+                      width: "100%",
+                      paddingBottom: 5,
+                    },
+                  ]}
+                >
+                  ToDo
+                </Text>
+              </Pressable>
+              <Pressable
+                style={[
+                  Layout.justifyContentCenter,
+                  Layout.alignItemsCenter,
+                  { width: "50%" },
+                  props.state.index !== 1 && {
+                    borderBottomWidth: 4,
+                    borderBottomColor: Colors.CardBackgroundColor,
+                  },
+                ]}
+                onPress={() => {
+                  props.navigation.jumpTo("CompletedTab");
+                }}
+              >
+                <Text
+                  style={[
+                    Fonts.fontSizeTiny,
+                    Fonts.textCenter,
+                    {
+                      fontWeight: props.state.index === 1 ? "700" : "500",
+                      color:
+                        props.state.index === 1
+                          ? Colors.buttonBorderColor
+                          : Colors.white,
+                      lineHeight: 18,
+                      borderBottomWidth: props.state.index === 1 ? 4 : 0,
+                      borderBottomColor: Colors.buttonBorderColor,
+                      width: "100%",
+                      paddingBottom: 5,
+                    },
+                  ]}
+                >
+                  CompletedTab
+                </Text>
+              </Pressable>
             </View>
-          </ScrollView>
-        )}
+          </View>
+          {/* TopTabNavigatorCode */}
+        </View>
       </View>
       <MakepaymentBottomSheet
         setmakePaymentBottomSheetVisible={setmakePaymentBottomSheetVisible}
@@ -589,10 +494,24 @@ const ChapterWisePreparation = () => {
       />
     </View>
   );
+};
 
-}
+const ActivateTopTabNavigator = () => {
+  return (
+    <Tab.Navigator
+      screenOptions={{
+        headerShown: false,
+      }}
+      tabBar={(props) => <ChapterWisePreparation {...props} />}
+    >
+      <Tab.Screen name="TodoTab" component={ToDoTab} />
+      <Tab.Screen name="CompletedTab" component={CompletedTab} />
+      {/* <Tab.Screen name="ClassWorkTab" component={ClassWorkTab} /> */}
+    </Tab.Navigator>
+  );
+};
 
-export default ChapterWisePreparation;
+export default ActivateTopTabNavigator;
 
 const styles = StyleSheet.create({
   loader: {

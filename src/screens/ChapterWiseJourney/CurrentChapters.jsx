@@ -280,13 +280,13 @@ const CurrentChapters = () => {
   };
 
   const handleStartPractice = () => {
-    // navigation.navigate("ChapterWiseJourneyInstructions");
-    const practiceId =
-      progress.id && progress.state === 'INPROGRESS' ? progress.id : 0;
-    const selectedTopics = topicData
-      .filter((val) => val.data[0].isSelected)
-      .map((val) => val.id);
-    navigateToPracticeAssessment(practiceId, selectedTopics);
+    navigation.navigate("ChapterWiseJourneyInstructions");
+    // const practiceId =
+    //   progress.id && progress.state === 'INPROGRESS' ? progress.id : 0;
+    // const selectedTopics = topicData
+    //   .filter((val) => val.data[0].isSelected)
+    //   .map((val) => val.id);
+    // navigateToPracticeAssessment(practiceId, selectedTopics);
   };
 
   const handleFilterChange = (filterType, index) => {
