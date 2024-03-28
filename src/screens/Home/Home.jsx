@@ -84,7 +84,44 @@ const Home = ({ route }) => {
   const [couponsDetails, setCouponsDetails] = useState([]);
   const [text, setText] = useState([]);
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [dayStreak, setDayStreak] = useState();
+  // const [dayStreak, setDayStreak] = useState();
+  const dayStreak = [
+    {
+      id: 1,
+      day: "M",
+      select: true,
+    },
+    {
+      id: 2,
+      day: "T",
+      select: true,
+    },
+    {
+      id: 3,
+      day: "W",
+      select: true,
+    },
+    {
+      id: 4,
+      day: "T",
+      select: true,
+    },
+    {
+      id: 5,
+      day: "F",
+      select: false,
+    },
+    {
+      id: 6,
+      day: "S",
+      select: false,
+    },
+    {
+      id: 7,
+      day: "S",
+      select: false,
+    },
+  ];
   const [socialProofText, setSocialProofText] = useState();
 
   const selectedGoals = useSelector(
@@ -478,10 +515,9 @@ const Home = ({ route }) => {
     }, 3000);
   };
 
-  // const goToCoinScreen = () => {
-  //   navigation.navigate('Coins');
-  // };
-
+  const goToCoinScreen = () => {
+    navigation.navigate("Coins");
+  };
   const goToCouponsDetailsScreen = (couponCode) => {
     // navigation.navigate("CouponsDetails", { couponCode });
   };
@@ -494,6 +530,7 @@ const Home = ({ route }) => {
       <StatusBar backgroundColor="#0D0D1B" barStyle="light-content" />
       <View style={{ backgroundColor: "#0D0D1B" }}>
         <Header
+          goToCoinScreen={goToCoinScreen}
           openCategoryBottomSheet={openCategoryBottomSheet}
           refresh={refreshing}
         />
@@ -608,10 +645,10 @@ const Home = ({ route }) => {
               setSelectedSubjectCode={setSelectedSubjectCode}
             /> */}
             <SubjectPreparednessCard />
-            {/* <TestSubjectPreparednessCarousel
-              refresh={refreshing}
+            <TestSubjectPreparednessCarousel
+              refresh={false}
               setSelectedSubjectCode={setSelectedSubjectCode}
-            /> */}
+            />
           </View>
 
           {/* <View
@@ -945,28 +982,37 @@ const Home = ({ route }) => {
               style={[
                 Layout.row,
                 Layout.justifyContentBetween,
-                { marginTop: "5%", width: "90%" },
+                { marginTop: "2%", width: "90%" },
               ]}
             >
-              {dayStreak?.streaks.map((ele, index) => (
-                <View>
+              {dayStreak?.map((ele, index) => (
+                <View key={index}>
                   <View style={[Layout.alignItemsCenter]}>
                     <View
                       style={[
                         styles.circleIcon2,
                         Layout.justifyContentCenter,
                         Layout.alignItemsCenter,
+                        {
+                          backgroundColor: ele?.select
+                            ? "#3DD598"
+                            : Colors.textGray,
+                        },
                       ]}
                     ></View>
                     <Text
                       style={[
                         Fonts.fontSizeSmall,
                         Fonts.fontWeightSmall,
-                        { color: Colors.textGray, top: 5 },
+                        {
+                          color:
+                            ele?.select !== true ? Colors.textGray : "#3DD598",
+                          top: 5,
+                        },
                       ]}
                     >
                       {/* {ele.day.charAt(0)} */}
-                      10
+                      {ele?.day}
                     </Text>
                   </View>
                 </View>

@@ -77,7 +77,6 @@ const ToDoTab = () => {
                     case "Recently Activated":
                       topicBackgroundColor = "green";
                       topicColor = "#09070E";
-
                       break;
                     case "Reminded":
                       topicBackgroundColor = "#D6872A";
@@ -86,7 +85,6 @@ const ToDoTab = () => {
                     case "Pending":
                       topicBackgroundColor = "#EB5E21";
                       topicColor = "#FFFFFF";
-
                       break;
                     default:
                       topicBackgroundColor = "#09070E";
