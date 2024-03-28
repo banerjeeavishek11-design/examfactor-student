@@ -13,7 +13,7 @@ import { Colors } from "../../theme/Variables";
 const NotificationToDoTab = () => {
   const { Layout, Images, Fonts, Common } = useTheme();
   return (
-    <View style={[Layout.paddingForFullScreen,{paddingTop:'0%'}]}>
+    <View style={[Layout.paddingForFullScreen, { paddingTop: "0%" }]}>
       <ScrollView showsVerticalScrollIndicator={false}>
         <View>
           <View>
@@ -34,7 +34,7 @@ const NotificationToDoTab = () => {
                 {
                   borderRadius: 4,
                   backgroundColor: Colors.CardBackgroundColor,
-                  marginTop: "2%",
+                  marginTop: "4%",
                 },
               ]}
             >
@@ -48,7 +48,7 @@ const NotificationToDoTab = () => {
                 <View style={{ width: "80%" }}>
                   <Text
                     style={[
-                      Fonts.fontSizeSmall,
+                      Fonts.fontSizeTiny,
                       Fonts.fontWeightSmall,
                       { color: Colors.white },
                     ]}
@@ -92,6 +92,24 @@ const NotificationToDoTab = () => {
                   C2: Force & Laws of Motion
                 </Text>
               </View>
+              <Text
+                style={[
+                  Fonts.fontSizeSmall,
+                  Fonts.fontWeightRegular,
+                  {
+                    marginBottom: 4,
+                    paddingHorizontal: 5,
+                    borderRadius: 4,
+                    backgroundColor: "green",
+                    color: "#09070E",
+                    position: "absolute",
+                    top: -10,
+                    left: 10,
+                  },
+                ]}
+              >
+                Recently Activated
+              </Text>
             </View>
 
             <View
@@ -101,7 +119,7 @@ const NotificationToDoTab = () => {
                 {
                   borderRadius: 4,
                   backgroundColor: Colors.CardBackgroundColor,
-                  marginTop: "2%",
+                  marginTop: "5%",
                 },
               ]}
             >
@@ -159,6 +177,24 @@ const NotificationToDoTab = () => {
                   C1: Motion
                 </Text>
               </View>
+              <Text
+                style={[
+                  Fonts.fontSizeSmall,
+                  Fonts.fontWeightRegular,
+                  {
+                    marginBottom: 4,
+                    paddingHorizontal: 5,
+                    borderRadius: 4,
+                    backgroundColor: "#D6872A",
+                    color: "#FFFFFF",
+                    position: "absolute",
+                    top: -10,
+                    left: 10,
+                  },
+                ]}
+              >
+                Reminded
+              </Text>
             </View>
           </View>
 
@@ -180,7 +216,7 @@ const NotificationToDoTab = () => {
                 {
                   borderRadius: 4,
                   backgroundColor: Colors.CardBackgroundColor,
-                  marginTop: "2%",
+                  marginTop: "5%",
                 },
               ]}
             >
@@ -238,6 +274,24 @@ const NotificationToDoTab = () => {
                   C2: Number Systems
                 </Text>
               </View>
+              <Text
+                style={[
+                  Fonts.fontSizeSmall,
+                  Fonts.fontWeightRegular,
+                  {
+                    marginBottom: 4,
+                    paddingHorizontal: 5,
+                    borderRadius: 4,
+                    backgroundColor: "#D6872A",
+                    color: "#FFFFFF",
+                    position: "absolute",
+                    top: -10,
+                    left: 10,
+                  },
+                ]}
+              >
+                Reminded
+              </Text>
             </View>
 
             <View
@@ -247,7 +301,7 @@ const NotificationToDoTab = () => {
                 {
                   borderRadius: 4,
                   backgroundColor: Colors.CardBackgroundColor,
-                  marginTop: "2%",
+                  marginTop: "5%",
                 },
               ]}
             >
@@ -305,6 +359,24 @@ const NotificationToDoTab = () => {
                   C1: Number Systems
                 </Text>
               </View>
+              <Text
+                style={[
+                  Fonts.fontSizeSmall,
+                  Fonts.fontWeightRegular,
+                  {
+                    marginBottom: 4,
+                    paddingHorizontal: 5,
+                    borderRadius: 4,
+                    backgroundColor: "green",
+                    color: "#09070E",
+                    position: "absolute",
+                    top: -10,
+                    left: 10,
+                  },
+                ]}
+              >
+                Recently Activated
+              </Text>
             </View>
 
             <View
@@ -314,7 +386,7 @@ const NotificationToDoTab = () => {
                 {
                   borderRadius: 4,
                   backgroundColor: Colors.CardBackgroundColor,
-                  marginTop: "2%",
+                  marginTop: "5%",
                 },
               ]}
             >
@@ -350,6 +422,24 @@ const NotificationToDoTab = () => {
                   <AntDesign name="arrowright" color={"#27D4FA"} size={20} />
                 </TouchableOpacity>
               </View>
+              <Text
+                style={[
+                  Fonts.fontSizeSmall,
+                  Fonts.fontWeightRegular,
+                  {
+                    marginBottom: 4,
+                    paddingHorizontal: 5,
+                    borderRadius: 4,
+                    backgroundColor: "#EB5E21",
+                    color: "#09070E",
+                    position: "absolute",
+                    top: -10,
+                    left: 10,
+                  },
+                ]}
+              >
+                Pending
+              </Text>
             </View>
           </View>
 
@@ -371,7 +461,7 @@ const NotificationToDoTab = () => {
                 {
                   borderRadius: 4,
                   backgroundColor: Colors.CardBackgroundColor,
-                  marginTop: "2%",
+                  marginTop: "5%",
                 },
               ]}
             >
@@ -429,6 +519,24 @@ const NotificationToDoTab = () => {
                   C2: Number Systems
                 </Text>
               </View>
+              <Text
+                style={[
+                  Fonts.fontSizeSmall,
+                  Fonts.fontWeightRegular,
+                  {
+                    marginBottom: 4,
+                    paddingHorizontal: 5,
+                    borderRadius: 4,
+                    backgroundColor: "green",
+                    color: "#09070E",
+                    position: "absolute",
+                    top: -10,
+                    left: 10,
+                  },
+                ]}
+              >
+                Recently Activated
+              </Text>
             </View>
 
             <View
@@ -438,7 +546,7 @@ const NotificationToDoTab = () => {
                 {
                   borderRadius: 4,
                   backgroundColor: Colors.CardBackgroundColor,
-                  marginTop: "2%",
+                  marginTop: "5%",
                 },
               ]}
             >
@@ -497,6 +605,24 @@ const NotificationToDoTab = () => {
                   C1: Number Systems
                 </Text>
               </View>
+              <Text
+                style={[
+                  Fonts.fontSizeSmall,
+                  Fonts.fontWeightRegular,
+                  {
+                    marginBottom: 4,
+                    paddingHorizontal: 5,
+                    borderRadius: 4,
+                    backgroundColor: "#D6872A",
+                    color: "#FFFFFF",
+                    position: "absolute",
+                    top: -10,
+                    left: 10,
+                  },
+                ]}
+              >
+                Reminded
+              </Text>
             </View>
 
             <View
@@ -506,7 +632,7 @@ const NotificationToDoTab = () => {
                 {
                   borderRadius: 4,
                   backgroundColor: Colors.CardBackgroundColor,
-                  marginTop: "2%",
+                  marginTop: "5%",
                 },
               ]}
             >
@@ -542,6 +668,24 @@ const NotificationToDoTab = () => {
                   <AntDesign name="arrowright" color={"#27D4FA"} size={20} />
                 </TouchableOpacity>
               </View>
+              <Text
+                style={[
+                  Fonts.fontSizeSmall,
+                  Fonts.fontWeightRegular,
+                  {
+                    marginBottom: 4,
+                    paddingHorizontal: 5,
+                    borderRadius: 4,
+                    backgroundColor: "green",
+                    color: "#09070E",
+                    position: "absolute",
+                    top: -10,
+                    left: 10,
+                  },
+                ]}
+              >
+                Recently Activated
+              </Text>
             </View>
           </View>
         </View>

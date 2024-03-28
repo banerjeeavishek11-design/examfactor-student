@@ -39,6 +39,8 @@ const Notification = (props) => {
   const [selectedSubject, setSelectedSubject] = useState();
   const scrollViewRef = useRef(null);
 
+  const [selectedTab, setSelectedTab] = useState("Home Work");
+
   useEffect(() => {
     if (selectedSubject?.subjectId) {
     }
@@ -145,9 +147,59 @@ const Notification = (props) => {
             paddingBottom: "4%",
           }}
         >
-          <Text style={{ color: "white", fontSize: 20, textAlign: "center" }}>
+          {/* <Text style={{ color: "white", fontSize: 20, textAlign: "center" }}>
             Here Home Work and Class Work Tab
-          </Text>
+          </Text> */}
+          <View style={[Layout.rowCenter, { alignSelf: "center" }]}>
+            <Pressable
+              style={{
+                backgroundColor:
+                  selectedTab == "Home Work" ? Colors.textGray400 : null,
+                borderColor: Colors.textGray400,
+                borderWidth: 1,
+                padding: 7,
+              }}
+              onPress={() => {
+                setSelectedTab("Home Work");
+                console.log("CHANGED TO HOME WORK");
+              }}
+            >
+              <Text
+                style={[Fonts.fontSizeTiny,{
+                  color:
+                    selectedTab == "Home Work"
+                      ? Colors.buttonTextColor
+                      : Colors.white,
+                }]}
+              >
+                Home Work
+              </Text>
+            </Pressable>
+            <Pressable
+              style={{
+                backgroundColor:
+                  selectedTab == "Class Work" ? Colors.textGray400 : null,
+                borderColor: Colors.textGray400,
+                borderWidth: 1,
+                padding: 7,
+              }}
+              onPress={() => {
+                setSelectedTab("Class Work");
+                console.log("CHANGED TO CLASS WORK");
+              }}
+            >
+              <Text
+                style={[Fonts.fontSizeTiny,{
+                  color:
+                    selectedTab == "Class Work"
+                      ? Colors.buttonTextColor
+                      : Colors.white,
+                }]}
+              >
+                Class Work
+              </Text>
+            </Pressable>
+          </View>
         </View>
 
         {/* TopTabNavigatorCode */}
