@@ -36,6 +36,7 @@ import { formatSeconds } from "../../utils/date-time-utility";
 import { notifyMessage } from "../../utils/error-toast-API";
 import RadioOptions from "./RadioOptions";
 import CheckBoxOptions from "./CheckBoxOptions";
+import { practiceOptions } from "../../data";
 
 let interval;
 
@@ -46,7 +47,7 @@ const Practice = () => {
   const sView = useRef();
   const [checkEdAnswer, setCheckedAnswer] = useState(false);
   const [question, setQuestion] = useState();
-  const [options, setOptions] = useState();
+  const [options, setOptions] = useState(practiceOptions);
   const [loading, setLoading] = useState(false);
   const [pauseTime, setPauseTime] = useState(false);
   const [timeSpent, setTimeSpent] = useState(0);
@@ -64,16 +65,16 @@ const Practice = () => {
     setfinishNEOJourneyBottomSheetVisible,
   ] = useState(false);
   const [viewSolution, setViewSolution] = useState(false);
-  const {
-    categoryId,
-    examId,
-    subjectId,
-    unitId,
-    chapterId,
-    chapterName,
-    practiceId,
-    selectedTopics,
-  } = useRoute().params;
+  // const {
+  //   categoryId,
+  //   examId,
+  //   subjectId,
+  //   unitId,
+  //   chapterId,
+  //   chapterName,
+  //   practiceId,
+  //   selectedTopics,
+  // } = useRoute().params;
 
   const mmlOptions = {
     styles: {
@@ -91,67 +92,369 @@ const Practice = () => {
   };
 
   useEffect(() => {
-    getQuestionsList();
+    setQuestion({
+      id: "1150876823889227776",
+      languageCode: "en",
+      answerRenderType: "RDOBTN",
+      questionContents: [
+        {
+          contentType: "TEXT",
+          data: "The area of the",
+          order: 0,
+          isBold: false,
+          isItalic: false,
+          startPosition: "NEW_LINE",
+          verticalAlignment: "baseline",
+          horizontalAlignment: "LEFT",
+          isUnderlined: false,
+          underlineColor: "auto",
+        },
+        {
+          contentType: "TEXT",
+          data: " ",
+          order: 0,
+          isBold: false,
+          isItalic: false,
+          startPosition: "INLINE",
+          verticalAlignment: "baseline",
+          horizontalAlignment: "LEFT",
+          isUnderlined: false,
+          underlineColor: "auto",
+        },
+        {
+          contentType: "TEXT",
+          data: "region bounded by the curves ",
+          order: 0,
+          isBold: false,
+          isItalic: false,
+          startPosition: "INLINE",
+          verticalAlignment: "baseline",
+          horizontalAlignment: "LEFT",
+          isUnderlined: false,
+          underlineColor: "auto",
+        },
+        {
+          contentType: "TEXT",
+          data: '<math  xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi><mo>=</mo><msup><mrow><mi>e</mi></mrow><mrow><mo>-</mo><mi>y</mi></mrow></msup></math>',
+          order: 0,
+          startPosition: "INLINE",
+          horizontalAlignment: "LEFT",
+        },
+        {
+          contentType: "TEXT",
+          data: ", ",
+          order: 0,
+          isBold: false,
+          isItalic: false,
+          startPosition: "INLINE",
+          verticalAlignment: "baseline",
+          horizontalAlignment: "LEFT",
+          isUnderlined: false,
+          underlineColor: "auto",
+        },
+        {
+          contentType: "TEXT",
+          data: '<math  xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi><mo>=</mo><msup><mrow><mi>e</mi></mrow><mrow><mn>2</mn><mi>y</mi></mrow></msup></math>',
+          order: 0,
+          startPosition: "INLINE",
+          horizontalAlignment: "LEFT",
+        },
+        {
+          contentType: "TEXT",
+          data: " and the line ",
+          order: 0,
+          isBold: false,
+          isItalic: false,
+          startPosition: "INLINE",
+          verticalAlignment: "baseline",
+          horizontalAlignment: "LEFT",
+          isUnderlined: false,
+          underlineColor: "auto",
+        },
+        {
+          contentType: "TEXT",
+          data: '<math  xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi><mo>=</mo><mn>3</mn></math>',
+          order: 0,
+          startPosition: "INLINE",
+          horizontalAlignment: "LEFT",
+        },
+        {
+          contentType: "TEXT",
+          data: " ",
+          order: 0,
+          isBold: false,
+          isItalic: false,
+          startPosition: "INLINE",
+          verticalAlignment: "baseline",
+          horizontalAlignment: "LEFT",
+          isUnderlined: false,
+          underlineColor: "auto",
+        },
+        {
+          contentType: "TEXT",
+          data: "is:",
+          order: 0,
+          isBold: false,
+          isItalic: false,
+          startPosition: "INLINE",
+          verticalAlignment: "baseline",
+          horizontalAlignment: "LEFT",
+          isUnderlined: false,
+          underlineColor: "auto",
+        },
+      ],
+      questionType: "Single correct answer",
+      instructions: [
+        {
+          contentType: "TEXT",
+          data: "Choose the correct option.",
+          order: 0,
+          color: "000000",
+          isBold: true,
+          isItalic: false,
+          startPosition: "NEW_LINE",
+          verticalAlignment: "baseline",
+          horizontalAlignment: "LEFT",
+          isUnderlined: false,
+          underlineColor: "auto",
+        },
+      ],
+      totalAttemptCount: 11,
+      correctCount: 7,
+      inCorrectCount: 4,
+      publishIndicator: "Active",
+      optionChoices: [
+        {
+          id: "A",
+          correct: false,
+          answerChoiceContents: [
+            {
+              contentType: "TEXT",
+              data: '<math  xmlns="http://www.w3.org/1998/Math/MathML"><mn>3</mn><mo>-</mo><mfrac><mrow><mn>9</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mi mathvariant="normal">l</mi><mi mathvariant="normal">n</mi><mn>3</mn></math>',
+              order: 0,
+              startPosition: "NEW_LINE",
+              horizontalAlignment: "LEFT",
+            },
+            {
+              contentType: "TEXT",
+              data: " ",
+              order: 0,
+              isBold: false,
+              isItalic: false,
+              startPosition: "INLINE",
+              verticalAlignment: "baseline",
+              horizontalAlignment: "LEFT",
+              isUnderlined: false,
+              underlineColor: "auto",
+            },
+            {
+              contentType: "TEXT",
+              data: '<math  xmlns="http://www.w3.org/1998/Math/MathML"><mtext>sq. unit</mtext></math>',
+              order: 0,
+              startPosition: "INLINE",
+              horizontalAlignment: "LEFT",
+            },
+            {
+              contentType: "TEXT",
+              data: "s",
+              order: 0,
+              isBold: false,
+              isItalic: false,
+              startPosition: "INLINE",
+              verticalAlignment: "baseline",
+              horizontalAlignment: "LEFT",
+              isUnderlined: false,
+              underlineColor: "auto",
+            },
+          ],
+        },
+        {
+          id: "B",
+          correct: true,
+          answerChoiceContents: [
+            {
+              contentType: "TEXT",
+              data: '<math  xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mrow><mn>9</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mi mathvariant="normal">l</mi><mi mathvariant="normal">n</mi><mn>3</mn><mo>-</mo><mn>3</mn><mi> </mi><mtext>sq. unit</mtext></math>',
+              order: 0,
+              startPosition: "NEW_LINE",
+              horizontalAlignment: "LEFT",
+            },
+            {
+              contentType: "TEXT",
+              data: "s",
+              order: 0,
+              isBold: false,
+              isItalic: false,
+              startPosition: "INLINE",
+              verticalAlignment: "baseline",
+              horizontalAlignment: "LEFT",
+              isUnderlined: false,
+              underlineColor: "auto",
+            },
+          ],
+        },
+        {
+          id: "C",
+          correct: false,
+          answerChoiceContents: [
+            {
+              contentType: "TEXT",
+              data: '<math  xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mrow><mn>3</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mi mathvariant="normal">l</mi><mi mathvariant="normal">n</mi><mn>3</mn><mo>+</mo><mn>1</mn></math>',
+              order: 0,
+              startPosition: "NEW_LINE",
+              horizontalAlignment: "LEFT",
+            },
+            {
+              contentType: "TEXT",
+              data: " ",
+              order: 0,
+              isBold: false,
+              isItalic: false,
+              startPosition: "INLINE",
+              verticalAlignment: "baseline",
+              horizontalAlignment: "LEFT",
+              isUnderlined: false,
+              underlineColor: "auto",
+            },
+            {
+              contentType: "TEXT",
+              data: '<math  xmlns="http://www.w3.org/1998/Math/MathML"><mtext>sq. unit</mtext></math>',
+              order: 0,
+              startPosition: "INLINE",
+              horizontalAlignment: "LEFT",
+            },
+            {
+              contentType: "TEXT",
+              data: "s",
+              order: 0,
+              isBold: false,
+              isItalic: false,
+              startPosition: "INLINE",
+              verticalAlignment: "baseline",
+              horizontalAlignment: "LEFT",
+              isUnderlined: false,
+              underlineColor: "auto",
+            },
+          ],
+        },
+        {
+          id: "D",
+          correct: false,
+          answerChoiceContents: [
+            {
+              contentType: "TEXT",
+              data: '<math  xmlns="http://www.w3.org/1998/Math/MathML"><mn>3</mn><mo>+</mo><mfrac><mrow><mn>9</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mi mathvariant="normal">l</mi><mi mathvariant="normal">n</mi><mn>3</mn></math>',
+              order: 0,
+              startPosition: "NEW_LINE",
+              horizontalAlignment: "LEFT",
+            },
+            {
+              contentType: "TEXT",
+              data: " ",
+              order: 0,
+              isBold: false,
+              isItalic: false,
+              startPosition: "INLINE",
+              verticalAlignment: "baseline",
+              horizontalAlignment: "LEFT",
+              isUnderlined: false,
+              underlineColor: "auto",
+            },
+            {
+              contentType: "TEXT",
+              data: '<math  xmlns="http://www.w3.org/1998/Math/MathML"><mtext>sq. unit</mtext></math>',
+              order: 0,
+              startPosition: "INLINE",
+              horizontalAlignment: "LEFT",
+            },
+            {
+              contentType: "TEXT",
+              data: "s",
+              order: 0,
+              isBold: false,
+              isItalic: false,
+              startPosition: "INLINE",
+              verticalAlignment: "baseline",
+              horizontalAlignment: "LEFT",
+              isUnderlined: false,
+              underlineColor: "auto",
+            },
+          ],
+        },
+      ],
+      isDiagnostic: false,
+    });
   }, []);
 
-  useEffect(() => {
-    if (viewSolution && sView.current) {
-      console.log("solution", solution);
-      setTimeout(() => {
-        sView.current.scrollToEnd();
-      }, 200);
-    }
-  }, [viewSolution]);
+  // useEffect(() => {
+  //   if (question) {
+  //     createOptionStructure(question);
+  //   }
+  //   console.log('question list from function',question[0]?.optionChoices)
+  // }, [question]);
 
-  const getQuestionsList = async () => {
-    setLoading(true);
-    const accessToken = await AsyncStorage.getItem("accessToken");
-    try {
-      let quizData;
-      console.log("practiceId:", practiceId);
-      if (practiceId) {
-        quizData = await resumeQuestion(
-          accessToken,
-          practiceId,
-          selectedTopics,
-          "resume"
-        );
-      } else {
-        quizData = await questionList(
-          accessToken,
-          categoryId,
-          examId,
-          subjectId,
-          unitId,
-          chapterId,
-          selectedTopics
-        );
-      }
-      console.log("quiz data", quizData);
-      if (quizData?.data) {
-        console.log("quiz data:", quizData.data);
-        setQuestion(quizData.data.question);
-        createOptionStructure(quizData.data.question);
-        setPracId(practiceId ? practiceId : quizData.data.practiceId);
-        setLoading(false);
-        startTimer();
-      }
-    } catch (error) {
-      console.log("question list error", error);
-      if (error?.response?.status === 401 || error.code === "invalid_grant") {
-        navigation.reset({
-          index: 0,
-          routes: [{ name: "Login" }],
-        });
-        AsyncStorage.removeItem("accessToken");
-        setLoading(false);
-        notifyMessage("Login required");
-      } else {
-        notifyMessage(error.response.data.message);
-        navigation.goBack();
-      }
-    }
-  };
+  // useEffect(() => {
+  //   getQuestionsList();
+  // }, []);
+
+  // useEffect(() => {
+  //   if (viewSolution && sView.current) {
+  //     console.log("solution", solution);
+  //     setTimeout(() => {
+  //       sView.current.scrollToEnd();
+  //     }, 200);
+  //   }
+  // }, [viewSolution]);
+
+  // const getQuestionsList = async () => {
+  //   setLoading(true);
+  //   const accessToken = await AsyncStorage.getItem("accessToken");
+  //   try {
+  //     let quizData;
+  //     console.log("practiceId:", practiceId);
+  //     if (practiceId) {
+  //       quizData = await resumeQuestion(
+  //         accessToken,
+  //         practiceId,
+  //         selectedTopics,
+  //         "resume"
+  //       );
+  //     } else {
+  //       quizData = await questionList(
+  //         accessToken,
+  //         categoryId,
+  //         examId,
+  //         subjectId,
+  //         unitId,
+  //         chapterId,
+  //         selectedTopics
+  //       );
+  //     }
+  //     console.log("quiz data", quizData);
+  //     if (quizData?.data) {
+  //       console.log("quiz data:", quizData.data);
+  //       setQuestion(quizData.data.question);
+  //       createOptionStructure(quizData.data.question);
+  //       setPracId(practiceId ? practiceId : quizData.data.practiceId);
+  //       setLoading(false);
+  //       startTimer();
+  //     }
+  //   } catch (error) {
+  //     console.log("question list error", error);
+  //     if (error?.response?.status === 401 || error.code === "invalid_grant") {
+  //       navigation.reset({
+  //         index: 0,
+  //         routes: [{ name: "Login" }],
+  //       });
+  //       AsyncStorage.removeItem("accessToken");
+  //       setLoading(false);
+  //       notifyMessage("Login required");
+  //     } else {
+  //       notifyMessage(error.response.data.message);
+  //       navigation.goBack();
+  //     }
+  //   }
+  // };
 
   const handleCheckAnswer = async (ansId) => {
     setBtnLoader(true);
@@ -227,9 +530,10 @@ const Practice = () => {
   };
 
   const createOptionStructure = (question) => {
-    const id = question.id;
-    const answerChoices = question.answerChoices;
-    const modified = answerChoices.map((ans) => {
+    console.log("first", question);
+    const id = question?.id;
+    const answerChoices = question?.answerChoices;
+    const modified = answerChoices?.map((ans) => {
       return {
         id: ans.id + id,
         ansId: ans.id,
@@ -242,6 +546,7 @@ const Practice = () => {
     });
     setOptions(modified);
   };
+  console.log("options", options);
 
   // to start the timer
   const startTimer = () => {
@@ -371,7 +676,7 @@ const Practice = () => {
                 <TimeSpentTimer pauseTime={pauseTime} />
                 <View>
                   <TouchableOpacity
-                    onPress={() => setfinishNEOJourneyBottomSheetVisible(true)}
+                    // onPress={() => setfinishNEOJourneyBottomSheetVisible(true)}
                   >
                     <PrimaryGradient styleProp={[styles.button]}>
                       <Text
@@ -395,7 +700,7 @@ const Practice = () => {
                 { color: Colors.white, marginTop: "6%" },
               ]}
             >
-              {chapterName}
+              {/* {chapterName} */} Ch 1: Electric Charges and Fields
             </Text>
             <View
               style={[
@@ -414,11 +719,11 @@ const Practice = () => {
                       { color: Colors.white },
                     ]}
                   >
-                    {/* Question {question.questionSerialNo} */}
+                    {/* Question {question.questionSerialNo} */} Question 1
                   </Text>
                 </View>
               )}
-              {/* <TouchableOpacity
+              <TouchableOpacity
                 onPress={() => setbookmarkAndReportBottomSheet(true)}
               >
                 <Tripledot
@@ -426,7 +731,7 @@ const Practice = () => {
                   color={"#FFFFFF"}
                   size={20}
                 />
-              </TouchableOpacity> */}
+              </TouchableOpacity>
             </View>
             <ScrollView>
               {question && (
@@ -436,18 +741,18 @@ const Practice = () => {
                     html={getCompleteText(question.questionContents)}
                     style={[mathjaxStyles.mathjaxContainer]}
                   /> */}
-                  <ContentParser content={question.questionContents} />
+                  <ContentParser content={question?.questionContents} />
                 </View>
               )}
 
-              {options && question.answerRenderType === "RDOBTN" && (
+              {options && question?.answerRenderType === "RDOBTN" && (
                 <RadioOptions
                   options={options}
                   setOptions={setOptions}
                   isSubmitted={checkEdAnswer}
                 />
               )}
-              {options && question.answerRenderType === "CHKBOX" && (
+              {options && question?.answerRenderType === "CHKBOX" && (
                 <CheckBoxOptions
                   options={options}
                   setOptions={setOptions}
@@ -661,7 +966,7 @@ const Practice = () => {
                     },
                   ]}
                   disabled={!isCheckAnswerEnabled() || btnLoader}
-                  onPress={() => handleCheckAnswer()}
+                  // onPress={() => handleCheckAnswer()}
                 >
                   {btnLoader ? (
                     <ActivityIndicator />
@@ -698,7 +1003,7 @@ const Practice = () => {
         practiceId={pracId}
         ansStats={ansStats}
         status={status}
-        subjectId={subjectId}
+        // subjectId={subjectId}
       />
       {/* <ViewSolutionBottomSheet
         visible={viewSolution}

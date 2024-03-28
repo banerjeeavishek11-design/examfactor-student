@@ -225,15 +225,15 @@ const ReportQuestionBottomSheet = (props) => {
 
                 <TouchableOpacity
                   style={styles.buttonContainer}
-                  onPress={() =>
-                    submitReport({
-                      questionId: questionIdForReportQuestion,
-                      functionPoint: type,
-                      functionPointId: assessmentId,
-                      reportReasonType: selectedIssues,
-                      comment: comment,
-                    })
-                  }
+                  // onPress={() =>
+                  //   submitReport({
+                  //     questionId: questionIdForReportQuestion,
+                  //     functionPoint: type,
+                  //     functionPointId: assessmentId,
+                  //     reportReasonType: selectedIssues,
+                  //     comment: comment,
+                  //   })
+                  // }
                   disabled={selectedIssues.length === 0}
                 >
                   <PrimaryGradient

@@ -6,17 +6,17 @@ import {
   TouchableOpacity,
   RefreshControl,
   Alert,
-} from 'react-native';
-import React, { useState, useEffect } from 'react';
-import { Colors } from '../../theme/Variables';
-import { useTheme } from '../../hooks';
-import { useNavigation, DrawerActions } from '@react-navigation/native';
-import { useSelector } from 'react-redux';
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import { getCoin } from '../../services/coinService';
-import { storeAllCoin } from '../../store/coinStore';
-import { useDispatch } from 'react-redux';
-import { notifyMessage } from '../../utils/error-toast-API';
+} from "react-native";
+import React, { useState, useEffect } from "react";
+import { Colors } from "../../theme/Variables";
+import { useTheme } from "../../hooks";
+import { useNavigation, DrawerActions } from "@react-navigation/native";
+import { useSelector } from "react-redux";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { getCoin } from "../../services/coinService";
+import { storeAllCoin } from "../../store/coinStore";
+import { useDispatch } from "react-redux";
+import { notifyMessage } from "../../utils/error-toast-API";
 
 const Header = ({ goToCoinScreen, openCategoryBottomSheet, refresh }) => {
   const { Layout, Images, Fonts } = useTheme();
@@ -42,30 +42,34 @@ const Header = ({ goToCoinScreen, openCategoryBottomSheet, refresh }) => {
   //   examName?.charAt(0).toUpperCase() + examName?.slice(1).toLowerCase();
 
   const getAllCoin = async () => {
-    const accessToken = await AsyncStorage.getItem('accessToken');
+    const accessToken = await AsyncStorage.getItem("accessToken");
     await getCoin(accessToken)
       .then((res) => {
         const currentBalance = res.data.currentBalance;
-        console.log('coin balance', currentBalance);
+        console.log("coin balance", currentBalance);
         dispatch(storeAllCoin(currentBalance));
       })
       .catch(async (error) => {
-        console.log('errorfromCoin', error);
-        if (error?.response?.status === 401 || error.code === 'invalid_grant') {
+        console.log("errorfromCoin", error);
+        if (error?.response?.status === 401 || error.code === "invalid_grant") {
           navigation.reset({
             index: 0,
-            routes: [{ name: 'Login' }],
+            routes: [{ name: "Login" }],
           });
-          await AsyncStorage.removeItem('accessToken');
-          notifyMessage('Login required');
+          await AsyncStorage.removeItem("accessToken");
+          notifyMessage("Login required");
         } else {
-          notifyMessage('Something went wrong while fetching prices');
+          notifyMessage("Something went wrong while fetching prices");
         }
       });
   };
 
   const handleOpenDrawer = () => {
     navigation.dispatch(DrawerActions.openDrawer());
+  };
+
+  const goToNotificationScreen = () => {
+    navigation.navigate("NotificationTab");
   };
 
   return (
@@ -75,7 +79,7 @@ const Header = ({ goToCoinScreen, openCategoryBottomSheet, refresh }) => {
           Layout.rowHCenter,
           Layout.justifyContentBetween,
           Layout.display,
-          { width: '100%' },
+          { width: "100%" },
         ]}
       >
         <View>
@@ -134,8 +138,8 @@ const Header = ({ goToCoinScreen, openCategoryBottomSheet, refresh }) => {
           ]}
         >
           <TouchableOpacity
-            style={{ borderColor: 'transparent', borderWidth: 1 }}
-            onPress={goToCoinScreen}
+            style={{ borderColor: "transparent", borderWidth: 1 }}
+            onPress={goToNotificationScreen}
             // onPress={()=> Alert("Go to notifications")}
           >
             <View style={[styles.container]}>
@@ -153,7 +157,7 @@ const Header = ({ goToCoinScreen, openCategoryBottomSheet, refresh }) => {
             <Image
               style={{ width: 23, height: 22 }}
               source={Images.header.user}
-              resizeMode={'contain'}
+              resizeMode={"contain"}
             />
           </TouchableOpacity>
         </View>
@@ -168,49 +172,49 @@ const styles = StyleSheet.create({
   button: {
     height: 42,
     borderRadius: 12,
-    backgroundColor: '#22222F',
+    backgroundColor: "#22222F",
     paddingLeft: 20,
     paddingRight: 20,
-    alignItems: 'center',
-    justifyContent: 'center',
+    alignItems: "center",
+    justifyContent: "center",
     margin: 6,
     borderWidth: 1,
-    borderColor: '#22222F',
+    borderColor: "#22222F",
   },
   activeButton: {
-    borderColor: '#27D4FA',
+    borderColor: "#27D4FA",
   },
   buttonText: {
-    color: '#94939B',
+    color: "#94939B",
   },
   activeButtonText: {
-    color: '#27D4FA',
+    color: "#27D4FA",
   },
   container: {
-    flexDirection: 'column',
-    alignItems: 'center',
+    flexDirection: "column",
+    alignItems: "center",
   },
   icon: {
     width: 30,
     height: 30,
-    marginTop: '-10%',
-    marginRight: '5%',
+    marginTop: "-10%",
+    marginRight: "5%",
   },
   badge: {
-    backgroundColor: '#F63434',
+    backgroundColor: "#F63434",
     width: 8,
     height: 8,
     borderRadius: 100,
-    justifyContent: 'center',
-    alignItems: 'center',
+    justifyContent: "center",
+    alignItems: "center",
     top: 10,
     left: 8,
     zIndex: 5,
-    position: 'relative',
+    position: "relative",
   },
   badgeText: {
     fontSize: 5,
-    fontWeight: '600',
-    color: 'white',
+    fontWeight: "600",
+    color: "white",
   },
 });

@@ -117,6 +117,7 @@ const ChapterWiseJourneyInstruction = () => {
               >
                 Read the instruction carefully before attempting the questions
               </Text>
+              
               <View style={{ marginLeft: "2%" }}>
                 {data.map((ele, index) => (
                   <View key={index}>
@@ -145,6 +146,7 @@ const ChapterWiseJourneyInstruction = () => {
                   </View>
                 ))}
               </View>
+
             </View>
           </ScrollView>
         </View>

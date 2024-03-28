@@ -194,12 +194,12 @@ const BookmarkAndReportBottomSheet = (props) => {
                   marginTop: "3%",
                 },
               ]}
-              onPress={() =>
-                questionBookmark({
-                  questionIds: [questionIdForReportQuestion],
-                  studentId: studentIdForBookmark,
-                })
-              }
+              // onPress={() =>
+              //   questionBookmark({
+              //     questionIds: [questionIdForReportQuestion],
+              //     studentId: studentIdForBookmark,
+              //   })
+              // }
             >
               <View style={[Layout.row, Layout.alignItemsCenter]}>
                 {!bookmarkQuestionId ||
