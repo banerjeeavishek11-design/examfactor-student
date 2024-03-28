@@ -3,7 +3,6 @@ import {
   Text,
   View,
   Image,
-  ActivityIndicator,
   Pressable,
 } from "react-native";
 import { TouchableOpacity } from "react-native-gesture-handler";
@@ -13,25 +12,14 @@ import { useTheme } from "../../hooks";
 import { useNavigation, useRoute } from "@react-navigation/native";
 import { Searchbar } from "react-native-paper";
 import { ScrollView } from "react-native-gesture-handler";
-import { CommonButton } from "../../theme";
-import AntDesign from "react-native-vector-icons/AntDesign";
-import Fontisto from "react-native-vector-icons/Fontisto";
-import { Header, MakepaymentBottomSheet } from "../../components";
+import { MakepaymentBottomSheet } from "../../components";
 import { useSelector } from "react-redux";
-import { chaptersList } from "../../services/practiceService";
-import AsyncStorage from "@react-native-async-storage/async-storage";
-import { getMyPurchasedProducts } from "../../services/studentService";
 import Toast from "react-native-toast-message";
-import { notifyMessage } from "../../utils/error-toast-API";
 import Cross from "react-native-vector-icons/AntDesign";
-import { userActivity } from "../../utils/userActivity";
 import WebEngage from "react-native-webengage";
 
 import subjectList from "../../data/subjectList";
 import todo from "../../data/todo";
-import completed from "../../data/completed";
-import { CommonButtonTab } from "../../theme";
-import TopTabNavigator from "../../navigators/TabNavigator/TopTabNavigator";
 import { createMaterialTopTabNavigator } from "@react-navigation/material-top-tabs";
 import ToDoTab from "../../navigators/TabNavigator/ToDoTab";
 import CompletedTab from "../../navigators/TabNavigator/CompletedTab";
@@ -487,11 +475,6 @@ const ChapterWisePreparation = (props) => {
           {/* TopTabNavigatorCode */}
         </View>
       </View>
-      <MakepaymentBottomSheet
-        setmakePaymentBottomSheetVisible={setmakePaymentBottomSheetVisible}
-        makePaymentBottomSheetVisible={makePaymentBottomSheetVisible}
-        keyFeature={"PRACTICE"}
-      />
     </View>
   );
 };
