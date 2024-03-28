@@ -6,42 +6,43 @@ import {
   Image,
   Dimensions,
   ActivityIndicator,
-} from 'react-native';
-import React, { useEffect, useState } from 'react';
-import { Colors, Opacity } from '../../theme/Variables';
-import { useTheme } from '../../hooks';
-import { useRoute } from '@react-navigation/native';
-import { ScrollView, TouchableOpacity } from 'react-native-gesture-handler';
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import HTMLView from 'react-native-htmlview';
+} from "react-native";
+import React, { useEffect, useState } from "react";
+import { Colors, Opacity } from "../../theme/Variables";
+import { useTheme } from "../../hooks";
+import { useNavigation, useRoute } from "@react-navigation/native";
+import { ScrollView, TouchableOpacity } from "react-native-gesture-handler";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import HTMLView from "react-native-htmlview";
 import {
   getAssessmentsByAssessmentId,
   getAssessmentsByAssessmentIdAndProductId,
-} from '../../services/assessmentService';
+} from "../../services/assessmentService";
 import {
   notifyMessage,
   notifyWarningMessage,
-} from '../../utils/error-toast-API';
-import { userActivity } from '../../utils/userActivity';
+} from "../../utils/error-toast-API";
+import { userActivity } from "../../utils/userActivity";
+
 
 const customStyles = {
   p: {
     // Add your custom styles for the span tag here
     fontSize: 12,
-    fontWeight: '400',
-    color: 'white',
-    marginTop: '2%',
-    textAlign: 'left',
+    fontWeight: "400",
+    color: "white",
+    marginTop: "2%",
+    textAlign: "left",
     // marginTop: 0,
   },
   li: {
-    color: 'white',
+    color: "white",
   },
   ul: {
-    color: 'white',
+    color: "white",
   },
   ol: {
-    color: 'white',
+    color: "white",
   },
   'img[src="https://lh4.googleusercontent.com/OqmT1i0fdOvt0sBMdhW3N6FpI_FRY-4RZSaEycgInNgw-ASoArpxpdHdStkXmHFFOuyEBCJyqd6JqVMaBpmDFO7-CHxvCO24o43HLV8mEH0kujUDnJu4X06MLK056WgWtunCJmPM9EAuPPtNmiTXMKY"]':
     {
@@ -50,213 +51,331 @@ const customStyles = {
     },
 };
 
-const windowWidth = Dimensions.get('window').width;
+const windowWidth = Dimensions.get("window").width;
 
-const Instructions = ({ navigation }) => {
+const Instructions = () => {
   const { Layout, Images, Fonts } = useTheme();
   const route = useRoute();
-  const { assessmentId, assessmentName, productId } = route.params;
+  const navigation = useNavigation();
+  // const { assessmentId, assessmentName, productId } = route.params;
   const [isLoading, setIsLoading] = useState(true);
-  const [assessmentInstruction, setAssessmentInstruction] = useState([]);
+  const [assessmentInstruction, setAssessmentInstruction] = useState(
+    " <p>This assessment consists of 50 questions and 5 sections.Each of 4 section consists of total of questions reSpectively.Your clock will be set at the server. The countdown timer at the top right corner of screen will display the remaining time available for you to complete the examination.No negative markingAll questions are of different type.All answers will be autosaved. </p>"
+  );
 
-  useEffect(() => {
-    getAssessmentInstructionById();
-    const tabPath = `/post-login/AssessmentTab/ProductInfositeBeforeEnroll/${productId}/Instructions/${assessmentId}`;
-    userActivity(tabPath);
-  }, []);
+  // useEffect(() => {
+  //   getAssessmentInstructionById();
+  //   const tabPath = `/post-login/AssessmentTab/ProductInfositeBeforeEnroll/${productId}/Instructions/${assessmentId}`;
+  //   userActivity(tabPath);
+  // }, []);
 
-  const getAssessmentInstructionById = async () => {
-    let queryParams = {
-      mode: 'INSTRUCTION',
-    };
-    const accessToken = await AsyncStorage.getItem('accessToken');
-    await getAssessmentsByAssessmentId(accessToken, queryParams, assessmentId)
-      .then((res) => {
-        setAssessmentInstruction(res.data.instructions);
-        setIsLoading(false);
-      })
-      .catch((error) => {
-        console.log('assessmentInstruction', error);
-        if (error?.response?.status === 401 || error.code === 'invalid_grant') {
-          navigation.reset({
-            index: 0,
-            routes: [{ name: 'Login' }],
-          });
-          AsyncStorage.removeItem('accessToken');
-          notifyMessage('Login required');
-        } else {
-          notifyMessage('Something went wrong while fetching instruction');
-        }
-      });
-  };
+  // const getAssessmentInstructionById = async () => {
+  //   let queryParams = {
+  //     mode: 'INSTRUCTION',
+  //   };
+  //   const accessToken = await AsyncStorage.getItem('accessToken');
+  //   await getAssessmentsByAssessmentId(accessToken, queryParams, assessmentId)
+  //     .then((res) => {
+  //       setAssessmentInstruction(res.data.instructions);
+  //       setIsLoading(false);
+  //     })
+  //     .catch((error) => {
+  //       console.log('assessmentInstruction', error);
+  //       if (error?.response?.status === 401 || error.code === 'invalid_grant') {
+  //         navigation.reset({
+  //           index: 0,
+  //           routes: [{ name: 'Login' }],
+  //         });
+  //         AsyncStorage.removeItem('accessToken');
+  //         notifyMessage('Login required');
+  //       } else {
+  //         notifyMessage('Something went wrong while fetching instruction');
+  //       }
+  //     });
+  // };
 
-  const goToAssessmentScreen = async (assessmentIdAndProductId) => {
-    const accessToken = await AsyncStorage.getItem('accessToken');
-    const { assessmentId, productId } = assessmentIdAndProductId;
-    if (!assessmentId) {
-      console.error('Assessment ID is missing.');
-      return;
-    }
-    try {
-      const apiParams = productId ? assessmentIdAndProductId : { assessmentId };
-      const res = await getAssessmentsByAssessmentIdAndProductId(
-        accessToken,
-        apiParams
-      );
-      console.log('res', res.data);
-      navigation.replace('CountdownScreen', {
-        assessmentDetails: res?.data,
-        assessmentId,
-        productId,
-        assessmentName,
-        getIdFromInstruction: res?.data?.id,
-        type:'ASSESSMENT'
-      });
-    } catch (error) {
-      if (error?.response?.status === 400) {
-        notifyWarningMessage('Assessment already submitted');
-      }
-      console.error('Error from Instruction', error);
-    }
-  };
+  // const goToAssessmentScreen = async (assessmentIdAndProductId) => {
+  //   const accessToken = await AsyncStorage.getItem('accessToken');
+  //   const { assessmentId, productId } = assessmentIdAndProductId;
+  //   if (!assessmentId) {
+  //     console.error('Assessment ID is missing.');
+  //     return;
+  //   }
+  //   try {
+  //     const apiParams = productId ? assessmentIdAndProductId : { assessmentId };
+  //     const res = await getAssessmentsByAssessmentIdAndProductId(
+  //       accessToken,
+  //       apiParams
+  //     );
+  //     console.log('res', res.data);
+  //     navigation.replace('CountdownScreen', {
+  //       assessmentDetails: res?.data,
+  //       assessmentId,
+  //       productId,
+  //       assessmentName,
+  //       getIdFromInstruction: res?.data?.id,
+  //       type:'ASSESSMENT'
+  //     });
+  //   } catch (error) {
+  //     if (error?.response?.status === 400) {
+  //       notifyWarningMessage('Assessment already submitted');
+  //     }
+  //     console.error('Error from Instruction', error);
+  //   }
+  // };
 
   return (
     <View style={styles.container}>
-      <StatusBar backgroundColor='#0D0D1B' barStyle='light-content' />
-      <View style={[{ display: 'flex', flex: 1 }]}>
-        {isLoading ? (
+      <StatusBar backgroundColor="#0D0D1B" barStyle="light-content" />
+      <View style={[{ display: "flex", flex: 1 }]}>
+        {/* {isLoading ? (
           <View style={styles.loader}>
             <ActivityIndicator
               size='large'
               color={Colors.buttonBackgroundColor}
             />
           </View>
-        ) : (
-          <View style={[Layout.paddingForFullScreen]}>
-            <View
-              style={[
-                Layout.rowHCenter,
-                Layout.justifyContentBetween,
-                Layout.display,
-              ]}
-            >
-              <TouchableOpacity onPress={() => navigation.goBack()}>
-                <View
-                  style={[
-                    Layout.row,
-                    Layout.alignItemsCenter,
-                    { display: 'flex' },
-                  ]}
-                >
-                  <Image
-                    style={{
-                      width: 7,
-                      height: 11,
-                      top: -1,
-                      tintColor: Colors.streakTextColor,
-                    }}
-                    source={Images.header.backArrow}
-                    resizeMode={'contain'}
-                  />
-                  <Text
-                    style={[
-                      Fonts.fontSizeExtraSmall,
-                      Fonts.fontWeightLarge,
-                      { color: Colors.streakTextColor, marginLeft: '7%' },
-                    ]}
-                  >
-                    Back
-                  </Text>
-                </View>
-              </TouchableOpacity>
-            </View>
-            <Text
-              style={[
-                Fonts.fontSizeExtraSmall,
-                Fonts.fontWeightLarge,
-                { color: Colors.white },
-              ]}
-            >
-              {assessmentName}
-            </Text>
-
-            <Text
-              style={[
-                Fonts.fontSizeTiny,
-                Fonts.fontWeightLarge,
-                {
-                  color: Colors.white,
-                  marginTop: '5%',
-                  opacity: Opacity.opacity,
-                },
-              ]}
-            >
-              GENERAL INSTRUCTIONS
-            </Text>
-            <View
-              style={[
-                Layout.fullWidth,
-                // Layout.paddingForCard,
-                {
-                  backgroundColor: Colors.CardBackgroundColor,
-                  borderRadius: 12,
-                  maxHeight: '80%',
-                  height: 'auto',
-                  marginTop: '3%',
-                  paddingTop: 0,
-                },
-              ]}
-            >
-              <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{paddingBottom:'10%'}}>
-                <View style={{ marginLeft: '2%' }}>
-                  <HTMLView
-                    value={assessmentInstruction}
-                    stylesheet={customStyles}
-                  />
-                </View>
-              </ScrollView>
-            </View>
-          </View>
-        )}
-        {isLoading ? (
-          <View style={styles.loader}>
-            <ActivityIndicator
-              size='large'
-              color={Colors.buttonBackgroundColor}
-            />
-            {/* <Text style={styles.indicatorText}>Loading purchased product details...</Text> */}
-          </View>
-        ) : (
-          <View style={[styles.footerContainer]}>
-            <TouchableOpacity
-              style={[
-                styles.enrollBtn,
-                Layout.alignItemsCenter,
-                Layout.justifyContentCenter,
-                { backgroundColor: Colors.buttonBackgroundColor },
-                { width: windowWidth - 32 },
-              ]}
-              onPress={() =>
-                goToAssessmentScreen({
-                  assessmentId: assessmentId,
-                  productId: productId,
-                })
-              }
-            >
-              {/* <PrimaryGradient styleProp={[styles.enrollBtn, Layout.alignItemsCenter, Layout.justifyContentCenter,]}> */}
-              <Text
+        ) : ( */}
+        <View style={[Layout.paddingForFullScreen]}>
+          <View
+            style={[
+              Layout.rowHCenter,
+              Layout.justifyContentBetween,
+              Layout.display,
+            ]}
+          >
+            <TouchableOpacity onPress={() => navigation.goBack()}>
+              <View
                 style={[
-                  Fonts.fontSizeRegular,
-                  Fonts.fontWeightLarge,
-                  { color: Colors.homeScreenSmallBtnText },
+                  Layout.row,
+                  Layout.alignItemsCenter,
+                  { display: "flex" },
                 ]}
               >
-                START TEST
-              </Text>
-              {/* </PrimaryGradient> */}
+                <Image
+                  style={{
+                    width: 7,
+                    height: 11,
+                    top: -1,
+                    tintColor: Colors.streakTextColor,
+                  }}
+                  source={Images.header.backArrow}
+                  resizeMode={"contain"}
+                />
+                <Text
+                  style={[
+                    Fonts.fontSizeExtraSmall,
+                    Fonts.fontWeightLarge,
+                    { color: Colors.streakTextColor, marginLeft: "7%" },
+                  ]}
+                >
+                  Back
+                </Text>
+              </View>
             </TouchableOpacity>
           </View>
-        )}
+          <Text
+            style={[
+              Fonts.fontSizeExtraSmall,
+              Fonts.fontWeightLarge,
+              { color: Colors.white },
+            ]}
+          >
+            2.1 Science - Thermodynamics
+          </Text>
+
+          <Text
+            style={[
+              Fonts.fontSizeTiny,
+              Fonts.fontWeightLarge,
+              {
+                color: Colors.white,
+                marginTop: "5%",
+                opacity: Opacity.opacity,
+              },
+            ]}
+          >
+            GENERAL INSTRUCTIONS
+          </Text>
+          <View
+            style={[
+              Layout.fullWidth,
+              Layout.paddingForCard,
+              {
+                backgroundColor: Colors.CardBackgroundColor,
+                borderRadius: 12,
+                maxHeight: "80%",
+                height: "auto",
+                marginTop: "3%",
+              },
+            ]}
+          >
+            <ScrollView
+              showsVerticalScrollIndicator={false}
+              contentContainerStyle={{ paddingBottom: "10%" }}
+            >
+              <View style={{ marginLeft: "2%" }}>
+                <Text
+                  style={[
+                    Fonts.fontSizeSmall,
+                    Fonts.fontWeightLarge,
+                    { color: Colors.white },
+                  ]}
+                >
+                  Read the instruction carefully before attempting the questions
+                </Text>
+                <HTMLView
+                  value={assessmentInstruction}
+                  stylesheet={customStyles}
+                />
+
+                <View
+                  style={[
+                    Layout.rowHCenter,
+                    Layout.justifyContentBetween,
+                    { width: "96%", marginTop: "5%" },
+                  ]}
+                >
+                  <View>
+                    <View style={[Layout.rowHCenter, { gap: 6 }]}>
+                      <Image
+                        source={Images.instructions.notAnswered}
+                        style={{ width: 20, height: 20 }}
+                        resizeMode="contain"
+                      />
+                      <Text
+                        style={[
+                          Fonts.fontSizeSmall,
+                          Fonts.fontWeightSmall,
+                          { color: Colors.white },
+                        ]}
+                      >
+                        Not answered
+                      </Text>
+                    </View>
+                    <View style={[Layout.rowHCenter, { gap: 6, top: 5 }]}>
+                      <Image
+                        source={Images.instructions.notVisited}
+                        style={{ width: 20, height: 20 }}
+                        resizeMode="contain"
+                      />
+                      <Text
+                        style={[
+                          Fonts.fontSizeSmall,
+                          Fonts.fontWeightSmall,
+                          { color: Colors.white },
+                        ]}
+                      >
+                        Not visited
+                      </Text>
+                    </View>
+                    <View style={[Layout.rowHCenter, { gap: 6, top: 10 }]}>
+                      <Image
+                        source={Images.instructions.current}
+                        style={{ width: 20, height: 20 }}
+                        resizeMode="contain"
+                      />
+                      <Text
+                        style={[
+                          Fonts.fontSizeSmall,
+                          Fonts.fontWeightSmall,
+                          { color: Colors.white },
+                        ]}
+                      >
+                        Current
+                      </Text>
+                    </View>
+                  </View>
+
+                  <View>
+                    <View style={[Layout.rowHCenter, { gap: 6 }]}>
+                      <Image
+                        source={Images.instructions.attempted}
+                        style={{ width: 20, height: 20 }}
+                        resizeMode="contain"
+                      />
+                      <Text
+                        style={[
+                          Fonts.fontSizeSmall,
+                          Fonts.fontWeightSmall,
+                          { color: Colors.white },
+                        ]}
+                      >
+                        Attempted
+                      </Text>
+                    </View>
+                    <View style={[Layout.rowHCenter, { gap: 6, top: 5 }]}>
+                      <Image
+                        source={Images.instructions.markedAndAnswered}
+                        style={{ width: 20, height: 20 }}
+                        resizeMode="contain"
+                      />
+                      <Text
+                        style={[
+                          Fonts.fontSizeSmall,
+                          Fonts.fontWeightSmall,
+                          { color: Colors.white },
+                        ]}
+                      >
+                        Marked & answered
+                      </Text>
+                    </View>
+                    <View style={[Layout.rowHCenter, { gap: 6, top: 10 }]}>
+                      <Image
+                        source={Images.instructions.marked}
+                        style={{ width: 20, height: 20 }}
+                        resizeMode="contain"
+                      />
+                      <Text
+                        style={[
+                          Fonts.fontSizeSmall,
+                          Fonts.fontWeightSmall,
+                          { color: Colors.white },
+                        ]}
+                      >
+                        Marked
+                      </Text>
+                    </View>
+                  </View>
+                </View>
+              </View>
+            </ScrollView>
+          </View>
+        </View>
+
+        {/* {isLoading ? (
+          <View style={styles.loader}>
+            <ActivityIndicator
+              size='large'
+              color={Colors.buttonBackgroundColor}
+            />
+          </View>
+        ) : ( */}
+        <View style={[styles.footerContainer]}>
+          <TouchableOpacity
+            style={[
+              styles.enrollBtn,
+              Layout.alignItemsCenter,
+              Layout.justifyContentCenter,
+              { backgroundColor: Colors.buttonBackgroundColor },
+              { width: windowWidth - 32 },
+            ]}
+            onPress={()=>navigation.navigate('CountdownScreen')}
+          >
+            {/* <PrimaryGradient styleProp={[styles.enrollBtn, Layout.alignItemsCenter, Layout.justifyContentCenter,]}> */}
+            <Text
+              style={[
+                Fonts.fontSizeRegular,
+                Fonts.fontWeightLarge,
+                { color: Colors.homeScreenSmallBtnText },
+              ]}
+            >
+              START ASSESSMENT
+            </Text>
+            {/* </PrimaryGradient> */}
+          </TouchableOpacity>
+        </View>
+        {/* )} */}
       </View>
     </View>
   );
@@ -270,10 +389,10 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.screenBackgroundColor,
   },
   loader: {
-    minHeight: '100%',
-    display: 'flex',
-    justifyContent: 'center',
-    alignItems: 'center',
+    minHeight: "100%",
+    display: "flex",
+    justifyContent: "center",
+    alignItems: "center",
   },
   enrollBtn: {
     // width: '100%',
@@ -281,23 +400,23 @@ const styles = StyleSheet.create({
     borderRadius: 10,
   },
   footerContainer: {
-    position: 'absolute',
+    position: "absolute",
     bottom: 0,
     left: 0,
     right: 0,
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingLeft: '4%',
-    paddingRight: '4%',
-    paddingBottom: '3%',
-    paddingTop: '3%',
+    alignItems: "center",
+    justifyContent: "center",
+    paddingLeft: "4%",
+    paddingRight: "4%",
+    paddingBottom: "3%",
+    paddingTop: "3%",
     backgroundColor: Colors.screenBackgroundColor,
   },
   gradientBackground: {
     flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
+    justifyContent: "center",
+    alignItems: "center",
     borderRadius: 10,
-    overflow: 'hidden',
+    overflow: "hidden",
   },
 });

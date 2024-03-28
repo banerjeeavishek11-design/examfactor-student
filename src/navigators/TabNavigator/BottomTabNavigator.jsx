@@ -36,7 +36,7 @@ const S = StyleSheet.create({
 
 const TabBar = (props) => {
   const { Layout, Images, Fonts } = useTheme();
-  // console.log('props',props.state.routeNames)
+  // console.log('props',props.state.index )
   return (
     <View style={S.container}>
       <TouchableOpacity
@@ -95,16 +95,16 @@ const TabBar = (props) => {
               }}
               style={{ top: -45 }}
             >
-              {props.state.index === 2 ? (
+              {props.state.index === 3 ? (
                 <Image
                   style={{ width: 55, height: 55 }}
-                  source={require('../../theme/assets/images/practiceactive.png')}
+                  source={require("../../theme/assets/images/practiceactive.png")}
                   resizeMode="contain"
                 />
               ) : (
                 <Image
                   style={{ width: 55, height: 55 }}
-                  source={require('../../theme/assets/images/practiceinactive.png')}
+                  source={require("../../theme/assets/images/practiceinactive.png")}
                   resizeMode="contain"
                 />
               )}
@@ -113,7 +113,7 @@ const TabBar = (props) => {
                   Fonts.fontSizeSmall,
                   Fonts.fontWeightLarge,
                   Layout.textAlignCenter,
-                  { color: props.state.index === 2 ? '#fff' : '#77747D' },
+                  { color: props.state.index === 3 ? '#fff' : '#77747D' },
                 ]}
               >
                 Practice
@@ -162,18 +162,18 @@ const TabBar = (props) => {
           ,
           { width: '30%' },
         ]}
-        // onPress={() => {
-        //   webengage.track('test_button_clicked', {
-        //     test_button_clicked: 'clicked',
-        //   });
-        //   props.navigation.jumpTo('AssessmentTab');
-        // }}
+        onPress={() => {
+          webengage.track('test_button_clicked', {
+            test_button_clicked: 'clicked',
+          });
+          props.navigation.jumpTo('AssessmentTab');
+        }}
       >
         <Image
           style={{
             width: 24,
             height: 24,
-            tintColor: props.state.index === 1 ? '#27D4FA' : 'gray',
+            tintColor: props.state.index === 2 ? '#27D4FA' : 'gray',
           }}
           source={require('../../theme/assets/images/assessmenttick.png')}
           resizeMode="contain"
@@ -183,7 +183,7 @@ const TabBar = (props) => {
             Fonts.fontSizeSmall,
             Fonts.fontWeightLarge,
             Layout.textAlignCenter,
-            { color: props.state.index === 1 ? '#fff' : '#77747D' },
+            { color: props.state.index === 2 ? '#fff' : '#77747D' },
           ]}
         >
           Class Work

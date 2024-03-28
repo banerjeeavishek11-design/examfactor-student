@@ -58,6 +58,7 @@ export default function ({}: ThemeVariables) {
       viewInstructions: require('./assets/images/viewinstructions.png'),
       live: require('./assets/images/live.png'),
       completedMock: require('./assets/images/completedmock.png'),
+      SchoolImage:require('./assets/images/SchoolImage.png')
     },
     instructions: {
       attempted: require('./assets/images/attempted.png'),

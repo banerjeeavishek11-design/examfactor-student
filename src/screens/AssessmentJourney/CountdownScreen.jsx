@@ -7,17 +7,6 @@ import * as Animatable from "react-native-animatable";
 
 const CountdownModal = ({ navigation }) => {
   const { Layout, Images, Fonts } = useTheme();
-  const route = useRoute();
-  const {
-    assessmentDetails,
-    assessmentId,
-    productId,
-    scholarShipTestName,
-    assessmentName,
-    getIdFromInstruction,
-    type,
-    scholarShipTestSubjectId
-  } = route.params;
   const [time, setTime] = useState(3);
   const [modalVisible, setModalVisible] = React.useState(false);
 
@@ -33,16 +22,7 @@ const CountdownModal = ({ navigation }) => {
       setTime(1);
     }, 3000);
     setTimeout(() => {
-      navigation.replace("Assessment", {
-        assessmentDetails,
-        assessmentId,
-        productId,
-        scholarShipTestName,
-        assessmentName,
-        getIdFromInstruction,
-        type:type,
-        scholarShipTestSubjectId
-      });
+      navigation.replace("Assessment", {});
       setTime(null);
     }, 3500);
   };
