@@ -19,25 +19,29 @@ const ScholarShipTestInstructionScreen = () => {
   const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
   const route = useRoute();
-  const {
-    topic,
-    minCountDiagnostic,
-    maxCountDiagnostic,
-    subjectId,
-    chapterId,
-    unitId,
-    resumeId,
-  } = route.params;
+  // const {
+  //   topic,
+  //   minCountDiagnostic,
+  //   maxCountDiagnostic,
+  //   subjectId,
+  //   chapterId,
+  //   unitId,
+  //   resumeId,
+  // } = route.params;
   const coinCount = useSelector((state) => state.coinStore.coinContainer);
 
+  // const handleStart = () => {
+  //   navigation.replace("DiagnosTicsAssessment", {
+  //     subjectId: subjectId,
+  //     chapterId: chapterId,
+  //     unitId: unitId,
+  //     resumeId,
+  //     chapterName: topic,
+  //   });
+  // };
+
   const handleStart = () => {
-    navigation.replace("DiagnosTicsAssessment", {
-      subjectId: subjectId,
-      chapterId: chapterId,
-      unitId: unitId,
-      resumeId,
-      chapterName: topic,
-    });
+    navigation.navigate("Practice")
   };
 
   return (
@@ -112,7 +116,6 @@ const ScholarShipTestInstructionScreen = () => {
               </Text>
             </View>
           </TouchableOpacity>
-          <HeaderCoin />
         </View>
         <ScrollView
           contentContainerStyle={styles.scrollViewContent}
@@ -137,7 +140,8 @@ const ScholarShipTestInstructionScreen = () => {
                 { color: Colors.white },
               ]}
             >
-              Topic: {topic}
+              Topic: Electric Flux
+              {/* {topic} */}
               <Text style={{ color: Colors.buttonBackgroundColor }}>
                 {/* {subjectName} */}
               </Text>
@@ -164,6 +168,7 @@ const ScholarShipTestInstructionScreen = () => {
                 borderRadius: 14,
                 top: "1%",
                 height: "auto",
+                paddingBottom:'4%'
               },
             ]}
           >
@@ -204,7 +209,7 @@ const ScholarShipTestInstructionScreen = () => {
                 >
                   {minCountDiagnostic}-{maxCountDiagnostic} minutes
                 </Text> */}
-                {minCountDiagnostic === maxCountDiagnostic ||
+                {/* {minCountDiagnostic === maxCountDiagnostic ||
                 minCountDiagnostic === 0 ? (
                   <Text
                     style={[
@@ -225,7 +230,8 @@ const ScholarShipTestInstructionScreen = () => {
                   >
                     {minCountDiagnostic}-{maxCountDiagnostic} mins per chapter{" "}
                   </Text>
-                )}
+                )} */}
+
               </View>
             </View>
 
@@ -266,7 +272,7 @@ const ScholarShipTestInstructionScreen = () => {
                 style={{
                   width: 48,
                   height: 48,
-                  bottom: "4%",
+                  // bottom: "4%",
                 }}
                 source={Images.scholarShipTest.description}
                 resizeMode={"contain"}
@@ -294,6 +300,7 @@ const ScholarShipTestInstructionScreen = () => {
                 </View>
               </View>
             </View>
+
           </View>
         </ScrollView>
       </View>

@@ -1,7 +1,7 @@
 import { ReadableStreamBYOBRequest } from 'node:stream/web';
 import { ThemeVariables } from '../../@types/theme';
 
-export default function ({}: ThemeVariables) {
+export default function ({ }: ThemeVariables) {
   return {
     logo: require('./assets/images/examfactornewlogo.png'),
     sparkles: {
@@ -39,7 +39,7 @@ export default function ({}: ThemeVariables) {
       user: require('./assets/images/user.png'),
       backArrow: require('./assets/images/headerback.png'),
       notification: require('./assets/images/notification_icon.png'),
-      calender:require('./assets/images/calender2X.png')
+      calender: require('./assets/images/calender2X.png')
     },
     coin: {
       coninreceived: require('./assets/images/coinincrease.png'),
@@ -58,7 +58,7 @@ export default function ({}: ThemeVariables) {
       viewInstructions: require('./assets/images/viewinstructions.png'),
       live: require('./assets/images/live.png'),
       completedMock: require('./assets/images/completedmock.png'),
-      SchoolImage:require('./assets/images/SchoolImage.png')
+      SchoolImage: require('./assets/images/SchoolImage.png')
     },
     instructions: {
       attempted: require('./assets/images/attempted.png'),
@@ -74,7 +74,9 @@ export default function ({}: ThemeVariables) {
       cardArrow: require('./assets/images/cardarrow.png'),
       search: require('./assets/images/search.png'),
       roadStepper: require('./assets/images/roadstepper.png'),
+      // roadStepper: require('./assets/images/roadstepper.svg'),
       menuStepper: require('./assets/images/menustepper.png'),
+      // menuStepper: require('./assets/images/menustepper.svg'),
       stepperAnimatedIcon: require('./assets/images/stepperanimation.png'),
       chapterWise: require('../theme/assets/images/chapterwise.png'),
       neoJourney: require('../theme/assets/images/neojourney.png'),
@@ -110,6 +112,7 @@ export default function ({}: ThemeVariables) {
       optiontick: require('./assets/images/optiontick.png'),
       bookIcon: require('./assets/images/bookIcon.png'),
       toDo: require('./assets/images/toDo.png'),
+      checkIcon: require('./assets/images/check.png'),
     },
     reportTab: {
       landingReport: require('./assets/images/reporttab.png'),

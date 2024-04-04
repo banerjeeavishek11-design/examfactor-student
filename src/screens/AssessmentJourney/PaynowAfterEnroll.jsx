@@ -270,8 +270,7 @@ const PaynowAfterEnroll = () => {
                   </Text>
                 </View>
               </TouchableOpacity>
-              <HeaderCoin />
-            </View>
+                </View>
             <Text
               style={[
                 Fonts.fontSizeTiny,

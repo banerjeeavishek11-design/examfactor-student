@@ -100,7 +100,10 @@ export default function ({}: ThemeVariables) {
       padding: '4%',
     },
     paddingForCard: {
-      padding: '4%',
+      paddingLeft: '4%',
+      paddingTop:'4%',
+      paddingRight:'4%',
+      paddingBottom:'2%'
     },
     textAlignCenter: {
       textAlign: 'center',

@@ -168,7 +168,7 @@ const Notification = (props) => {
                 style={[Fonts.fontSizeTiny,{
                   color:
                     selectedTab == "Home Work"
-                      ? Colors.buttonTextColor
+                      ? Colors.toptabbuttontextColor
                       : Colors.white,
                 }]}
               >
@@ -192,7 +192,7 @@ const Notification = (props) => {
                 style={[Fonts.fontSizeTiny,{
                   color:
                     selectedTab == "Class Work"
-                      ? Colors.buttonTextColor
+                      ? Colors.toptabbuttontextColor
                       : Colors.white,
                 }]}
               >
@@ -234,7 +234,7 @@ const Notification = (props) => {
                         ? Colors.buttonBorderColor
                         : Colors.white,
                     lineHeight: 18,
-                    borderBottomWidth: props.state.index === 0 ? 4 : 0,
+                    borderBottomWidth: props.state.index === 0 ? 2 : 0,
                     borderBottomColor: Colors.buttonBorderColor,
                     width: "100%",
                     paddingBottom: 5,
@@ -269,14 +269,14 @@ const Notification = (props) => {
                         ? Colors.buttonBorderColor
                         : Colors.white,
                     lineHeight: 18,
-                    borderBottomWidth: props.state.index === 1 ? 4 : 0,
+                    borderBottomWidth: props.state.index === 1 ? 2 : 0,
                     borderBottomColor: Colors.buttonBorderColor,
                     width: "100%",
                     paddingBottom: 5,
                   },
                 ]}
               >
-                CompletedTab
+                Completed
               </Text>
             </Pressable>
           </View>

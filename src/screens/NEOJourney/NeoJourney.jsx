@@ -103,39 +103,44 @@ const NeoJourney = () => {
     }
   };
 
+  // const handleStartNeoJourney = () => {
+  //   if (attemptCount === 3 && !isSubscribe) {
+  //     setmakePaymentBottomSheetVisible(true);
+  //   } else {
+  //     if (selectedTopic.status != 'INPROGRESS' && isProgress) {
+  //       Toast.show({
+  //         type: 'info',
+  //         text1: '',
+  //         text2: 'Please complete the started chapter',
+  //         position: 'bottom',
+  //       });
+  //       return;
+  //     }
+  //     if (selectedTopic?.resumeId) {
+  //       navigation.navigate('DiagnosTicsAssessment', {
+  //         subjectId: selectedSubject.subjectId,
+  //         chapterId: selectedTopic.chapterId,
+  //         unitId: chapList[chapListIndex].unitId,
+  //         resumeId: selectedTopic.resumeId ?? '',
+  //         chapterName: selectedTopic?.displayNames[0]?.name,
+  //       });
+  //     } else {
+  //       navigation.navigate('NEOJourneyInstructions', {
+  //         topic: selectedTopic?.displayNames[0]?.name,
+  //         minCountDiagnostic: selectedTopic?.minCountDiagnostic,
+  //         maxCountDiagnostic: selectedTopic?.maxCountDiagnostic,
+  //         subjectId: selectedSubject.subjectId,
+  //         chapterId: selectedTopic.chapterId,
+  //         unitId: chapList[chapListIndex].unitId,
+  //         resumeId: selectedTopic.resumeId ?? '',
+  //       });
+  //     }
+  //   }
+  // };
+
+
   const handleStartNeoJourney = () => {
-    if (attemptCount === 3 && !isSubscribe) {
-      setmakePaymentBottomSheetVisible(true);
-    } else {
-      if (selectedTopic.status != 'INPROGRESS' && isProgress) {
-        Toast.show({
-          type: 'info',
-          text1: '',
-          text2: 'Please complete the started chapter',
-          position: 'bottom',
-        });
-        return;
-      }
-      if (selectedTopic?.resumeId) {
-        navigation.navigate('DiagnosTicsAssessment', {
-          subjectId: selectedSubject.subjectId,
-          chapterId: selectedTopic.chapterId,
-          unitId: chapList[chapListIndex].unitId,
-          resumeId: selectedTopic.resumeId ?? '',
-          chapterName: selectedTopic?.displayNames[0]?.name,
-        });
-      } else {
-        navigation.navigate('NEOJourneyInstructions', {
-          topic: selectedTopic?.displayNames[0]?.name,
-          minCountDiagnostic: selectedTopic?.minCountDiagnostic,
-          maxCountDiagnostic: selectedTopic?.maxCountDiagnostic,
-          subjectId: selectedSubject.subjectId,
-          chapterId: selectedTopic.chapterId,
-          unitId: chapList[chapListIndex].unitId,
-          resumeId: selectedTopic.resumeId ?? '',
-        });
-      }
-    }
+    navigation.navigate("NEOJourneyInstructions")
   };
 
   useEffect(() => {
@@ -424,9 +429,9 @@ const NeoJourney = () => {
                         ele.subjectId === selectedSubject.subjectId ? 1 : 0,
                     },
                   ]}
-                  // onPress={() => {
-                  //   handleButtonPress(ele, i);
-                  // }}
+                // onPress={() => {
+                //   handleButtonPress(ele, i);
+                // }}
                 >
                   <Text
                     style={[
@@ -491,10 +496,10 @@ const NeoJourney = () => {
               style={[
                 Layout.fullWidth,
                 {
-                  height: 175,
+                  height: 160,
                   backgroundColor: Colors.CardBackgroundColor,
                   borderRadius: 14,
-                  paddingBottom: '20%',
+                  paddingBottom: '5%',
                 },
               ]}
             >
@@ -502,7 +507,10 @@ const NeoJourney = () => {
                 style={[
                   Layout.row,
                   Layout.justifyContentBetween,
-                  { padding: '4%' },
+                  {
+                    padding: '4%',
+
+                  },
                 ]}
               >
                 <View style={{ width: '65%' }}>
@@ -549,7 +557,11 @@ const NeoJourney = () => {
                   Layout.row,
                   Layout.alignItemsCenter,
                   Layout.justifyContentBetween,
-                  { padding: '4%' },
+                  {
+                    paddingTop: '3%', paddingRight: '4%', paddingLeft: '4%',
+                    // backgroundColor:'red',
+
+                  },
                 ]}
               >
                 <View style={{ width: isSubscribe ? '100%' : 'auto' }}>
@@ -650,7 +662,7 @@ const NeoJourney = () => {
 
                   {selectedTopic?.minCountDiagnostic ===
                     selectedTopic?.maxCountDiagnostic ||
-                  selectedTopic?.minCountDiagnostic === 0 ? (
+                    selectedTopic?.minCountDiagnostic === 0 ? (
                     <Text
                       style={[
                         Fonts.fontSizeSmall,
@@ -688,6 +700,7 @@ const NeoJourney = () => {
                         styles.buttonImage,
                         { width: 25, height: 25 },
                         activeButton === 'button1' && { tintColor: '#27D4FA' },
+                        activeButton === 'button2' && {tintColor:'white'}
                       ]}
                     />
                   </TouchableOpacity>

@@ -197,7 +197,6 @@ const CouponsScreen = () => {
                 </Text>
               </View>
             </TouchableOpacity>
-            <HeaderCoin />
           </View>
           <View
             style={[

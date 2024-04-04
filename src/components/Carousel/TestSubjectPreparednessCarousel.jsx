@@ -171,12 +171,13 @@ export default TestSubjectPreparednessCarousel;
 const styles = StyleSheet.create({
   container: {
     width: '100%',
+    // backgroundColor:'red'
   },
   pagination: {
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
     marginTop: '5%',
-    marginBottom: '10%',
+    marginBottom: '4%',
   },
 });

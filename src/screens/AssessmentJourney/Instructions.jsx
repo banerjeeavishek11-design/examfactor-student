@@ -28,7 +28,7 @@ import { userActivity } from "../../utils/userActivity";
 const customStyles = {
   p: {
     // Add your custom styles for the span tag here
-    fontSize: 12,
+    fontSize: 14,
     fontWeight: "400",
     color: "white",
     marginTop: "2%",
@@ -59,6 +59,7 @@ const Instructions = () => {
   const navigation = useNavigation();
   // const { assessmentId, assessmentName, productId } = route.params;
   const [isLoading, setIsLoading] = useState(true);
+
   const [assessmentInstruction, setAssessmentInstruction] = useState(
     " <p>This assessment consists of 50 questions and 5 sections.Each of 4 section consists of total of questions reSpectively.Your clock will be set at the server. The countdown timer at the top right corner of screen will display the remaining time available for you to complete the examination.No negative markingAll questions are of different type.All answers will be autosaved. </p>"
   );
@@ -127,7 +128,7 @@ const Instructions = () => {
   return (
     <View style={styles.container}>
       <StatusBar backgroundColor="#0D0D1B" barStyle="light-content" />
-      <View style={[{ display: "flex", flex: 1 }]}>
+      <View style={[{ display: "flex", flex: 1,}]}>
         {/* {isLoading ? (
           <View style={styles.loader}>
             <ActivityIndicator
@@ -142,6 +143,7 @@ const Instructions = () => {
               Layout.rowHCenter,
               Layout.justifyContentBetween,
               Layout.display,
+              // {backgroundColor:'red'}
             ]}
           >
             <TouchableOpacity onPress={() => navigation.goBack()}>
@@ -174,11 +176,12 @@ const Instructions = () => {
               </View>
             </TouchableOpacity>
           </View>
+
           <Text
             style={[
               Fonts.fontSizeExtraSmall,
               Fonts.fontWeightLarge,
-              { color: Colors.white },
+              { color: Colors.white,marginTop:25 },
             ]}
           >
             2.1 Science - Thermodynamics

@@ -26,10 +26,10 @@ const TestSubjectPreparednessCard = ({ item }) => {
       style={[
         styles.subjectAchieveScoreView,
         // Layout.fullWidth,
-        { height: 300, width: "100%" },
+        { height: 240, width: "100%" },
       ]}
     >
-      <Text
+      {/* <Text
         style={[
           Fonts.fontSizeLarge,
           Fonts.fontSizeExtraSmall,
@@ -37,12 +37,12 @@ const TestSubjectPreparednessCard = ({ item }) => {
         ]}
       >
         {item ? item.subject : null}
-      </Text>
+      </Text> */}
       <View style={{ marginTop: "3%" }}>
         <Concentrix scorePercentage={item ? item?.avgGivenMock.toFixed(2) : null} />
       </View>
       <Progressbar percentage={item && item.progressMockPercentage !== undefined ? item.progressMockPercentage.toFixed(2) : "0"} />
-      <TouchableOpacity style={{ top: "-12%" }} onPress={()=>handleImproveScore(item)}>
+      <TouchableOpacity style={{ top: "-22%" }} onPress={()=>handleImproveScore(item)}>
         <Text
           style={[
             Fonts.fontSizeTiny,

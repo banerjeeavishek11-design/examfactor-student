@@ -179,14 +179,11 @@ const Home = ({ route }) => {
     //socialProofText is true
     if (true) {
       setText([
-        `${
-          socialProofText?.questionAttempted || ""
+        `${socialProofText?.questionAttempted || ""
         } questions attempted in last 90 days`,
-        `${
-          socialProofText?.subscriptionPurchased || ""
+        `${socialProofText?.subscriptionPurchased || ""
         } subscription sold in last 90 days`,
-        `${
-          socialProofText?.testAttempted || ""
+        `${socialProofText?.testAttempted || ""
         } tests attempted by learners in last 90 days`,
       ]);
     }
@@ -427,7 +424,7 @@ const Home = ({ route }) => {
 
   const fetchCoinDetailsMsgUpdate = async (accessToken, id, userName) => {
     getCoinDetailsMsgUpdate(accessToken, id, userName)
-      .then((res) => {})
+      .then((res) => { })
       .catch((error) => {
         console.log("errorFromFetchCoinDetails", error);
         if (error.code === "invalid_grant") {
@@ -940,7 +937,7 @@ const Home = ({ route }) => {
               styles.daystreakView,
               Layout.fullWidth,
               Layout.paddingForCard,
-              { minHeight: 192 },
+              { minHeight: 166, },
             ]}
           >
             <View style={styles.backgroundContainer}>
@@ -982,7 +979,7 @@ const Home = ({ route }) => {
               style={[
                 Layout.row,
                 Layout.justifyContentBetween,
-                { marginTop: "2%", width: "90%" },
+                { marginTop: "3%", width: "90%" },
               ]}
             >
               {dayStreak?.map((ele, index) => (
@@ -999,7 +996,17 @@ const Home = ({ route }) => {
                             : Colors.textGray,
                         },
                       ]}
-                    ></View>
+                    >
+                      {ele?.select &&
+                        <View>
+                          <Image
+                            style={{ width: 10, height: 8 }}
+                            source={Images.homeScreen.checkIcon}
+                            resizeMode={"contain"}
+                          />
+                        </View>
+                      }
+                    </View>
                     <Text
                       style={[
                         Fonts.fontSizeSmall,
@@ -1024,14 +1031,14 @@ const Home = ({ route }) => {
                 Fonts.fontWeightSmall,
                 {
                   color: Colors.white,
-                  marginTop: "5%",
+                  marginTop: "6%",
                   opacity: Opacity.opacity,
                 },
               ]}
             >
               Daily Goal: Practice for 10 mins or attempt 5 questions
             </Text>
-            <View style={[Layout.rowHCenter, { marginTop: "5%" }]}>
+            {/* <View style={[Layout.rowHCenter, { marginTop: "5%" }]}>
               <Image
                 style={{ width: 20, height: 20, marginRight: "5%" }}
                 source={Images.header.coin}
@@ -1046,7 +1053,7 @@ const Home = ({ route }) => {
               >
                 Earn 50 coins on 7 day streak
               </Text>
-            </View>
+            </View> */}
           </View>
           {/* <View
             style={[
@@ -1293,6 +1300,7 @@ const Home = ({ route }) => {
               </View>
             </View>
           </View> */}
+
           <View
             style={[
               Layout.display,
@@ -1311,58 +1319,63 @@ const Home = ({ route }) => {
               TESTIMONIALS
             </Text>
           </View>
-
+          {/* 
           <View style={{ marginTop: "2%" }}>
-            {/* <TestimonialsCarousel rating={20} refresh={refreshing} /> */}
+            <TestimonialsCarousel rating={20} refresh={refreshing} />
+
+            {/* <Text style={{color:'white'}}>kkkkk</Text> */}
+
+          <View
+            style={[
+              Layout.fullWidth,
+              {
+                backgroundColor: Colors.CardBackgroundColor,
+                height: 172,
+                borderRadius: 12,
+                padding: 20,
+              },
+            ]}
+          >
             <View
+              style={{
+                height: 56,
+                width: 56,
+                borderRadius: 28,
+                backgroundColor: Colors.textGray800,
+                justifyContent: "center",
+              }}
+            >
+              <Image
+                source={Images.homeScreen.toDo}
+                style={{
+                  height: 30,
+                  width: 30,
+                  resizeMode: "contain",
+                  alignSelf: "center",
+                }}
+              />
+            </View>
+            <Text
               style={[
-                Layout.fullWidth,
-                {
-                  backgroundColor: Colors.CardBackgroundColor,
-                  height: 172,
-                  borderRadius: 12,
-                  padding: 20,
-                },
+                Fonts.fontSizeExtraSmall,
+                Fonts.fontWeightLarge,
+                { color: Colors.white, marginTop: "2%" },
               ]}
             >
-              <View
-                style={{
-                  height: 56,
-                  width: 56,
-                  borderRadius: 28,
-                  backgroundColor: Colors.textGray800,
-                  justifyContent: "center",
-                }}
-              >
-                <Image
-                  source={Images.homeScreen.toDo}
-                  style={{
-                    height: 30,
-                    width: 30,
-                    resizeMode: "contain",
-                    alignSelf: "center",
-                  }}
-                />
-              </View>
-              <Text
-                style={[
-                  Fonts.fontSizeExtraSmall,
-                  Fonts.fontWeightLarge,
-                  { color: Colors.white, marginTop: "2%" },
-                ]}
-              >
-                See Details
-              </Text>
-              <Text
-                style={[
-                  Fonts.fontSizeSmall,
-                  { color: Colors.white, opacity: Opacity.opacity },
-                ]}
-              >
-                Know your details on one click and get all information
-              </Text>
-            </View>
+              See Details
+            </Text>
+            <Text
+              style={[
+                Fonts.fontSizeSmall,
+                { color: Colors.white, opacity: Opacity.opacity },
+              ]}
+            >
+              Know your details on one click and get all information
+            </Text>
           </View>
+
+          {/* </View> */}
+
 
           {/* <View
             style={[
@@ -1382,12 +1395,13 @@ const Home = ({ route }) => {
             >
               BLOGS
             </Text>
-          </View> */}
+          </View>  */}
 
           {/* <View style={{ marginTop: '2%' }}>
-            <Blogscarousel />
-          </View> */}
-          {/* <Text
+             <Blogscarousel />
+           </View>  */}
+
+          <Text
             style={[
               Fonts.fontSizeTiny,
               Fonts.fontWeightSmall,
@@ -1395,12 +1409,15 @@ const Home = ({ route }) => {
               {
                 color: Colors.white,
                 opacity: Opacity.opacity,
+                marginTop: '12%'
               },
             ]}
           >
             Made with ❤️ in India
-          </Text> */}
+          </Text>
+
         </View>
+
       </ScrollView>
       {/* <ReferandearnBottomsheet
         setreferAndEarnBottomsheetVisible={setreferAndEarnBottomsheetVisible}

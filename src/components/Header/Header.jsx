@@ -83,37 +83,6 @@ const Header = ({ goToCoinScreen, openCategoryBottomSheet, refresh }) => {
         ]}
       >
         <View>
-          {/* <TouchableOpacity onPress={openCategoryBottomSheet}>
-            <View style={[Layout.rowHCenter]}>
-              {selectedGoals.length ? (
-                <Text
-                  style={[
-                    Fonts.fontSizeRegular,
-                    Fonts.fontWeightRegular,
-                    {
-                      color: Colors.white,
-                      maxWidth: 200,
-                      minWidth: 130,
-                    },
-                  ]}
-                  numberOfLines={1}
-                  ellipsizeMode="tail"
-                >
-                  {selectedGoals[0].categoryName} {examName}
-                </Text>
-              ) : null}
-              <Image
-                style={{
-                  width: 12,
-                  height: 8,
-                  top: -3,
-                  marginLeft: 5,
-                }}
-                source={Images.loginScreenImage.dropdown}
-                resizeMode={'contain'}
-              />
-            </View>
-          </TouchableOpacity> */}
           <Text
             style={[
               Fonts.fontSizeRegular,
@@ -138,7 +107,7 @@ const Header = ({ goToCoinScreen, openCategoryBottomSheet, refresh }) => {
           ]}
         >
           <TouchableOpacity
-            style={{ borderColor: "transparent", borderWidth: 1 }}
+            style={{ borderColor: "transparent", borderWidth: 1,bottom:3 }}
             onPress={goToNotificationScreen}
             // onPress={()=> Alert("Go to notifications")}
           >
@@ -153,14 +122,16 @@ const Header = ({ goToCoinScreen, openCategoryBottomSheet, refresh }) => {
               />
             </View>
           </TouchableOpacity>
+
           <TouchableOpacity onPress={() => handleOpenDrawer()}>
             <Image
-              style={{ width: 23, height: 22 }}
+              style={{ width: 22, height: 23 }}
               source={Images.header.user}
               resizeMode={"contain"}
             />
           </TouchableOpacity>
         </View>
+
       </View>
     </View>
   );
@@ -195,20 +166,20 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
   icon: {
-    width: 30,
-    height: 30,
-    marginTop: "-10%",
-    marginRight: "5%",
+    width: 22,
+    height: 23,
+    
+    marginRight: "4%",
   },
   badge: {
-    backgroundColor: "#F63434",
+    backgroundColor:"#F63434",
     width: 8,
     height: 8,
     borderRadius: 100,
     justifyContent: "center",
     alignItems: "center",
     top: 10,
-    left: 8,
+    left: 6,
     zIndex: 5,
     position: "relative",
   },

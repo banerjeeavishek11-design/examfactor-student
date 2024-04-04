@@ -89,15 +89,15 @@ const ArcComponent = (props) => {
                 scorePercentage >= 0 && scorePercentage <= 33.5
                   ? "#F26D0C"
                   : scorePercentage > 33.5 && scorePercentage <= 66.5
-                  ? "#FDD649"
-                  : "#3DD598"
+                    ? "#FDD649"
+                    : "#3DD598"
               }
               strokeWidth={
                 scorePercentage >= 0 && scorePercentage <= 33.5
                   ? 8
                   : scorePercentage > 33.5 && scorePercentage <= 66.5
-                  ? 8
-                  : 8
+                    ? 8
+                    : 8
               }
             />
           </>
@@ -112,20 +112,25 @@ const ArcComponent = (props) => {
                 fontSize: 20,
                 fontWeight: 700,
                 fontFamily: "Poppins-Bold",
+
               }}
             >
-              {scorePercentage}%
-              {/* <Text
+              {scorePercentage}
+
+              <Text
                 style={[
                   {
-                    fontSize: 12,
+                    color: "white",
+                    textAlign: "center",
+                    fontSize: 10,
                     fontWeight: 400,
                     fontFamily: "Poppins-Regular",
+                    opacity: 0.5,
                   },
                 ]}
               >
-                100
-              </Text> */}
+                /100
+              </Text>
             </Text>
           ) : (
             <Text
@@ -141,7 +146,7 @@ const ArcComponent = (props) => {
               0
             </Text>
           )}
-          {/* <Text
+          <Text
             style={{
               color: "white",
               textAlign: "center",
@@ -152,8 +157,8 @@ const ArcComponent = (props) => {
             }}
           >
             Achievable Score
-          </Text> */}
-          {/* <Text
+          </Text>
+          <Text
             style={[
               {
                 color: "white",
@@ -167,13 +172,14 @@ const ArcComponent = (props) => {
             ]}
           >
             based on chapters covered till date
-          </Text> */}
-          <Text
+          </Text>
+          {/* <Text
             style={[
               {
                 color: "white",
                 textAlign: "center",
-                width: "55%",
+                width: "40%",
+                // backgroundColor:'red',
                 fontSize: 10,
                 fontWeight: 400,
                 fontFamily: "Poppins-Regular",
@@ -181,8 +187,9 @@ const ArcComponent = (props) => {
               },
             ]}
           >
-            Average percentage of all given mocks
-          </Text>
+            {/* Average percentage of all given mocks */}
+          {/* based on chapters covered till date */}
+          {/* </Text> */}
         </View>
       </Svg>
     </View>

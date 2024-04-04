@@ -60,11 +60,11 @@ const SubjectInsights = () => {
       sub: 'Physics'
     },
     {
-      id: 1,
+      id: 2,
       sub: 'Chemistry'
     },
     {
-      id: 1,
+      id: 3,
       sub: 'Mathematics'
     },
   ]);
@@ -304,7 +304,9 @@ const SubjectInsights = () => {
                 //   subject.subjectId === selectedSubject.subjectId;
                 return (
                   <TouchableOpacity
-                    key={subject.subjectId}
+                    // key={subject.subjectId}
+                    key={subject.id}
+
                     style={[
                       styles.button,
                       {

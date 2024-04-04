@@ -19,7 +19,7 @@ export const Colors = {
   black: "#22222D",
   //Typography
   textGray800: "#000000",
-  textGray400: "#4D4D4D",
+  textGray400: "#23232D",
   textGray200: "#A1A1A1",
   textGray: "#8F8F94",
   seeAllTextColor: "#27D4FA",
@@ -31,6 +31,7 @@ export const Colors = {
   circleButtonColor: "#44427D",
   //ButtonColor
   buttonTextColor: "#27D4FA",
+  toptabbuttontextColor:'#35D9FB',
   buttonBackgroundColor: "#7AF4FC",
   buttonBorderColor: "#7AF4FC",
   crossButtonColor: "#262F56",

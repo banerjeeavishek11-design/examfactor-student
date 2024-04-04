@@ -210,21 +210,7 @@ const ChapterWisePreparation = (props) => {
   //   setLockedChapList(searchItemLocked);
   // };
 
-  const handleChapterSelect = (chaperDetails, chapterName) => {
-    // navigation.navigate("CurrentChapters");
-    navigation.navigate("CurrentChapters", {
-      // chapterId: chapter.chapterid,
-      chaperDetails,
-      chapterName,
-      // Add any other data you want to pass
-    });
-    //   webengage.track("assessment_initiated", {
-    //     chapter_name: chapterName,
-    //     course_name: chapter.subjectId,
-    //     course_url: "",
-    //     time: new Date(),
-    //   });
-  };
+ 
 
   // const handleChapterSelect = (chapter, chapterName) => {
   //   navigation.navigate("CurrentChapters", {
@@ -425,7 +411,7 @@ const ChapterWisePreparation = (props) => {
                           ? Colors.buttonBorderColor
                           : Colors.white,
                       lineHeight: 18,
-                      borderBottomWidth: props.state.index === 0 ? 4 : 0,
+                      borderBottomWidth: props.state.index === 0 ? 2 : 0,
                       borderBottomColor: Colors.buttonBorderColor,
                       width: "100%",
                       paddingBottom: 5,
@@ -460,14 +446,14 @@ const ChapterWisePreparation = (props) => {
                           ? Colors.buttonBorderColor
                           : Colors.white,
                       lineHeight: 18,
-                      borderBottomWidth: props.state.index === 1 ? 4 : 0,
+                      borderBottomWidth: props.state.index === 1 ? 2 : 0,
                       borderBottomColor: Colors.buttonBorderColor,
                       width: "100%",
                       paddingBottom: 5,
                     },
                   ]}
                 >
-                  CompletedTab
+                  Completed
                 </Text>
               </Pressable>
             </View>

@@ -34,7 +34,8 @@ const NotificationToDoTab = () => {
                 {
                   borderRadius: 4,
                   backgroundColor: Colors.CardBackgroundColor,
-                  marginTop: "4%",
+                  // backgroundColor:'cyan',
+                  marginTop: "5%",
                 },
               ]}
             >
@@ -42,9 +43,10 @@ const NotificationToDoTab = () => {
                 style={[
                   Layout.rowHCenter,
                   Layout.justifyContentBetween,
-                  { width: "100%", paddingRight: 12, paddingBottom: 8 },
+                  { width: "100%", paddingRight: 12, paddingBottom: 8, },
                 ]}
               >
+
                 <View style={{ width: "80%" }}>
                   <Text
                     style={[
@@ -71,14 +73,21 @@ const NotificationToDoTab = () => {
                 </TouchableOpacity>
               </View>
 
+              <View style={styles.divider} />
+              {/* <View>
+                <Text style={{color:'white'}}>Divider</Text>
+              </View> */}
+
               <View
                 style={[
                   {
                     width: "100%",
-                    borderTopWidth: 2,
-                    borderTopColor: "black",
-                    paddingTop: 8,
+                    // borderTopWidth: 2,
+                    // borderTopColor: "black",
+                    marginTop: 4,
                     paddingRight: 12,
+                    paddingVertical:'1%'
+                    // backgroundColor:'red'
                   },
                 ]}
               >
@@ -92,6 +101,7 @@ const NotificationToDoTab = () => {
                   C2: Force & Laws of Motion
                 </Text>
               </View>
+
               <Text
                 style={[
                   Fonts.fontSizeSmall,
@@ -100,7 +110,7 @@ const NotificationToDoTab = () => {
                     marginBottom: 4,
                     paddingHorizontal: 5,
                     borderRadius: 4,
-                    backgroundColor: "green",
+                    backgroundColor: "#3DD598",
                     color: "#09070E",
                     position: "absolute",
                     top: -10,
@@ -155,15 +165,18 @@ const NotificationToDoTab = () => {
                   <AntDesign name="arrowright" color={"#27D4FA"} size={20} />
                 </TouchableOpacity>
               </View>
+              <View style={styles.divider} />
 
               <View
                 style={[
                   {
                     width: "100%",
-                    borderTopWidth: 2,
-                    borderTopColor: "black",
+                    // borderTopWidth: 2,
+                    // borderTopColor: "black",
                     paddingTop: 8,
                     paddingRight: 12,
+                    paddingVertical:'1%'
+
                   },
                 ]}
               >
@@ -252,15 +265,18 @@ const NotificationToDoTab = () => {
                   <AntDesign name="arrowright" color={"#27D4FA"} size={20} />
                 </TouchableOpacity>
               </View>
+              <View style={styles.divider} />
 
               <View
                 style={[
                   {
                     width: "100%",
-                    borderTopWidth: 2,
-                    borderTopColor: "black",
+                    // borderTopWidth: 2,
+                    // borderTopColor: "black",
                     paddingTop: 8,
                     paddingRight: 12,
+                    paddingVertical:'1%'
+
                   },
                 ]}
               >
@@ -337,15 +353,18 @@ const NotificationToDoTab = () => {
                   <AntDesign name="arrowright" color={"#27D4FA"} size={20} />
                 </TouchableOpacity>
               </View>
+              <View style={styles.divider} />
 
               <View
                 style={[
                   {
                     width: "100%",
-                    borderTopWidth: 2,
-                    borderTopColor: "black",
+                    // borderTopWidth: 2,
+                    // borderTopColor: "black",
                     paddingTop: 8,
                     paddingRight: 12,
+                    paddingVertical:'1%'
+
                   },
                 ]}
               >
@@ -367,7 +386,7 @@ const NotificationToDoTab = () => {
                     marginBottom: 4,
                     paddingHorizontal: 5,
                     borderRadius: 4,
-                    backgroundColor: "green",
+                    backgroundColor: "#3DD598",
                     color: "#09070E",
                     position: "absolute",
                     top: -10,
@@ -422,6 +441,8 @@ const NotificationToDoTab = () => {
                   <AntDesign name="arrowright" color={"#27D4FA"} size={20} />
                 </TouchableOpacity>
               </View>
+              <View style={styles.divider} />
+
               <Text
                 style={[
                   Fonts.fontSizeSmall,
@@ -497,15 +518,17 @@ const NotificationToDoTab = () => {
                   <AntDesign name="arrowright" color={"#27D4FA"} size={20} />
                 </TouchableOpacity>
               </View>
+              <View style={styles.divider} />
 
               <View
                 style={[
                   {
                     width: "100%",
-                    borderTopWidth: 2,
-                    borderTopColor: "black",
+                    // borderTopWidth: 2,
+                    // borderTopColor: "black",
                     paddingTop: 8,
                     paddingRight: 12,
+                    paddingVertical:'1%'
                   },
                 ]}
               >
@@ -527,7 +550,7 @@ const NotificationToDoTab = () => {
                     marginBottom: 4,
                     paddingHorizontal: 5,
                     borderRadius: 4,
-                    backgroundColor: "green",
+                    backgroundColor: "#3DD598",
                     color: "#09070E",
                     position: "absolute",
                     top: -10,
@@ -582,16 +605,19 @@ const NotificationToDoTab = () => {
                   <AntDesign name="arrowright" color={"#27D4FA"} size={20} />
                 </TouchableOpacity>
               </View>
+              <View style={styles.divider} />
 
               <View
                 style={[
                   {
                     width: "100%",
-                    borderTopWidth: 2,
-                    borderTopColor: "black",
+                    // borderTopWidth: 2,
+                    // borderTopColor: "black",
                     paddingTop: 8,
                     paddingRight: 12,
-                    paddingBottom: 0,
+                    // paddingBottom: 0,
+                    paddingVertical:'1%'
+
                   },
                 ]}
               >
@@ -668,6 +694,8 @@ const NotificationToDoTab = () => {
                   <AntDesign name="arrowright" color={"#27D4FA"} size={20} />
                 </TouchableOpacity>
               </View>
+              <View style={styles.divider} />
+
               <Text
                 style={[
                   Fonts.fontSizeSmall,
@@ -676,7 +704,7 @@ const NotificationToDoTab = () => {
                     marginBottom: 4,
                     paddingHorizontal: 5,
                     borderRadius: 4,
-                    backgroundColor: "green",
+                    backgroundColor: "#3DD598",
                     color: "#09070E",
                     position: "absolute",
                     top: -10,
@@ -696,4 +724,14 @@ const NotificationToDoTab = () => {
 
 export default NotificationToDoTab;
 
-const styles = StyleSheet.create({});
+const styles = StyleSheet.create({
+  divider: {
+    height:0.5,
+    width:'130%',
+    left:-50,
+    right:50,
+    backgroundColor: '#232330',
+    borderWidth: 1,
+    
+  },
+});

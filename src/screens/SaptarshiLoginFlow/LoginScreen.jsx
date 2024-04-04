@@ -88,7 +88,7 @@ const LoginScreen = () => {
                   styles.heading,
                 ]}
               >
-                ExamFactor!
+                ExamFactor
               </Text>
             </View>
             <View style={{ width: '80%' }}>

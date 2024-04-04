@@ -15,6 +15,7 @@ const ReportsChart = () => {
     correct: 10,
     incorrect: 20,
     unAttemptedCount: 25,
+    notvisite:45
   };
   const totalQuestions = Object.values(questionStatus).reduce(
     (sum, value) => sum + value,
@@ -45,7 +46,7 @@ const ReportsChart = () => {
   const renderSegments = () => {
     const centerX = 100; // X-coordinate of the center of the circle
     const centerY = 100; // Y-coordinate of the center of the circle
-    const radius = 80; // Radius of the circle
+    const radius = 70; // Radius of the circle
     const strokeWidth = 10; // Width of the donut
 
     return angles.map((angle, index) => {
@@ -122,7 +123,7 @@ const ReportsChart = () => {
       <View
         style={[{ marginTop: '0%', justifyContent: 'center', width: '40%' }]}
       >
-        <View style={[Layout.rowHCenter, { left: 10 }]}>
+        <View style={[Layout.rowHCenter, { left: 5 }]}>
           <View
             style={[
               {
@@ -140,14 +141,14 @@ const ReportsChart = () => {
               {
                 color: Colors.white,
                 opacity: Opacity.opacity,
-                left: 10,
+                left: 5,
               },
             ]}
           >
-            Correct (5)
+            Correct (10)
           </Text>
         </View>
-        <View style={[Layout.rowHCenter, { left: 10, marginTop: '20%' }]}>
+        <View style={[Layout.rowHCenter, { left: 5, marginTop: '10%' }]}>
           <View
             style={[
               {
@@ -165,14 +166,14 @@ const ReportsChart = () => {
               {
                 color: Colors.white,
                 opacity: Opacity.opacity,
-                left: 10,
+                left: 5,
               },
             ]}
           >
-            Incorrect (10)
+            Incorrect (20)
           </Text>
         </View>
-        <View style={[Layout.rowHCenter, { left: 10, marginTop: '20%' }]}>
+        <View style={[Layout.rowHCenter, { left: 5, marginTop: '10%' }]}>
           <View
             style={[
               {
@@ -190,11 +191,39 @@ const ReportsChart = () => {
               {
                 color: Colors.white,
                 opacity: Opacity.opacity,
-                left: 10,
+                left: 5,
+                // paddingLeft:2
               },
             ]}
           >
-            Unattempted (50)
+            Unattempted (25)
+          </Text>
+        </View>
+
+        <View style={[Layout.rowHCenter, { left: 5, marginTop: '10%' }]}>
+          <View
+            style={[
+              {
+                width: 15,
+                height: 8,
+                borderRadius: 16,
+                backgroundColor: '#3D3D4B',
+              },
+            ]}
+          ></View>
+          <Text
+            style={[
+              Fonts.fontSizeSmall,
+              Fonts.fontWeightSmall,
+              {
+                color: Colors.white,
+                opacity: Opacity.opacity,
+                left: 5,
+                // paddingLeft:2
+              },
+            ]}
+          >
+            Not visited (45)
           </Text>
         </View>
       </View>

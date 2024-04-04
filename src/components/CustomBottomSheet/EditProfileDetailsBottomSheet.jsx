@@ -251,7 +251,9 @@ const EditProfileDetailsBottomSheet = (props) => {
                       />
                     </View>
 
-                    <View style={styles.footerContainer}>
+
+
+                    {/* <View style={styles.footerContainer}>
                       <Text style={styles.label}>Gender</Text>
                       <View
                         style={{
@@ -265,6 +267,7 @@ const EditProfileDetailsBottomSheet = (props) => {
                             values.gender === 'MALE' && {
                               borderColor: Colors.buttonBorderColor,
                               borderWidth: 1,
+
                             },
                           ]}
                           onPress={() => handleChange('gender')('MALE')}
@@ -285,6 +288,7 @@ const EditProfileDetailsBottomSheet = (props) => {
                             Male
                           </Text>
                         </TouchableOpacity>
+
                         <TouchableOpacity
                           style={[
                             styles.previousAndNextBtn,
@@ -312,7 +316,7 @@ const EditProfileDetailsBottomSheet = (props) => {
                             Female
                           </Text>
                         </TouchableOpacity>
-                      </View>
+
                       <TouchableOpacity
                         style={[
                           styles.previousAndNextBtn,
@@ -339,7 +343,87 @@ const EditProfileDetailsBottomSheet = (props) => {
                           Other
                         </Text>
                       </TouchableOpacity>
+                      </View>
+
+                    </View> */}
+                    <View style={styles.footerContainer}>
+                      <Text style={styles.label}>Gender</Text>
+                      <View style={{ flexDirection: 'row', justifyContent: 'center' }}>
+                        <TouchableOpacity
+                          style={[
+                            styles.previousAndNextBtn,
+                            values.gender === 'MALE' && {
+                              borderColor: Colors.buttonBorderColor,
+                              borderWidth: 1,
+                            },
+                          ]}
+                          onPress={() => handleChange('gender')('MALE')}
+                        >
+                          <Text
+                            style={[
+                              values.gender === 'MALE' && styles.selectedOptionText,
+                              {
+                                textAlign: 'center',
+                                color: values.gender === 'MALE' ? Colors.buttonTextColor : 'white',
+                              },
+                            ]}
+                          >
+                            Male
+                          </Text>
+                        </TouchableOpacity>
+
+                        <TouchableOpacity
+                          style={[
+                            styles.previousAndNextBtn,
+                            values.gender === 'FEMALE' && {
+                              borderColor: Colors.buttonBorderColor,
+                              borderWidth: 1,
+                            },
+                            { marginLeft: 20 }, // Adjust the marginLeft to create space between buttons
+                          ]}
+                          onPress={() => handleChange('gender')('FEMALE')}
+                        >
+                          <Text
+                            style={[
+                              values.gender === 'FEMALE' && styles.selectedOptionText,
+                              {
+                                textAlign: 'center',
+                                color: values.gender === 'FEMALE' ? Colors.buttonTextColor : 'white',
+                              },
+                            ]}
+                          >
+                            Female
+                          </Text>
+                        </TouchableOpacity>
+
+                        <TouchableOpacity
+                          style={[
+                            styles.previousAndNextBtn,
+                            values.gender === 'OTHER' && {
+                              borderColor: Colors.buttonBorderColor,
+                              borderWidth: 1,
+                            },
+                            { marginLeft: 20 }, // Adjust the marginLeft to create space between buttons
+                          ]}
+                          onPress={() => handleChange('gender')('OTHER')}
+                        >
+                          <Text
+                            style={[
+                              values.gender === 'OTHER' && styles.selectedOptionText,
+                              {
+                                textAlign: 'center',
+                                color: values.gender === 'OTHER' ? Colors.buttonTextColor : 'white',
+                              },
+                            ]}
+                          >
+                            Other
+                          </Text>
+                        </TouchableOpacity>
+                      </View>
                     </View>
+
+
+
                     <View style={styles.inputContainer}>
                       <Text style={styles.label}>City</Text>
                       <TextInput
@@ -593,11 +677,14 @@ const styles = StyleSheet.create({
   },
   previousAndNextBtn: {
     flex: 1,
+    // width:'30%',
+    height: 42,
     alignItems: 'center',
     flexDirection: 'row',
     justifyContent: 'center',
     borderRadius: 12,
     paddingVertical: 12,
+    // paddingHorizontal:30,
     marginBottom: '4%',
     backgroundColor: Colors.coinScreenCardColor,
   },

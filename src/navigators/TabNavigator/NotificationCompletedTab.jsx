@@ -22,7 +22,7 @@ const NotificationCompletedTab = () => {
               style={[
                 Fonts.fontSizeTiny,
                 Fonts.fontWeightLarge,
-                { paddingTop: 12, color: Colors.streakTextColor },
+                { color: Colors.streakTextColor },
               ]}
             >
               YESTERDAY
@@ -71,15 +71,17 @@ const NotificationCompletedTab = () => {
                   <AntDesign name="arrowright" color={"#27D4FA"} size={20} />
                 </TouchableOpacity>
               </View>
+              <View style={styles.divider} />
 
               <View
                 style={[
                   {
                     width: "100%",
-                    borderTopWidth: 2,
-                    borderTopColor: "black",
+                    // borderTopWidth: 2,
+                    // borderTopColor: "black",
                     paddingTop: 8,
                     paddingRight: 12,
+                    paddingVertical:'1%'
                   },
                 ]}
               >
@@ -138,6 +140,7 @@ const NotificationCompletedTab = () => {
                   <AntDesign name="arrowright" color={"#27D4FA"} size={20} />
                 </TouchableOpacity>
               </View>
+
             </View>
           </View>
 
@@ -195,15 +198,17 @@ const NotificationCompletedTab = () => {
                   <AntDesign name="arrowright" color={"#27D4FA"} size={20} />
                 </TouchableOpacity>
               </View>
+              <View style={styles.divider} />
 
               <View
                 style={[
                   {
                     width: "100%",
-                    borderTopWidth: 2,
-                    borderTopColor: "black",
+                    // borderTopWidth: 2,
+                    // borderTopColor: "black",
                     paddingTop: 8,
                     paddingRight: 12,
+                    paddingVertical:'1%'
                   },
                 ]}
               >
@@ -262,16 +267,17 @@ const NotificationCompletedTab = () => {
                   <AntDesign name="arrowright" color={"#27D4FA"} size={20} />
                 </TouchableOpacity>
               </View>
+              <View style={styles.divider} />
 
               <View
                 style={[
                   {
                     width: "100%",
-                    borderTopWidth: 2,
-                    borderTopColor: "black",
+                    // borderTopWidth: 2,
+                    // borderTopColor: "black",
                     paddingTop: 8,
                     paddingRight: 12,
-                    paddingBottom: 0,
+                    paddingVertical:'1%',
                   },
                 ]}
               >
@@ -330,6 +336,7 @@ const NotificationCompletedTab = () => {
                   <AntDesign name="arrowright" color={"#27D4FA"} size={20} />
                 </TouchableOpacity>
               </View>
+
             </View>
           </View>
         </View>
@@ -340,4 +347,14 @@ const NotificationCompletedTab = () => {
 
 export default NotificationCompletedTab;
 
-const styles = StyleSheet.create({});
+const styles = StyleSheet.create({
+  divider: {
+    height:0.5,
+    width:'130%',
+    left:-50,
+    right:50,
+    backgroundColor: '#232330',
+    borderWidth: 1,
+    
+  },
+});

@@ -12,13 +12,34 @@ import { CommonButton } from "../../theme";
 import { useTheme } from "../../hooks";
 import todo from "../../data/todo";
 import { Colors } from "../../theme/Variables";
+import { useNavigation, useRoute } from "@react-navigation/native";
+
 
 const ToDoTab = () => {
+  const navigation = useNavigation();
+
   const { Layout, Images, Fonts, Common } = useTheme();
   const [chapterList, setChapterList] = useState(todo);
+
+  const handleChapterSelect = (chaperDetails, chapterName) => {
+    // navigation.navigate("CurrentChapters");
+    navigation.navigate("CurrentChapters", {
+      // chapterId: chapter.chapterid,
+      chaperDetails,
+      chapterName,
+      // Add any other data you want to pass
+    });
+    //   webengage.track("assessment_initiated", {
+    //     chapter_name: chapterName,
+    //     course_name: chapter.subjectId,
+    //     course_url: "",
+    //     time: new Date(),
+    //   });
+  };
+
   return (
     <View style={[Layout.paddingForFullScreen, { paddingTop: "0%" }]}>
-      <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{paddingBottom:'10%'}}>
+      <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: '10%' }}>
         <View>
           {chapterList.map((ele, i) => (
             <View
@@ -31,6 +52,9 @@ const ToDoTab = () => {
                   borderRadius: 4,
                   backgroundColor: Colors.CardBackgroundColor,
                   marginTop: "2%",
+                  paddingBottom: '4%',
+                  marginBottom:'1%'
+                  // backgroundColor:'red'
                 },
               ]}
             >
@@ -38,7 +62,7 @@ const ToDoTab = () => {
                 style={[
                   Layout.rowHCenter,
                   Layout.justifyContentBetween,
-                  { width: "100%" },
+                  { width: "100%", },
                 ]}
               >
                 <View style={{ width: "80%" }}>
@@ -75,7 +99,7 @@ const ToDoTab = () => {
                   let topicBackgroundColor;
                   switch (el.status) {
                     case "Recently Activated":
-                      topicBackgroundColor = "green";
+                      topicBackgroundColor = "#3DD598";
                       topicColor = "#09070E";
                       break;
                     case "Reminded":
@@ -98,6 +122,7 @@ const ToDoTab = () => {
                         Layout.paddingForCard,
                         {
                           marginTop: "4%",
+                          marginBottom: 8,
                           height: "auto",
                           borderRadius: 4,
                           backgroundColor: "#09070E",
