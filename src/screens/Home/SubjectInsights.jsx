@@ -345,7 +345,7 @@ const SubjectInsights = () => {
           {/* <SubjectPreparednessCard
               item={selectSubjectInsightDetails?.summary}
             /> */}
-          <TestSubjectPreparednessCard item={mockSummaryData[0]} />
+          <TestSubjectPreparednessCard item={mockSummaryData[75]} />
           {/* <View
               style={[
                 Layout.display,

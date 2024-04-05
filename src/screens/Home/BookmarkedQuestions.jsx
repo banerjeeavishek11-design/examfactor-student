@@ -330,13 +330,16 @@ const BookmarkedQuestions = () => {
         // { justifyContent: "center", alignItems: "center" },
       ]}
     >
-      <View style={[Layout.paddingForFullScreen, {}]}>
+      <View style={[Layout.paddingForFullScreen, { paddingBottom: 0 }]}>
         <View
           style={[
             Layout.row,
             Layout.alignItemsCenter,
             Layout.justifyContentBetween,
-            // { paddingBottom: "3%" },
+            // { 
+            // backgroundColor:'red'
+
+            //  },
           ]}
         >
           <TouchableOpacity onPress={() => navigation.goBack()}>
@@ -425,9 +428,11 @@ const BookmarkedQuestions = () => {
                         Layout.paddingForCard,
                         Layout.autoHeight,
                         {
-                          backgroundColor: Colors.bottomTabBackgroundColor,
+                          // backgroundColor: Colors.bottomTabBackgroundColor,
+                          backgroundColor: '#222230',
                           borderRadius: 16,
-                          marginTop: '2%',
+                          marginTop: '3%',
+                          // backgroundColor:'red'
                         },
                       ]}
                     >
@@ -441,28 +446,61 @@ const BookmarkedQuestions = () => {
                           }
                         ]}
                       >
-                        <View style={{ width: '95%' }}>
+                        <Text
+                          style={[
+                            Fonts.fontSizeTiny,
+                            // Fonts.fontSizeSmall,
+                            { color: Colors.white, width: 14, height: 21, left: 5, top: -45 },
+                          ]}
+                        >
+                          {/* {1} . {questions?.question?.topic} */}
+                          {questions?.id}.
+                        </Text>
+                        <View style={{ width: '90%' }}>
                           <Text
                             style={[
                               Fonts.fontSizeTiny,
-                              Fonts.fontSizeSmall,
+                              // Fonts.fontSizeSmall,
                               { color: Colors.white, left: 7, },
                             ]}
                           >
                             {/* {1} . {questions?.question?.topic} */}
-                            {questions?.id} . {questions?.q}
+                            {questions?.q}
                           </Text>
+
+                          <TouchableOpacity
+                            style={[Layout.rowHCenter, {left:9,top:'3%', width: '50%' }]}
+                            onPress={() =>
+                              goToSolutionScreen(questions?.question)
+                            }
+                          >
+                            <Text
+                              style={[
+                                Fonts.fontSizeSmall,
+                                Fonts.fontWeightSmall,
+                                { color: Colors.buttonBorderColor },
+                              ]}
+                            >
+                              View Solution
+                            </Text>
+                            <Tripledot
+                              name='chevron-small-right'
+                              color={Colors.buttonBorderColor}
+                              size={22}
+                            />
+                          </TouchableOpacity>
                         </View>
 
                         <TouchableOpacity
                           onPress={() =>
                             removeFromBookmark(questions.id)
                           }
+                          style={{ width: 14, height: 21,left:3,right:0, top: -45}}
                         >
                           <Tripledot
                             name='dots-three-vertical'
                             color={'#FFFFFF'}
-                            size={20}
+                            size={17}
                           />
                         </TouchableOpacity>
                       </View>
@@ -486,27 +524,7 @@ const BookmarkedQuestions = () => {
                             style={[mathjaxStyles.mathjaxContainer]}
                           /> */}
                       </View>
-                      <TouchableOpacity
-                        style={[Layout.rowHCenter, { width: '50%' }]}
-                        onPress={() =>
-                          goToSolutionScreen(questions?.question)
-                        }
-                      >
-                        <Text
-                          style={[
-                            Fonts.fontSizeSmall,
-                            Fonts.fontWeightSmall,
-                            { color: Colors.buttonBorderColor },
-                          ]}
-                        >
-                          View Solution
-                        </Text>
-                        <Tripledot
-                          name='chevron-small-right'
-                          color={Colors.buttonBorderColor}
-                          size={22}
-                        />
-                      </TouchableOpacity>
+
                     </View>
                   );
                 })}
