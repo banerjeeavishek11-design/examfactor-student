@@ -12,14 +12,14 @@ import { Colors, Opacity } from '../../theme/Variables';
 import { useNavigation, useRoute } from '@react-navigation/native';
 import { Divider } from 'react-native-paper';
 import { TouchableOpacity } from 'react-native-gesture-handler';
-import { useSelector, useDispatch } from 'react-redux';
+import { useSelector } from 'react-redux';
 // import { getViewReportByAssessmentSubmitId } from "../../services/studentService";
 // import { showViewReport } from "../../store/viewReportData";
 // import { notifyMessage } from "../../utils/error-toast-API";
 
 const FinishTestSuccess = () => {
   const { Images, Fonts, Layout } = useTheme();
-  const { height, width } = useWindowDimensions();
+  const { width } = useWindowDimensions();
   const [isLoading, setIsLoading] = useState(true);
   const navigation = useNavigation();
   const { totalTime, timeSpentForEachQuestion, scholarShipTestName } = useRoute().params;
