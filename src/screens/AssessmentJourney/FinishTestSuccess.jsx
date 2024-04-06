@@ -23,7 +23,6 @@ const FinishTestSuccess = () => {
   const [isLoading, setIsLoading] = useState(true);
   const navigation = useNavigation();
   const { totalTime, timeSpentForEachQuestion, scholarShipTestName } = useRoute().params;
-  const dispatch = useDispatch();
 
   useEffect(() => {
     setTimeout(() => {
