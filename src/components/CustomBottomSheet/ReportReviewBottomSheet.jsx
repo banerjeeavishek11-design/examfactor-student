@@ -1,11 +1,4 @@
-import {
-  StyleSheet,
-  Text,
-  View,
-  Modal,
-  TouchableOpacity,
-  Image,
-} from 'react-native';
+import { StyleSheet, Text, View, Modal, TouchableOpacity, Image } from 'react-native';
 import React from 'react';
 import { Colors } from '../../theme/Variables';
 import { useTheme } from '../../hooks';
@@ -29,11 +22,7 @@ const BookmarkAndReportBottomSheet = (props) => {
 
   return (
     <View style={styles.container}>
-      <Modal
-        visible={reportReviewBottomSheet}
-        animationType='slide'
-        transparent={true}
-      >
+      <Modal visible={reportReviewBottomSheet} animationType="slide" transparent={true}>
         <View style={styles.modalContainer}>
           <View
             style={[
@@ -46,14 +35,11 @@ const BookmarkAndReportBottomSheet = (props) => {
               onPress={handleSlideDown}
               style={{ position: 'absolute', top: -35, left: '98%' }}
             >
-              <AntDesign name='close' size={24} color='gray' />
+              <AntDesign name="close" size={24} color="gray" />
             </TouchableOpacity>
             <View style={styles.center}>
-              <TouchableOpacity
-                style={styles.slideIndicator}
-                onPress={handleSlideDown}
-              >
-                <AntDesign name='minus' size={24} color='#2F2B3A' />
+              <TouchableOpacity style={styles.slideIndicator} onPress={handleSlideDown}>
+                <AntDesign name="minus" size={24} color="#2F2B3A" />
               </TouchableOpacity>
             </View>
             <View

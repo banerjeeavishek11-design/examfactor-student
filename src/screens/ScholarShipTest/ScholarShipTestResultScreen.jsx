@@ -7,27 +7,25 @@ import {
   ActivityIndicator,
   ImageBackground,
   Pressable,
-} from "react-native";
-import React, { useState, useEffect } from "react";
-import { useNavigation, useRoute } from "@react-navigation/native";
-import { useTheme } from "../../hooks";
-import { useSelector } from "react-redux";
-import { Colors, Opacity } from "../../theme/Variables";
-import { ScrollView } from "react-native-gesture-handler";
-import { Divider } from "react-native-paper";
+} from 'react-native';
+import React, { useState, useEffect } from 'react';
+import { useNavigation, useRoute } from '@react-navigation/native';
+import { useTheme } from '../../hooks';
+import { useSelector } from 'react-redux';
+import { Colors, Opacity } from '../../theme/Variables';
+import { ScrollView } from 'react-native-gesture-handler';
+import { Divider } from 'react-native-paper';
 import {
   SelectOptionBeforeMakePaymentBottomSheet,
   PrimaryGradient,
   TimeSpentTimer,
   ScholarShipTestAllSubjectBottomSheet,
   HeaderCoin,
-} from "../../components";
-import { getScholarShipTestResult } from "../../services/studentService";
-import AsyncStorage from "@react-native-async-storage/async-storage";
-import {
-  notifyMessage,
-} from "../../utils/error-toast-API";
-import WebEngage from "react-native-webengage";
+} from '../../components';
+import { getScholarShipTestResult } from '../../services/studentService';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { notifyMessage } from '../../utils/error-toast-API';
+import WebEngage from 'react-native-webengage';
 
 var webengage = new WebEngage();
 
@@ -35,9 +33,8 @@ const ScholarShipTestResultScreen = () => {
   const { Images, Fonts, Layout } = useTheme();
   const navigation = useNavigation();
   const route = useRoute();
-  const { scholarShipTestName } = route.params || "";
-  const { showScholarShipResult, assessmentIdFromScholarshipResult } =
-    route.params || "";
+  const { scholarShipTestName } = route.params || '';
+  const { showScholarShipResult, assessmentIdFromScholarshipResult } = route.params || '';
   const [isLoading, setIsLoading] = useState(false);
   const [
     selectOptionBeforeMakePaymentBottomSheetVisible,
@@ -51,34 +48,27 @@ const ScholarShipTestResultScreen = () => {
     setOpenScholarShipTestAllSubjectBottomSheetVisible,
   ] = useState(false);
 
-  const getCoinFromRedux = useSelector(
-    (state) => state.coinStore.coinContainer
-  );
+  const getCoinFromRedux = useSelector((state) => state.coinStore.coinContainer);
 
   const getSubmittedData = useSelector(
     (state) => state.assessmentSubmitData.getAssessmentSubmitData
   );
 
-  const subjectName = useSelector(
-    (state) => state.scholarshipSubject.subjectName
-  );
+  const subjectName = useSelector((state) => state.scholarshipSubject.subjectName);
 
-  const selectedGoals = useSelector(
-    (state) => state.myGoalData.chooseMyGoalDataContainer
-  );
+  const selectedGoals = useSelector((state) => state.myGoalData.chooseMyGoalDataContainer);
 
   useEffect(() => {
-    getScholarShipTestResultDetailsByStudentId();
+    getScholarShipTestResultDetailsByStudentId().catch(notifyMessage);
   }, []);
 
   useEffect(() => {
     if (scholarShipResult && !showScholarShipResult) {
-      webengage.track("Scholarship_Test_Ended", {
+      webengage.track('Scholarship_Test_Ended', {
         Scholarship_Test_Ended: new Date(),
         Scholarship_Subject_Chosen: subjectName,
         Goal_Name: selectedGoals[0].exams[0].examId,
-        Scholarship_Percent:
-          scholarShipResult?.coupon?.discountValue?.discountValue,
+        Scholarship_Percent: scholarShipResult?.coupon?.discountValue?.discountValue,
         Scholarship_Coupon_Code: scholarShipResult?.coupon?.code,
       });
     }
@@ -86,41 +76,39 @@ const ScholarShipTestResultScreen = () => {
 
   const getScholarShipTestResultDetailsByStudentId = async () => {
     setPauseTime(true);
-    const accessToken = await AsyncStorage.getItem("accessToken");
-    const studentId = await AsyncStorage.getItem("studentId");
+    const accessToken = await AsyncStorage.getItem('accessToken');
+    const studentId = await AsyncStorage.getItem('studentId');
     let queryParams = {
       studentId: studentId,
       assessmentId: assessmentIdFromScholarshipResult,
-      result: "assigncoupon",
+      result: 'assigncoupon',
     };
     getScholarShipTestResult(accessToken, queryParams)
       .then((res) => {
-        console.log("res from scholarship result", res.data);
+        console.log('res from scholarship result', res.data);
         setScholarShipResult(res.data);
         setPauseTime(false);
         setResultContentShow(true);
       })
-      .catch((error) => {
-        console.log("error from scholarship result", error);
-        if (error.code === "invalid_grant") {
-          console.log("assessmentsErr", error, error.code);
+      .catch(async (error) => {
+        console.log('error from scholarship result', error);
+        if (error.code === 'invalid_grant') {
+          console.log('assessmentsErr', error, error.code);
           navigation.reset({
             index: 0,
-            routes: [{ name: "Login" }],
+            routes: [{ name: 'Login' }],
           });
-          AsyncStorage.removeItem("accessToken");
-          notifyMessage("Login required");
+          await AsyncStorage.removeItem('accessToken');
+          notifyMessage('Login required');
         } else {
-          notifyMessage(
-            "Something went wrong while fetching scholarship result"
-          );
+          notifyMessage('Something went wrong while fetching scholarship result');
         }
-        console.log("error From scholarship result", error);
+        console.log('error From scholarship result', error);
       });
   };
 
   const goToCoinScreen = () => {
-    navigation.navigate("Coins");
+    navigation.navigate('Coins');
   };
 
   const openCoinRedeptionModal = () => {
@@ -131,29 +119,14 @@ const ScholarShipTestResultScreen = () => {
     <View style={[Layout.container]}>
       {isLoading ? (
         <View style={styles.loader}>
-          <ActivityIndicator
-            size="large"
-            color={Colors.buttonBackgroundColor}
-          />
+          <ActivityIndicator size="large" color={Colors.buttonBackgroundColor} />
         </View>
       ) : (
         <View>
           <View style={[Layout.paddingForFullScreen]}>
-            <View
-              style={[
-                Layout.rowHCenter,
-                Layout.justifyContentBetween,
-                Layout.display,
-              ]}
-            >
-              <TouchableOpacity onPress={() => navigation.navigate("HomeTab")}>
-                <View
-                  style={[
-                    Layout.row,
-                    Layout.alignItemsCenter,
-                    { display: "flex" },
-                  ]}
-                >
+            <View style={[Layout.rowHCenter, Layout.justifyContentBetween, Layout.display]}>
+              <TouchableOpacity onPress={() => navigation.navigate('HomeTab')}>
+                <View style={[Layout.row, Layout.alignItemsCenter, { display: 'flex' }]}>
                   <Image
                     style={{
                       width: 7,
@@ -162,13 +135,13 @@ const ScholarShipTestResultScreen = () => {
                       tintColor: Colors.streakTextColor,
                     }}
                     source={Images.header.backArrow}
-                    resizeMode={"contain"}
+                    resizeMode={'contain'}
                   />
                   <Text
                     style={[
                       Fonts.fontSizeExtraSmall,
                       Fonts.fontWeightLarge,
-                      { color: Colors.streakTextColor, marginLeft: "3%" },
+                      { color: Colors.streakTextColor, marginLeft: '3%' },
                     ]}
                   >
                     Scholarship Result
@@ -209,13 +182,13 @@ const ScholarShipTestResultScreen = () => {
                       style={[
                         Layout.paddingForCard,
                         {
-                          backgroundColor: "#09070E",
+                          backgroundColor: '#09070E',
                           borderRadius: 8,
                           height: 160,
                         },
                       ]}
                     >
-                      <View style={[Layout.rowHCenter, { width: "100%" }]}>
+                      <View style={[Layout.rowHCenter, { width: '100%' }]}>
                         <View style={{ flex: 1 }}>
                           <Text
                             style={[
@@ -232,31 +205,26 @@ const ScholarShipTestResultScreen = () => {
                               Fonts.fontWeightLarge,
                               {
                                 color: Colors.white,
-                                width: "70%",
-                                marginTop: "4%",
+                                width: '70%',
+                                marginTop: '4%',
                               },
                             ]}
                           >
-                            You have won{" "}
-                            {
-                              scholarShipResult?.coupon?.discountValue
-                                ?.discountValue
-                            }
-                            % Scholarship
+                            You have won {scholarShipResult?.coupon?.discountValue?.discountValue}%
+                            Scholarship
                           </Text>
                           <Text
                             style={[
                               Fonts.fontSizeSmall,
                               Fonts.fontWeightSmall,
                               {
-                                color: "#808080",
-                                width: "90%",
-                                marginTop: "4%",
+                                color: '#808080',
+                                width: '90%',
+                                marginTop: '4%',
                               },
                             ]}
                           >
-                            Use this to get started with Online Classroom
-                            Program
+                            Use this to get started with Online Classroom Program
                           </Text>
                         </View>
                         <View>
@@ -277,7 +245,7 @@ const ScholarShipTestResultScreen = () => {
                       {
                         backgroundColor: Colors.CardBackgroundColor,
                         borderRadius: 14,
-                        marginTop: "5%",
+                        marginTop: '5%',
                       },
                     ]}
                   >
@@ -299,24 +267,20 @@ const ScholarShipTestResultScreen = () => {
                         Answered
                       </Text>
                       <Text
-                        style={[
-                          Fonts.fontSizeTiny,
-                          Fonts.fontWeightSmall,
-                          { color: Colors.white },
-                        ]}
+                        style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}
                       >
                         {/* {getSubmittedData?.answeredCount || "-"} */}
-                        {scholarShipResult?.answeredCount || "-"}
+                        {scholarShipResult?.answeredCount || '-'}
                       </Text>
                     </View>
-                    <Divider style={{ marginTop: "2%" }} />
+                    <Divider style={{ marginTop: '2%' }} />
                     <View
                       style={[
                         Layout.display,
                         Layout.row,
                         Layout.justifyContentBetween,
                         Layout.alignItemsCenter,
-                        { marginTop: "2%" },
+                        { marginTop: '2%' },
                       ]}
                     >
                       <Text
@@ -329,23 +293,19 @@ const ScholarShipTestResultScreen = () => {
                         Correct
                       </Text>
                       <Text
-                        style={[
-                          Fonts.fontSizeTiny,
-                          Fonts.fontWeightSmall,
-                          { color: Colors.white },
-                        ]}
+                        style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}
                       >
-                        {scholarShipResult?.correctCount || "-"}
+                        {scholarShipResult?.correctCount || '-'}
                       </Text>
                     </View>
-                    <Divider style={{ marginTop: "2%" }} />
+                    <Divider style={{ marginTop: '2%' }} />
                     <View
                       style={[
                         Layout.display,
                         Layout.row,
                         Layout.justifyContentBetween,
                         Layout.alignItemsCenter,
-                        { marginTop: "2%" },
+                        { marginTop: '2%' },
                       ]}
                     >
                       <Text
@@ -358,13 +318,9 @@ const ScholarShipTestResultScreen = () => {
                         Incorrect
                       </Text>
                       <Text
-                        style={[
-                          Fonts.fontSizeTiny,
-                          Fonts.fontWeightSmall,
-                          { color: Colors.white },
-                        ]}
+                        style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}
                       >
-                        {scholarShipResult?.incorrectCount || "-"}
+                        {scholarShipResult?.incorrectCount || '-'}
                       </Text>
                     </View>
                   </View>
@@ -373,12 +329,7 @@ const ScholarShipTestResultScreen = () => {
                       source={Images.scholarShipTest.scholarsshipVector}
                       style={[styles.backgroundImage, Layout.fill]}
                     >
-                      <View
-                        style={[
-                          Layout.rowHCenter,
-                          { width: "90%", alignSelf: "center" },
-                        ]}
-                      >
+                      <View style={[Layout.rowHCenter, { width: '90%', alignSelf: 'center' }]}>
                         <View style={{ flex: 2 }}>
                           <Text
                             style={[
@@ -386,8 +337,8 @@ const ScholarShipTestResultScreen = () => {
                               Fonts.fontWeightSmall,
                               {
                                 color: Colors.white,
-                                marginLeft: "7%",
-                                marginTop: "5%",
+                                marginLeft: '7%',
+                                marginTop: '5%',
                                 opacity: Opacity.opacity,
                               },
                             ]}
@@ -400,15 +351,15 @@ const ScholarShipTestResultScreen = () => {
                               Fonts.fontWeightRegular,
                               {
                                 color: Colors.white,
-                                marginLeft: "7%",
-                                marginTop: "4%",
+                                marginLeft: '7%',
+                                marginTop: '4%',
                               },
                             ]}
                           >
-                            {scholarShipResult?.coupon?.code || "-"}
+                            {scholarShipResult?.coupon?.code || '-'}
                           </Text>
                         </View>
-                        <View style={{ marginTop: "7%" }}>
+                        <View style={{ marginTop: '7%' }}>
                           <TouchableOpacity onPress={openCoinRedeptionModal}>
                             <PrimaryGradient styleProp={[styles.button]}>
                               <Text
@@ -434,38 +385,26 @@ const ScholarShipTestResultScreen = () => {
                       { backgroundColor: Colors.CardBackgroundColor },
                     ]}
                   >
-                    <View
-                      style={[
-                        styles.backgroundContainerCoin,
-                        Layout.top0,
-                        Layout.right0,
-                      ]}
-                    >
+                    <View style={[styles.backgroundContainerCoin, Layout.top0, Layout.right0]}>
                       <ImageBackground
                         source={Images.homeScreen.backgroundCoin}
                         style={[styles.backgroundImage, Layout.fill]}
                       ></ImageBackground>
                     </View>
-                    <View style={{ width: "67%" }}>
-                      <View
-                        style={[
-                          Layout.display,
-                          Layout.row,
-                          Layout.justifyContentBetween,
-                        ]}
-                      >
+                    <View style={{ width: '67%' }}>
+                      <View style={[Layout.display, Layout.row, Layout.justifyContentBetween]}>
                         <Image
                           style={{
                             width: 32,
                             height: 32,
-                            marginRight: "3%",
+                            marginRight: '3%',
                             left: -2,
                           }}
                           source={Images.header.coin}
-                          resizeMode={"contain"}
+                          resizeMode={'contain'}
                         />
-                        <View style={[Layout.rowHCenter, { width: "100%" }]}>
-                          <View style={{ width: "80%" }}>
+                        <View style={[Layout.rowHCenter, { width: '100%' }]}>
+                          <View style={{ width: '80%' }}>
                             <Text
                               style={[
                                 Fonts.fontSizeTiny,
@@ -485,25 +424,18 @@ const ScholarShipTestResultScreen = () => {
                               You can attempt once again to get more Scholarship
                             </Text>
                           </View>
-                          <View style={{ width: "30%" }}>
+                          <View style={{ width: '30%' }}>
                             <Pressable
                               onPress={() =>
-                                setOpenScholarShipTestAllSubjectBottomSheetVisible(
-                                  true
-                                )
+                                setOpenScholarShipTestAllSubjectBottomSheetVisible(true)
                               }
-                              disabled={
-                                scholarShipResult?.attempt_now === "false"
-                              }
+                              disabled={scholarShipResult?.attempt_now === 'false'}
                             >
                               <PrimaryGradient
                                 styleProp={[
                                   styles.attemptedButton,
                                   {
-                                    opacity:
-                                      scholarShipResult?.attempt_now === "false"
-                                        ? 0.5
-                                        : 1,
+                                    opacity: scholarShipResult?.attempt_now === 'false' ? 0.5 : 1,
                                   },
                                 ]}
                               >
@@ -536,7 +468,7 @@ const ScholarShipTestResultScreen = () => {
         selectOptionBeforeMakePaymentBottomSheetVisible={
           selectOptionBeforeMakePaymentBottomSheetVisible
         }
-        keyFeature={"PRACTICE"}
+        keyFeature={'PRACTICE'}
       />
       <ScholarShipTestAllSubjectBottomSheet
         setOpenScholarShipTestAllSubjectBottomSheetVisible={
@@ -556,24 +488,24 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: Colors.screenBackgroundColor,
-    width: "100%",
+    width: '100%',
   },
   loader: {
-    minHeight: "100%",
-    display: "flex",
-    justifyContent: "center",
-    alignItems: "center",
+    minHeight: '100%',
+    display: 'flex',
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   scrollViewContent: {
     flexGrow: 1,
-    paddingBottom: "30%",
+    paddingBottom: '30%',
   },
   backgroundContainerBatch: {
     height: 92,
-    marginTop: "5%",
+    marginTop: '5%',
   },
   backgroundImage: {
-    resizeMode: "cover",
+    resizeMode: 'cover',
   },
   button: {
     padding: 8,
@@ -581,8 +513,8 @@ const styles = StyleSheet.create({
     paddingLeft: 14,
     paddingTop: 10,
     borderRadius: 9,
-    display: "flex",
-    alignItems: "center",
+    display: 'flex',
+    alignItems: 'center',
     width: 101,
   },
   attemptedButton: {
@@ -591,18 +523,18 @@ const styles = StyleSheet.create({
     paddingLeft: 14,
     paddingTop: 10,
     borderRadius: 9,
-    display: "flex",
-    alignItems: "center",
+    display: 'flex',
+    alignItems: 'center',
     width: 125,
   },
   reedemCard: {
-    height: "auto",
+    height: 'auto',
     borderRadius: 14,
-    marginTop: "8%",
+    marginTop: '8%',
     elevation: 5,
   },
   backgroundContainerCoin: {
-    position: "absolute",
+    position: 'absolute',
     width: 80,
     height: 85,
   },

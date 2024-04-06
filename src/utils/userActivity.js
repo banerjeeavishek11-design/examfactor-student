@@ -1,8 +1,8 @@
-import { getUserActivity } from "../services/studentService";
-import AsyncStorage from "@react-native-async-storage/async-storage";
+import { getUserActivity } from '../services/studentService';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 export const userActivity = async (pageUrl) => {
-  const storedStudentId = await AsyncStorage.getItem("studentId");
-  const accessToken = await AsyncStorage.getItem("accessToken");
+  const storedStudentId = await AsyncStorage.getItem('studentId');
+  const accessToken = await AsyncStorage.getItem('accessToken');
   let activityInfo = {
     studentId: storedStudentId,
     pageUrl: pageUrl,
@@ -12,6 +12,6 @@ export const userActivity = async (pageUrl) => {
       // console.log("user activity", res);
     })
     .catch((error) => {
-      console.log("user activity error", error);
+      console.log('user activity error', error);
     });
 };

@@ -11,14 +11,10 @@ const CoinEarnModal = (props) => {
   const { Layout, Images, Fonts } = useTheme();
   return (
     <View style={styles.container}>
-      <Modal visible={visible} animationType='slide' transparent={true}>
+      <Modal visible={visible} animationType="slide" transparent={true}>
         <View style={styles.modalContainer}>
           <View style={[{ position: 'relative' }]}>
-            <View
-              style={[
-                { position: 'absolute', zIndex: 10, bottom: 210, left: 120 },
-              ]}
-            >
+            <View style={[{ position: 'absolute', zIndex: 10, bottom: 210, left: 120 }]}>
               <Image
                 style={{
                   width: 86,
@@ -125,7 +121,7 @@ const CoinEarnModal = (props) => {
                         { color: Colors.white },
                       ]}
                     >
-                      Expire On {formattedDate} 
+                      Expire On {formattedDate}
                     </Text>
                   </View>
                 </View>

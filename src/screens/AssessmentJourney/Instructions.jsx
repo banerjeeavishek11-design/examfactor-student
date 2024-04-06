@@ -18,10 +18,7 @@ import {
   getAssessmentsByAssessmentId,
   getAssessmentsByAssessmentIdAndProductId,
 } from '../../services/assessmentService';
-import {
-  notifyMessage,
-  notifyWarningMessage,
-} from '../../utils/error-toast-API';
+import { notifyMessage, notifyWarningMessage } from '../../utils/error-toast-API';
 import { userActivity } from '../../utils/userActivity';
 
 const customStyles = {
@@ -99,10 +96,7 @@ const Instructions = ({ navigation }) => {
     }
     try {
       const apiParams = productId ? assessmentIdAndProductId : { assessmentId };
-      const res = await getAssessmentsByAssessmentIdAndProductId(
-        accessToken,
-        apiParams
-      );
+      const res = await getAssessmentsByAssessmentIdAndProductId(accessToken, apiParams);
       console.log('res', res.data);
       navigation.replace('CountdownScreen', {
         assessmentDetails: res?.data,
@@ -110,7 +104,7 @@ const Instructions = ({ navigation }) => {
         productId,
         assessmentName,
         getIdFromInstruction: res?.data?.id,
-        type:'ASSESSMENT'
+        type: 'ASSESSMENT',
       });
     } catch (error) {
       if (error?.response?.status === 400) {
@@ -122,32 +116,17 @@ const Instructions = ({ navigation }) => {
 
   return (
     <View style={styles.container}>
-      <StatusBar backgroundColor='#0D0D1B' barStyle='light-content' />
+      <StatusBar backgroundColor="#0D0D1B" barStyle="light-content" />
       <View style={[{ display: 'flex', flex: 1 }]}>
         {isLoading ? (
           <View style={styles.loader}>
-            <ActivityIndicator
-              size='large'
-              color={Colors.buttonBackgroundColor}
-            />
+            <ActivityIndicator size="large" color={Colors.buttonBackgroundColor} />
           </View>
         ) : (
           <View style={[Layout.paddingForFullScreen]}>
-            <View
-              style={[
-                Layout.rowHCenter,
-                Layout.justifyContentBetween,
-                Layout.display,
-              ]}
-            >
+            <View style={[Layout.rowHCenter, Layout.justifyContentBetween, Layout.display]}>
               <TouchableOpacity onPress={() => navigation.goBack()}>
-                <View
-                  style={[
-                    Layout.row,
-                    Layout.alignItemsCenter,
-                    { display: 'flex' },
-                  ]}
-                >
+                <View style={[Layout.row, Layout.alignItemsCenter, { display: 'flex' }]}>
                   <Image
                     style={{
                       width: 7,
@@ -171,11 +150,7 @@ const Instructions = ({ navigation }) => {
               </TouchableOpacity>
             </View>
             <Text
-              style={[
-                Fonts.fontSizeExtraSmall,
-                Fonts.fontWeightLarge,
-                { color: Colors.white },
-              ]}
+              style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, { color: Colors.white }]}
             >
               {assessmentName}
             </Text>
@@ -207,12 +182,12 @@ const Instructions = ({ navigation }) => {
                 },
               ]}
             >
-              <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{paddingBottom:'10%'}}>
+              <ScrollView
+                showsVerticalScrollIndicator={false}
+                contentContainerStyle={{ paddingBottom: '10%' }}
+              >
                 <View style={{ marginLeft: '2%' }}>
-                  <HTMLView
-                    value={assessmentInstruction}
-                    stylesheet={customStyles}
-                  />
+                  <HTMLView value={assessmentInstruction} stylesheet={customStyles} />
                 </View>
               </ScrollView>
             </View>
@@ -220,10 +195,7 @@ const Instructions = ({ navigation }) => {
         )}
         {isLoading ? (
           <View style={styles.loader}>
-            <ActivityIndicator
-              size='large'
-              color={Colors.buttonBackgroundColor}
-            />
+            <ActivityIndicator size="large" color={Colors.buttonBackgroundColor} />
             {/* <Text style={styles.indicatorText}>Loading purchased product details...</Text> */}
           </View>
         ) : (

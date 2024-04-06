@@ -1,12 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import {
-  View,
-  Modal,
-  StyleSheet,
-  Text,
-  ActivityIndicator,
-  TouchableOpacity,
-} from 'react-native';
+import { View, Modal, StyleSheet, Text, ActivityIndicator, TouchableOpacity } from 'react-native';
 import {
   // TouchableOpacity,
   GestureHandlerRootView,
@@ -49,8 +42,7 @@ const ReferandearnBottomsheet = (props) => {
   // };
 
   useEffect(() => {
-    if (finishNEOJourneyBottomSheetVisible && status !== 'COMPLETED')
-      finishStats();
+    if (finishNEOJourneyBottomSheetVisible && status !== 'COMPLETED') finishStats();
   }, [finishNEOJourneyBottomSheetVisible, status]);
 
   useEffect(() => {
@@ -129,7 +121,7 @@ const ReferandearnBottomsheet = (props) => {
     <View style={styles.container}>
       <Modal
         visible={finishNEOJourneyBottomSheetVisible}
-        animationType='slide'
+        animationType="slide"
         transparent={true}
         // onRequestClose={closeBottomSheet}
       >
@@ -159,10 +151,7 @@ const ReferandearnBottomsheet = (props) => {
                   height: '40%',
                 }}
               >
-                <ActivityIndicator
-                  size={'large'}
-                  color={Colors.buttonBackgroundColor}
-                />
+                <ActivityIndicator size={'large'} color={Colors.buttonBackgroundColor} />
               </View>
             ) : (
               <>
@@ -171,16 +160,12 @@ const ReferandearnBottomsheet = (props) => {
                     style={styles.slideIndicator}
                     // onPress={handleSlideDown}
                   >
-                    <AntDesign name='minus' size={24} color='#2F2B3A' />
+                    <AntDesign name="minus" size={24} color="#2F2B3A" />
                   </TouchableOpacity>
                 </View>
                 <View style={{ marginTop: '5%' }}>
                   <Text
-                    style={[
-                      Fonts.fontSizeRegular,
-                      Fonts.fontWeightLarge,
-                      { color: Colors.white },
-                    ]}
+                    style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge, { color: Colors.white }]}
                   >
                     Finish this journey?
                   </Text>
@@ -248,11 +233,7 @@ const ReferandearnBottomsheet = (props) => {
                       Answered
                     </Text>
                     <Text
-                      style={[
-                        Fonts.fontSizeTiny,
-                        Fonts.fontWeightSmall,
-                        { color: Colors.white },
-                      ]}
+                      style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}
                     >
                       {stats.answered}
                     </Text>
@@ -277,11 +258,7 @@ const ReferandearnBottomsheet = (props) => {
                       Correct
                     </Text>
                     <Text
-                      style={[
-                        Fonts.fontSizeTiny,
-                        Fonts.fontWeightSmall,
-                        { color: Colors.white },
-                      ]}
+                      style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}
                     >
                       {stats.correctCount}
                     </Text>
@@ -306,11 +283,7 @@ const ReferandearnBottomsheet = (props) => {
                       Incorrect
                     </Text>
                     <Text
-                      style={[
-                        Fonts.fontSizeTiny,
-                        Fonts.fontWeightSmall,
-                        { color: Colors.white },
-                      ]}
+                      style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}
                     >
                       {stats.incorrectCount}
                     </Text>

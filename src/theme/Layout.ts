@@ -1,8 +1,7 @@
 import { StyleSheet } from 'react-native';
-import { ThemeVariables } from '../../@types/theme';
 import { Colors } from './Variables';
 
-export default function ({}: ThemeVariables) {
+export default function () {
   return StyleSheet.create({
     /* Column Layouts */
     col: {

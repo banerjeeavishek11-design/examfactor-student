@@ -6,42 +6,38 @@ import {
   StatusBar,
   ActivityIndicator,
   Platform,
-} from "react-native";
-import { TouchableOpacity } from "react-native-gesture-handler";
-import React, { useEffect, useState } from "react";
-import { Colors, Opacity } from "../../theme/Variables";
-import { useTheme } from "../../hooks";
-import { useRoute } from "@react-navigation/native";
-import Downarrow from "react-native-vector-icons/FontAwesome";
-import Entypo from "react-native-vector-icons/Entypo";
-import { ScrollView } from "react-native-gesture-handler";
-import { CommonButton } from "../../theme";
-import Lock from "react-native-vector-icons/MaterialIcons";
-import Star from "react-native-vector-icons/FontAwesome";
-import FontAwesome from "react-native-vector-icons/FontAwesome";
-import { getProductsByProductId } from "../../services/productService";
-import AsyncStorage from "@react-native-async-storage/async-storage";
-import moment from "moment";
-import HTMLView from "react-native-htmlview";
-import {
-  PrimaryGradient,
-  AllSubjectBottomSheet,
-  HeaderCoin,
-} from "../../components";
-import { useDispatch, useSelector } from "react-redux";
-import { setSelectedCoupon } from "../../store/coupons";
-import { userActivity } from "../../utils/userActivity";
-import RNFetchBlob from "rn-fetch-blob";
-import { host, productService } from "../../environment/Environment";
-import Toast from "react-native-toast-message";
-import { notifyMessage } from "../../utils/error-toast-API";
-import { generateUniqueFilename } from "../../utils/utility-methods";
-import Share from "react-native-share";
+} from 'react-native';
+import { TouchableOpacity } from 'react-native-gesture-handler';
+import React, { useEffect, useState } from 'react';
+import { Colors, Opacity } from '../../theme/Variables';
+import { useTheme } from '../../hooks';
+import { useRoute } from '@react-navigation/native';
+import Downarrow from 'react-native-vector-icons/FontAwesome';
+import Entypo from 'react-native-vector-icons/Entypo';
+import { ScrollView } from 'react-native-gesture-handler';
+import { CommonButton } from '../../theme';
+import Lock from 'react-native-vector-icons/MaterialIcons';
+import Star from 'react-native-vector-icons/FontAwesome';
+import FontAwesome from 'react-native-vector-icons/FontAwesome';
+import { getProductsByProductId } from '../../services/productService';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import moment from 'moment';
+import HTMLView from 'react-native-htmlview';
+import { PrimaryGradient, AllSubjectBottomSheet, HeaderCoin } from '../../components';
+import { useDispatch, useSelector } from 'react-redux';
+import { setSelectedCoupon } from '../../store/coupons';
+import { userActivity } from '../../utils/userActivity';
+import RNFetchBlob from 'rn-fetch-blob';
+import { host, productService } from '../../environment/Environment';
+import Toast from 'react-native-toast-message';
+import { notifyMessage } from '../../utils/error-toast-API';
+import { generateUniqueFilename } from '../../utils/utility-methods';
+import Share from 'react-native-share';
 
 const htmlstyle = {
-  h2: { color: "white", fontSize: 26 },
-  p: { color: "white" },
-  div: { color: "white" },
+  h2: { color: 'white', fontSize: 26 },
+  p: { color: 'white' },
+  div: { color: 'white' },
 };
 
 var buttonId;
@@ -51,12 +47,12 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
   const route = useRoute();
   const [expanded, setExpanded] = useState(false);
   const [productInfo, setProductInfo] = useState([]);
-  const [faqHtml, setFaqHtml] = useState("");
-  const [tableofContentsHtml, setTableofContentsHtml] = useState("");
+  const [faqHtml, setFaqHtml] = useState('');
+  const [tableofContentsHtml, setTableofContentsHtml] = useState('');
   const [isLoading, setIsLoading] = useState(true);
   const [tabButtons, setTabButtons] = useState([
-    { id: 1, text: "To do", active: true },
-    { id: 2, text: "Completed", active: false },
+    { id: 1, text: 'To do', active: true },
+    { id: 2, text: 'Completed', active: false },
     // { id: 3, text: "In evaluation", active: false },
   ]);
 
@@ -64,11 +60,11 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
     {
       Id: 1,
 
-      TAG: "ALL",
+      TAG: 'ALL',
 
-      DisplaySEQ: "1",
+      DisplaySEQ: '1',
 
-      QS: "What sets your ExamFactor CUET Mock Test Series apart?",
+      QS: 'What sets your ExamFactor CUET Mock Test Series apart?',
 
       ANS: "Our series provides a realistic exam experience, accurately replicating the CUET's test environment to boost confidence and performance. Furthermore, we offer an insider advantage in mocks as no one understands the paper setter mentality better than we do.",
     },
@@ -76,63 +72,55 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
     {
       Id: 2,
 
-      TAG: "ALL",
+      TAG: 'ALL',
 
-      DisplaySEQ: "2",
+      DisplaySEQ: '2',
 
-      QS: "How do you ensure the relevance of your mock tests?",
+      QS: 'How do you ensure the relevance of your mock tests?',
 
-      ANS: "Our tests strictly adhere to National Testing Agency (NTA) standards, ensuring alignment with official CUET questions and patterns. We firmly believe that meticulously going through each question and working on every solution will pave the way to your dream college.",
+      ANS: 'Our tests strictly adhere to National Testing Agency (NTA) standards, ensuring alignment with official CUET questions and patterns. We firmly believe that meticulously going through each question and working on every solution will pave the way to your dream college.',
     },
 
     {
       Id: 3,
 
-      TAG: "ALL",
+      TAG: 'ALL',
 
-      DisplaySEQ: "3",
+      DisplaySEQ: '3',
 
-      QS: "What is the benefit of the phased learning approach?",
+      QS: 'What is the benefit of the phased learning approach?',
 
-      ANS: "With a structured series of 10 mock tests per subject, we facilitate gradual skill and confidence building, providing a comprehensive and effective preparation strategy.",
+      ANS: 'With a structured series of 10 mock tests per subject, we facilitate gradual skill and confidence building, providing a comprehensive and effective preparation strategy.',
     },
 
     {
       Id: 4,
 
-      TAG: "ALL",
+      TAG: 'ALL',
 
-      DisplaySEQ: "4",
+      DisplaySEQ: '4',
 
-      QS: "How does your platform support personalised improvement?",
+      QS: 'How does your platform support personalised improvement?',
 
-      ANS: "Our platform facilitates personalised improvement through in-depth performance analytics that unveils, both strengths and weaknesses. Using these insights, we offer tailored recommendations and strategies designed to enhance your CUET scores.",
+      ANS: 'Our platform facilitates personalised improvement through in-depth performance analytics that unveils, both strengths and weaknesses. Using these insights, we offer tailored recommendations and strategies designed to enhance your CUET scores.',
     },
   ];
 
   const [filteredAssessmentType, setFilteredAssessmentType] = useState([]);
-  const [filterUniqueAssessmentType, setFilterUniqueAssessmentType] = useState(
-    []
-  );
-  const [allSubjectBottomSheetVisible, setAllSubjectBottomSheetVisible] =
-    useState(false);
+  const [filterUniqueAssessmentType, setFilterUniqueAssessmentType] = useState([]);
+  const [allSubjectBottomSheetVisible, setAllSubjectBottomSheetVisible] = useState(false);
   const [selectedSubject, setSelectedSubject] = useState(null);
-  const [allSubjectLinkedAssessmentData, setAllSubjectLinkedAssessmentData] =
-    useState();
+  const [allSubjectLinkedAssessmentData, setAllSubjectLinkedAssessmentData] = useState();
   const [allSubject, setAllSubject] = useState();
 
-  const { productId } = route.params || "";
-  const launchDate = moment(productInfo?.launchDate).format("LL");
+  const { productId } = route.params || '';
+  const launchDate = moment(productInfo?.launchDate).format('LL');
 
   const dispatch = useDispatch();
 
-  const getCoinFromRedux = useSelector(
-    (state) => state.coinStore.coinContainer
-  );
+  const getCoinFromRedux = useSelector((state) => state.coinStore.coinContainer);
 
-  const selectedGoals = useSelector(
-    (state) => state.myGoalData.chooseMyGoalDataContainer
-  );
+  const selectedGoals = useSelector((state) => state.myGoalData.chooseMyGoalDataContainer);
   // console.log('selectedGoals',selectedGoals[0].exams[0].subjects)
   const examName = selectedGoals[0].exams[0].exam;
   const subjectNames = selectedGoals[0].exams[0].subjects;
@@ -140,33 +128,28 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
   useEffect(() => {}, [allSubjectLinkedAssessmentData]);
 
   useEffect(() => {
-    getProductById();
+    getProductById().catch(notifyMessage);
     const tabPath = `/post-login/AssessmentTab/ProductInfositeBeforeEnroll/${productId}`;
-    userActivity(tabPath);
+    userActivity(tabPath).catch(notifyMessage);
   }, []);
 
   useEffect(() => {
     if (productInfo?.faqs) {
-      const faq = productInfo?.faqs.replace(/\n|&nbsp;/g, "");
+      const faq = productInfo?.faqs.replace(/\n|&nbsp;/g, '');
       setFaqHtml(faq);
     }
   }, [productInfo]);
 
   useEffect(() => {
     if (productInfo?.tableofContents) {
-      const tableofContents = productInfo?.tableofContents.replace(
-        /\n|&nbsp;/g,
-        ""
-      );
+      const tableofContents = productInfo?.tableofContents.replace(/\n|&nbsp;/g, '');
       setTableofContentsHtml(tableofContents);
     }
   }, [productInfo]);
 
   useEffect(() => {
     if (productInfo?.linkedAssessment) {
-      const assessmentType = productInfo?.linkedAssessment.map(
-        (ele) => ele.assessmentType
-      );
+      const assessmentType = productInfo?.linkedAssessment.map((ele) => ele.assessmentType);
       setFilteredAssessmentType(assessmentType);
     }
   }, [productInfo?.linkedAssessment]);
@@ -187,38 +170,33 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
     try {
       let getProductData = await getProductsByProductId(productId);
       setProductInfo(getProductData.data);
-      setAllSubject(
-        getProductData?.data?.linkedAssessment?.map((ele) => ele.subjects[0])
-      );
+      setAllSubject(getProductData?.data?.linkedAssessment?.map((ele) => ele.subjects[0]));
       setIsLoading(false);
     } catch (error) {
-      if (error?.response?.status === 401 || error.code === "invalid_grant") {
+      if (error?.response?.status === 401 || error.code === 'invalid_grant') {
         navigation.reset({
           index: 0,
-          routes: [{ name: "Login" }],
+          routes: [{ name: 'Login' }],
         });
-        AsyncStorage.removeItem("accessToken");
-        notifyMessage("Login required");
+        await AsyncStorage.removeItem('accessToken');
+        notifyMessage('Login required');
       } else {
-        notifyMessage("Something went wrong while fetching purchased product");
+        notifyMessage('Something went wrong while fetching purchased product');
       }
-      console.log("productError", error);
+      console.log('productError', error);
     }
   };
 
   const goToProductInfositeAfterEnrollScreen = () => {
     dispatch(setSelectedCoupon(null));
-    navigation.navigate("PaynowAfterEnroll", { productId });
+    navigation.navigate('PaynowAfterEnroll', { productId });
   };
 
   const downloadSyllabus = async () => {
-    const accessToken = await AsyncStorage.getItem("accessToken");
+    const accessToken = await AsyncStorage.getItem('accessToken');
     const { dirs } = RNFetchBlob.fs;
-    const dirToSave =
-      Platform.OS == "ios" ? dirs.DocumentDir : dirs.DownloadDir;
-    const filename = productInfo.syllabusFileName
-      ? productInfo.syllabusFileName
-      : "file.pdf";
+    const dirToSave = Platform.OS == 'ios' ? dirs.DocumentDir : dirs.DownloadDir;
+    const filename = productInfo.syllabusFileName ? productInfo.syllabusFileName : 'file.pdf';
     const uniqueFilename = generateUniqueFilename(filename);
     try {
       const pdfData = await RNFetchBlob.config({
@@ -227,39 +205,39 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
           fileCache: true,
           title: uniqueFilename,
           path: `${dirToSave}/${uniqueFilename}`,
-          appendExt: "pdf",
+          appendExt: 'pdf',
         },
         addAndroidDownloads: {
           useDownloadManager: true,
           notification: true,
           title: uniqueFilename,
           mediaScannable: true,
-          mime: "application/pdf",
+          mime: 'application/pdf',
           path: `${dirToSave}/${uniqueFilename}`,
-          appendExt: "pdf",
+          appendExt: 'pdf',
         },
-      }).fetch("GET", `${productService}/v1/products/${productId}/syllabus`, {
-        "Content-Type": "application/octet-stream",
+      }).fetch('GET', `${productService}/v1/products/${productId}/syllabus`, {
+        'Content-Type': 'application/octet-stream',
         Authorization: `Bearer ${accessToken}`,
         Host: host,
       });
       const filePath = `${dirToSave}/${uniqueFilename}`;
-      if (Platform.OS === "ios") {
+      if (Platform.OS === 'ios') {
         await RNFetchBlob.fs.mv(pdfData.path(), filePath);
-        await RNFetchBlob.fs.writeFile(filePath, pdfData.data, "base64");
+        await RNFetchBlob.fs.writeFile(filePath, pdfData.data, 'base64');
         RNFetchBlob.ios.previewDocument(filePath);
       }
       Toast.show({
-        type: "success",
-        text1: "Syllabus downloaded",
-        position: "bottom",
+        type: 'success',
+        text1: 'Syllabus downloaded',
+        position: 'bottom',
       });
     } catch (error) {
-      console.log("Error from downloadSyllabus", error);
+      console.log('Error from downloadSyllabus', error);
       Toast.show({
-        type: "error",
-        text1: "There is some issue while downloading the syllabus",
-        position: "bottom",
+        type: 'error',
+        text1: 'There is some issue while downloading the syllabus',
+        position: 'bottom',
       });
     }
   };
@@ -303,14 +281,13 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
 
   const getAssessmentsAsPerSubject = (selectedSubject) => {
     setSelectedSubject(selectedSubject);
-    if (selectedSubject != "All Subjects") {
-      selectedSubject =
-        selectedSubject == "GENERAL TEST" ? "GT" : selectedSubject;
+    if (selectedSubject != 'All Subjects') {
+      selectedSubject = selectedSubject == 'GENERAL TEST' ? 'GT' : selectedSubject;
       let subjectWiseFilterAssessment = linkedAssessmentData?.map((ele) => {
         let assessmentType = ele.assessmentType;
         let productDetails = ele.productDetails.filter((item) => {
-          let length = item.subjects[0].split("_").length;
-          let subject = item.subjects[0].split("_")[length - 1];
+          let length = item.subjects[0].split('_').length;
+          let subject = item.subjects[0].split('_')[length - 1];
           if (subject == selectedSubject) {
             return item;
           }
@@ -327,9 +304,9 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
   const socialShare = async () => {
     try {
       const shareOptions = {
-        title: "Examfactor",
+        title: 'Examfactor',
         message: `Hey, check out the most realistic ${selectedGoals[0].categoryName} ${examName} test series from ExamFactor.Sign up now and get free 50 coins to purchase it.`,
-        url: "https://www.examfactor.com/share/product",
+        url: 'https://www.examfactor.com/share/product',
       };
       await Share.open(shareOptions);
     } catch (error) {
@@ -346,29 +323,14 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
       <StatusBar backgroundColor="#0D0D1B" barStyle="light-content" />
       {isLoading ? (
         <View style={styles.loader}>
-          <ActivityIndicator
-            size="large"
-            color={Colors.buttonBackgroundColor}
-          />
+          <ActivityIndicator size="large" color={Colors.buttonBackgroundColor} />
         </View>
       ) : (
         <View style={{ flex: 1 }}>
           <View style={[Layout.paddingForFullScreen]}>
-            <View
-              style={[
-                Layout.rowHCenter,
-                Layout.justifyContentBetween,
-                Layout.display,
-              ]}
-            >
+            <View style={[Layout.rowHCenter, Layout.justifyContentBetween, Layout.display]}>
               <TouchableOpacity onPress={() => navigation.goBack(productId)}>
-                <View
-                  style={[
-                    Layout.row,
-                    Layout.alignItemsCenter,
-                    { display: "flex" },
-                  ]}
-                >
+                <View style={[Layout.row, Layout.alignItemsCenter, { display: 'flex' }]}>
                   <Image
                     style={{
                       width: 7,
@@ -377,13 +339,13 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                       tintColor: Colors.streakTextColor,
                     }}
                     source={Images.header.backArrow}
-                    resizeMode={"contain"}
+                    resizeMode={'contain'}
                   />
                   <Text
                     style={[
                       Fonts.fontSizeExtraSmall,
                       Fonts.fontWeightLarge,
-                      { color: Colors.streakTextColor, marginLeft: "7%" },
+                      { color: Colors.streakTextColor, marginLeft: '7%' },
                     ]}
                   >
                     Back
@@ -395,36 +357,36 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
           </View>
 
           <ScrollView showsVerticalScrollIndicator={false}>
-            <View style={[Layout.paddingForFullScreen, { paddingTop: "0%" }]}>
+            <View style={[Layout.paddingForFullScreen, { paddingTop: '0%' }]}>
               <View
                 style={[
                   Layout.fullWidth,
                   {
                     backgroundColor: Colors.CardBackgroundColor,
-                    height: "auto",
+                    height: 'auto',
                     borderRadius: 16,
-                    paddingBottom: "3%",
+                    paddingBottom: '3%',
                   },
                 ]}
               >
                 {productInfo?.imageUrl ? (
                   <Image
                     style={{
-                      width: "100%",  
+                      width: '100%',
                       height: 190,
                       borderTopLeftRadius: 16,
                       borderTopRightRadius: 16,
-                      marginTop: "0%",
+                      marginTop: '0%',
                     }}
                     source={{ uri: productInfo?.imageUrl }}
-                    resizeMode={"stretch"}
+                    resizeMode={'stretch'}
                   />
                 ) : null}
 
                 <View
                   style={{
-                    paddingLeft: "4%",
-                    paddingRight: "4%",
+                    paddingLeft: '4%',
+                    paddingRight: '4%',
                   }}
                 >
                   <Text
@@ -433,7 +395,7 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                       Fonts.fontWeightLarge,
                       {
                         color: Colors.white,
-                        marginVertical: "4%",
+                        marginVertical: '4%',
                         opacity: Opacity.opacity,
                       },
                     ]}
@@ -441,7 +403,7 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                     Subjects
                   </Text>
                   {productInfo?.productLineItems[0].subjects.length > 1 ? (
-                    <View style={{ flexDirection: "row", flexWrap: "wrap" }}>
+                    <View style={{ flexDirection: 'row', flexWrap: 'wrap' }}>
                       {subjectNames.map((item, index) => {
                         return (
                           <View key={item.subject}>
@@ -449,7 +411,7 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                               style={[
                                 Layout.rowHCenter,
                                 {
-                                  justifyContent: "space-around",
+                                  justifyContent: 'space-around',
                                 },
                               ]}
                             >
@@ -459,12 +421,12 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                                     Layout.justifyContentBetween,
                                     Layout.alignItemsCenter,
                                     {
-                                      alignSelf: "center",
+                                      alignSelf: 'center',
                                       width: 8,
                                       height: 8,
                                       borderRadius: 8,
                                       backgroundColor: Colors.streakTextColor,
-                                      marginHorizontal: "2%",
+                                      marginHorizontal: '2%',
                                     },
                                   ]}
                                 />
@@ -484,27 +446,21 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                       })}
                     </View>
                   ) : (
-                    <View style={[Layout.rowHCenter, { flexWrap: "wrap" }]}>
+                    <View style={[Layout.rowHCenter, { flexWrap: 'wrap' }]}>
                       <View>
                         <View
                           style={[
                             Layout.rowHCenter,
                             {
-                              justifyContent: "space-around",
+                              justifyContent: 'space-around',
                             },
                           ]}
                         >
-                          <Text
-                            style={[
-                              Fonts.fontSizeExtraSmall,
-                              { color: Colors.white },
-                            ]}
-                          >
+                          <Text style={[Fonts.fontSizeExtraSmall, { color: Colors.white }]}>
                             {allCapsChanger(
                               subjectNames.find(
                                 (obj) =>
-                                  productInfo.productLineItems[0].subjects[0]
-                                    ?.id === obj.subjectId
+                                  productInfo.productLineItems[0].subjects[0]?.id === obj.subjectId
                               )?.subject
                             )}
                           </Text>
@@ -519,7 +475,7 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                   <View style={{}}>
                     {/<[a-z][\s\S]*>/i.test(productInfo?.summary) ? (
                       <HTMLView
-                        value={productInfo?.summary.replace(/\n|&nbsp;/g, "")}
+                        value={productInfo?.summary.replace(/\n|&nbsp;/g, '')}
                         stylesheet={htmlstyle}
                       />
                     ) : (
@@ -527,14 +483,14 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                         style={[
                           Fonts.fontSizeSmall,
                           Fonts.fontWeightSmall,
-                          { color: Colors.white, marginTop: "2%" },
+                          { color: Colors.white, marginTop: '2%' },
                         ]}
                       >
                         {productInfo?.summary}
                       </Text>
                     )}
                   </View>
-                  <View style={[Layout.rowHCenter, { marginTop: "5%" }]}>
+                  <View style={[Layout.rowHCenter, { marginTop: '5%' }]}>
                     <TouchableOpacity
                       style={[
                         {
@@ -543,10 +499,12 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                           borderColor: Colors.buttonBorderColor,
                           borderWidth: 1,
                           borderRadius: 8,
-                          justifyContent: "center",
+                          justifyContent: 'center',
                         },
                       ]}
-                      onPress={downloadSyllabus}
+                      onPress={() => {
+                        downloadSyllabus().catch(notifyMessage);
+                      }}
                     >
                       <Text
                         style={[
@@ -554,7 +512,7 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                           Fonts.fontWeightLarge,
                           {
                             color: Colors.buttonBorderColor,
-                            textAlign: "center",
+                            textAlign: 'center',
                           },
                         ]}
                       >
@@ -570,12 +528,14 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                           borderColor: Colors.buttonBorderColor,
                           borderWidth: 1,
                           borderRadius: 8,
-                          justifyContent: "center",
+                          justifyContent: 'center',
                           paddingHorizontal: 10,
                           left: 10,
                         },
                       ]}
-                      onPress={socialShare}
+                      onPress={() => {
+                        socialShare().catch(notifyMessage);
+                      }}
                     >
                       <Entypo
                         name="share"
@@ -717,16 +677,13 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
               >
                 <View>
                   {/<[a-z][\s\S]*>/i.test(productInfo?.tableofContents) ? (
-                    <HTMLView
-                      value={tableofContentsHtml}
-                      stylesheet={htmlstyle}
-                    />
+                    <HTMLView value={tableofContentsHtml} stylesheet={htmlstyle} />
                   ) : (
                     <Text
                       style={[
                         Fonts.fontSizeSmall,
                         Fonts.fontWeightSmall,
-                        { color: Colors.white, marginTop: "2%" },
+                        { color: Colors.white, marginTop: '2%' },
                       ]}
                     >
                       {productInfo?.tableofContents}
@@ -739,15 +696,11 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                   Layout.row,
                   Layout.justifyContentBetween,
                   Layout.alignItemsCenter,
-                  { display: "flex", marginTop: "5%" },
+                  { display: 'flex', marginTop: '5%' },
                 ]}
               >
                 <Text
-                  style={[
-                    Fonts.fontSizeExtraSmall,
-                    Fonts.fontWeightLarge,
-                    { color: Colors.white },
-                  ]}
+                  style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, { color: Colors.white }]}
                 >
                   Contents
                 </Text>
@@ -756,7 +709,7 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                     style={[Layout.rowHCenter, Layout.justifyContentBetween]}
                     onPress={() => setAllSubjectBottomSheetVisible(true)}
                   >
-                    <View style={{ marginLeft: "2%" }}>
+                    <View style={{ marginLeft: '2%' }}>
                       <Text
                         style={[
                           Fonts.fontSizeExtraSmall,
@@ -764,7 +717,7 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                           { color: Colors.white },
                         ]}
                       >
-                        {selectedSubject || "All Subjects"}
+                        {selectedSubject || 'All Subjects'}
                       </Text>
                     </View>
                     <View>
@@ -778,14 +731,11 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                   </TouchableOpacity>
                 ) : null}
               </View>
-              <View style={{ marginTop: "2%" }}>
+              <View style={{ marginTop: '2%' }}>
                 {productInfo?.serviceMapping?.map((ele, i) =>
                   ele.serviceItems.map((item) => (
-                    <View
-                      key={item.itemCode}
-                      style={[Layout.row, { width: "92%" }]}
-                    >
-                      <View style={[Layout.rowCenter, { width: "92%" }]}>
+                    <View key={item.itemCode} style={[Layout.row, { width: '92%' }]}>
+                      <View style={[Layout.rowCenter, { width: '92%' }]}>
                         <Text
                           style={[
                             Fonts.fontSizeTiny,
@@ -801,11 +751,11 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                             Fonts.fontWeightSmall,
                             {
                               color: Colors.streakTextColor,
-                              marginLeft: "2%",
+                              marginLeft: '2%',
                             },
                           ]}
                         >
-                          {item.itemCode.replace(/_/g, " ")} •
+                          {item.itemCode.replace(/_/g, ' ')} •
                         </Text>
                       </View>
                     </View>
@@ -876,14 +826,14 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                         Fonts.fontWeightLarge,
                         {
                           color: Colors.white,
-                          marginTop: "3%",
+                          marginTop: '3%',
                           opacity: Opacity.opacity,
                         },
                       ]}
                     >
-                      {ele?.assessmentType.replace(/_/g, " ")}
+                      {ele?.assessmentType.replace(/_/g, ' ')}
                     </Text>
-                    {ele?.assessmentType != "LIVE_MOCK_FULL_SYLLABUS" && (
+                    {ele?.assessmentType != 'LIVE_MOCK_FULL_SYLLABUS' && (
                       <View>
                         {ele.productDetails.map((sub) => (
                           <View key={sub.assessmentName} style={{ top: -10 }}>
@@ -892,13 +842,7 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                               subTitle={sub.totalNoOfQuestions}
                               Question={<Text>Questions • </Text>}
                               time={sub.totalTime}
-                              icon={
-                                <Lock
-                                  name="lock-outline"
-                                  color={"#27D4FA"}
-                                  size={18}
-                                />
-                              }
+                              icon={<Lock name="lock-outline" color={'#27D4FA'} size={18} />}
                               titleColor={Colors.white}
                               subTitleColor={Colors.white}
                               subTitleOpacity={Opacity.opacity}
@@ -907,7 +851,7 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                         ))}
                       </View>
                     )}
-                    {ele?.assessmentType === "LIVE_MOCK_FULL_SYLLABUS" && (
+                    {ele?.assessmentType === 'LIVE_MOCK_FULL_SYLLABUS' && (
                       <View>
                         {ele.productDetails.map((sub) => (
                           <View key={sub.assessmentName} style={{ top: -10 }}>
@@ -921,15 +865,15 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                                 <View
                                   style={[
                                     {
-                                      backgroundColor: "#FF575F",
+                                      backgroundColor: '#FF575F',
                                       height: 18,
                                       width: 41,
                                       borderRadius: 2,
-                                      justifyContent: "center",
-                                      alignItems: "center",
+                                      justifyContent: 'center',
+                                      alignItems: 'center',
                                       bottom: 1,
-                                      marginLeft: "2%",
-                                      marginRight: "3%",
+                                      marginLeft: '2%',
+                                      marginRight: '3%',
                                     },
                                   ]}
                                 >
@@ -939,7 +883,7 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                                       Fonts.fontWeightSmall,
                                       {
                                         color: Colors.white,
-                                        textAlign: "center",
+                                        textAlign: 'center',
                                       },
                                     ]}
                                   >
@@ -947,13 +891,7 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                                   </Text>
                                 </View>
                               }
-                              icon={
-                                <Lock
-                                  name="lock-outline"
-                                  color={"#27D4FA"}
-                                  size={18}
-                                />
-                              }
+                              icon={<Lock name="lock-outline" color={'#27D4FA'} size={18} />}
                               titleColor={Colors.white}
                               subTitleColor={Colors.white}
                               subTitleOpacity={Opacity.opacity}
@@ -972,8 +910,8 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                       Fonts.fontWeightSmall,
                       {
                         color: Colors.white,
-                        textAlign: "center",
-                        marginTop: "10%",
+                        textAlign: 'center',
+                        marginTop: '10%',
                       },
                     ]}
                   >
@@ -981,36 +919,29 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                   </Text>
                 )}
               </View>
-              <View style={{ marginTop: "5%" }}>
+              <View style={{ marginTop: '5%' }}>
                 <Text
-                  style={[
-                    Fonts.fontSizeTiny,
-                    Fonts.fontWeightLarge,
-                    { color: Colors.textGray },
-                  ]}
+                  style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.textGray }]}
                 >
                   Frequently asked questions
                 </Text>
               </View>
               <ScrollView>
-                <View style={[{ paddingTop: "0%" }]}>
+                <View style={[{ paddingTop: '0%' }]}>
                   {FAQ_CONSTANT.map((ele) => (
                     <View
                       style={[
                         styles.arrowView,
                         {
-                          backgroundColor:
-                            Colors.categoryScreenbuttonBackgroundColor,
+                          backgroundColor: Colors.categoryScreenbuttonBackgroundColor,
                         },
                       ]}
                       key={ele.QS}
                     >
                       <TouchableOpacity onPress={() => toggleExpanded(ele.Id)}>
-                        <View
-                          style={[Layout.row, Layout.justifyContentBetween]}
-                        >
-                          <View style={{ width: "95%" }}>
-                          <Text
+                        <View style={[Layout.row, Layout.justifyContentBetween]}>
+                          <View style={{ width: '95%' }}>
+                            <Text
                               style={[
                                 Fonts.fontSizeSmall,
                                 Fonts.fontWeightSmall,
@@ -1023,7 +954,7 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                           {expanded && buttonId === ele.Id ? (
                             <FontAwesome
                               name="angle-up"
-                              color={"#27D4FA"}
+                              color={'#27D4FA'}
                               size={20}
                               style={{
                                 bottom: 3,
@@ -1033,7 +964,7 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                           ) : (
                             <FontAwesome
                               name="angle-down"
-                              color={"#27D4FA"}
+                              color={'#27D4FA'}
                               size={20}
                               style={{ color: Colors.buttonTextColor }}
                             />
@@ -1071,22 +1002,21 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
               { backgroundColor: Colors.bottomTabBackgroundColor },
             ]}
           >
-            <View style={[Layout.rowHCenter, { marginTop: "4%" }]}>
-              {productInfo?.totalPriceAfterDiscount !=
-              productInfo?.totalPrice ? (
+            <View style={[Layout.rowHCenter, { marginTop: '4%' }]}>
+              {productInfo?.totalPriceAfterDiscount != productInfo?.totalPrice ? (
                 <View style={[Layout.rowHCenter]}>
                   <Image
                     style={{
                       width: 18,
                       height: 18,
-                      marginRight: "0%",
-                      marginLeft: "4%",
+                      marginRight: '0%',
+                      marginLeft: '4%',
                     }}
                     source={Images.header.coin}
                     resizeMode="contain"
                   />
                   <View style={styles.overlay} />
-                  <Text style={[styles.text, { left: 2, color: "#FEE98D" }]}>
+                  <Text style={[styles.text, { left: 2, color: '#FEE98D' }]}>
                     {Math.floor(productInfo?.totalPrice)}
                   </Text>
                 </View>
@@ -1140,19 +1070,11 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
               </View>
             </View>
 
-            <TouchableOpacity
-              onPress={() => goToProductInfositeAfterEnrollScreen()}
-            >
+            <TouchableOpacity onPress={() => goToProductInfositeAfterEnrollScreen()}>
               <PrimaryGradient
-                styleProp={[
-                  styles.enrollBtn,
-                  Layout.alignItemsCenter,
-                  Layout.justifyContentCenter,
-                ]}
+                styleProp={[styles.enrollBtn, Layout.alignItemsCenter, Layout.justifyContentCenter]}
               >
-                <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge]}>
-                  ENROL NOW
-                </Text>
+                <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge]}>ENROL NOW</Text>
               </PrimaryGradient>
             </TouchableOpacity>
           </View>
@@ -1175,28 +1097,28 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: Colors.screenBackgroundColor,
-    width: "100%",
+    width: '100%',
   },
   loader: {
-    minHeight: "100%",
-    display: "flex",
-    justifyContent: "center",
-    alignItems: "center",
+    minHeight: '100%',
+    display: 'flex',
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   card: {
     borderRadius: 6,
     borderWidth: 1,
     elevation: 2,
-    marginTop: "3%",
+    marginTop: '3%',
   },
   arrowView: {
     borderRadius: 16,
-    overflow: "hidden",
-    width: "100%",
-    height: "auto",
+    overflow: 'hidden',
+    width: '100%',
+    height: 'auto',
     borderWidth: 1,
-    padding: "4%",
-    marginTop: "3%",
+    padding: '4%',
+    marginTop: '3%',
   },
   TabButton: {
     height: 42,
@@ -1213,8 +1135,7 @@ const styles = StyleSheet.create({
     height: 90,
     borderTopRightRadius: 14,
     borderTopLeftRadius: 14,
-    borderTopWidth: 1,
-    padding: "5%",
+    padding: '5%',
     borderTopWidth: 2,
     borderColor: Colors.textGray,
   },
@@ -1224,19 +1145,19 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.buttonBackgroundColor,
     paddingLeft: 20,
     paddingRight: 20,
-    alignItems: "center",
-    justifyContent: "center",
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   overlay: {
-    position: "absolute",
-    backgroundColor: "white",
+    position: 'absolute',
+    backgroundColor: 'white',
     height: 1,
-    width: "100%",
+    width: '100%',
   },
   horizontalLine: {
-    width: "100%",
+    width: '100%',
     height: 1,
-    backgroundColor: "#373746",
-    marginTop: "3%",
+    backgroundColor: '#373746',
+    marginTop: '3%',
   },
 });

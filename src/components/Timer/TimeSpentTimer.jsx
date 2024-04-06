@@ -1,11 +1,11 @@
-import React, { useState, useEffect } from "react";
-import { View, Text, StyleSheet,Image } from "react-native";
-import { useTheme } from "../../hooks";
-import { Colors, Opacity } from "../../theme/Variables";
+import React, { useState, useEffect } from 'react';
+import { View, Text, StyleSheet, Image } from 'react-native';
+import { useTheme } from '../../hooks';
+import { Colors, Opacity } from '../../theme/Variables';
 
 let interval;
 
-const TimeSpentTimer = ({ pauseTime, scholarShipTestName,showScholarShipResult }) => {
+const TimeSpentTimer = ({ pauseTime, scholarShipTestName, showScholarShipResult }) => {
   const { Images, Fonts, Layout } = useTheme();
   const [hours, setHours] = useState(0);
   const [minutes, setMinutes] = useState(0);
@@ -86,15 +86,15 @@ const TimeSpentTimer = ({ pauseTime, scholarShipTestName,showScholarShipResult }
             style={[
               Layout.paddingForCard,
               {
-                backgroundColor: "#09070E",
+                backgroundColor: '#09070E',
                 borderRadius: 8,
                 height: 180,
-                width: "100%",
+                width: '100%',
                 paddingTop: 0,
               },
             ]}
           >
-            <View style={[Layout.rowHCenter, { width: "100%" }]}>
+            <View style={[Layout.rowHCenter, { width: '100%' }]}>
               <View style={{ flex: 1 }}>
                 <Text
                   style={[
@@ -102,8 +102,8 @@ const TimeSpentTimer = ({ pauseTime, scholarShipTestName,showScholarShipResult }
                     Fonts.fontWeightSmall,
                     {
                       color: Colors.white,
-                      width: "80%",
-                      marginTop: "4%",
+                      width: '80%',
+                      marginTop: '4%',
                     },
                   ]}
                 >
@@ -118,10 +118,8 @@ const TimeSpentTimer = ({ pauseTime, scholarShipTestName,showScholarShipResult }
                 />
               </View>
             </View>
-            <View
-              style={[Layout.rowHCenter, { width: "90%", marginLeft: "2%" }]}
-            >
-              <View style={{ marginLeft: "0%" }}>
+            <View style={[Layout.rowHCenter, { width: '90%', marginLeft: '2%' }]}>
+              <View style={{ marginLeft: '0%' }}>
                 <View
                   style={[
                     Layout.paddingForCard,
@@ -130,8 +128,8 @@ const TimeSpentTimer = ({ pauseTime, scholarShipTestName,showScholarShipResult }
                       height: 55,
                       backgroundColor: Colors.CardBackgroundColor,
                       borderRadius: 10,
-                      alignItems: "center",
-                      justifyContent: "center",
+                      alignItems: 'center',
+                      justifyContent: 'center',
                     },
                   ]}
                 >
@@ -141,7 +139,7 @@ const TimeSpentTimer = ({ pauseTime, scholarShipTestName,showScholarShipResult }
                       Fonts.fontWeightSmall,
                       {
                         color: Colors.buttonBorderColor,
-                        textAlign: "center",
+                        textAlign: 'center',
                       },
                     ]}
                   >
@@ -154,7 +152,7 @@ const TimeSpentTimer = ({ pauseTime, scholarShipTestName,showScholarShipResult }
                     Fonts.fontWeightSmall,
                     {
                       color: Colors.white,
-                      textAlign: "center",
+                      textAlign: 'center',
                       top: 4,
                     },
                   ]}
@@ -163,7 +161,7 @@ const TimeSpentTimer = ({ pauseTime, scholarShipTestName,showScholarShipResult }
                 </Text>
               </View>
 
-              <View style={{ marginLeft: "2%" }}>
+              <View style={{ marginLeft: '2%' }}>
                 <View
                   style={[
                     Layout.paddingForCard,
@@ -172,8 +170,8 @@ const TimeSpentTimer = ({ pauseTime, scholarShipTestName,showScholarShipResult }
                       height: 55,
                       backgroundColor: Colors.CardBackgroundColor,
                       borderRadius: 10,
-                      alignItems: "center",
-                      justifyContent: "center",
+                      alignItems: 'center',
+                      justifyContent: 'center',
                     },
                   ]}
                 >
@@ -183,7 +181,7 @@ const TimeSpentTimer = ({ pauseTime, scholarShipTestName,showScholarShipResult }
                       Fonts.fontWeightSmall,
                       {
                         color: Colors.buttonBorderColor,
-                        textAlign: "center",
+                        textAlign: 'center',
                       },
                     ]}
                   >
@@ -196,7 +194,7 @@ const TimeSpentTimer = ({ pauseTime, scholarShipTestName,showScholarShipResult }
                     Fonts.fontWeightSmall,
                     {
                       color: Colors.white,
-                      textAlign: "center",
+                      textAlign: 'center',
                       top: 4,
                     },
                   ]}
@@ -204,7 +202,7 @@ const TimeSpentTimer = ({ pauseTime, scholarShipTestName,showScholarShipResult }
                   Mins
                 </Text>
               </View>
-              <View style={{ marginLeft: "2%" }}>
+              <View style={{ marginLeft: '2%' }}>
                 <View
                   style={[
                     Layout.paddingForCard,
@@ -213,8 +211,8 @@ const TimeSpentTimer = ({ pauseTime, scholarShipTestName,showScholarShipResult }
                       height: 55,
                       backgroundColor: Colors.CardBackgroundColor,
                       borderRadius: 10,
-                      alignItems: "center",
-                      justifyContent: "center",
+                      alignItems: 'center',
+                      justifyContent: 'center',
                     },
                   ]}
                 >
@@ -224,7 +222,7 @@ const TimeSpentTimer = ({ pauseTime, scholarShipTestName,showScholarShipResult }
                       Fonts.fontWeightSmall,
                       {
                         color: Colors.buttonBorderColor,
-                        textAlign: "center",
+                        textAlign: 'center',
                       },
                     ]}
                   >
@@ -237,7 +235,7 @@ const TimeSpentTimer = ({ pauseTime, scholarShipTestName,showScholarShipResult }
                     Fonts.fontWeightSmall,
                     {
                       color: Colors.white,
-                      textAlign: "center",
+                      textAlign: 'center',
                       top: 4,
                     },
                   ]}
@@ -255,13 +253,13 @@ const TimeSpentTimer = ({ pauseTime, scholarShipTestName,showScholarShipResult }
 
 const styles = StyleSheet.create({
   container: {
-    alignItems: "center",
-    justifyContent: "center",
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   text: {
     fontSize: 18,
-    fontWeight: "600",
-    color: "white",
+    fontWeight: '600',
+    color: 'white',
   },
 });
 

@@ -35,9 +35,7 @@ const TestimonialsCarousel = ({ rating, refresh }) => {
   const [selectedIndex, setSelectedIndex] = React.useState(0);
   const [subjectCarouselData, setSubjecCarouselData] = useState([]);
   const { Layout, Images, Fonts } = useTheme();
-  const selectedGoals = useSelector(
-    (state) => state.myGoalData.chooseMyGoalDataContainer
-  );
+  const selectedGoals = useSelector((state) => state.myGoalData.chooseMyGoalDataContainer);
 
   useEffect(() => {
     getCarouselList();
@@ -113,13 +111,7 @@ const TestimonialsCarousel = ({ rating, refresh }) => {
                 paddingTop: '0%',
               }}
             >
-              <View
-                style={[
-                  styles.backgroundContainerStar,
-                  Layout.top0,
-                  Layout.right0,
-                ]}
-              >
+              <View style={[styles.backgroundContainerStar, Layout.top0, Layout.right0]}>
                 <ImageBackground
                   source={Images.homeScreen.cardBackground}
                   style={[styles.backgroundImage, Layout.fill]}
@@ -141,11 +133,7 @@ const TestimonialsCarousel = ({ rating, refresh }) => {
                   />
                 )}
                 <View style={{ marginLeft: '3%' }}>
-                  <Text
-                    style={[
-                      { color: 'white', fontSize: 14, fontWeight: '700' },
-                    ]}
-                  >
+                  <Text style={[{ color: 'white', fontSize: 14, fontWeight: '700' }]}>
                     {item?.name}
                   </Text>
                   <Text
@@ -189,9 +177,7 @@ const TestimonialsCarousel = ({ rating, refresh }) => {
         keyExtractor={(item, i) => `${item.testimonialId}-${Math.random()}`}
         pagingEnabled
         onMomentumScrollEnd={(event) => {
-          const newIndex = Math.round(
-            event.nativeEvent.contentOffset.x / ITEM_LENGTH
-          );
+          const newIndex = Math.round(event.nativeEvent.contentOffset.x / ITEM_LENGTH);
           setSelectedIndex(newIndex);
         }}
       />

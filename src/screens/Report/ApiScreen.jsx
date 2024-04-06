@@ -13,7 +13,6 @@
 
 // const styles = StyleSheet.create({})
 
-
 // import { Text, View, TextInput, Button, Alert } from "react-native";
 // import { useForm, Controller } from "react-hook-form";
 
@@ -67,7 +66,6 @@
 //         </View>
 //     );
 // }
-
 
 // import { StyleSheet, Text, View } from 'react-native'
 // import React from 'react'
@@ -134,8 +132,6 @@
 
 // const styles = StyleSheet.create({})
 
-
-
 // import React, { useState } from 'react';
 // import { View, TextInput, Text, TouchableOpacity, StyleSheet } from 'react-native';
 // import { Controller, useForm } from 'react-hook-form';
@@ -161,12 +157,10 @@
 //     setIsChecked(!isChecked);
 //   };
 
-
 //   const loginSubmit = (data) => {
 //     console.log(data);
 //     // reset()
 //   };
-
 
 //   return (
 //     <View style={[Layout.container]}>
@@ -315,8 +309,6 @@
 //         </View>
 //       )}
 
-
-
 //       <View style={{ marginTop: '6%' }}>
 //         <TouchableOpacity
 //           onPress={() =>
@@ -339,8 +331,6 @@
 //         </TouchableOpacity>
 //       </View>
 
-
-
 //       <View>
 //         <View style={[Layout.row, Layout.alignItemsCenter, { marginTop: '6%' }]}>
 //           <TouchableOpacity onPress={handleToggle} activeOpacity={0.8}>
@@ -356,8 +346,6 @@
 //           <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.white, textAlign: 'center' }]}>By logging in, you agree to <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightRegular, { color: Colors.buttonTextColor }]}> T&C</Text>  and <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightRegular, { color: Colors.buttonTextColor }]}> Privacy policy</Text></Text>
 //         </View>
 //       </View>
-
-
 
 //       <View>
 //         <TouchableOpacity
@@ -434,7 +422,6 @@
 //   },
 // })
 
-
 // import { StyleSheet, Text, View } from 'react-native'
 // import React, { useState } from 'react'
 // import YoutubePlayer from "react-native-youtube-iframe";
@@ -459,12 +446,10 @@
 
 // const styles = StyleSheet.create({})
 
-
 // import React, { useState } from 'react';
 // import { View, Text, StyleSheet, TouchableOpacity, Image } from 'react-native';
 // import { useNavigation } from '@react-navigation/native';
 // import { useTheme } from '../../hooks';
-
 
 // const ApiScreen = () => {
 //   const navigation = useNavigation();
@@ -524,37 +509,35 @@
 //   },
 // })
 
-
-
-
-import { StyleSheet, Text, View, TouchableOpacity } from 'react-native'
-import React from 'react'
+import { StyleSheet, Text, View, TouchableOpacity } from 'react-native';
+import React from 'react';
 import LinearGradient from 'react-native-linear-gradient';
 import { useNavigation } from '@react-navigation/native';
 const ApiScreen = () => {
   const navigation = useNavigation();
   return (
     <View>
-      <TouchableOpacity onPress={() => navigation.goBack()} style={{ marginTop: '5%', marginLeft: '5%' }}>
+      <TouchableOpacity
+        onPress={() => navigation.goBack()}
+        style={{ marginTop: '5%', marginLeft: '5%' }}
+      >
         <Text>back</Text>
       </TouchableOpacity>
       <LinearGradient colors={['#4c669f', '#3b5998', '#192f6a']} style={styles.linearGradient}>
-        <Text style={styles.buttonText}>
-          {/* Sign in with Facebook */}
-        </Text>
+        <Text style={styles.buttonText}>{/* Sign in with Facebook */}</Text>
       </LinearGradient>
     </View>
-  )
-}
+  );
+};
 
-export default ApiScreen
+export default ApiScreen;
 
 const styles = StyleSheet.create({
   linearGradient: {
     // flex: 1,
     paddingLeft: 15,
     paddingRight: 15,
-    borderRadius: 5
+    borderRadius: 5,
   },
   buttonText: {
     fontSize: 18,
@@ -564,4 +547,4 @@ const styles = StyleSheet.create({
     color: '#ffffff',
     backgroundColor: 'transparent',
   },
-})
+});

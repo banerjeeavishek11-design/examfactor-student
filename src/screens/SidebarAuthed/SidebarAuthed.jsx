@@ -1,17 +1,7 @@
-import {
-  StyleSheet,
-  Text,
-  View,
-  Image,
-  ImageBackground,
-  Platform,
-} from 'react-native';
+import { StyleSheet, Text, View, Image, ImageBackground, Platform } from 'react-native';
 import { Linking } from 'react-native';
 import React, { useState, useEffect } from 'react';
-import {
-  DrawerContentScrollView,
-  useDrawerStatus,
-} from '@react-navigation/drawer';
+import { DrawerContentScrollView, useDrawerStatus } from '@react-navigation/drawer';
 import { DrawerActions } from '@react-navigation/native';
 import { useTheme } from '../../hooks';
 import { Colors, Opacity } from '../../theme/Variables';
@@ -35,10 +25,7 @@ import {
 } from '../../components';
 import { getMyProfile } from '../../services/myProfileService';
 import { useSelector } from 'react-redux';
-import {
-  getProductsData,
-  getPurchasedProductList,
-} from '../../services/productService';
+import { getProductsData, getPurchasedProductList } from '../../services/productService';
 import { notifyMessage } from '../../utils/error-toast-API';
 import WebEngage from 'react-native-webengage';
 import { getMyPurchasedProducts } from '../../services/studentService';
@@ -54,19 +41,14 @@ var webengage = new WebEngage();
 const SidebarUnAuthed = (props) => {
   const { Fonts, Layout, Images } = useTheme();
   const navigation = useNavigation();
-  const [referAndEarnBottomsheetVisible, setreferAndEarnBottomsheetVisible] =
-    React.useState(false);
-  const [
-    coinRedemptionBottomSheetVisible,
-    setCoinRedemptionBottomSheetVisible,
-  ] = useState(false);
+  const [referAndEarnBottomsheetVisible, setreferAndEarnBottomsheetVisible] = React.useState(false);
+  const [coinRedemptionBottomSheetVisible, setCoinRedemptionBottomSheetVisible] = useState(false);
   const [rateUsBottomSheet, setRateUsBottomsheet] = useState(false);
   const [profile, setprofile] = useState();
   const [planOptions, setPlansOptions] = useState([]);
   const [loading, setLoading] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
-  const [makePaymentBottomSheetVisible, setmakePaymentBottomSheetVisible] =
-    useState(false);
+  const [makePaymentBottomSheetVisible, setmakePaymentBottomSheetVisible] = useState(false);
   const [modalVisible, setModalVisible] = React.useState(false);
 
   const [productsPurchased, setProductsPurchased] = useState([]);
@@ -77,12 +59,8 @@ const SidebarUnAuthed = (props) => {
   ] = useState(false);
   const [studentId, setStudentId] = useState(null);
 
-  const getCoinFromRedux = useSelector(
-    (state) => state.coinStore.coinContainer
-  );
-  const selectedGoals = useSelector(
-    (state) => state.myGoalData.chooseMyGoalDataContainer
-  );
+  const getCoinFromRedux = useSelector((state) => state.coinStore.coinContainer);
+  const selectedGoals = useSelector((state) => state.myGoalData.chooseMyGoalDataContainer);
 
   const isDrawerOpen = useDrawerStatus() === 'open';
 
@@ -108,13 +86,13 @@ const SidebarUnAuthed = (props) => {
       .then((res) => {
         setprofile(res.data);
       })
-      .catch((error) => {
+      .catch(async (error) => {
         if (error.code === 'invalid_grant') {
           navigation.reset({
             index: 0,
             routes: [{ name: 'Login' }],
           });
-          AsyncStorage.removeItem('accessToken');
+          await AsyncStorage.removeItem('accessToken');
           notifyMessage('Login required');
         } else {
           notifyMessage('Something went wrong while fetching profile details');
@@ -128,10 +106,7 @@ const SidebarUnAuthed = (props) => {
       const purchasedProduct = await getMyPurchasedProducts(accessToken, true);
       const productIds = purchasedProduct.data.map((val) => val.productId);
       if (productIds?.length) {
-        const purchasedProductDetails = await getPurchasedProductList(
-          accessToken,
-          productIds
-        );
+        const purchasedProductDetails = await getPurchasedProductList(accessToken, productIds);
         setProductList(purchasedProductDetails.data.content);
       } else {
         setProductList([]);
@@ -144,7 +119,7 @@ const SidebarUnAuthed = (props) => {
           index: 0,
           routes: [{ name: 'Login' }],
         });
-        AsyncStorage.removeItem('accessToken');
+        await AsyncStorage.removeItem('accessToken');
         setLoading(false);
         notifyMessage('Login required');
       } else {
@@ -183,7 +158,7 @@ const SidebarUnAuthed = (props) => {
           index: 0,
           routes: [{ name: 'Login' }],
         });
-        AsyncStorage.removeItem('accessToken');
+        await AsyncStorage.removeItem('accessToken');
         notifyMessage('Login required');
       } else {
         notifyMessage('Something went wrong while fetching prices');
@@ -193,14 +168,11 @@ const SidebarUnAuthed = (props) => {
   };
 
   const downloadInvoice = async (productId) => {
-    const orderId = productsPurchased.find(
-      (val) => val.productId === productId
-    )?.referenceOrderId;
+    const orderId = productsPurchased.find((val) => val.productId === productId)?.referenceOrderId;
 
     const accessToken = await AsyncStorage.getItem('accessToken');
     const { dirs } = RNFetchBlob.fs;
-    const dirToSave =
-      Platform.OS == 'ios' ? dirs.DocumentDir : dirs.DownloadDir;
+    const dirToSave = Platform.OS == 'ios' ? dirs.DocumentDir : dirs.DownloadDir;
     const filename = 'invoice.pdf';
     const uniqueFilename = generateUniqueFilename(filename);
     try {
@@ -254,7 +226,7 @@ const SidebarUnAuthed = (props) => {
       setStudentId(id);
     };
 
-    fetchData();
+    fetchData().catch(notifyMessage);
   }, []);
 
   const openMakePaymentBottomSheet = () => {
@@ -262,11 +234,11 @@ const SidebarUnAuthed = (props) => {
   };
 
   const openTermsAndCondition = () => {
-    Linking.openURL('https://www.examfactor.com/terms-and-conditions/');
+    Linking.openURL('https://www.examfactor.com/terms-and-conditions/').catch(notifyMessage);
   };
 
   const openPrivacyPolicy = () => {
-    Linking.openURL('https://www.examfactor.com/privacy-policy/');
+    Linking.openURL('https://www.examfactor.com/privacy-policy/').catch(notifyMessage);
   };
 
   const logOut = async () => {
@@ -293,7 +265,7 @@ const SidebarUnAuthed = (props) => {
           index: 0,
           routes: [{ name: 'Login' }],
         });
-        AsyncStorage.removeItem('accessToken');
+        await AsyncStorage.removeItem('accessToken');
         setLoading(false);
         // notifyMessage('Login required');
       } else {
@@ -315,9 +287,7 @@ const SidebarUnAuthed = (props) => {
         ]}
       >
         <TouchableOpacity onPress={closeDrawer}>
-          <View
-            style={[Layout.row, Layout.alignItemsCenter, { display: 'flex' }]}
-          >
+          <View style={[Layout.row, Layout.alignItemsCenter, { display: 'flex' }]}>
             <Image
               style={{ width: 7, height: 11, top: -1 }}
               source={Images.header.backArrow}
@@ -365,9 +335,7 @@ const SidebarUnAuthed = (props) => {
               ]}
               onPress={goToProfileDetailsScreen}
             >
-              <View
-                style={[Layout.display, Layout.row, Layout.alignItemsCenter]}
-              >
+              <View style={[Layout.display, Layout.row, Layout.alignItemsCenter]}>
                 {profile?.fileUrl ? (
                   <View
                     style={{
@@ -417,11 +385,7 @@ const SidebarUnAuthed = (props) => {
                 >
                   <View style={{ marginLeft: '6%', width: '70%' }}>
                     <Text
-                      style={[
-                        Fonts.fontSizeTiny,
-                        Fonts.fontWeightLarge,
-                        { color: Colors.white },
-                      ]}
+                      style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white }]}
                     >
                       Viney Dua
                     </Text>
@@ -439,11 +403,7 @@ const SidebarUnAuthed = (props) => {
                       +91 9876543210
                     </Text>
                   </View>
-                  <AntDesign
-                    name="right"
-                    size={20}
-                    style={{ marginLeft: '2%', color: 'white' }}
-                  />
+                  <AntDesign name="right" size={20} style={{ marginLeft: '2%', color: 'white' }} />
                 </View>
               </View>
             </TouchableOpacity>
@@ -989,9 +949,7 @@ const SidebarUnAuthed = (props) => {
               ]}
               onPress={() => setRateUsBottomsheet(true)}
             >
-              <View
-                style={[Layout.display, Layout.row, Layout.alignItemsCenter]}
-              >
+              <View style={[Layout.display, Layout.row, Layout.alignItemsCenter]}>
                 <Image
                   style={{ width: 38, height: 38 }}
                   source={Images.profile.ratingUs}
@@ -1008,11 +966,7 @@ const SidebarUnAuthed = (props) => {
                 >
                   <View style={{ marginLeft: '6%' }}>
                     <Text
-                      style={[
-                        Fonts.fontSizeTiny,
-                        Fonts.fontWeightLarge,
-                        { color: Colors.white },
-                      ]}
+                      style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white }]}
                     >
                       Rate us
                     </Text>
@@ -1026,11 +980,7 @@ const SidebarUnAuthed = (props) => {
                       Help us with your feedback
                     </Text>
                   </View>
-                  <AntDesign
-                    name="right"
-                    size={20}
-                    style={{ marginLeft: '2%', color: 'white' }}
-                  />
+                  <AntDesign name="right" size={20} style={{ marginLeft: '2%', color: 'white' }} />
                 </View>
               </View>
             </TouchableOpacity>
@@ -1048,9 +998,7 @@ const SidebarUnAuthed = (props) => {
               ]}
               onPress={() => navigation.navigate('SupportScreen')}
             >
-              <View
-                style={[Layout.display, Layout.row, Layout.alignItemsCenter]}
-              >
+              <View style={[Layout.display, Layout.row, Layout.alignItemsCenter]}>
                 <Image
                   style={{ width: 38, height: 38 }}
                   source={Images.profile.supportUs}
@@ -1067,11 +1015,7 @@ const SidebarUnAuthed = (props) => {
                 >
                   <View style={{ marginLeft: '6%' }}>
                     <Text
-                      style={[
-                        Fonts.fontSizeTiny,
-                        Fonts.fontWeightLarge,
-                        { color: Colors.white },
-                      ]}
+                      style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white }]}
                     >
                       Support
                     </Text>
@@ -1085,11 +1029,7 @@ const SidebarUnAuthed = (props) => {
                       FAQs and contact us
                     </Text>
                   </View>
-                  <AntDesign
-                    name="right"
-                    size={20}
-                    style={{ marginLeft: '2%', color: 'white' }}
-                  />
+                  <AntDesign name="right" size={20} style={{ marginLeft: '2%', color: 'white' }} />
                 </View>
               </View>
             </TouchableOpacity>
@@ -1107,9 +1047,7 @@ const SidebarUnAuthed = (props) => {
               ]}
               onPress={() => navigation.navigate('AppGuideScreen')}
             >
-              <View
-                style={[Layout.display, Layout.row, Layout.alignItemsCenter]}
-              >
+              <View style={[Layout.display, Layout.row, Layout.alignItemsCenter]}>
                 <Image
                   style={{ width: 38, height: 38 }}
                   source={Images.profile.appGuide}
@@ -1126,11 +1064,7 @@ const SidebarUnAuthed = (props) => {
                 >
                   <View style={{ marginLeft: '6%' }}>
                     <Text
-                      style={[
-                        Fonts.fontSizeTiny,
-                        Fonts.fontWeightLarge,
-                        { color: Colors.white },
-                      ]}
+                      style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white }]}
                     >
                       App guide
                     </Text>
@@ -1144,11 +1078,7 @@ const SidebarUnAuthed = (props) => {
                       Your guide through the app
                     </Text>
                   </View>
-                  <AntDesign
-                    name="right"
-                    size={20}
-                    style={{ marginLeft: '2%', color: 'white' }}
-                  />
+                  <AntDesign name="right" size={20} style={{ marginLeft: '2%', color: 'white' }} />
                 </View>
               </View>
             </TouchableOpacity>
@@ -1156,7 +1086,9 @@ const SidebarUnAuthed = (props) => {
           <View>
             <TouchableOpacity
               style={{ marginVertical: 40 }}
-              onPress={() => logOut()}
+              onPress={() => {
+                logOut().catch(notifyMessage);
+              }}
             >
               <Text
                 style={[
@@ -1168,13 +1100,7 @@ const SidebarUnAuthed = (props) => {
                 LOGOUT
               </Text>
             </TouchableOpacity>
-            <View
-              style={[
-                Layout.rowHCenter,
-                Layout.alignItemsCenter,
-                Layout.justifyContentCenter,
-              ]}
-            >
+            <View style={[Layout.rowHCenter, Layout.alignItemsCenter, Layout.justifyContentCenter]}>
               <TouchableOpacity
                 // onPress={() => setModalVisible(true)}
                 onPress={openTermsAndCondition}
@@ -1224,14 +1150,11 @@ const SidebarUnAuthed = (props) => {
               ]}
             >
               APP VERSION {appVersion.version}
-
             </Text>
           </View>
         </View>
         <CoinRedemptionBottomSheet
-          setCoinRedemptionBottomSheetVisible={
-            setCoinRedemptionBottomSheetVisible
-          }
+          setCoinRedemptionBottomSheetVisible={setCoinRedemptionBottomSheetVisible}
           coinRedemptionBottomSheetVisible={coinRedemptionBottomSheetVisible}
         />
         {/* <MakepaymentBottomSheet
@@ -1258,10 +1181,7 @@ const SidebarUnAuthed = (props) => {
           rateUsBottomSheet={rateUsBottomSheet}
           type={'PROFILE'}
         />
-        <TermsAndConditions
-          setModalVisible={setModalVisible}
-          modalVisible={modalVisible}
-        />
+        <TermsAndConditions setModalVisible={setModalVisible} modalVisible={modalVisible} />
       </DrawerContentScrollView>
     </View>
   );

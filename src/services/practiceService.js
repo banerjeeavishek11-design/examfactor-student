@@ -1,32 +1,25 @@
-import api from "./axios.config";
-import {
-  chooseYourGoalServive,
-  host,
-  studentService,
-} from "../environment/Environment";
+import api from './axios.config';
+import { chooseYourGoalServive, host, studentService } from '../environment/Environment';
 
 export const chaptersList = async (token, subjectId) => {
-  return await api.get(
-    `${chooseYourGoalServive}/v1/subjects/${subjectId}/chapters`,
-    {
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${token}`,
-        Host: host,
-      },
-    }
-  );
+  return await api.get(`${chooseYourGoalServive}/v1/subjects/${subjectId}/chapters`, {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${token}`,
+      Host: host,
+    },
+  });
 };
 
 export const neoChaptersList = async (token, subjectId) => {
   return await api.get(`${chooseYourGoalServive}/v1/subjects/${subjectId}`, {
     headers: {
-      "Content-Type": "application/json",
+      'Content-Type': 'application/json',
       Authorization: `Bearer ${token}`,
       Host: host,
     },
     params: {
-      query: "mapped_diagnostic_subtopic",
+      query: 'mapped_diagnostic_subtopic',
     },
   });
 };
@@ -36,7 +29,7 @@ export const topicsList = async (token, subjectId, unitId, chapterId) => {
     `${chooseYourGoalServive}/v1/subjects/${subjectId}/units/${unitId}/chapters/${chapterId}`,
     {
       headers: {
-        "Content-Type": "application/json",
+        'Content-Type': 'application/json',
         Authorization: `Bearer ${token}`,
         Host: host,
       },
@@ -57,22 +50,22 @@ export const chapterProgress = async (
 ) => {
   return await api.get(`${studentService}/v1/practices`, {
     headers: {
-      "Content-Type": "application/json",
+      'Content-Type': 'application/json',
       Authorization: `Bearer ${token}`,
       Host: host,
     },
     params: {
       categoryCode,
       examCode,
-      gradeCode: "CBSE_CLASS_12",
+      gradeCode: 'CBSE_CLASS_12',
       subjectCode,
       unitCode,
       chapterCode,
-      status: "",
+      status: '',
       active: true,
       size: 1,
       page: 0,
-      sort: "rowCreatedDate dsc",
+      sort: 'rowCreatedDate dsc',
     },
   });
 };
@@ -92,7 +85,7 @@ export const questionList = async (
       // practiceType: "ADDAPTIVE",
       categoryCode,
       examCode,
-      gradeCode: "CBSE_CLASS_12",
+      gradeCode: 'CBSE_CLASS_12',
       subjectCode,
       unitCode,
       chapterCode,
@@ -100,7 +93,7 @@ export const questionList = async (
     },
     {
       headers: {
-        "Content-Type": "application/json",
+        'Content-Type': 'application/json',
         Authorization: `Bearer ${token}`,
         Host: host,
       },
@@ -114,7 +107,7 @@ export const questionList = async (
 export const resumeQuestion = async (token, practiceId, ids, action) => {
   return await api.patch(`${studentService}/v1/practices/${practiceId}`, ids, {
     headers: {
-      "Content-Type": "application/json",
+      'Content-Type': 'application/json',
       Authorization: `Bearer ${token}`,
       Host: host,
     },
@@ -131,7 +124,7 @@ export const verifyAnswer = async (token, practiceId, action, update) => {
     { ...update },
     {
       headers: {
-        "Content-Type": "application/json",
+        'Content-Type': 'application/json',
         Authorization: `Bearer ${token}`,
         Host: host,
       },
@@ -146,7 +139,7 @@ export const verifyAnswer = async (token, practiceId, action, update) => {
 export const practiceById = async (token, practiceId) => {
   return await api.get(`${studentService}/v1/practices/${practiceId}`, {
     headers: {
-      "Content-Type": "application/json",
+      'Content-Type': 'application/json',
       Authorization: `Bearer ${token}`,
       Host: host,
     },
@@ -156,7 +149,7 @@ export const practiceById = async (token, practiceId) => {
 export const summaryReport = async (token) => {
   return await api.get(`${studentService}/v1/my-summary-report`, {
     headers: {
-      "Content-Type": "application/json",
+      'Content-Type': 'application/json',
       Authorization: `Bearer ${token}`,
       Host: host,
     },

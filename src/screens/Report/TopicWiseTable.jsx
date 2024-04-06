@@ -1,8 +1,8 @@
-import { View, Text, StyleSheet, ScrollView } from "react-native";
-import { Colors, Opacity } from "../../theme/Variables";
-import { useTheme } from "../../hooks";
-import React, { useEffect } from "react";
-import { formatSecond2 } from "../../utils/date-time-utility";
+import { View, Text, StyleSheet, ScrollView } from 'react-native';
+import { Colors, Opacity } from '../../theme/Variables';
+import { useTheme } from '../../hooks';
+import React, { useEffect } from 'react';
+import { formatSecond2 } from '../../utils/date-time-utility';
 
 const TopicWiseTable = ({ assessmentStats }) => {
   const { Layout, Images, Fonts } = useTheme();
@@ -34,7 +34,7 @@ const TopicWiseTable = ({ assessmentStats }) => {
           Fonts.fontWeightLarge,
           {
             color: Colors.white,
-            marginTop: "8%",
+            marginTop: '8%',
             opacity: Opacity.opacity,
           },
         ]}
@@ -43,8 +43,8 @@ const TopicWiseTable = ({ assessmentStats }) => {
       </Text>
       <View
         style={{
-          flexDirection: "row",
-          justifyContent: "flex-end",
+          flexDirection: 'row',
+          justifyContent: 'flex-end',
           marginTop: 5,
         }}
       >
@@ -74,7 +74,7 @@ const TopicWiseTable = ({ assessmentStats }) => {
             style={[
               styles.dot,
               {
-                backgroundColor: "#ffc727",
+                backgroundColor: '#ffc727',
               },
             ]}
           ></View>
@@ -126,7 +126,7 @@ const TopicWiseTable = ({ assessmentStats }) => {
           {/* Table header */}
           <View
             style={{
-              flexDirection: "row",
+              flexDirection: 'row',
               marginHorizontal: 10,
               marginVertical: 10,
             }}
@@ -156,27 +156,20 @@ const TopicWiseTable = ({ assessmentStats }) => {
 
           {/* Table row */}
           {assessmentStats?.map((stats, index) => {
-            const correct = stats.countStatus?.CORRECT
-              ? stats.countStatus?.CORRECT
-              : {};
-            const incorrect = stats.countStatus?.INCORRECT
-              ? stats.countStatus?.INCORRECT
-              : {};
+            const correct = stats.countStatus?.CORRECT ? stats.countStatus?.CORRECT : {};
+            const incorrect = stats.countStatus?.INCORRECT ? stats.countStatus?.INCORRECT : {};
             const unAttempt = stats.countStatus?.UN_ATTEMPTED
               ? stats.countStatus?.UN_ATTEMPTED
               : {};
             let chapter = stats.chapterCode;
-            if (
-              index > 0 &&
-              chapter === assessmentStats[index - 1].chapterCode
-            ) {
-              chapter = "";
+            if (index > 0 && chapter === assessmentStats[index - 1].chapterCode) {
+              chapter = '';
             }
             return (
               <View
                 key={stats.topicCode}
                 style={{
-                  flexDirection: "row",
+                  flexDirection: 'row',
                   marginBottom: 10,
                   marginHorizontal: 10,
                 }}
@@ -188,13 +181,13 @@ const TopicWiseTable = ({ assessmentStats }) => {
                   <Text style={rowTextStyle}>{stats.topicCode}</Text>
                 </View>
                 <View style={[styles.timeSpent]}>
-                  <Text style={[...rowTextStyle, { textAlign: "center" }]}>
-                    {" "}
+                  <Text style={[...rowTextStyle, { textAlign: 'center' }]}>
+                    {' '}
                     {formatSecond2(stats.timeSpent)}
                   </Text>
                 </View>
                 <View style={[styles.noOfQues]}>
-                  <Text style={[...rowTextStyle, { textAlign: "center" }]}>
+                  <Text style={[...rowTextStyle, { textAlign: 'center' }]}>
                     {stats.numberOfQuestions}
                   </Text>
                 </View>
@@ -240,7 +233,7 @@ const AnalysisDot = ({ analysisCount }) => {
             },
           ]}
         >
-          {analysisCount.Easy ? analysisCount.Easy : ""}
+          {analysisCount.Easy ? analysisCount.Easy : ''}
         </Text>
       </View>
       <View style={[styles.analysisDotContainer]}>
@@ -248,7 +241,7 @@ const AnalysisDot = ({ analysisCount }) => {
           style={[
             styles.analysisDot,
             {
-              backgroundColor: "#ffc727",
+              backgroundColor: '#ffc727',
             },
           ]}
         ></View>
@@ -261,7 +254,7 @@ const AnalysisDot = ({ analysisCount }) => {
             },
           ]}
         >
-          {analysisCount.Moderate ? analysisCount.Moderate : ""}
+          {analysisCount.Moderate ? analysisCount.Moderate : ''}
         </Text>
       </View>
       <View style={[styles.analysisDotContainer]}>
@@ -282,7 +275,7 @@ const AnalysisDot = ({ analysisCount }) => {
             },
           ]}
         >
-          {analysisCount.Difficult ? analysisCount.Difficult : ""}
+          {analysisCount.Difficult ? analysisCount.Difficult : ''}
         </Text>
       </View>
     </View>
@@ -291,13 +284,13 @@ const AnalysisDot = ({ analysisCount }) => {
 
 const styles = StyleSheet.create({
   dotContainer: {
-    flexDirection: "row",
-    alignItems: "center",
+    flexDirection: 'row',
+    alignItems: 'center',
   },
   analysisDotContainer: {
-    flexDirection: "row",
-    justifyContent: "center",
-    alignItems: "center",
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
     marginBottom: 10,
     height: 20,
   },

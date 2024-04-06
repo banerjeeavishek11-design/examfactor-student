@@ -1,8 +1,8 @@
-import { StyleSheet, View, Image } from "react-native";
-import React from "react";
-import Svg, { Path } from "react-native-svg";
-import ChapterSelect from "./ChapterSelect";
-import { useTheme } from "../../hooks";
+import { StyleSheet, View, Image } from 'react-native';
+import React from 'react';
+import Svg, { Path } from 'react-native-svg';
+import ChapterSelect from './ChapterSelect';
+import { useTheme } from '../../hooks';
 
 const LeaderPathProperty = {
   width: 53,
@@ -10,11 +10,9 @@ const LeaderPathProperty = {
 };
 
 function getPath(month, line) {
-  let fullPath = "M190 0 L210 50 Q220 80 180 80";
+  let fullPath = 'M190 0 L210 50 Q220 80 180 80';
   const leftCurve = `a${line.radius} ${line.radius} 0 0 0 0 ${line.radius * 2}`;
-  const rightCurve = `a${line.radius} ${line.radius} 0 0 1 0 ${
-    line.radius * 2
-  }`;
+  const rightCurve = `a${line.radius} ${line.radius} 0 0 1 0 ${line.radius * 2}`;
   let widthInc = 0;
   for (let i = 1; i < month; ++i) {
     widthInc += line.width * 0.4;
@@ -37,7 +35,7 @@ const ProgressGamify = ({ chaptersList }) => {
   const [arrowPosition, setArrowPosition] = React.useState({
     top: -10,
     left: 165,
-    transform: [{ rotate: "-20deg" }],
+    transform: [{ rotate: '-20deg' }],
   });
   const [flagPosition, setFlagPosition] = React.useState({
     top: 55,
@@ -55,7 +53,7 @@ const ProgressGamify = ({ chaptersList }) => {
     top: 55,
     left: 180,
   };
-  const [area, setArea] = React.useState("");
+  const [area, setArea] = React.useState('');
 
   const getHeight = () => {
     // 70px is the height value of the curve
@@ -94,12 +92,11 @@ const ProgressGamify = ({ chaptersList }) => {
       return val;
     });
     let isStart = false;
-    if (!chaptersList[0].completed && !chaptersList[0].isStarted)
-      isStart = true;
+    if (!chaptersList[0].completed && !chaptersList[0].isStarted) isStart = true;
     setArrowPosition({
       top: -10,
       left: 165,
-      transform: [{ rotate: "-20deg" }],
+      transform: [{ rotate: '-20deg' }],
       opacity: isStart ? 1 : 0,
     });
     setFlagPosition({
@@ -161,14 +158,14 @@ const ProgressGamify = ({ chaptersList }) => {
         setArrowPosition({
           top: top - 15,
           left: left - 50,
-          transform: [{ rotate: "-90deg" }],
+          transform: [{ rotate: '-90deg' }],
           opacity: 1,
         });
       } else {
         setArrowPosition({
           top: top - 15,
           left: left,
-          transform: [{ rotate: "90deg" }],
+          transform: [{ rotate: '90deg' }],
           opacity: 1,
         });
       }
@@ -193,12 +190,9 @@ const ProgressGamify = ({ chaptersList }) => {
 
   return (
     <>
-      <View style={{ width: "100%", height: 20 }}></View>
+      <View style={{ width: '100%', height: 20 }}></View>
       <View style={[styles.progressContainer]}>
-        <Image
-          style={[styles.startLine]}
-          source={Images.practiceJourney.startLine}
-        />
+        <Image style={[styles.startLine]} source={Images.practiceJourney.startLine} />
         <Image
           source={Images.practiceJourney.stepperAnimatedIcon}
           style={[
@@ -213,7 +207,7 @@ const ProgressGamify = ({ chaptersList }) => {
             key={val.id}
             style={[
               {
-                position: "absolute",
+                position: 'absolute',
                 top: val.top,
                 left: val.left,
                 zIndex: 5,
@@ -230,7 +224,7 @@ const ProgressGamify = ({ chaptersList }) => {
         ))}
         <Svg
           style={{
-            width: "100%",
+            width: '100%',
             height: getHeight(),
           }}
         >
@@ -270,26 +264,26 @@ export default ProgressGamify;
 
 const styles = StyleSheet.create({
   progressContainer: {
-    width: "100%",
-    position: "relative",
+    width: '100%',
+    position: 'relative',
   },
   startLine: {
     width: 32,
     height: 32,
-    position: "absolute",
+    position: 'absolute',
     top: -20,
     left: 177,
   },
   stepper: {
     width: 70,
     height: 70,
-    position: "absolute",
+    position: 'absolute',
     zIndex: 10,
   },
   finishLine: {
     width: 28,
     height: 28,
-    position: "absolute",
+    position: 'absolute',
     zIndex: 5,
   },
 });

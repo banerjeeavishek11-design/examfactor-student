@@ -36,9 +36,7 @@ const TestimonialScreen = () => {
   const [selectedIndex, setSelectedIndex] = React.useState(0);
   const [isLoading, setIsLoading] = useState(true);
   const [subjectCarouselData, setSubjecCarouselData] = useState([]);
-  const selectedGoals = useSelector(
-    (state) => state.myGoalData.chooseMyGoalDataContainer
-  );
+  const selectedGoals = useSelector((state) => state.myGoalData.chooseMyGoalDataContainer);
 
   useEffect(() => {
     getCarouselList();
@@ -105,9 +103,7 @@ const TestimonialScreen = () => {
           ]}
         >
           <TouchableOpacity onPress={() => navigation.navigate('HomeTab')}>
-            <View
-              style={[Layout.row, Layout.alignItemsCenter, { display: 'flex' }]}
-            >
+            <View style={[Layout.row, Layout.alignItemsCenter, { display: 'flex' }]}>
               <Image
                 style={{
                   width: 7,
@@ -133,10 +129,7 @@ const TestimonialScreen = () => {
         <>
           {isLoading ? (
             <View style={styles.loader}>
-              <ActivityIndicator
-                size='large'
-                color={Colors.buttonBackgroundColor}
-              />
+              <ActivityIndicator size="large" color={Colors.buttonBackgroundColor} />
             </View>
           ) : subjectCarouselData.length === 0 ? (
             <View style={styles.noDataContainer}>
@@ -229,9 +222,7 @@ const TestimonialScreen = () => {
                 );
               }}
               showsVerticalScrollIndicator={false}
-              keyExtractor={(item, i) =>
-                `${item.testimonialId}-${Math.random()}`
-              }
+              keyExtractor={(item, i) => `${item.testimonialId}-${Math.random()}`}
               // pagingEnabled
             />
           )}

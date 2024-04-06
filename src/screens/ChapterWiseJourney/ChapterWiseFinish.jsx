@@ -1,11 +1,4 @@
-import {
-  StyleSheet,
-  Text,
-  View,
-  Image,
-  TouchableOpacity,
-  ActivityIndicator,
-} from 'react-native';
+import { StyleSheet, Text, View, Image, TouchableOpacity, ActivityIndicator } from 'react-native';
 import React, { useEffect, useState } from 'react';
 import { useTheme } from '../../hooks';
 import { Colors, Opacity } from '../../theme/Variables';
@@ -37,7 +30,7 @@ const ChapterWiseFinish = () => {
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    summaryReportGenerate();
+    summaryReportGenerate().catch(notifyMessage);
   }, []);
 
   const summaryReportGenerate = async () => {
@@ -47,9 +40,7 @@ const ChapterWiseFinish = () => {
       const res = await summaryReport(accessToken);
 
       console.log('practice summary ', res.data);
-      const subjectSummary = res.data.find(
-        (val) => val.subjectCode === subjectId
-      );
+      const subjectSummary = res.data.find((val) => val.subjectCode === subjectId);
       if (subjectSummary) {
         setSummaryImage(subjectSummary);
         setWeakStrong(subjectSummary.subjectWiseSubTopicInfos);
@@ -67,7 +58,7 @@ const ChapterWiseFinish = () => {
           index: 0,
           routes: [{ name: 'Login' }],
         });
-        AsyncStorage.removeItem('accessToken');
+        await AsyncStorage.removeItem('accessToken');
         setLoading(false);
         notifyMessage('Login required');
       } else {
@@ -78,9 +69,7 @@ const ChapterWiseFinish = () => {
   };
 
   const setSummaryImage = (summaryReport) => {
-    if (
-      summaryReport.achievableScore >= summaryReport.previousAchievableScore
-    ) {
+    if (summaryReport.achievableScore >= summaryReport.previousAchievableScore) {
       setImageText({
         image: Images.practiceJourney.practiceGreen,
         title: 'Well done!',
@@ -111,10 +100,7 @@ const ChapterWiseFinish = () => {
     <View style={[Layout.container]}>
       {loading ? (
         <View style={styles.loader}>
-          <ActivityIndicator
-            size='large'
-            color={Colors.buttonBackgroundColor}
-          />
+          <ActivityIndicator size="large" color={Colors.buttonBackgroundColor} />
         </View>
       ) : (
         <>
@@ -159,13 +145,7 @@ const ChapterWiseFinish = () => {
                   </Text>
                 </View>
               </View>
-              <View
-                style={[
-                  styles.subjectAchiveScoreView,
-                  Layout.fullWidth,
-                  { height: 280 },
-                ]}
-              >
+              <View style={[styles.subjectAchiveScoreView, Layout.fullWidth, { height: 280 }]}>
                 <Text
                   style={[
                     Fonts.fontSizeLarge,
@@ -225,11 +205,7 @@ const ChapterWiseFinish = () => {
                     Weak Areas
                   </Text>
                   <Text
-                    style={[
-                      Fonts.fontSizeTiny,
-                      Fonts.fontWeightSmall,
-                      { color: Colors.white },
-                    ]}
+                    style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}
                   >
                     {weak}
                   </Text>
@@ -254,11 +230,7 @@ const ChapterWiseFinish = () => {
                     Strong Areas
                   </Text>
                   <Text
-                    style={[
-                      Fonts.fontSizeTiny,
-                      Fonts.fontWeightSmall,
-                      { color: Colors.white },
-                    ]}
+                    style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}
                   >
                     {strong}
                   </Text>

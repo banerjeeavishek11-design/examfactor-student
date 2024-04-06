@@ -1,13 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import {
-  View,
-  Modal,
-  StyleSheet,
-  TouchableOpacity,
-  Text,
-  Image,
-  Clipboard,
-} from 'react-native';
+import { View, Modal, StyleSheet, TouchableOpacity, Text, Image, Clipboard } from 'react-native';
 import { Colors } from '../../theme/Variables';
 import { useTheme } from '../../hooks';
 import AntDesign from 'react-native-vector-icons/AntDesign';
@@ -32,7 +24,7 @@ const PracticeTestRefreshBottomSheet = (props) => {
     <View style={styles.container}>
       <Modal
         visible={practiceTestRefreshBottomSheetVisible}
-        animationType='slide'
+        animationType="slide"
         transparent={true}
       >
         <View style={styles.modalContainer}>
@@ -47,36 +39,21 @@ const PracticeTestRefreshBottomSheet = (props) => {
               onPress={handleSlideDown}
               style={{ position: 'absolute', top: -35, left: '98%' }}
             >
-              <AntDesign name='close' size={24} color='gray' />
+              <AntDesign name="close" size={24} color="gray" />
             </TouchableOpacity>
             <View style={styles.center}>
-              <TouchableOpacity
-                style={styles.slideIndicator}
-                onPress={handleSlideDown}
-              >
-                <AntDesign name='minus' size={24} color='#2F2B3A' />
+              <TouchableOpacity style={styles.slideIndicator} onPress={handleSlideDown}>
+                <AntDesign name="minus" size={24} color="#2F2B3A" />
               </TouchableOpacity>
             </View>
             <View style={{ marginTop: '10%', width: '90%' }}>
-              <Text
-                style={[
-                  Fonts.fontSizeRegular,
-                  Fonts.fontWeightLarge,
-                  { color: Colors.white },
-                ]}
-              >
+              <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge, { color: Colors.white }]}>
                 Do you want to start this topic from the beginning?
               </Text>
             </View>
 
             <View style={{ marginTop: '8%', width: '90%' }}>
-              <Text
-                style={[
-                  Fonts.fontSizeTiny,
-                  Fonts.fontWeightSmall,
-                  { color: Colors.white },
-                ]}
-              >
+              <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}>
                 Resetting will result in the loss of previous performance data.
               </Text>
             </View>
@@ -89,11 +66,7 @@ const PracticeTestRefreshBottomSheet = (props) => {
               }}
             >
               <PrimaryGradient
-                styleProp={[
-                  styles.enrollBtn,
-                  Layout.alignItemsCenter,
-                  Layout.justifyContentCenter,
-                ]}
+                styleProp={[styles.enrollBtn, Layout.alignItemsCenter, Layout.justifyContentCenter]}
               >
                 <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge]}>
                   YES, RESET THIS TOPIC

@@ -1,12 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, Image } from 'react-native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
-import {
-  LandingAssessment,
-  Home,
-  LandingPractice,
-  LandingReport,
-} from '../../screens';
+import { LandingAssessment, Home, LandingPractice, LandingReport } from '../../screens';
 import { Bellshape } from '../../components';
 import { useTheme } from '../../hooks';
 import { BackHandler, Alert } from 'react-native';
@@ -40,11 +35,7 @@ const TabBar = (props) => {
   return (
     <View style={S.container}>
       <TouchableOpacity
-        style={[
-          Layout.justifyContentCenter,
-          Layout.alignItemsCenter,
-          { width: '30%' },
-        ]}
+        style={[Layout.justifyContentCenter, Layout.alignItemsCenter, { width: '30%' }]}
         onPress={() => {
           props.navigation.jumpTo('HomeTab');
           webengage.track('home_button_clicked', {
@@ -156,12 +147,7 @@ const TabBar = (props) => {
         </View>
       </View>
       <TouchableOpacity
-        style={[
-          Layout.justifyContentCenter,
-          Layout.alignItemsCenter,
-          ,
-          { width: '30%' },
-        ]}
+        style={[Layout.justifyContentCenter, Layout.alignItemsCenter, , { width: '30%' }]}
         // onPress={() => {
         //   webengage.track('test_button_clicked', {
         //     test_button_clicked: 'clicked',

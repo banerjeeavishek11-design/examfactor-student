@@ -3,11 +3,7 @@ import { TouchableOpacity } from 'react-native-gesture-handler';
 import React from 'react';
 import { Colors, Opacity } from '../../theme/Variables';
 import { useTheme } from '../../hooks';
-import {
-  useNavigation,
-  DrawerActions,
-  useRoute,
-} from '@react-navigation/native';
+import { useNavigation, DrawerActions, useRoute } from '@react-navigation/native';
 import { ScrollView } from 'react-native-gesture-handler';
 import { CommonButton } from '../../theme';
 import AntDesign from 'react-native-vector-icons/AntDesign';
@@ -33,17 +29,9 @@ const ChapterwiseReport = () => {
   return (
     <View style={[Layout.container]}>
       <View style={[Layout.paddingForFullScreen]}>
-        <View
-          style={[
-            Layout.row,
-            Layout.justifyContentBetween,
-            Layout.alignItemsCenter,
-          ]}
-        >
+        <View style={[Layout.row, Layout.justifyContentBetween, Layout.alignItemsCenter]}>
           <TouchableOpacity onPress={backToReportScreen}>
-            <View
-              style={[Layout.row, Layout.alignItemsCenter, { display: 'flex' }]}
-            >
+            <View style={[Layout.row, Layout.alignItemsCenter, { display: 'flex' }]}>
               <Image
                 style={{ width: 7, height: 11 }}
                 source={Images.header.backArrow}
@@ -84,10 +72,7 @@ const ChapterwiseReport = () => {
           <View>
             {topicList.map((ele, index) => (
               <View key={ele}>
-                <CommonButton
-                  title={`C${index + 1}: ${ele}`}
-                  titleColor={Colors.white}
-                />
+                <CommonButton title={`C${index + 1}: ${ele}`} titleColor={Colors.white} />
               </View>
             ))}
           </View>

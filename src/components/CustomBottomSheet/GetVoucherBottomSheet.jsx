@@ -17,8 +17,7 @@ import PrimaryGradient from '../LinearGradient/PrimaryGradient';
 import { ScrollView } from 'react-native-gesture-handler';
 
 const GatVoucherBottomSheet = (props) => {
-  const { setGetVoucherBottomSheetVisible, getVoucherBottomSheetVisible } =
-    props;
+  const { setGetVoucherBottomSheetVisible, getVoucherBottomSheetVisible } = props;
   const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
 
@@ -28,11 +27,7 @@ const GatVoucherBottomSheet = (props) => {
 
   return (
     <View style={styles.container}>
-      <Modal
-        visible={getVoucherBottomSheetVisible}
-        animationType='slide'
-        transparent={true}
-      >
+      <Modal visible={getVoucherBottomSheetVisible} animationType="slide" transparent={true}>
         <View style={styles.modalContainer}>
           <View
             style={[
@@ -45,24 +40,15 @@ const GatVoucherBottomSheet = (props) => {
               onPress={handleSlideDown}
               style={{ position: 'absolute', top: -35, left: '98%' }}
             >
-              <AntDesign name='close' size={24} color='gray' />
+              <AntDesign name="close" size={24} color="gray" />
             </TouchableOpacity>
             <View style={styles.center}>
-              <TouchableOpacity
-                style={styles.slideIndicator}
-                onPress={handleSlideDown}
-              >
-                <AntDesign name='minus' size={24} color='#2F2B3A' />
+              <TouchableOpacity style={styles.slideIndicator} onPress={handleSlideDown}>
+                <AntDesign name="minus" size={24} color="#2F2B3A" />
               </TouchableOpacity>
             </View>
             <View style={{ marginTop: '5%' }}>
-              <Text
-                style={[
-                  Fonts.fontSizeRegular,
-                  Fonts.fontWeightLarge,
-                  { color: Colors.white },
-                ]}
-              >
+              <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge, { color: Colors.white }]}>
                 Enter your email ID to get the Amazon Voucher worth Rs. 150
               </Text>
             </View>
@@ -91,8 +77,8 @@ const GatVoucherBottomSheet = (props) => {
                         top: '.6%',
                       },
                     ]}
-                    placeholder='Email*'
-                    placeholderTextColor='#94939B'
+                    placeholder="Email*"
+                    placeholderTextColor="#94939B"
                     // value={email}
                     // onChangeText={handleEmailChange}
                   />

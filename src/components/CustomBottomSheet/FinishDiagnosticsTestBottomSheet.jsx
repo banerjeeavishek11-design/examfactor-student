@@ -8,10 +8,7 @@ import {
   // TouchableOpacity,
   Image,
 } from 'react-native';
-import {
-  TouchableOpacity,
-  GestureHandlerRootView,
-} from 'react-native-gesture-handler';
+import { TouchableOpacity, GestureHandlerRootView } from 'react-native-gesture-handler';
 import { Colors, Opacity } from '../../theme/Variables';
 import { useTheme } from '../../hooks';
 import AntDesign from 'react-native-vector-icons/AntDesign';
@@ -112,20 +109,13 @@ const FinishDiagnosticsTestBottomSheet = (props) => {
     setLoader(true);
     const accessToken = await AsyncStorage.getItem('accessToken');
     try {
-      let diagnosticsResult = await getDiagnosticsResult(
-        accessToken,
-        diagnosticsId
-      );
+      let diagnosticsResult = await getDiagnosticsResult(accessToken, diagnosticsId);
       setShowDiagnosticsResult(
-        diagnosticsResult.data.chapterDetailsDtos.find(
-          (chapId) => chapId.chapterId === chapterId
-        )
+        diagnosticsResult.data.chapterDetailsDtos.find((chapId) => chapId.chapterId === chapterId)
       );
       console.log(
         'diagnosticsResult',
-        diagnosticsResult.data.chapterDetailsDtos.find(
-          (chapId) => chapId.chapterId === chapterId
-        )
+        diagnosticsResult.data.chapterDetailsDtos.find((chapId) => chapId.chapterId === chapterId)
       );
       setBtnLoader(false);
     } catch (error) {
@@ -149,7 +139,7 @@ const FinishDiagnosticsTestBottomSheet = (props) => {
     <View style={styles.container}>
       <Modal
         visible={finishDiagnosticsTestBottomSheet}
-        animationType='slide'
+        animationType="slide"
         transparent={true}
         // onRequestClose={closeBottomSheet}
       >
@@ -191,16 +181,12 @@ const FinishDiagnosticsTestBottomSheet = (props) => {
                   style={styles.slideIndicator}
                   // onPress={handleSlideDown}
                 >
-                  <AntDesign name='minus' size={24} color='#2F2B3A' />
+                  <AntDesign name="minus" size={24} color="#2F2B3A" />
                 </TouchableOpacity>
               </View>
               <View style={{ marginTop: '5%' }}>
                 <Text
-                  style={[
-                    Fonts.fontSizeRegular,
-                    Fonts.fontWeightLarge,
-                    { color: Colors.white },
-                  ]}
+                  style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge, { color: Colors.white }]}
                 >
                   Finish this journey?
                 </Text>
@@ -224,11 +210,7 @@ const FinishDiagnosticsTestBottomSheet = (props) => {
                   />
                   <View style={{ width: '80%', marginLeft: '4%' }}>
                     <Text
-                      style={[
-                        Fonts.fontSizeTiny,
-                        Fonts.fontWeightSmall,
-                        { color: Colors.white },
-                      ]}
+                      style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}
                     >
                       Hey! Only few questions left to complete this chapter.
                     </Text>
@@ -267,11 +249,7 @@ const FinishDiagnosticsTestBottomSheet = (props) => {
                     Answered
                   </Text>
                   <Text
-                    style={[
-                      Fonts.fontSizeTiny,
-                      Fonts.fontWeightSmall,
-                      { color: Colors.white },
-                    ]}
+                    style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}
                   >
                     {showDiagnosticsResult?.answered}
                   </Text>
@@ -296,11 +274,7 @@ const FinishDiagnosticsTestBottomSheet = (props) => {
                     Correct
                   </Text>
                   <Text
-                    style={[
-                      Fonts.fontSizeTiny,
-                      Fonts.fontWeightSmall,
-                      { color: Colors.white },
-                    ]}
+                    style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}
                   >
                     {showDiagnosticsResult?.correctCount}
                   </Text>
@@ -325,11 +299,7 @@ const FinishDiagnosticsTestBottomSheet = (props) => {
                     Incorrect
                   </Text>
                   <Text
-                    style={[
-                      Fonts.fontSizeTiny,
-                      Fonts.fontWeightSmall,
-                      { color: Colors.white },
-                    ]}
+                    style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}
                   >
                     {showDiagnosticsResult?.incorrectCount}
                   </Text>

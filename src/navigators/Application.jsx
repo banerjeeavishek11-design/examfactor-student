@@ -51,6 +51,7 @@ import {
   ScholarShipTestResult,
   BookmarkedQuestionSolution,
   SaptarshiLoginScreen,
+  PaymentGateway,
   // LoginScreen
 } from '../screens';
 import { useTheme } from '../hooks';
@@ -84,22 +85,13 @@ const ApplicationNavigator = (props) => {
   };
 
   return (
-    <SafeAreaView
-      style={[Layout.fill, { backgroundColor: Colors.screenBackgroundColor }]}
-    >
-      <NavigationContainer
-        linking={linking}
-        theme={DarkTheme}
-        ref={navigationRef}
-      >
+    <SafeAreaView style={[Layout.fill, { backgroundColor: Colors.screenBackgroundColor }]}>
+      <NavigationContainer linking={linking} theme={DarkTheme} ref={navigationRef}>
         <StatusBar barStyle={darkMode ? 'light-content' : 'dark-content'} />
         <Stack.Navigator screenOptions={{ headerShown: false }}>
           <Stack.Screen name="Startup" component={Startup} />
           {/* <Stack.Screen name="Main" component={MainNavigator} /> */}
-          <Stack.Screen
-            name="UnauthorizedStack"
-            component={UnauthorizedStack}
-          />
+          <Stack.Screen name="UnauthorizedStack" component={UnauthorizedStack} />
           {/* <Stack.Screen name='Login' component={Login} /> */}
           <Stack.Screen name="Login" component={SaptarshiLoginScreen} />
           <Stack.Screen
@@ -110,12 +102,7 @@ const ApplicationNavigator = (props) => {
               drawerContentContainerStyle: { paddingVertical: 20 },
             }}
           />
-          <Stack.Screen
-            name="PaymentFailureScreen"
-            component={PaymentFailure}
-          />
-
-
+          <Stack.Screen name="PaymentFailureScreen" component={PaymentFailure} />
 
           {/* <Stack.Screen
             name="Profile"
@@ -126,7 +113,6 @@ const ApplicationNavigator = (props) => {
             }}
           /> */}
 
-          
           <Stack.Screen name="Category" component={Category} />
           <Stack.Screen name="AuthorizecStack" component={AuthorizecStack} />
           <Stack.Screen

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState } from 'react';
 import {
   View,
   Modal,
@@ -8,26 +8,23 @@ import {
   Image,
   Clipboard,
   Dimensions,
-} from "react-native";
-import { Colors, Opacity } from "../../theme/Variables";
-import { useTheme } from "../../hooks";
-import { useSelector } from "react-redux";
-import { useNavigation } from "@react-navigation/native";
-import AntDesign from "react-native-vector-icons/AntDesign";
-import PrimaryGradient from "../LinearGradient/PrimaryGradient";
-import AsyncStorage from "@react-native-async-storage/async-storage";
-import { getReferralDetails } from "../../services/studentService";
-import {
-  notifyMessage,
-  notifyWarningMessage,
-} from "../../utils/error-toast-API";
-import { ScrollView } from "react-native-gesture-handler";
-import MakePaymentBottomSheet from "./MakePaymentBottomSheet";
-import WebEngage from "react-native-webengage";
-import { Divider } from "react-native-paper";
+} from 'react-native';
+import { Colors, Opacity } from '../../theme/Variables';
+import { useTheme } from '../../hooks';
+import { useSelector } from 'react-redux';
+import { useNavigation } from '@react-navigation/native';
+import AntDesign from 'react-native-vector-icons/AntDesign';
+import PrimaryGradient from '../LinearGradient/PrimaryGradient';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { getReferralDetails } from '../../services/studentService';
+import { notifyMessage, notifyWarningMessage } from '../../utils/error-toast-API';
+import { ScrollView } from 'react-native-gesture-handler';
+import MakePaymentBottomSheet from './MakePaymentBottomSheet';
+import WebEngage from 'react-native-webengage';
+import { Divider } from 'react-native-paper';
 
 var webengage = new WebEngage();
-const deviceHeight = Dimensions.get("window").height;
+const deviceHeight = Dimensions.get('window').height;
 const bottomSheetHeight = deviceHeight * 0.7;
 
 const SelectOptionBeforeMakePaymentBottomSheet = (props) => {
@@ -37,55 +34,51 @@ const SelectOptionBeforeMakePaymentBottomSheet = (props) => {
     selectOptionBeforeMakePaymentBottomSheetVisible,
   } = props;
   const { Layout, Images, Fonts } = useTheme();
-  const [makePaymentBottomSheetVisible, setmakePaymentBottomSheetVisible] =
-    useState(false);
+  const [makePaymentBottomSheetVisible, setmakePaymentBottomSheetVisible] = useState(false);
 
   const buyTestPoints = [
-    { id: 1, point: "CUET simulation: NTA-aligned closely." },
-    { id: 2, point: "Progressive skill development with comprehensive tests." },
+    { id: 1, point: 'CUET simulation: NTA-aligned closely.' },
+    { id: 2, point: 'Progressive skill development with comprehensive tests.' },
     {
       id: 3,
-      point: "Detailed analysis, personalized improvement suggestions.",
+      point: 'Detailed analysis, personalized improvement suggestions.',
     },
-    { id: 4, point: "24/7 access for flexible study sessions." },
+    { id: 4, point: '24/7 access for flexible study sessions.' },
   ];
 
   const subscribePoints = [
-    { id: 1, point: "100k+ Question bank." },
-    { id: 2, point: "Identify weak and strong areas." },
+    { id: 1, point: '100k+ Question bank.' },
+    { id: 2, point: 'Identify weak and strong areas.' },
     {
       id: 3,
-      point: "Practice at your own pace.",
+      point: 'Practice at your own pace.',
     },
-    { id: 4, point: "Concept-level knowledge journey." },
+    { id: 4, point: 'Concept-level knowledge journey.' },
   ];
 
   const KEY_FEATURES = [
     {
-      title: "Realistic CUET Experience",
-      subtitle:
-        "Build your skills with Mock tests designed as per the NTA standards.",
+      title: 'Realistic CUET Experience',
+      subtitle: 'Build your skills with Mock tests designed as per the NTA standards.',
     },
     {
-      title: "Detailed Analysis",
+      title: 'Detailed Analysis',
       subtitle:
-        "Get detailed insights into your performance such as areas of strength, improvement, percentile and more",
+        'Get detailed insights into your performance such as areas of strength, improvement, percentile and more',
     },
     {
-      title: "Live Mocks",
+      title: 'Live Mocks',
       subtitle:
-        "Live the CUET experience with Live Mocks that replicate exam conditions to get you ready for the Exam Day",
+        'Live the CUET experience with Live Mocks that replicate exam conditions to get you ready for the Exam Day',
     },
     {
-      title: "Skill Development",
+      title: 'Skill Development',
       subtitle:
-        "The mocks provide comprehensive topical coverage and help you progressively build your skills",
+        'The mocks provide comprehensive topical coverage and help you progressively build your skills',
     },
   ];
 
-  const getCoinFromRedux = useSelector(
-    (state) => state.coinStore.coinContainer
-  );
+  const getCoinFromRedux = useSelector((state) => state.coinStore.coinContainer);
 
   const handleSlideDown = () => {
     setselectOptionBeforeMakePaymentBottomSheetVisibleVisible(false);
@@ -94,13 +87,13 @@ const SelectOptionBeforeMakePaymentBottomSheet = (props) => {
   const openMakePaymentBottomSheet = () => {
     setmakePaymentBottomSheetVisible(true);
     setselectOptionBeforeMakePaymentBottomSheetVisibleVisible(false);
-    webengage.track("select_plan_button_clicked", {
-      select_plan_button_clicked: "clicked",
+    webengage.track('select_plan_button_clicked', {
+      select_plan_button_clicked: 'clicked',
     });
   };
 
   const goToTestScreen = () => {
-    navigation.navigate("AssessmentTab");
+    navigation.navigate('AssessmentTab');
     setselectOptionBeforeMakePaymentBottomSheetVisibleVisible(false);
   };
 
@@ -121,15 +114,12 @@ const SelectOptionBeforeMakePaymentBottomSheet = (props) => {
           >
             <TouchableOpacity
               onPress={handleSlideDown}
-              style={{ position: "absolute", top: -35, left: "98%" }}
+              style={{ position: 'absolute', top: -35, left: '98%' }}
             >
               <AntDesign name="close" size={24} color="gray" />
             </TouchableOpacity>
             <View style={styles.center}>
-              <TouchableOpacity
-                style={styles.slideIndicator}
-                onPress={handleSlideDown}
-              >
+              <TouchableOpacity style={styles.slideIndicator} onPress={handleSlideDown}>
                 <AntDesign name="minus" size={24} color="#2F2B3A" />
               </TouchableOpacity>
             </View>
@@ -323,21 +313,15 @@ const SelectOptionBeforeMakePaymentBottomSheet = (props) => {
               </View>
             </ScrollView> */}
 
-            <View style={[{ marginTop: "5%" }]}>
-              <Text
-                style={[
-                  Fonts.fontSizeLarge,
-                  Fonts.fontWeightLarge,
-                  { color: Colors.white },
-                ]}
-              >
+            <View style={[{ marginTop: '5%' }]}>
+              <Text style={[Fonts.fontSizeLarge, Fonts.fontWeightLarge, { color: Colors.white }]}>
                 Explore Products
               </Text>
               <Text
                 style={[
                   Fonts.fontSizeTiny,
                   Fonts.fontWeightRegular,
-                  { color: Colors.white, marginTop: "5%" },
+                  { color: Colors.white, marginTop: '5%' },
                 ]}
               >
                 Buy Tests
@@ -347,17 +331,17 @@ const SelectOptionBeforeMakePaymentBottomSheet = (props) => {
                 style={[
                   Layout.paddingForFullScreen,
                   {
-                    backgroundColor: "#222230",
+                    backgroundColor: '#222230',
                     borderRadius: 10,
-                    marginTop: "3%",
+                    marginTop: '3%',
                   },
                 ]}
               >
                 {KEY_FEATURES.map((item, index) => {
                   return (
-                    <View style={[{ marginVertical: "2%" }, Layout.fullWidth]} key={item.title} >
+                    <View style={[{ marginVertical: '2%' }, Layout.fullWidth]} key={item.title}>
                       <View style={[Layout.rowVCenter]}>
-                        <View style={{ width: "20%" }}>
+                        <View style={{ width: '20%' }}>
                           <Image
                             source={Images.homeScreen.bookIcon}
                             style={{ width: 50, height: 50 }}
@@ -366,7 +350,7 @@ const SelectOptionBeforeMakePaymentBottomSheet = (props) => {
                         <View
                           style={[
                             {
-                              width: "75%",
+                              width: '75%',
                             },
                           ]}
                         >
@@ -391,19 +375,16 @@ const SelectOptionBeforeMakePaymentBottomSheet = (props) => {
                           </Text>
                         </View>
                       </View>
-                      {index !== KEY_FEATURES.length - 1 ? (<Divider style={{ marginTop: "4%", opacity: 0.5 }} />) : null}
+                      {index !== KEY_FEATURES.length - 1 ? (
+                        <Divider style={{ marginTop: '4%', opacity: 0.5 }} />
+                      ) : null}
                     </View>
                   );
                 })}
-                <View
-                  style={[
-                    Layout.paddingForFullScreen,
-                    styles.primaryGradientWrapper,
-                  ]}
-                >
+                <View style={[Layout.paddingForFullScreen, styles.primaryGradientWrapper]}>
                   <TouchableOpacity
-                    style={{ marginTop: "2%", width: "100%" }}
-                    onPress={() => navigation.navigate("AssessmentTab")}
+                    style={{ marginTop: '2%', width: '100%' }}
+                    onPress={() => navigation.navigate('AssessmentTab')}
                   >
                     <PrimaryGradient styleProp={[styles.previousAndNextBtn]}>
                       <Text
@@ -415,11 +396,7 @@ const SelectOptionBeforeMakePaymentBottomSheet = (props) => {
                       >
                         Buy Now
                       </Text>
-                      <AntDesign
-                        name="arrowright"
-                        size={20}
-                        style={{ marginLeft: "2%" }}
-                      />
+                      <AntDesign name="arrowright" size={20} style={{ marginLeft: '2%' }} />
                     </PrimaryGradient>
                   </TouchableOpacity>
                 </View>
@@ -431,7 +408,7 @@ const SelectOptionBeforeMakePaymentBottomSheet = (props) => {
       <MakePaymentBottomSheet
         setmakePaymentBottomSheetVisible={setmakePaymentBottomSheetVisible}
         makePaymentBottomSheetVisible={makePaymentBottomSheetVisible}
-        keyFeature={"PRACTICE"}
+        keyFeature={'PRACTICE'}
       />
     </View>
   );
@@ -440,13 +417,13 @@ const SelectOptionBeforeMakePaymentBottomSheet = (props) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    justifyContent: "center",
-    alignItems: "center",
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   modalContainer: {
     flex: 1,
-    justifyContent: "flex-end",
-    backgroundColor: "rgba(0, 0, 0, 0.9)",
+    justifyContent: 'flex-end',
+    backgroundColor: 'rgba(0, 0, 0, 0.9)',
   },
   bottomSheetContent: {
     minHeight: bottomSheetHeight,
@@ -456,20 +433,20 @@ const styles = StyleSheet.create({
     borderColor: Colors.textGray,
   },
   center: {
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "center",
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   slideIndicator: {
     width: 88,
     height: 8,
-    backgroundColor: "#2F2B3A",
+    backgroundColor: '#2F2B3A',
     borderRadius: 20,
-    alignSelf: "center",
+    alignSelf: 'center',
   },
   line: {
-    position: "absolute",
-    top: "70%",
+    position: 'absolute',
+    top: '70%',
     left: 18,
     right: 18,
     borderBottomWidth: 1,
@@ -480,15 +457,15 @@ const styles = StyleSheet.create({
     borderRadius: 9,
     paddingLeft: 15,
     paddingRight: 15,
-    alignItems: "center",
-    justifyContent: "center",
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   previousAndNextBtn: {
     height: 50,
     borderRadius: 9,
-    justifyContent: "center",
-    alignItems: "center",
-    flexDirection: "row",
+    justifyContent: 'center',
+    alignItems: 'center',
+    flexDirection: 'row',
   },
 });
 

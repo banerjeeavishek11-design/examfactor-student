@@ -465,14 +465,7 @@
 //   },
 // });
 
-import {
-  ActivityIndicator,
-  Image,
-  Linking,
-  StyleSheet,
-  Text,
-  View,
-} from 'react-native';
+import { ActivityIndicator, Alert, Image, Linking, StyleSheet, Text, View } from 'react-native';
 import React, { useState, useEffect } from 'react';
 import { Colors, Opacity } from '../../theme/Variables';
 import { useTheme } from '../../hooks';
@@ -504,16 +497,11 @@ const PaymentFailure = () => {
   const [order, setOrder] = useState(null);
 
   useEffect(() => {
-    console.log(
-      'orderId from completed screen',
-      orderId,
-      transactionId,
-      orderStatus
-    );
+    console.log('orderId from completed screen', orderId, transactionId, orderStatus);
     if (orderStatus == 'coin-success' || orderStatus == 'zero-order') {
-      checkPaymentStatus();
+      checkPaymentStatus().catch(notifyMessage);
     } else {
-      savePurchasedProductAfterPay();
+      savePurchasedProductAfterPay().catch(notifyMessage);
     }
   }, []);
 
@@ -535,18 +523,18 @@ const PaymentFailure = () => {
       orderStatus: orderStatus,
     };
     await savePurchaseProduct(accessToken, orderId, requiredBody)
-      .then((response) => {
+      .then(async (response) => {
         console.log('response', response.data);
-        checkPaymentStatus();
+        await checkPaymentStatus();
       })
-      .catch((error) => {
+      .catch(async (error) => {
         console.log('save Purchased Product AfterPay', error);
         if (error?.response?.status === 401 || error.code === 'invalid_grant') {
           navigation.reset({
             index: 0,
             routes: [{ name: 'Login' }],
           });
-          AsyncStorage.removeItem('accessToken');
+          await AsyncStorage.removeItem('accessToken');
           notifyMessage('Login required');
         } else {
           notifyMessage('Something went wrong while fetching status update');
@@ -569,7 +557,7 @@ const PaymentFailure = () => {
           index: 0,
           routes: [{ name: 'Login' }],
         });
-        AsyncStorage.removeItem('accessToken');
+        await AsyncStorage.removeItem('accessToken');
         notifyMessage('Login required');
       } else {
         notifyMessage('Something went wrong while fetching payment status');
@@ -595,7 +583,7 @@ const PaymentFailure = () => {
         });
         setIsLoading(false);
       } else {
-        alert(`${response.data?.message}`);
+        Alert.alert(`${response.data?.message}`);
       }
     } catch (error) {
       setIsLoading(false);
@@ -605,7 +593,7 @@ const PaymentFailure = () => {
           index: 0,
           routes: [{ name: 'Login' }],
         });
-        AsyncStorage.removeItem('accessToken');
+        await AsyncStorage.removeItem('accessToken');
         notifyMessage('Login required');
       } else {
         notifyMessage('Something went wrong while fetching payment status');
@@ -620,8 +608,7 @@ const PaymentFailure = () => {
       let data = await getMyPurchasedProducts(accessToken);
       console.log('data from purchaseproduct', data.data);
       const purchasedProductAfterFilter = data.data.filter(
-        (purchasedProduct) =>
-          purchasedProduct?.prop?.product?.keyFeature === 'ASSESSMENT'
+        (purchasedProduct) => purchasedProduct?.prop?.product?.keyFeature === 'ASSESSMENT'
       );
       dispatch(showPurchasedProduct(purchasedProductAfterFilter));
       console.log('data from afterfilter', purchasedProductAfterFilter);
@@ -641,7 +628,7 @@ const PaymentFailure = () => {
           index: 0,
           routes: [{ name: 'Login' }],
         });
-        AsyncStorage.removeItem('accessToken');
+        await AsyncStorage.removeItem('accessToken');
         notifyMessage('Login required');
       } else {
         notifyMessage('Something went wrong while showing product');
@@ -654,10 +641,7 @@ const PaymentFailure = () => {
     <View style={Layout.container}>
       {isLoading ? (
         <View style={styles.loader}>
-          <ActivityIndicator
-            size='large'
-            color={Colors.buttonBackgroundColor}
-          />
+          <ActivityIndicator size="large" color={Colors.buttonBackgroundColor} />
         </View>
       ) : (
         <>
@@ -670,8 +654,7 @@ const PaymentFailure = () => {
             >
               <View style={[Layout.paddingForFullScreen]}>
                 <View style={[Layout.alignItemsCenter]}>
-                  {order.paymentStatus === 'FAILED' ||
-                  order.paymentStatus === 'ABORTED' ? (
+                  {order.paymentStatus === 'FAILED' || order.paymentStatus === 'ABORTED' ? (
                     <Image
                       style={[{ width: 80, height: 80, marginTop: '20%' }]}
                       source={Images.payment.paymentFailed}
@@ -686,12 +669,7 @@ const PaymentFailure = () => {
                   )}
                 </View>
                 <View style={[Layout.alignItemsCenter]}>
-                  <View
-                    style={[
-                      Layout.alignItemsCenter,
-                      { width: '60%', marginTop: '5%' },
-                    ]}
-                  >
+                  <View style={[Layout.alignItemsCenter, { width: '60%', marginTop: '5%' }]}>
                     <Text
                       style={[
                         Fonts.fontSizeExtraSmall,
@@ -700,21 +678,14 @@ const PaymentFailure = () => {
                         { color: Colors.white },
                       ]}
                     >
-                      {order.paymentStatus === 'FAILED' ||
-                      order.paymentStatus === 'ABORTED'
+                      {order.paymentStatus === 'FAILED' || order.paymentStatus === 'ABORTED'
                         ? 'Payment Failure!'
                         : 'Payment successful!'}
                     </Text>
                   </View>
                   <View style={[Layout.alignItemsCenter]}>
-                    <View
-                      style={[
-                        Layout.alignItemsCenter,
-                        { width: '70%', marginTop: 10 },
-                      ]}
-                    >
-                      {order.paymentStatus === 'FAILED' ||
-                      order.paymentStatus === 'ABORTED' ? (
+                    <View style={[Layout.alignItemsCenter, { width: '70%', marginTop: 10 }]}>
+                      {order.paymentStatus === 'FAILED' || order.paymentStatus === 'ABORTED' ? (
                         <Text
                           style={[
                             Fonts.fontSizeTiny,
@@ -740,8 +711,7 @@ const PaymentFailure = () => {
                     </View>
                   </View>
                 </View>
-                {order.paymentStatus === 'FAILED' ||
-                order.paymentStatus === 'ABORTED' ? (
+                {order.paymentStatus === 'FAILED' || order.paymentStatus === 'ABORTED' ? (
                   <>
                     <View
                       style={[
@@ -781,12 +751,8 @@ const PaymentFailure = () => {
                     </View>
 
                     <View style={[Layout.alignItemsCenter]}>
-                      <View
-                        style={[Layout.alignItemsCenter, { marginTop: 15 }]}
-                      >
-                        <View
-                          style={[Layout.alignItemsCenter, { marginTop: 10 }]}
-                        >
+                      <View style={[Layout.alignItemsCenter, { marginTop: 15 }]}>
+                        <View style={[Layout.alignItemsCenter, { marginTop: 10 }]}>
                           <Text
                             style={[
                               Fonts.fontSizeTiny,
@@ -795,8 +761,8 @@ const PaymentFailure = () => {
                               { color: Colors.white, opacity: Opacity.opacity },
                             ]}
                           >
-                            In case your payment has been deducted please mail
-                            to support@examfactor.com
+                            In case your payment has been deducted please mail to
+                            support@examfactor.com
                           </Text>
                         </View>
                       </View>
@@ -820,20 +786,12 @@ const PaymentFailure = () => {
                       ]}
                     >
                       <Text
-                        style={[
-                          Fonts.fontSizeTiny,
-                          Fonts.fontWeightSmall,
-                          { color: Colors.white },
-                        ]}
+                        style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}
                       >
                         Amount paid
                       </Text>
                       <Text
-                        style={[
-                          Fonts.fontSizeTiny,
-                          Fonts.fontWeightSmall,
-                          { color: Colors.white },
-                        ]}
+                        style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}
                       >
                         ₹{order.totalPrice}
                       </Text>
@@ -848,20 +806,12 @@ const PaymentFailure = () => {
                       ]}
                     >
                       <Text
-                        style={[
-                          Fonts.fontSizeTiny,
-                          Fonts.fontWeightSmall,
-                          { color: Colors.white },
-                        ]}
+                        style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}
                       >
                         Valid till
                       </Text>
                       <Text
-                        style={[
-                          Fonts.fontSizeTiny,
-                          Fonts.fontWeightSmall,
-                          { color: Colors.white },
-                        ]}
+                        style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}
                       >
                         {formatDate(order.orderItems[0].expiryDate)}
                       </Text>
@@ -892,7 +842,11 @@ const PaymentFailure = () => {
 
                 {order?.paymentStatus === 'FAILED' && (
                   <View style={[Layout.alignItemsCenter, { marginTop: '3%' }]}>
-                    <TouchableOpacity onPress={handleGoToProduct}>
+                    <TouchableOpacity
+                      onPress={() => {
+                        handleGoToProduct().catch(notifyMessage);
+                      }}
+                    >
                       <Text
                         style={[
                           Fonts.fontSizeExtraSmall,
@@ -909,17 +863,14 @@ const PaymentFailure = () => {
                 )}
               </View>
 
-              <View
-                style={[
-                  Layout.paddingForFullScreen,
-                  styles.primaryGradientWrapper,
-                ]}
-              >
+              <View style={[Layout.paddingForFullScreen, styles.primaryGradientWrapper]}>
                 {order?.paymentStatus === 'FAILED' ? (
                   <View>
                     <TouchableOpacity
                       style={{ width: '100%' }}
-                      onPress={() => retryPayment(order?.id)}
+                      onPress={() => {
+                        retryPayment(order?.id).catch(notifyMessage);
+                      }}
                     >
                       <PrimaryGradient styleProp={[styles.previousAndNextBtn]}>
                         <Text

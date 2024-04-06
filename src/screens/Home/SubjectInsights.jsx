@@ -1,47 +1,24 @@
-import {
-  StyleSheet,
-  Text,
-  View,
-  Image,
-  ScrollView,
-  ActivityIndicator,
-} from "react-native";
-import { TouchableOpacity } from "react-native-gesture-handler";
-import React, { useState, useEffect, useRef } from "react";
-import {
-  Concentrix,
-  Progressbar,
-  SubjectPreparednessCard,
-  TestSubjectPreparednessCard,
-  TestSubjectPreparednessCarousel,
-} from "../../components";
-import { Colors, Opacity } from "../../theme/Variables";
-import { useTheme } from "../../hooks";
-import {
-  useRoute,
-  useNavigation,
-  useFocusEffect,
-} from "@react-navigation/native";
-import { CommonButton } from "../../theme";
-import AntDesign from "react-native-vector-icons/AntDesign";
-import AsyncStorage from "@react-native-async-storage/async-storage";
-import {
-  subjectPreparednessList,
-  subjectInsightDetails,
-} from "../../services/subjectPreparednessService";
-import { bookMarkedQuestionsList } from "../../services/bookmarkService";
+import { StyleSheet, Text, View, Image, ScrollView } from 'react-native';
+import { TouchableOpacity } from 'react-native-gesture-handler';
+import React, { useState, useEffect, useRef } from 'react';
+import { TestSubjectPreparednessCard } from '../../components';
+import { Colors, Opacity } from '../../theme/Variables';
+import { useTheme } from '../../hooks';
+import { useRoute, useNavigation, useFocusEffect } from '@react-navigation/native';
+import { CommonButton } from '../../theme';
+import AntDesign from 'react-native-vector-icons/AntDesign';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { subjectInsightDetails } from '../../services/subjectPreparednessService';
+import { bookMarkedQuestionsList } from '../../services/bookmarkService';
 import {
   mySubjectInsightDetails,
   mySumaryMockDetails,
-} from "../../services/mySubjectInsightsService";
-import Feather from "react-native-vector-icons/Feather";
-import { formatSecond2 } from "../../utils/date-time-utility";
-import { useSelector } from "react-redux";
-import { userActivity } from "../../utils/userActivity";
-import {
-  notifyMessage,
-  notifyWarningMessage,
-} from "../../utils/error-toast-API";
+} from '../../services/mySubjectInsightsService';
+import Feather from 'react-native-vector-icons/Feather';
+import { formatSecond2 } from '../../utils/date-time-utility';
+import { useSelector } from 'react-redux';
+import { userActivity } from '../../utils/userActivity';
+import { notifyMessage } from '../../utils/error-toast-API';
 
 const SubjectInsights = () => {
   const progressPercentage = 60;
@@ -50,37 +27,30 @@ const SubjectInsights = () => {
   const scrollViewRef = useRef(null);
   const route = useRoute();
   const { subjectId } = route.params;
-  const selectedGoals = useSelector(
-    (state) => state.myGoalData.chooseMyGoalDataContainer
-  );
+  const selectedGoals = useSelector((state) => state.myGoalData.chooseMyGoalDataContainer);
 
   const [subjectData, setSubjectData] = React.useState([
     {
       id: 1,
-      sub: 'Physics'
+      sub: 'Physics',
     },
     {
       id: 1,
-      sub: 'Chemistry'
+      sub: 'Chemistry',
     },
     {
       id: 1,
-      sub: 'Mathematics'
+      sub: 'Mathematics',
     },
   ]);
-  const [getSubjectDetailsAfterClick, setGetSubjectDetailsAfterClick] =
-    useState();
-  const [selectedSubject, setSelectedSubject] = useState(
-    // subjectData.find((sub) => sub.subjectId === subjectId)
-  );
-  const [selectSubjectInsightDetails, setSelectSubjectInsightDetails] =
-    useState();
-  const [allBookmarkedQuestionsDetails, setAllBookmarkedQuestionsDetails] =
-    useState();
+  const [getSubjectDetailsAfterClick, setGetSubjectDetailsAfterClick] = useState();
+  const [selectedSubject, setSelectedSubject] = useState();
+  // subjectData.find((sub) => sub.subjectId === subjectId)
+  const [selectSubjectInsightDetails, setSelectSubjectInsightDetails] = useState();
+  const [allBookmarkedQuestionsDetails, setAllBookmarkedQuestionsDetails] = useState();
   const [isLoading, setIsLoading] = useState(false);
   const [mySubjectInsight, setMySubjectInsight] = useState();
-  const [subjectCodeForGetBookmarkData, setSubjectCodeForGetBookmarkData] =
-    useState();
+  const [subjectCodeForGetBookmarkData, setSubjectCodeForGetBookmarkData] = useState();
   const [mockSummaryData, setMockSummaryData] = useState([]);
   const [maxTime, setMaxTime] = useState(1000);
   const [thisWeek, setThisWeek] = useState(564);
@@ -95,8 +65,8 @@ const SubjectInsights = () => {
   );
 
   useEffect(() => {
-    const tabPath = `/post-login/HomeTab/SubjectInsights`;
-    userActivity(tabPath);
+    const tabPath = '/post-login/HomeTab/SubjectInsights';
+    userActivity(tabPath).catch(notifyMessage);
     setIsLoading(true);
     // const subject = subjectData.find((sub) => sub.subjectId === subjectId);
     // if (subject) {
@@ -112,19 +82,19 @@ const SubjectInsights = () => {
     // }
   }, [subjectId]);
 
-  useEffect(() => { }, [selectedSubject]);
+  useEffect(() => {}, [selectedSubject]);
 
   const backToHomeScreen = () => {
     navigation.goBack();
   };
 
-  const handleButtonPress = (subject, index) => {
+  const handleButtonPress = async (subject, index) => {
     setGetSubjectDetailsAfterClick(subject);
     setSelectedSubject(subject);
-    getSubjectInsightsDetails(subject?.subjectId);
-    getBookmarkQuestions(subject?.subjectId);
+    await getSubjectInsightsDetails(subject?.subjectId);
+    await getBookmarkQuestions(subject?.subjectId);
     setSubjectCodeForGetBookmarkData(subject?.subjectId);
-    getMySummaryMockReportDetails(subject?.subjectId);
+    await getMySummaryMockReportDetails(subject?.subjectId);
     const buttonWidth = 100;
     const scrollX = index * buttonWidth;
     if (scrollViewRef.current) {
@@ -135,7 +105,7 @@ const SubjectInsights = () => {
   const getSubjectInsightsDetails = async (subjectCode) => {
     if (subjectCode) {
       setIsLoading(true);
-      const accessToken = await AsyncStorage.getItem("accessToken");
+      const accessToken = await AsyncStorage.getItem('accessToken');
       await subjectInsightDetails(accessToken, subjectCode)
         .then((res) => {
           setSelectSubjectInsightDetails(res.data);
@@ -143,103 +113,94 @@ const SubjectInsights = () => {
         })
         .catch((error) => {
           setIsLoading(false);
-          console.log("SubjectInsightserror", error);
+          console.log('SubjectInsightserror', error);
         });
     }
   };
 
-  const formattedAccuracy =
-    selectSubjectInsightDetails?.accuracyPercentage.toFixed(2);
+  const formattedAccuracy = selectSubjectInsightDetails?.accuracyPercentage.toFixed(2);
 
   const goToAssessmentInsightsScreen = async () => {
     setIsLoading(true);
-    const accessToken = await AsyncStorage.getItem("accessToken");
+    const accessToken = await AsyncStorage.getItem('accessToken');
     await mySubjectInsightDetails(accessToken, selectedSubject?.subjectId)
       .then((res) => {
         setMySubjectInsight(res.data);
         setIsLoading(false);
-        navigation.navigate("TestInsights", {
+        navigation.navigate('TestInsights', {
           mySubjectInsight: res.data,
         });
       })
-      .catch((error) => {
+      .catch(async (error) => {
         setIsLoading(false);
-        if (error.code === "invalid_grant") {
-          console.log("Test Error", error, error.code);
+        if (error.code === 'invalid_grant') {
+          console.log('Test Error', error, error.code);
           navigation.reset({
             index: 0,
-            routes: [{ name: "Login" }],
+            routes: [{ name: 'Login' }],
           });
-          AsyncStorage.removeItem("accessToken");
-          notifyMessage("Login required");
+          await AsyncStorage.removeItem('accessToken');
+          notifyMessage('Login required');
         } else {
-          notifyMessage(
-            "Something went wrong while fetching Test Insight Details"
-          );
+          notifyMessage('Something went wrong while fetching Test Insight Details');
         }
-        console.log("errorFromFetchDetails", error);
+        console.log('errorFromFetchDetails', error);
       });
   };
 
   const getBookmarkQuestions = async (subjectCode) => {
     setIsLoading(true);
-    const accessToken = await AsyncStorage.getItem("accessToken");
+    const accessToken = await AsyncStorage.getItem('accessToken');
     bookMarkedQuestionsList(accessToken, subjectCode)
       .then((res) => {
         setAllBookmarkedQuestionsDetails(res?.data);
         setIsLoading(false);
       })
-      .catch((error) => {
+      .catch(async (error) => {
         setIsLoading(false);
-        if (error.code === "invalid_grant") {
-          console.log("Bookmark Questions Error", error, error.code);
+        if (error.code === 'invalid_grant') {
+          console.log('Bookmark Questions Error', error, error.code);
           navigation.reset({
             index: 0,
-            routes: [{ name: "Login" }],
+            routes: [{ name: 'Login' }],
           });
-          AsyncStorage.removeItem("accessToken");
-          notifyMessage("Login required");
+          await AsyncStorage.removeItem('accessToken');
+          notifyMessage('Login required');
         } else {
-          notifyMessage(
-            "Something went wrong while fetching Bookmark Questions"
-          );
+          notifyMessage('Something went wrong while fetching Bookmark Questions');
         }
-        console.log("errorFromFetchDetails", error);
+        console.log('errorFromFetchDetails', error);
       });
   };
 
   const goToBookMarkQuestionscreen = () => {
-    navigation.navigate("BookmarkedQuestions", {
+    navigation.navigate('BookmarkedQuestions', {
       selectedSubject: selectedSubject,
     });
   };
 
   const getMySummaryMockReportDetails = async (subjectCode) => {
-    console.log("subjectCode from mocksummary", subjectCode);
+    console.log('subjectCode from mocksummary', subjectCode);
     setIsLoading(true);
-    const accessToken = await AsyncStorage.getItem("accessToken");
+    const accessToken = await AsyncStorage.getItem('accessToken');
     try {
       let summaryData = await mySumaryMockDetails(accessToken);
-      let filterData = summaryData?.data.filter(
-        (ele) => ele.subjectCode === subjectCode
-      );
+      let filterData = summaryData?.data.filter((ele) => ele.subjectCode === subjectCode);
       setMockSummaryData(filterData);
-      console.log("filterData", filterData);
+      console.log('filterData', filterData);
       setIsLoading(false);
     } catch (error) {
       setIsLoading(false);
-      if (error.code === "invalid_grant") {
-        console.log("Test Error", error, error.code);
+      if (error.code === 'invalid_grant') {
+        console.log('Test Error', error, error.code);
         navigation.reset({
           index: 0,
-          routes: [{ name: "Login" }],
+          routes: [{ name: 'Login' }],
         });
-        AsyncStorage.removeItem("accessToken");
-        notifyMessage("Login required");
+        await AsyncStorage.removeItem('accessToken');
+        notifyMessage('Login required');
       } else {
-        notifyMessage(
-          "Something went wrong while fetching Test Insight Details"
-        );
+        notifyMessage('Something went wrong while fetching Test Insight Details');
       }
     }
   };
@@ -250,19 +211,17 @@ const SubjectInsights = () => {
 
   return (
     <View style={[Layout.container]}>
-      <View style={[Layout.paddingForFullScreen, { paddingBottom: "0%" }]}>
+      <View style={[Layout.paddingForFullScreen, { paddingBottom: '0%' }]}>
         <View
           style={[
             Layout.row,
             Layout.justifyContentBetween,
             Layout.alignItemsCenter,
-            { display: "flex" },
+            { display: 'flex' },
           ]}
         >
           <TouchableOpacity onPress={backToHomeScreen}>
-            <View
-              style={[Layout.row, Layout.alignItemsCenter, { display: "flex" }]}
-            >
+            <View style={[Layout.row, Layout.alignItemsCenter, { display: 'flex' }]}>
               <Image
                 style={{
                   width: 7,
@@ -271,13 +230,13 @@ const SubjectInsights = () => {
                   top: -1,
                 }}
                 source={Images.header.backArrow}
-                resizeMode={"contain"}
+                resizeMode={'contain'}
               />
               <Text
                 style={[
                   Fonts.fontSizeExtraSmall,
                   Fonts.fontWeightLarge,
-                  { color: Colors.streakTextColor, marginLeft: "10%" },
+                  { color: Colors.streakTextColor, marginLeft: '10%' },
                 ]}
               >
                 Back
@@ -286,47 +245,36 @@ const SubjectInsights = () => {
           </TouchableOpacity>
         </View>
       </View>
-      <View
-        style={[
-          Layout.paddingForFullScreen,
-          { paddingBottom: "0%", paddingTop: "2%" },
-        ]}
-      >
-        <ScrollView
-          ref={scrollViewRef}
-          horizontal={true}
-          showsHorizontalScrollIndicator={false}
-        >
+      <View style={[Layout.paddingForFullScreen, { paddingBottom: '0%', paddingTop: '2%' }]}>
+        <ScrollView ref={scrollViewRef} horizontal={true} showsHorizontalScrollIndicator={false}>
           <View style={[Layout.row]}>
-            {
-              subjectData.map((subject, i) => {
-                // const isSelected =
-                //   subject.subjectId === selectedSubject.subjectId;
-                return (
-                  <TouchableOpacity
-                    key={subject.subjectId}
-                    style={[
-                      styles.button,
-                      {
-                        borderColor: Colors.buttonBorderColor,
-
-                      },
-                    ]}
+            {subjectData.map((subject, i) => {
+              // const isSelected =
+              //   subject.subjectId === selectedSubject.subjectId;
+              return (
+                <TouchableOpacity
+                  key={subject.subjectId}
+                  style={[
+                    styles.button,
+                    {
+                      borderColor: Colors.buttonBorderColor,
+                    },
+                  ]}
                   // onPress={() => {
                   //   handleButtonPress(subject, i);
                   // }}
+                >
+                  <Text
+                    style={[
+                      styles.buttonText,
+                      // isSelected && { color: Colors.buttonBorderColor },
+                    ]}
                   >
-                    <Text
-                      style={[
-                        styles.buttonText,
-                        // isSelected && { color: Colors.buttonBorderColor },
-                      ]}
-                    >
-                      {subject.sub}
-                    </Text>
-                  </TouchableOpacity>
-                );
-              })}
+                    {subject.sub}
+                  </Text>
+                </TouchableOpacity>
+              );
+            })}
           </View>
         </ScrollView>
       </View>
@@ -338,7 +286,7 @@ const SubjectInsights = () => {
           />
         </View>
       ) : ( */}
-      <ScrollView contentContainerStyle={{ paddingBottom: "10%" }}>
+      <ScrollView contentContainerStyle={{ paddingBottom: '10%' }}>
         <View style={[Layout.paddingForFullScreen]}>
           {/* <SubjectPreparednessCard
               item={selectSubjectInsightDetails?.summary}
@@ -492,7 +440,11 @@ const SubjectInsights = () => {
             >
               HOME WORK INSIGHTS
             </Text>
-            <TouchableOpacity onPress={goToAssessmentInsightsScreen}>
+            <TouchableOpacity
+              onPress={() => {
+                goToAssessmentInsightsScreen().catch(notifyMessage);
+              }}
+            >
               <Text
                 style={[
                   Fonts.fontWeightTiny,
@@ -511,7 +463,7 @@ const SubjectInsights = () => {
               Layout.autoHeight,
               {
                 backgroundColor: Colors.CardBackgroundColor,
-                padding: "4%",
+                padding: '4%',
               },
             ]}
           >
@@ -521,7 +473,7 @@ const SubjectInsights = () => {
                 Layout.row,
                 Layout.justifyContentBetween,
                 Layout.alignItemsCenter,
-                { marginTop: "3%" },
+                { marginTop: '3%' },
               ]}
             >
               <Text
@@ -533,13 +485,7 @@ const SubjectInsights = () => {
               >
                 Number of chapters covered
               </Text>
-              <Text
-                style={[
-                  Fonts.fontSizeTiny,
-                  Fonts.fontWeightSmall,
-                  { color: Colors.white },
-                ]}
-              >
+              <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}>
                 8/3
               </Text>
             </View>
@@ -550,7 +496,7 @@ const SubjectInsights = () => {
                 Layout.row,
                 Layout.justifyContentBetween,
                 Layout.alignItemsCenter,
-                { marginTop: "3%" },
+                { marginTop: '3%' },
               ]}
             >
               <Text
@@ -562,13 +508,7 @@ const SubjectInsights = () => {
               >
                 Strong areas
               </Text>
-              <Text
-                style={[
-                  Fonts.fontSizeTiny,
-                  Fonts.fontWeightSmall,
-                  { color: Colors.white },
-                ]}
-              >
+              <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}>
                 18
               </Text>
             </View>
@@ -579,7 +519,7 @@ const SubjectInsights = () => {
                 Layout.row,
                 Layout.justifyContentBetween,
                 Layout.alignItemsCenter,
-                { marginTop: "3%" },
+                { marginTop: '3%' },
               ]}
             >
               <Text
@@ -591,13 +531,7 @@ const SubjectInsights = () => {
               >
                 Weak areas
               </Text>
-              <Text
-                style={[
-                  Fonts.fontSizeTiny,
-                  Fonts.fontWeightSmall,
-                  { color: Colors.white },
-                ]}
-              >
+              <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}>
                 06
               </Text>
             </View>
@@ -611,25 +545,14 @@ const SubjectInsights = () => {
               { backgroundColor: Colors.CardBackgroundColor, height: 170 },
             ]}
           >
-            <Text
-              style={[
-                Fonts.fontSizeTiny,
-                Fonts.fontWeightLarge,
-                { color: Colors.white },
-              ]}
-            >
+            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white }]}>
               Time spent
             </Text>
 
             <View
-              style={[
-                Layout.display,
-                Layout.row,
-                Layout.alignItemsCenter,
-                { marginTop: "3%" },
-              ]}
+              style={[Layout.display, Layout.row, Layout.alignItemsCenter, { marginTop: '3%' }]}
             >
-              <Feather name="arrow-down" color={"#FFAB48"} size={18} />
+              <Feather name="arrow-down" color={'#FFAB48'} size={18} />
               <Text
                 style={[
                   Fonts.fontSizeSmall,
@@ -637,7 +560,7 @@ const SubjectInsights = () => {
                   {
                     color: Colors.lastWeekProgressBarColor,
                     top: 2,
-                    marginLeft: "1%",
+                    marginLeft: '1%',
                   },
                 ]}
               >
@@ -645,12 +568,7 @@ const SubjectInsights = () => {
               </Text>
             </View>
             <View
-              style={[
-                Layout.display,
-                Layout.row,
-                Layout.alignItemsCenter,
-                { marginTop: "3%" },
-              ]}
+              style={[Layout.display, Layout.row, Layout.alignItemsCenter, { marginTop: '3%' }]}
             >
               <Text
                 style={[
@@ -663,23 +581,18 @@ const SubjectInsights = () => {
               </Text>
               <View
                 style={{
-                  marginLeft: "4%",
-                  width: "60%",
-                  flexDirection: "row",
-                  alignItems: "center",
+                  marginLeft: '4%',
+                  width: '60%',
+                  flexDirection: 'row',
+                  alignItems: 'center',
                 }}
               >
-                <View
-                  style={[
-                    styles.timeLine1,
-                    { width: `${findTimePercent(thisWeek)}%` },
-                  ]}
-                />
+                <View style={[styles.timeLine1, { width: `${findTimePercent(thisWeek)}%` }]} />
                 <Text
                   style={[
                     Fonts.fontSizeSmall,
                     Fonts.fontWeightSmall,
-                    { color: Colors.white, marginLeft: "3%" },
+                    { color: Colors.white, marginLeft: '3%' },
                   ]}
                 >
                   {/* {formatSecond2(thisWeek)}  */}
@@ -689,12 +602,7 @@ const SubjectInsights = () => {
             </View>
 
             <View
-              style={[
-                Layout.display,
-                Layout.row,
-                Layout.alignItemsCenter,
-                { marginTop: "3%" },
-              ]}
+              style={[Layout.display, Layout.row, Layout.alignItemsCenter, { marginTop: '3%' }]}
             >
               <Text
                 style={[
@@ -707,23 +615,18 @@ const SubjectInsights = () => {
               </Text>
               <View
                 style={{
-                  marginLeft: "4%",
-                  width: "60%",
-                  flexDirection: "row",
-                  alignItems: "center",
+                  marginLeft: '4%',
+                  width: '60%',
+                  flexDirection: 'row',
+                  alignItems: 'center',
                 }}
               >
-                <View
-                  style={[
-                    styles.timeLine2,
-                    { width: `${findTimePercent(lastWeek)}%` },
-                  ]}
-                />
+                <View style={[styles.timeLine2, { width: `${findTimePercent(lastWeek)}%` }]} />
                 <Text
                   style={[
                     Fonts.fontSizeSmall,
                     Fonts.fontWeightSmall,
-                    { color: Colors.white, marginLeft: "3%" },
+                    { color: Colors.white, marginLeft: '3%' },
                   ]}
                 >
                   {/* {formatSecond2(lastWeek)} */}
@@ -733,12 +636,7 @@ const SubjectInsights = () => {
             </View>
 
             <View
-              style={[
-                Layout.display,
-                Layout.row,
-                Layout.alignItemsCenter,
-                { marginTop: "3%" },
-              ]}
+              style={[Layout.display, Layout.row, Layout.alignItemsCenter, { marginTop: '3%' }]}
             >
               <Text
                 style={[
@@ -751,25 +649,20 @@ const SubjectInsights = () => {
               </Text>
               <View
                 style={{
-                  marginLeft: "13%",
-                  width: "60%",
-                  flexDirection: "row",
-                  alignItems: "center",
+                  marginLeft: '13%',
+                  width: '60%',
+                  flexDirection: 'row',
+                  alignItems: 'center',
                 }}
               >
-                <View
-                  style={[
-                    styles.timeLine3,
-                    { width: `${findTimePercent(peers)}%` },
-                  ]}
-                />
+                <View style={[styles.timeLine3, { width: `${findTimePercent(peers)}%` }]} />
                 <Text
                   style={[
                     Fonts.fontSizeSmall,
                     Fonts.fontWeightSmall,
                     {
                       color: Colors.white,
-                      marginLeft: "3%",
+                      marginLeft: '3%',
                     },
                   ]}
                 >
@@ -816,7 +709,7 @@ const SubjectInsights = () => {
               Layout.autoHeight,
               {
                 backgroundColor: Colors.CardBackgroundColor,
-                padding: "4%",
+                padding: '4%',
               },
             ]}
           >
@@ -826,7 +719,7 @@ const SubjectInsights = () => {
                 Layout.row,
                 Layout.justifyContentBetween,
                 Layout.alignItemsCenter,
-                { marginTop: "3%" },
+                { marginTop: '3%' },
               ]}
             >
               <Text
@@ -838,13 +731,7 @@ const SubjectInsights = () => {
               >
                 Number of test taken
               </Text>
-              <Text
-                style={[
-                  Fonts.fontSizeTiny,
-                  Fonts.fontWeightSmall,
-                  { color: Colors.white },
-                ]}
-              >
+              <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}>
                 24
               </Text>
             </View>
@@ -855,7 +742,7 @@ const SubjectInsights = () => {
                 Layout.row,
                 Layout.justifyContentBetween,
                 Layout.alignItemsCenter,
-                { marginTop: "3%" },
+                { marginTop: '3%' },
               ]}
             >
               <Text
@@ -867,27 +754,21 @@ const SubjectInsights = () => {
               >
                 Accuracy percentage
               </Text>
-              <Text
-                style={[
-                  Fonts.fontSizeTiny,
-                  Fonts.fontWeightSmall,
-                  { color: Colors.white },
-                ]}
-              >
+              <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}>
                 55%
               </Text>
             </View>
             <View style={styles.horizontalLine} />
-
           </View>
           <CommonButton
-            title={`See bookmarked questions (${allBookmarkedQuestionsDetails?.totalElements ?? 0
-              })`}
+            title={`See bookmarked questions (${
+              allBookmarkedQuestionsDetails?.totalElements ?? 0
+            })`}
             // subTitle={ele.subTitle}
-            icon={<AntDesign name="arrowright" color={"#27D4FA"} size={20} />}
+            icon={<AntDesign name="arrowright" color={'#27D4FA'} size={20} />}
             titleColor={Colors.textGray}
             onPress={goToBookMarkQuestionscreen}
-          // subTitleColor={Colors.buttonTextColor}
+            // subTitleColor={Colors.buttonTextColor}
           />
         </View>
       </ScrollView>
@@ -900,10 +781,10 @@ export default SubjectInsights;
 
 const styles = StyleSheet.create({
   loader: {
-    minHeight: "100%",
-    display: "flex",
-    justifyContent: "center",
-    alignItems: "center",
+    minHeight: '100%',
+    display: 'flex',
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   button: {
     height: 42,
@@ -911,8 +792,8 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.CardBackgroundColor,
     paddingLeft: 22,
     paddingRight: 22,
-    alignItems: "center",
-    justifyContent: "center",
+    alignItems: 'center',
+    justifyContent: 'center',
     margin: 10,
     marginTop: 0,
     marginLeft: 0,
@@ -931,24 +812,24 @@ const styles = StyleSheet.create({
   subjectAchiveScoreView: {
     backgroundColor: Colors.commonCardBackgroundColor,
     borderRadius: 12,
-    alignItems: "center",
-    paddingBottom: "5%",
+    alignItems: 'center',
+    paddingBottom: '5%',
   },
   totalNoOfChaptersCard: {
     borderRadius: 14,
-    paddingBottom: "5%",
-    marginTop: "3%",
+    paddingBottom: '5%',
+    marginTop: '3%',
   },
   horizontalLine: {
-    width: "100%",
+    width: '100%',
     height: 1,
     backgroundColor: Colors.textGray,
-    marginTop: "3%",
+    marginTop: '3%',
   },
   timeSpentCard: {
-    marginTop: "5%",
+    marginTop: '5%',
     borderRadius: 14,
-    padding: "4%",
+    padding: '4%',
   },
   timeLine1: {
     height: 8,
@@ -966,7 +847,7 @@ const styles = StyleSheet.create({
     borderRadius: 6,
   },
   assessmentInsightCard: {
-    marginTop: "4%",
+    marginTop: '4%',
     borderRadius: 14,
   },
 });

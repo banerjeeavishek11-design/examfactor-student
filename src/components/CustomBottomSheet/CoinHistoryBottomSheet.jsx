@@ -32,11 +32,7 @@ const CoinHistoryBottomSheet = (props) => {
 
   return (
     <View style={styles.container}>
-      <Modal
-        visible={openCoinHistoryBottomSheetVisible}
-        animationType='slide'
-        transparent={true}
-      >
+      <Modal visible={openCoinHistoryBottomSheetVisible} animationType="slide" transparent={true}>
         <View style={styles.modalContainer}>
           <View
             style={[
@@ -49,32 +45,21 @@ const CoinHistoryBottomSheet = (props) => {
               onPress={handleSlideDown}
               style={{ position: 'absolute', top: -35, left: '98%' }}
             >
-              <AntDesign name='close' size={24} color='gray' />
+              <AntDesign name="close" size={24} color="gray" />
             </TouchableOpacity>
             <View style={styles.center}>
-              <TouchableOpacity
-                style={styles.slideIndicator}
-                onPress={handleSlideDown}
-              >
-                <AntDesign name='minus' size={24} color='#2F2B3A' />
+              <TouchableOpacity style={styles.slideIndicator} onPress={handleSlideDown}>
+                <AntDesign name="minus" size={24} color="#2F2B3A" />
               </TouchableOpacity>
             </View>
             <View style={[{ marginTop: '5%' }]}>
               <Text
-                style={[
-                  Fonts.fontSizeExtraSmall,
-                  Fonts.fontWeightLarge,
-                  { color: Colors.white },
-                ]}
+                style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, { color: Colors.white }]}
               >
                 Coin History
               </Text>
               <Text
-                style={[
-                  Fonts.fontSizeTiny,
-                  Fonts.fontWeightSmall,
-                  { color: '#E2E2E2', top: 2 },
-                ]}
+                style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: '#E2E2E2', top: 2 }]}
               >
                 Set your Priority
               </Text>
@@ -110,10 +95,7 @@ const CoinHistoryBottomSheet = (props) => {
                 </TouchableOpacity>
               </View>
 
-              <TouchableOpacity
-                style={styles.buttonContainer}
-                onPress={handleApply}
-              >
+              <TouchableOpacity style={styles.buttonContainer} onPress={handleApply}>
                 <PrimaryGradient styleProp={[styles.button, Layout.rowHCenter]}>
                   <Text
                     style={[
@@ -124,7 +106,7 @@ const CoinHistoryBottomSheet = (props) => {
                   >
                     Apply
                   </Text>
-                  <AntDesign name='arrowright' size={20} color='black' />
+                  <AntDesign name="arrowright" size={20} color="black" />
                 </PrimaryGradient>
               </TouchableOpacity>
             </View>
@@ -198,7 +180,7 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     height: 52,
     marginTop: 5,
-    width:'100%'
+    width: '100%',
   },
   radioButtonContainer1: {
     flexDirection: 'row',
@@ -208,7 +190,7 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     height: 52,
     marginTop: 8,
-    width:'100%'
+    width: '100%',
   },
   radioButtonContainer2: {
     flexDirection: 'row',

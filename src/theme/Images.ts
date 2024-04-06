@@ -1,7 +1,4 @@
-import { ReadableStreamBYOBRequest } from 'node:stream/web';
-import { ThemeVariables } from '../../@types/theme';
-
-export default function ({}: ThemeVariables) {
+export default function () {
   return {
     logo: require('./assets/images/examfactornewlogo.png'),
     sparkles: {

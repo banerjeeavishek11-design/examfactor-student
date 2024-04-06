@@ -1,8 +1,9 @@
-import { StyleSheet, Text, View, Image } from "react-native";
-import React, { useEffect } from "react";
-import { Colors } from "../../theme/Variables";
-import { useTheme } from "../../hooks";
-import AsyncStorage from "@react-native-async-storage/async-storage";
+import { StyleSheet, Text, View, Image } from 'react-native';
+import React, { useEffect } from 'react';
+import { Colors } from '../../theme/Variables';
+import { useTheme } from '../../hooks';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { notifyMessage } from 'ef-mobile-b2b-student/src/utils/error-toast-API';
 
 const Logoscreen = ({ navigation }) => {
   const { Layout, Images, Fonts } = useTheme();
@@ -17,10 +18,10 @@ const Logoscreen = ({ navigation }) => {
   useEffect(() => {
     const checkFirstTime = async () => {
       try {
-        const isFirstTime = await AsyncStorage.getItem("@firstTime");
+        const isFirstTime = await AsyncStorage.getItem('@firstTime');
         if (isFirstTime === null) {
-          await AsyncStorage.setItem("@firstTime", "false");
-          navigation.navigate("SplashScreen");
+          await AsyncStorage.setItem('@firstTime', 'false');
+          navigation.navigate('SplashScreen');
         } else {
           // navigation.navigate("Login");
           navigation.reset({
@@ -29,29 +30,25 @@ const Logoscreen = ({ navigation }) => {
           });
         }
       } catch (error) {
-        console.error("Error reading AsyncStorage:", error);
+        console.error('Error reading AsyncStorage:', error);
       }
     };
     const timer = setTimeout(() => {
-      checkFirstTime();
+      checkFirstTime().catch(notifyMessage);
     }, 2000);
     return () => clearTimeout(timer);
   }, [navigation]);
 
   return (
     <View style={[Layout.container]}>
-      <View style={{ alignItems: "center", justifyContent: "center", flex: 1 }}>
-        <Image
-          style={{ width: 110, height: 110 }}
-          source={Images.logo}
-          resizeMode={"contain"}
-        />
+      <View style={{ alignItems: 'center', justifyContent: 'center', flex: 1 }}>
+        <Image style={{ width: 110, height: 110 }} source={Images.logo} resizeMode={'contain'} />
         <Text
           style={[
             Fonts.fontSizeExtraLarge,
             Fonts.fontWeightLarge,
             Layout.textAlignCenter,
-            { color: Colors.white, marginTop: "5%" },
+            { color: Colors.white, marginTop: '5%' },
           ]}
         >
           ExamFactor Learner App

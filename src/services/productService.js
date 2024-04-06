@@ -21,9 +21,7 @@ export const getProductsByProductId = async (productId) => {
 
 export const getPurchasedProductList = async (token, productIds) => {
   return await api.get(
-    `${productService}/v1/products?productIds=${productIds.join(
-      '&productIds='
-    )}`,
+    `${productService}/v1/products?productIds=${productIds.join('&productIds=')}`,
     {
       headers: {
         'Content-Type': 'application/json',

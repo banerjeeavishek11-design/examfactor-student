@@ -228,46 +228,45 @@
 //   },
 // });
 
-
-import { StyleSheet, Text, View, Image, StatusBar } from "react-native";
-import { TouchableOpacity } from "react-native-gesture-handler";
-import React, { useState,useEffect } from "react";
-import { Colors, Opacity } from "../../theme/Variables";
-import { useTheme } from "../../hooks";
-import FontAwesome from "react-native-vector-icons/FontAwesome";
-import Ionicons from "react-native-vector-icons/Ionicons";
-import { ScrollView } from "react-native-gesture-handler";
-import { userActivity } from "../../utils/userActivity";
+import { StyleSheet, Text, View, Image, StatusBar } from 'react-native';
+import { TouchableOpacity } from 'react-native-gesture-handler';
+import React, { useState, useEffect } from 'react';
+import { Colors } from '../../theme/Variables';
+import { useTheme } from '../../hooks';
+import FontAwesome from 'react-native-vector-icons/FontAwesome';
+import { ScrollView } from 'react-native-gesture-handler';
+import { userActivity } from '../../utils/userActivity';
+import { notifyMessage } from 'ef-mobile-b2b-student/src/utils/error-toast-API';
 
 var buttonId;
 
 const buttons = {
   Frequently_Asked_Question: {
-    name: "FREQUENTLY ASKED QUESTIONS",
+    name: 'FREQUENTLY ASKED QUESTIONS',
     buttonDetails: [
       {
         id: 1,
-        title: "What is the CUET exam pattern?",
+        title: 'What is the CUET exam pattern?',
         subTitle:
-          "The CUET comprises 3 sections, language, domain subjects &amp; the general test. The question breakdown is 50, 50, 60 questions in each section respectively. Every correct answer gives +5, with a negative -1 for each wrong answer, &amp; a zero for every unattempted answer.",
+          'The CUET comprises 3 sections, language, domain subjects &amp; the general test. The question breakdown is 50, 50, 60 questions in each section respectively. Every correct answer gives +5, with a negative -1 for each wrong answer, &amp; a zero for every unattempted answer.',
       },
       {
         id: 2,
-        title: "When does the registration begin for CUET 2024?",
+        title: 'When does the registration begin for CUET 2024?',
         subTitle:
-          "Registration for the CUET 2024 is expected to begin in the first week of February 2024.",
+          'Registration for the CUET 2024 is expected to begin in the first week of February 2024.',
       },
       {
         id: 3,
-        title: "What kind of question will be there?",
+        title: 'What kind of question will be there?',
         subTitle:
-          "The test has questions varying in levels from Easy to moderate to difficult. Live test will be scheduled online. These tests will be available till 3 months from unlocking the test. 1 Mock &amp; 1 Diagnostic is already Live",
+          'The test has questions varying in levels from Easy to moderate to difficult. Live test will be scheduled online. These tests will be available till 3 months from unlocking the test. 1 Mock &amp; 1 Diagnostic is already Live',
       },
       {
         id: 4,
-        title: "What kind of question will be there?",
+        title: 'What kind of question will be there?',
         subTitle:
-          "The test has questions varying in levels from Easy to moderate to difficult. Live test will be scheduled online. These tests will be available till 3 months from unlocking the test. 1 Mock &amp; 1 Diagnostic is already Live",
+          'The test has questions varying in levels from Easy to moderate to difficult. Live test will be scheduled online. These tests will be available till 3 months from unlocking the test. 1 Mock &amp; 1 Diagnostic is already Live',
       },
     ],
   },
@@ -277,12 +276,10 @@ const AppGuideScreen = ({ navigation }) => {
   const { Layout, Images, Fonts, Common } = useTheme();
   const [expanded, setExpanded] = useState(false);
 
-  useEffect(()=>{
-    const tabPath = `/post-login/HomeTab/AppGuideScreen/`;
-    userActivity(tabPath);
-  },[])
-
-
+  useEffect(() => {
+    const tabPath = '/post-login/HomeTab/AppGuideScreen/';
+    userActivity(tabPath).catch(notifyMessage);
+  }, []);
 
   const toggleExpanded = (id) => {
     setExpanded(!expanded);
@@ -302,13 +299,11 @@ const AppGuideScreen = ({ navigation }) => {
             Layout.row,
             Layout.justifyContentBetween,
             Layout.alignItemsCenter,
-            { display: "flex" },
+            { display: 'flex' },
           ]}
         >
           <TouchableOpacity onPress={goToProfileScreen}>
-            <View
-              style={[Layout.row, Layout.alignItemsCenter, { display: "flex" }]}
-            >
+            <View style={[Layout.row, Layout.alignItemsCenter, { display: 'flex' }]}>
               <Image
                 style={{
                   width: 7,
@@ -317,13 +312,13 @@ const AppGuideScreen = ({ navigation }) => {
                   top: -1,
                 }}
                 source={Images.header.backArrow}
-                resizeMode={"contain"}
+                resizeMode={'contain'}
               />
               <Text
                 style={[
                   Fonts.fontSizeExtraSmall,
                   Fonts.fontWeightLarge,
-                  { color: Colors.streakTextColor, marginLeft: "6%" },
+                  { color: Colors.streakTextColor, marginLeft: '6%' },
                 ]}
               >
                 App Guide
@@ -333,7 +328,7 @@ const AppGuideScreen = ({ navigation }) => {
         </View>
       </View>
       <ScrollView>
-        <View style={[Layout.paddingForFullScreen, { paddingTop: "0%" }]}>
+        <View style={[Layout.paddingForFullScreen, { paddingTop: '0%' }]}>
           {buttons.Frequently_Asked_Question.buttonDetails.map((ele) => (
             <View
               style={[
@@ -344,7 +339,7 @@ const AppGuideScreen = ({ navigation }) => {
             >
               <TouchableOpacity onPress={() => toggleExpanded(ele.id)}>
                 <View style={[Layout.row, Layout.justifyContentBetween]}>
-                  <View style={{ width: "95%" }}>
+                  <View style={{ width: '95%' }}>
                     <Text
                       style={[
                         Fonts.fontSizeExtraSmall,
@@ -358,14 +353,14 @@ const AppGuideScreen = ({ navigation }) => {
                   {expanded && buttonId === ele.id ? (
                     <FontAwesome
                       name="angle-up"
-                      color={"#27D4FA"}
+                      color={'#27D4FA'}
                       size={20}
                       style={{ bottom: 3, color: Colors.buttonTextColor }}
                     />
                   ) : (
                     <FontAwesome
                       name="angle-down"
-                      color={"#27D4FA"}
+                      color={'#27D4FA'}
                       size={20}
                       style={{ color: Colors.buttonTextColor }}
                     />
@@ -401,15 +396,15 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: Colors.screenBackgroundColor,
-    width: "100%",
+    width: '100%',
   },
   arrowView: {
     borderRadius: 16,
-    overflow: "hidden",
-    width: "100%",
-    height: "auto",
+    overflow: 'hidden',
+    width: '100%',
+    height: 'auto',
     borderWidth: 1,
-    padding: "4%",
-    marginTop: "3%",
+    padding: '4%',
+    marginTop: '3%',
   },
 });

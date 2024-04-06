@@ -58,9 +58,7 @@ const EditProfileDetailsBottomSheet = (props) => {
 
   useEffect(() => {
     if (profile) {
-      const formattedDate = profile.dob
-        ? moment(profile.dob).format('DD-MM-YYYY')
-        : '';
+      const formattedDate = profile.dob ? moment(profile.dob).format('DD-MM-YYYY') : '';
       setFormValues({
         fullName: profile.fullName ?? '',
         dob: formattedDate ?? '',
@@ -109,7 +107,7 @@ const EditProfileDetailsBottomSheet = (props) => {
     <View style={styles.container}>
       <Modal
         visible={showAutoProfileBottomSheet}
-        animationType='slide'
+        animationType="slide"
         transparent={true}
         avoidKeyboard={true}
       >
@@ -137,16 +135,12 @@ const EditProfileDetailsBottomSheet = (props) => {
                   style={styles.slideIndicator}
                   // onPress={handleSlideDown}
                 >
-                  <AntDesign name='minus' size={24} color='#2F2B3A' />
+                  <AntDesign name="minus" size={24} color="#2F2B3A" />
                 </TouchableOpacity>
               </View>
               <View style={{ marginTop: '5%', paddingBottom: '4%' }}>
                 <Text
-                  style={[
-                    Fonts.fontSizeRegular,
-                    Fonts.fontWeightLarge,
-                    { color: Colors.white },
-                  ]}
+                  style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge, { color: Colors.white }]}
                 >
                   Complete Your Profile
                 </Text>
@@ -187,8 +181,8 @@ const EditProfileDetailsBottomSheet = (props) => {
                           paddingLeft: '3%',
                         },
                       ]}
-                      placeholder='Full name'
-                      placeholderTextColor='#94939B'
+                      placeholder="Full name"
+                      placeholderTextColor="#94939B"
                       onChangeText={(text) =>
                         setFormValues((prev) => ({ ...prev, fullName: text }))
                       }
@@ -212,16 +206,16 @@ const EditProfileDetailsBottomSheet = (props) => {
                               paddingLeft: '3%',
                             },
                           ]}
-                          keyboardType='phone-pad'
-                          placeholder='DD-MM-YYYY'
-                          placeholderTextColor='#94939B'
+                          keyboardType="phone-pad"
+                          placeholder="DD-MM-YYYY"
+                          placeholderTextColor="#94939B"
                           value={selectedDate}
                           editable={false}
                         />
                       </View>
                       <TouchableOpacity onPress={() => setShowDatePicker(true)}>
                         <AntDesign
-                          name='calendar'
+                          name="calendar"
                           size={20}
                           style={{ marginLeft: '2%', color: 'white' }}
                         />
@@ -229,7 +223,7 @@ const EditProfileDetailsBottomSheet = (props) => {
                     </View>
                     <DateTimePickerModal
                       isVisible={showDatePicker}
-                      mode='date'
+                      mode="date"
                       onConfirm={(date) => {
                         setSelectedDate(moment(date).format('DD-MM-YYYY'));
                         setShowDatePicker(false);
@@ -253,11 +247,9 @@ const EditProfileDetailsBottomSheet = (props) => {
                           paddingLeft: '3%',
                         },
                       ]}
-                      placeholder='Email'
-                      placeholderTextColor='#94939B'
-                      onChangeText={(text) =>
-                        setFormValues((prev) => ({ ...prev, email: text }))
-                      }
+                      placeholder="Email"
+                      placeholderTextColor="#94939B"
+                      onChangeText={(text) => setFormValues((prev) => ({ ...prev, email: text }))}
                       value={formValues.email}
                     />
                   </View>
@@ -265,11 +257,7 @@ const EditProfileDetailsBottomSheet = (props) => {
                   <View>
                     <TouchableOpacity
                       onPress={handleSubmit}
-                      disabled={
-                        !formValues.fullName ||
-                        !selectedDate ||
-                        !formValues.email
-                      }
+                      disabled={!formValues.fullName || !selectedDate || !formValues.email}
                     >
                       <PrimaryGradient
                         styleProp={[
@@ -282,21 +270,11 @@ const EditProfileDetailsBottomSheet = (props) => {
                             justifyContent: 'flex-end',
                             top: 5,
                             opacity:
-                              formValues.fullName &&
-                              formValues.dob &&
-                              formValues.email
-                                ? 1
-                                : 0.5,
+                              formValues.fullName && formValues.dob && formValues.email ? 1 : 0.5,
                           },
                         ]}
                       >
-                        <View
-                          style={[
-                            Layout.display,
-                            Layout.row,
-                            Layout.alignItemsCenter,
-                          ]}
-                        >
+                        <View style={[Layout.display, Layout.row, Layout.alignItemsCenter]}>
                           <Text
                             style={[
                               Layout.textAlignCenter,
@@ -307,11 +285,7 @@ const EditProfileDetailsBottomSheet = (props) => {
                           >
                             Continue
                           </Text>
-                          <AntDesign
-                            name='arrowright'
-                            size={20}
-                            style={{ marginLeft: '2%' }}
-                          />
+                          <AntDesign name="arrowright" size={20} style={{ marginLeft: '2%' }} />
                         </View>
                       </PrimaryGradient>
                     </TouchableOpacity>

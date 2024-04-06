@@ -3,7 +3,6 @@
 // import { DrawerContentScrollView, DrawerItem, } from '@react-navigation/drawer';
 // import { useTheme } from '../../hooks';
 
-
 // const SidebarUnAuthed = (props) => {
 //     const { Fonts, Layout, Images, } = useTheme();
 

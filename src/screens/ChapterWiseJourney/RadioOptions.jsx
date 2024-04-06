@@ -1,5 +1,5 @@
 import { StyleSheet, Text, View, Image, TouchableOpacity } from 'react-native';
-import { useEffect } from 'react';
+import React, { useEffect } from 'react';
 import { useTheme } from '../../hooks';
 import { Colors } from '../../theme/Variables';
 import { MathJax } from '../../components';
@@ -143,7 +143,7 @@ const RadioOptions = ({ options, setOptions, isSubmitted }) => {
                         flex: 11,
                       },
                     ]}
-                    pointerEvents='none'
+                    pointerEvents="none"
                   >
                     {/* <MathJax
                       mathJaxOptions={mmlOptions}
@@ -161,9 +161,7 @@ const RadioOptions = ({ options, setOptions, isSubmitted }) => {
                     >
                       <Image
                         style={[styles.imageStyle]}
-                        source={
-                          ans.correct ? Images.report.tick : Images.report.cross
-                        }
+                        source={ans.correct ? Images.report.tick : Images.report.cross}
                         resizeMode={'contain'}
                       />
                     </View>
@@ -175,9 +173,7 @@ const RadioOptions = ({ options, setOptions, isSubmitted }) => {
               <Text
                 style={[
                   {
-                    color: ans.correct
-                      ? Colors.correctAnswerColor
-                      : Colors.othersProgressbarColor,
+                    color: ans.correct ? Colors.correctAnswerColor : Colors.othersProgressbarColor,
                     textAlign: 'right',
                   },
                 ]}
