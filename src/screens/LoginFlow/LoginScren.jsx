@@ -168,7 +168,7 @@ const Loginscreen = () => {
                 { color: Colors.white },
               ]}
             >
-              Welcome to ExamFactor!
+              Welcome to EF Learner!
             </Text>
           </View>
           {loginMode === 'Mobile' ? (
