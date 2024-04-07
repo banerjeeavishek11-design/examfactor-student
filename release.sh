@@ -1,5 +1,13 @@
 # USAGE bash ./release.sh <new.version.number>
 
+
+# Extract version using grep and sed
+version=$(grep -o '"version": *"[^"]*"' package.json | sed 's/"version": "\(.*\)"/\1/')
+echo "---"
+echo "Current version: $version"
+echo "---\n"
+
+
 if [ $# -lt 1 ]
 then
    echo "Usage:"
@@ -71,20 +79,20 @@ fi
 #    echo "Versioning is done. Please run android build manually."    
 #fi
 
-#IOS VERSION INCREASE
-read -p "Do you want a IOS verson? [Y/N] " -n 1 -r
-echo    # (optional) move to a new line
-if [[ $REPLY =~ ^[Yy]$ ]]
-then
-    sh ./version-ios.sh
-    if [ $? == 0 ]
-    then
-        echo "IOS versioning.. Done."
-    else
-        echo "IOS versioning.. Failed."
-    fi
-    PLATFORM="$PLATFORM IOS"
-fi    
+# IOS VERSION INCREASE
+# read -p "Do you want a IOS verson? [Y/N] " -n 1 -r
+# echo    # (optional) move to a new line
+# if [[ $REPLY =~ ^[Yy]$ ]]
+# then
+#     sh ./version-ios.sh
+#     if [ $? == 0 ]
+#     then
+#         echo "IOS versioning.. Done."
+#     else
+#         echo "IOS versioning.. Failed."
+#     fi
+#     PLATFORM="$PLATFORM IOS"
+# fi    
 
 echo "Tagging in git ..."
 git tag $1 -m "changelog:$2 | $PLATFORM"
