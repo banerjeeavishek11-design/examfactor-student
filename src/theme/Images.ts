@@ -113,6 +113,8 @@ export default function ({ }: ThemeVariables) {
       bookIcon: require('./assets/images/bookIcon.png'),
       toDo: require('./assets/images/toDo.png'),
       checkIcon: require('./assets/images/check.png'),
+      testimonialBg: require('./assets/images/testimonialbg.png'),
+      testimonial1: require('./assets/images/testimonial1.png'),
     },
     reportTab: {
       landingReport: require('./assets/images/reporttab.png'),

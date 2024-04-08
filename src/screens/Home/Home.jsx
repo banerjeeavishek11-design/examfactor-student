@@ -1055,6 +1055,7 @@ const Home = ({ route }) => {
               </Text>
             </View> */}
           </View>
+
           {/* <View
             style={[
               styles.planCard,
@@ -1154,7 +1155,8 @@ const Home = ({ route }) => {
           >
             OFFERS
           </Text> */}
-          {/* <ScrollView horizontal showsHorizontalScrollIndicator={false}>
+{/*           
+          <ScrollView horizontal showsHorizontalScrollIndicator={false}>
             {couponsDetails?.map((item, i) => (
               <View style={styles.offersCard} key={i}>
                 <View onPress={() => goToCouponsDetailsScreen(item.code)}>
@@ -1228,8 +1230,8 @@ const Home = ({ route }) => {
               </View>
             ))}
           </ScrollView> */}
-
-          {/* <View
+{/* 
+          <View
             style={[
               styles.reedemCard,
               Layout.fullWidth,
@@ -1324,7 +1326,7 @@ const Home = ({ route }) => {
             <TestimonialsCarousel rating={20} refresh={refreshing} />
 
             {/* <Text style={{color:'white'}}>kkkkk</Text> */}
-
+{/* 
           <View
             style={[
               Layout.fullWidth,
@@ -1372,7 +1374,7 @@ const Home = ({ route }) => {
             >
               Know your details on one click and get all information
             </Text>
-          </View>
+          </View> */}
 
           {/* </View> */}
 
@@ -1397,9 +1399,9 @@ const Home = ({ route }) => {
             </Text>
           </View>  */}
 
-          {/* <View style={{ marginTop: '2%' }}>
+          <View style={{ marginTop: '2%', }}>
              <Blogscarousel />
-           </View>  */}
+           </View> 
 
           <Text
             style={[
@@ -1409,7 +1411,7 @@ const Home = ({ route }) => {
               {
                 color: Colors.white,
                 opacity: Opacity.opacity,
-                marginTop: '12%'
+                marginTop: '3%'
               },
             ]}
           >
