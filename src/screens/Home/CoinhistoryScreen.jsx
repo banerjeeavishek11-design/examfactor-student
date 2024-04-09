@@ -1,11 +1,4 @@
-import {
-  StyleSheet,
-  Text,
-  View,
-  Image,
-  TouchableOpacity,
-  ActivityIndicator,
-} from 'react-native';
+import { StyleSheet, Text, View, Image, TouchableOpacity, ActivityIndicator } from 'react-native';
 import React, { useEffect, useState } from 'react';
 import { useTheme } from '../../hooks';
 import { Colors } from '../../theme/Variables';
@@ -26,25 +19,18 @@ const CoinhistoryScreen = () => {
   const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
   const [isLoading, setIsLoading] = useState(true);
-  const [
-    openCoinHistoryBottomSheetVisible,
-    setopenCoinHistoryBottomSheetVisible,
-  ] = useState(false);
+  const [openCoinHistoryBottomSheetVisible, setopenCoinHistoryBottomSheetVisible] = useState(false);
   const [selectedOption, setSelectedOption] = useState('Received');
   const [coinHistoryData, setCoinHistoryData] = useState([]);
-  const [coinExpenditureHistoryData, setCoinExpenditureHistoryData] = useState(
-    []
-  );
+  const [coinExpenditureHistoryData, setCoinExpenditureHistoryData] = useState([]);
 
-  const getCoinFromRedux = useSelector(
-    (state) => state.coinStore.coinContainer
-  );
+  const getCoinFromRedux = useSelector((state) => state.coinStore.coinContainer);
 
   useEffect(() => {
     if (selectedOption === 'Received') {
-      receiveCoins();
+      receiveCoins().catch(notifyMessage);
     } else if (selectedOption === 'Expenditure') {
-      deductCoins();
+      deductCoins().catch(notifyMessage);
     }
   }, [selectedOption]);
 
@@ -62,7 +48,7 @@ const CoinhistoryScreen = () => {
           index: 0,
           routes: [{ name: 'Login' }],
         });
-        AsyncStorage.removeItem('accessToken');
+        await AsyncStorage.removeItem('accessToken');
         notifyMessage('Login required');
       }
       setIsLoading(false);
@@ -83,7 +69,7 @@ const CoinhistoryScreen = () => {
           index: 0,
           routes: [{ name: 'Login' }],
         });
-        AsyncStorage.removeItem('accessToken');
+        await AsyncStorage.removeItem('accessToken');
         notifyMessage('Login required');
       }
       setIsLoading(false);
@@ -102,9 +88,7 @@ const CoinhistoryScreen = () => {
           ]}
         >
           <TouchableOpacity onPress={() => navigation.goBack()}>
-            <View
-              style={[Layout.row, Layout.alignItemsCenter, { display: 'flex' }]}
-            >
+            <View style={[Layout.row, Layout.alignItemsCenter, { display: 'flex' }]}>
               <Image
                 style={{
                   width: 7,
@@ -129,10 +113,7 @@ const CoinhistoryScreen = () => {
         </View>
         {isLoading ? (
           <View style={styles.loader}>
-            <ActivityIndicator
-              size='large'
-              color={Colors.buttonBackgroundColor}
-            />
+            <ActivityIndicator size="large" color={Colors.buttonBackgroundColor} />
           </View>
         ) : (
           <>
@@ -144,13 +125,7 @@ const CoinhistoryScreen = () => {
                 { display: 'flex', marginTop: '4%', paddingBottom: '4%' },
               ]}
             >
-              <View
-                style={[
-                  Layout.row,
-                  Layout.alignItemsCenter,
-                  { display: 'flex' },
-                ]}
-              >
+              <View style={[Layout.row, Layout.alignItemsCenter, { display: 'flex' }]}>
                 <Image
                   style={{
                     width: 28,
@@ -169,12 +144,8 @@ const CoinhistoryScreen = () => {
                   {getCoinFromRedux}
                 </Text>
               </View>
-              <TouchableOpacity
-                onPress={() => setopenCoinHistoryBottomSheetVisible(true)}
-              >
-                <View
-                  style={[Layout.display, Layout.row, Layout.alignItemsCenter]}
-                >
+              <TouchableOpacity onPress={() => setopenCoinHistoryBottomSheetVisible(true)}>
+                <View style={[Layout.display, Layout.row, Layout.alignItemsCenter]}>
                   <Text
                     style={[
                       Fonts.fontWeightTiny,
@@ -192,7 +163,7 @@ const CoinhistoryScreen = () => {
                       tintColor: '#B6B6BB',
                     }}
                     source={Images.assessment.downarrow}
-                    resizeMode='contain'
+                    resizeMode="contain"
                   />
                 </View>
               </TouchableOpacity>
@@ -207,8 +178,7 @@ const CoinhistoryScreen = () => {
                     <>
                       {coinHistoryData?.map((ele) => {
                         const startDate = ele?.startDate;
-                        const formattedDate =
-                          moment(startDate).format('MMM DD, YYYY');
+                        const formattedDate = moment(startDate).format('MMM DD, YYYY');
                         return (
                           <View
                             key={ele.id}
@@ -248,11 +218,7 @@ const CoinhistoryScreen = () => {
                                     backgroundColor: 'black',
                                   }}
                                 >
-                                  <AntDesign
-                                    name='plus-square'
-                                    color={'green'}
-                                    size={40}
-                                  />
+                                  <AntDesign name="plus-square" color={'green'} size={40} />
                                 </View>
                               </View>
                               <View
@@ -322,12 +288,7 @@ const CoinhistoryScreen = () => {
                       })}
                     </>
                   ) : (
-                    <View
-                      style={[
-                        Layout.justifyContentCenter,
-                        { marginTop: '50%' },
-                      ]}
-                    >
+                    <View style={[Layout.justifyContentCenter, { marginTop: '50%' }]}>
                       <Text
                         style={[
                           Fonts.fontSizeTiny,
@@ -347,8 +308,7 @@ const CoinhistoryScreen = () => {
                     <>
                       {coinExpenditureHistoryData?.map((item) => {
                         const subtractDate = item?.subtractDate;
-                        const formattedDate =
-                          moment(subtractDate).format('MMM DD, YYYY');
+                        const formattedDate = moment(subtractDate).format('MMM DD, YYYY');
                         return (
                           <View
                             key={item?.id}
@@ -388,11 +348,7 @@ const CoinhistoryScreen = () => {
                                     backgroundColor: 'black',
                                   }}
                                 >
-                                  <AntDesign
-                                    name='minus-square'
-                                    color={'red'}
-                                    size={40}
-                                  />
+                                  <AntDesign name="minus-square" color={'red'} size={40} />
                                 </View>
                               </View>
                               <View
@@ -458,12 +414,7 @@ const CoinhistoryScreen = () => {
                       })}
                     </>
                   ) : (
-                    <View
-                      style={[
-                        Layout.justifyContentCenter,
-                        { marginTop: '50%' },
-                      ]}
-                    >
+                    <View style={[Layout.justifyContentCenter, { marginTop: '50%' }]}>
                       <Text
                         style={[
                           Fonts.fontSizeTiny,
@@ -484,9 +435,7 @@ const CoinhistoryScreen = () => {
       </View>
       <CoinHistoryBottomSheet
         openCoinHistoryBottomSheetVisible={openCoinHistoryBottomSheetVisible}
-        setopenCoinHistoryBottomSheetVisible={
-          setopenCoinHistoryBottomSheetVisible
-        }
+        setopenCoinHistoryBottomSheetVisible={setopenCoinHistoryBottomSheetVisible}
         selectedOption={selectedOption}
         setSelectedOption={setSelectedOption}
       />

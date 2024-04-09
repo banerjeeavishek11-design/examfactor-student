@@ -1,20 +1,19 @@
 import { createSlice } from '@reduxjs/toolkit';
 
 const initialState = {
-    assessmentsDataContainer: [],
+  assessmentsDataContainer: [],
 };
-    
+
 const assessmentsDataSlice = createSlice({
-    name: 'assessmentData',
-    initialState,
-    reducers: {
-        showAssessmentsData(state, action) {
-            state.assessmentsDataContainer = action.payload
-        }
-    }
-})
+  name: 'assessmentData',
+  initialState,
+  reducers: {
+    showAssessmentsData(state, action) {
+      state.assessmentsDataContainer = action.payload;
+    },
+  },
+});
 
 export const { showAssessmentsData } = assessmentsDataSlice.actions;
 
 export default assessmentsDataSlice.reducer;
-

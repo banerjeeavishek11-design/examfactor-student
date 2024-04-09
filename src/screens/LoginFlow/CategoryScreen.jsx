@@ -141,9 +141,8 @@ import { useTheme } from '../../hooks';
 import { Colors, Opacity } from '../../theme/Variables';
 import { ScrollView } from 'react-native-gesture-handler';
 import { CommonButton } from '../../theme';
-import Rightarrow from 'react-native-vector-icons/AntDesign';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { useDispatch, useSelector } from 'react-redux';
+import { useDispatch } from 'react-redux';
 import { useNavigation } from '@react-navigation/native';
 import { getChooseYourGoalDataByToken } from '../../services/chooseYourGoalService';
 import {
@@ -166,26 +165,24 @@ const CategoryScreen = () => {
   const [getIndex, setGetIndex] = useState();
 
   useEffect(() => {
-    getChooseYourGoal();
+    getChooseYourGoal().catch(notifyMessage);
   }, []);
 
   const getChooseYourGoal = async () => {
     const accessToken = await AsyncStorage.getItem('accessToken');
     getChooseYourGoalDataByToken(accessToken)
       .then((res) => {
-        const sortedCategory = res?.data?.sort(
-          (a, b) => a.displaySequence - b.displaySequence
-        );
+        const sortedCategory = res?.data?.sort((a, b) => a.displaySequence - b.displaySequence);
         setCategory(sortedCategory);
       })
-      .catch((error) => {
+      .catch(async (error) => {
         console.log('consolefromCategoryforallgoal', error);
         if (error?.response?.status === 401 || error.code === 'invalid_grant') {
           navigation.reset({
             index: 0,
             routes: [{ name: 'Login' }],
           });
-          AsyncStorage.removeItem('accessToken');
+          await AsyncStorage.removeItem('accessToken');
           notifyMessage('Login required');
         } else {
           notifyMessage('Something went wrong while fetching goals');
@@ -234,28 +231,25 @@ const CategoryScreen = () => {
     const accessToken = await AsyncStorage.getItem('accessToken');
     const selectedGoalAfterConfirmation = createPayloadForSetGoal(chooseGoal);
     saveGoalsByStudent(accessToken, selectedGoalAfterConfirmation)
-      .then((res) => {
+      .then(async (res) => {
         // console.log("resFromSelectGoalpostcall", res.data);
         const responseData = res.data;
-        AsyncStorage.setItem('firstLogin', JSON.stringify(responseData));
-        console.log(
-          'Stored selected goals data in AsyncStorage:',
-          responseData.firstLogin
-        );
+        await AsyncStorage.setItem('firstLogin', JSON.stringify(responseData));
+        console.log('Stored selected goals data in AsyncStorage:', responseData.firstLogin);
         webengage.track('set_your_goal_clicked', {
           goal_name: selectedGoalAfterConfirmation.exams[0].examId,
           page_url: '',
         });
-        getStudentSelectedGoal();
+        getStudentSelectedGoal().catch(notifyMessage);
       })
-      .catch((error) => {
+      .catch(async (error) => {
         console.log('consolefromChangeYourGoalBottomSheetForGoalPost', error);
         if (error?.response?.status === 401 || error.code === 'invalid_grant') {
           navigation.reset({
             index: 0,
             routes: [{ name: 'Login' }],
           });
-          AsyncStorage.removeItem('accessToken');
+          await AsyncStorage.removeItem('accessToken');
           notifyMessage('Login required');
         } else {
           notifyMessage('Something went wrong while saving your goal');
@@ -267,15 +261,12 @@ const CategoryScreen = () => {
     setIsLoading(true);
     const accessToken = await AsyncStorage.getItem('accessToken');
     await getStudentSelectedGoalByToken(accessToken)
-      .then((response) => {
+      .then(async (response) => {
         const subjects = response.data.selectedGoals[0].exams[0].subjects;
         subjects.sort((a, b) => a.displaySequence - b.displaySequence);
         console.log('finalselectedgoalbystudent', response.data.selectedGoals);
         dispatch(showStudentSelectedGoalData(response.data.selectedGoals));
-        AsyncStorage.setItem(
-          'selectedGoals',
-          JSON.stringify(response.data.selectedGoals)
-        );
+        await AsyncStorage.setItem('selectedGoals', JSON.stringify(response.data.selectedGoals));
         setIsLoading(false);
         navigation.reset({
           index: 0,
@@ -302,10 +293,7 @@ const CategoryScreen = () => {
       </View>
       <ScrollView>
         {category?.map((ele, i) => (
-          <View
-            key={i}
-            style={{ paddingRight: '4%', paddingLeft: '4%', marginTop: '5%' }}
-          >
+          <View key={i} style={{ paddingRight: '4%', paddingLeft: '4%', marginTop: '5%' }}>
             <Text
               style={[
                 Fonts.fontSizeRegular,
@@ -338,16 +326,9 @@ const CategoryScreen = () => {
                   }
                   icon={
                     isLoading && item.examId == getIndex ? (
-                      <ActivityIndicator
-                        size='small'
-                        color={Colors.buttonBorderColor}
-                      />
+                      <ActivityIndicator size="small" color={Colors.buttonBorderColor} />
                     ) : (
-                      <AntDesign
-                        name='arrowright'
-                        color={'#27D4FA'}
-                        size={20}
-                      />
+                      <AntDesign name="arrowright" color={'#27D4FA'} size={20} />
                     )
                   }
                 />

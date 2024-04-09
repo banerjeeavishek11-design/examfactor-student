@@ -1,13 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import {
-  View,
-  Button,
-  Modal,
-  StyleSheet,
-  TouchableOpacity,
-  Text,
-  Image,
-} from 'react-native';
+import { View, Button, Modal, StyleSheet, TouchableOpacity, Text, Image } from 'react-native';
 import { Colors } from '../../theme/Variables';
 import { useTheme } from '../../hooks';
 import AntDesign from 'react-native-vector-icons/AntDesign';
@@ -26,13 +18,9 @@ const BookmarkQuestionsFilterBottomsheet = (props) => {
     getBookmarkQuestionsAfterFilter,
     setChapTopicList,
     setSelectedItem,
-    selectedItem
+    selectedItem,
   } = props;
   const { Layout, Images, Fonts } = useTheme();
-
-
-
-
 
   const handleSlideDown = () => {
     setBookmarkQuestionsFilterBottomsheetVisible(false);
@@ -41,15 +29,12 @@ const BookmarkQuestionsFilterBottomsheet = (props) => {
   const handleToggle = (chapterCode, topicCode) => {
     if (selectedItem.includes(topicCode)) {
       setSelectedItem((prev) => prev.filter((e) => e !== topicCode));
-      setChapTopicList((prev) =>
-        prev.filter((e) => e !== `${chapterCode}:${topicCode}`)
-      );
+      setChapTopicList((prev) => prev.filter((e) => e !== `${chapterCode}:${topicCode}`));
     } else {
       setSelectedItem((prev) => [...prev, topicCode]);
       setChapTopicList((prev) => [...prev, `${chapterCode}:${topicCode}`]);
     }
   };
-
 
   const handleSearch = async () => {
     getBookmarkQuestionsAfterFilter();
@@ -59,7 +44,7 @@ const BookmarkQuestionsFilterBottomsheet = (props) => {
     <View style={styles.container}>
       <Modal
         visible={bookmarkQuestionsFilterBottomsheetVisible}
-        animationType='slide'
+        animationType="slide"
         transparent={true}
       >
         <View style={styles.modalContainer}>
@@ -77,24 +62,15 @@ const BookmarkQuestionsFilterBottomsheet = (props) => {
               onPress={handleSlideDown}
               style={{ position: 'absolute', top: -35, left: '98%' }}
             >
-              <AntDesign name='close' size={24} color='gray' />
+              <AntDesign name="close" size={24} color="gray" />
             </TouchableOpacity>
             <View style={styles.center}>
-              <TouchableOpacity
-                style={styles.slideIndicator}
-                onPress={handleSlideDown}
-              >
-                <AntDesign name='minus' size={24} color='#2F2B3A' />
+              <TouchableOpacity style={styles.slideIndicator} onPress={handleSlideDown}>
+                <AntDesign name="minus" size={24} color="#2F2B3A" />
               </TouchableOpacity>
             </View>
             <View style={{ marginTop: '5%' }}>
-              <Text
-                style={[
-                  Fonts.fontSizeRegular,
-                  Fonts.fontWeightLarge,
-                  { color: Colors.white },
-                ]}
-              >
+              <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge, { color: Colors.white }]}>
                 Filter by Chapter / Topic
               </Text>
             </View>
@@ -116,11 +92,7 @@ const BookmarkQuestionsFilterBottomsheet = (props) => {
                       ]}
                     >
                       <Text
-                        style={[
-                          Fonts.fontSizeTiny,
-                          Fonts.fontWeightLarge,
-                          { color: Colors.white },
-                        ]}
+                        style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white }]}
                       >
                         {item?.topic}
                       </Text>
@@ -147,24 +119,17 @@ const BookmarkQuestionsFilterBottomsheet = (props) => {
                           </View>
 
                           <TouchableOpacity
-                            onPress={() =>
-                              handleToggle(item.chapterCode, topic.topicCode)
-                            }
+                            onPress={() => handleToggle(item.chapterCode, topic.topicCode)}
                             activeOpacity={0.8}
                           >
                             <View
                               style={[
                                 styles.checkbox,
-                                selectedItem.includes(topic.topicCode) &&
-                                styles.checked,
+                                selectedItem.includes(topic.topicCode) && styles.checked,
                               ]}
                             >
                               {selectedItem.includes(topic.topicCode) && (
-                                <Ionicons
-                                  name='checkmark-outline'
-                                  size={18}
-                                  color='white'
-                                />
+                                <Ionicons name="checkmark-outline" size={18} color="white" />
                               )}
                             </View>
                           </TouchableOpacity>
@@ -178,9 +143,7 @@ const BookmarkQuestionsFilterBottomsheet = (props) => {
             <View style={[styles.buttonContainer]}>
               <TouchableOpacity
                 style={[styles.button]}
-                onPress={() =>
-                  setBookmarkQuestionsFilterBottomsheetVisible(false)
-                }
+                onPress={() => setBookmarkQuestionsFilterBottomsheetVisible(false)}
               >
                 <Text
                   style={[
@@ -192,10 +155,7 @@ const BookmarkQuestionsFilterBottomsheet = (props) => {
                   Cancel
                 </Text>
               </TouchableOpacity>
-              <TouchableOpacity
-                style={styles.searchButton}
-                onPress={handleSearch}
-              >
+              <TouchableOpacity style={styles.searchButton} onPress={handleSearch}>
                 <Text
                   style={[
                     Fonts.fontSizeTiny,

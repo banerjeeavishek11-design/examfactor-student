@@ -1,18 +1,18 @@
-import { createSlice } from "@reduxjs/toolkit";
+import { createSlice } from '@reduxjs/toolkit';
 
 const initialState = {
-    profileDetailsContainer: []
+  profileDetailsContainer: [],
 };
 
 const profileDetailsSlice = createSlice({
-    name: 'profileDetails',
-    initialState,
-    reducers: {
-        showProfileDetails(state, action) {
-            state.profileDetailsContainer = action.payload
-        }
-    }
-})
+  name: 'profileDetails',
+  initialState,
+  reducers: {
+    showProfileDetails(state, action) {
+      state.profileDetailsContainer = action.payload;
+    },
+  },
+});
 
 export const { showProfileDetails } = profileDetailsSlice.actions;
 

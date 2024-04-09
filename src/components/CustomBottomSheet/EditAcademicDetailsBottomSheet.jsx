@@ -91,11 +91,7 @@ const EditProfileDetailsBottomSheet = (props) => {
 
   return (
     <View style={styles.container}>
-      <Modal
-        visible={editAcademicDetailsBottomSheet}
-        animationType="slide"
-        transparent={true}
-      >
+      <Modal visible={editAcademicDetailsBottomSheet} animationType="slide" transparent={true}>
         <KeyboardAvoidingView
           behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
           enabled={true}
@@ -115,21 +111,12 @@ const EditProfileDetailsBottomSheet = (props) => {
               <AntDesign name="close" size={24} color="gray" />
             </TouchableOpacity>
             <View style={styles.center}>
-              <TouchableOpacity
-                style={styles.slideIndicator}
-                onPress={handleSlideDown}
-              >
+              <TouchableOpacity style={styles.slideIndicator} onPress={handleSlideDown}>
                 <AntDesign name="minus" size={24} color="#2F2B3A" />
               </TouchableOpacity>
             </View>
             <View style={{ marginTop: '5%', paddingBottom: '4%' }}>
-              <Text
-                style={[
-                  Fonts.fontSizeRegular,
-                  Fonts.fontWeightLarge,
-                  { color: Colors.white },
-                ]}
-              >
+              <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge, { color: Colors.white }]}>
                 Edit academic details
               </Text>
             </View>
@@ -238,9 +225,7 @@ const EditProfileDetailsBottomSheet = (props) => {
                             }}
                           >
                             <View style={styles.dropdownRow}>
-                              <Text style={styles.dropdownOptionText}>
-                                {option}
-                              </Text>
+                              <Text style={styles.dropdownOptionText}>{option}</Text>
                               {selectedTargetYear === option && (
                                 <Image
                                   style={{
@@ -300,18 +285,9 @@ const EditProfileDetailsBottomSheet = (props) => {
                     >
                       <TouchableOpacity onPress={handleSubmit}>
                         <PrimaryGradient
-                          styleProp={[
-                            styles.submitButton,
-                            { height: 48, borderRadius: 12 },
-                          ]}
+                          styleProp={[styles.submitButton, { height: 48, borderRadius: 12 }]}
                         >
-                          <View
-                            style={[
-                              Layout.display,
-                              Layout.row,
-                              Layout.alignItemsCenter,
-                            ]}
-                          >
+                          <View style={[Layout.display, Layout.row, Layout.alignItemsCenter]}>
                             <Text
                               style={[
                                 Layout.textAlignCenter,
@@ -322,11 +298,7 @@ const EditProfileDetailsBottomSheet = (props) => {
                             >
                               SAVE
                             </Text>
-                            <AntDesign
-                              name="arrowright"
-                              size={20}
-                              style={{ marginLeft: '2%' }}
-                            />
+                            <AntDesign name="arrowright" size={20} style={{ marginLeft: '2%' }} />
                           </View>
                         </PrimaryGradient>
                       </TouchableOpacity>

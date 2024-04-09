@@ -1,18 +1,11 @@
-import React from "react";
-import {
-  View,
-  Modal,
-  StyleSheet,
-  TouchableOpacity,
-  Text,
-  Image,
-} from "react-native";
-import { Colors, Opacity } from "../../theme/Variables";
-import { useTheme } from "../../hooks";
-import AntDesign from "react-native-vector-icons/AntDesign";
-import PrimaryGradient from "../LinearGradient/PrimaryGradient";
-import { Divider } from "react-native-paper";
-import { formatSeconds } from "../../utils/date-time-utility";
+import React from 'react';
+import { View, Modal, StyleSheet, TouchableOpacity, Text, Image } from 'react-native';
+import { Colors, Opacity } from '../../theme/Variables';
+import { useTheme } from '../../hooks';
+import AntDesign from 'react-native-vector-icons/AntDesign';
+import PrimaryGradient from '../LinearGradient/PrimaryGradient';
+import { Divider } from 'react-native-paper';
+import { formatSeconds } from '../../utils/date-time-utility';
 
 const DiagnosticChapterCompleteBottomSheet = (props) => {
   const {
@@ -21,7 +14,7 @@ const DiagnosticChapterCompleteBottomSheet = (props) => {
     ansStats,
   } = props;
 
-  console.log("ansStats", ansStats);
+  console.log('ansStats', ansStats);
 
   const { Layout, Images, Fonts } = useTheme();
 
@@ -46,54 +39,38 @@ const DiagnosticChapterCompleteBottomSheet = (props) => {
           >
             <TouchableOpacity
               onPress={handleSlideDown}
-              style={{ position: "absolute", top: -35, left: "98%" }}
+              style={{ position: 'absolute', top: -35, left: '98%' }}
             >
               <AntDesign name="close" size={24} color="gray" />
             </TouchableOpacity>
             <View style={styles.center}>
-              <TouchableOpacity
-                style={styles.slideIndicator}
-                onPress={handleSlideDown}
-              >
+              <TouchableOpacity style={styles.slideIndicator} onPress={handleSlideDown}>
                 <AntDesign name="minus" size={24} color="#2F2B3A" />
               </TouchableOpacity>
             </View>
-            <View style={{ marginTop: "5%", width: "70%" }}>
+            <View style={{ marginTop: '5%', width: '70%' }}>
               <Image
                 style={{
                   width: 40,
                   height: 40,
-                  marginRight: "4%",
+                  marginRight: '4%',
                   marginBottom: 10,
                 }}
                 source={Images.practiceJourney.practiceGreen}
-                resizeMode={"contain"}
+                resizeMode={'contain'}
               />
-              <Text
-                style={[
-                  Fonts.fontSizeLarge,
-                  Fonts.fontWeightLarge,
-                  { color: "#3DD598" },
-                ]}
-              >
-                Yay! You’ve completed a chapter in{" "}
-                {formatSeconds(ansStats?.timeSpent)}
+              <Text style={[Fonts.fontSizeLarge, Fonts.fontWeightLarge, { color: '#3DD598' }]}>
+                Yay! You’ve completed a chapter in {formatSeconds(ansStats?.timeSpent)}
               </Text>
             </View>
-            <View style={{ marginTop: "5%", width: "70%" }}>
-              <Text
-                style={[
-                  Fonts.fontSizeSmall,
-                  Fonts.fontWeightSmall,
-                  { color: "#FFAB48" },
-                ]}
-              >
-                {ansStats?.chapters[0]?.weakAreaCount} weak and{" "}
-                {ansStats?.chapters[0]?.strongAreaCount} strong areas
-                identified. Added to the “Chapter-wise” Journey!
+            <View style={{ marginTop: '5%', width: '70%' }}>
+              <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: '#FFAB48' }]}>
+                {ansStats?.chapters[0]?.weakAreaCount} weak and{' '}
+                {ansStats?.chapters[0]?.strongAreaCount} strong areas identified. Added to the
+                “Chapter-wise” Journey!
               </Text>
             </View>
-            <View style={[Layout.rowHCenter, { width: "50%", marginTop: 10 }]}>
+            <View style={[Layout.rowHCenter, { width: '50%', marginTop: 10 }]}>
               <TouchableOpacity disabled={true}>
                 <Text
                   style={[
@@ -128,7 +105,7 @@ const DiagnosticChapterCompleteBottomSheet = (props) => {
                 {
                   backgroundColor: Colors.CardBackgroundColor,
                   borderRadius: 14,
-                  marginTop: "2%",
+                  marginTop: '2%',
                 },
               ]}
             >
@@ -138,7 +115,7 @@ const DiagnosticChapterCompleteBottomSheet = (props) => {
                   Layout.row,
                   Layout.justifyContentBetween,
                   Layout.alignItemsCenter,
-                  { marginTop: "4%" },
+                  { marginTop: '4%' },
                 ]}
               >
                 <Text
@@ -150,24 +127,18 @@ const DiagnosticChapterCompleteBottomSheet = (props) => {
                 >
                   Answered
                 </Text>
-                <Text
-                  style={[
-                    Fonts.fontSizeTiny,
-                    Fonts.fontWeightSmall,
-                    { color: Colors.white },
-                  ]}
-                >
+                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}>
                   {ansStats?.chapters[0]?.answered}
                 </Text>
               </View>
-              <Divider style={{ marginTop: "4%" }} />
+              <Divider style={{ marginTop: '4%' }} />
               <View
                 style={[
                   Layout.display,
                   Layout.row,
                   Layout.justifyContentBetween,
                   Layout.alignItemsCenter,
-                  { marginTop: "4%" },
+                  { marginTop: '4%' },
                 ]}
               >
                 <Text
@@ -179,24 +150,18 @@ const DiagnosticChapterCompleteBottomSheet = (props) => {
                 >
                   Correct
                 </Text>
-                <Text
-                  style={[
-                    Fonts.fontSizeTiny,
-                    Fonts.fontWeightSmall,
-                    { color: Colors.white },
-                  ]}
-                >
+                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}>
                   {ansStats?.chapters[0]?.correctCount}
                 </Text>
               </View>
-              <Divider style={{ marginTop: "4%" }} />
+              <Divider style={{ marginTop: '4%' }} />
               <View
                 style={[
                   Layout.display,
                   Layout.row,
                   Layout.justifyContentBetween,
                   Layout.alignItemsCenter,
-                  { marginTop: "4%" },
+                  { marginTop: '4%' },
                 ]}
               >
                 <Text
@@ -208,13 +173,7 @@ const DiagnosticChapterCompleteBottomSheet = (props) => {
                 >
                   Incorrect
                 </Text>
-                <Text
-                  style={[
-                    Fonts.fontSizeTiny,
-                    Fonts.fontWeightSmall,
-                    { color: Colors.white },
-                  ]}
-                >
+                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}>
                   {ansStats?.chapters[0]?.incorrectCount}
                 </Text>
               </View>
@@ -243,13 +202,13 @@ const DiagnosticChapterCompleteBottomSheet = (props) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    justifyContent: "center",
-    alignItems: "center",
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   modalContainer: {
     flex: 1,
-    justifyContent: "flex-end",
-    backgroundColor: "rgba(0, 0, 0, 1)",
+    justifyContent: 'flex-end',
+    backgroundColor: 'rgba(0, 0, 0, 1)',
   },
   bottomSheetContent: {
     // minHeight: 350,
@@ -259,20 +218,20 @@ const styles = StyleSheet.create({
     borderColor: Colors.textGray,
   },
   center: {
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "center",
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   slideIndicator: {
     width: 88,
     height: 8,
-    backgroundColor: "#2F2B3A",
+    backgroundColor: '#2F2B3A',
     borderRadius: 20,
-    alignSelf: "center",
+    alignSelf: 'center',
   },
   line: {
-    position: "absolute",
-    top: "65%",
+    position: 'absolute',
+    top: '65%',
     left: 18,
     right: 18,
     borderBottomWidth: 1,
@@ -282,9 +241,9 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.buttonBackgroundColor,
     padding: 10,
     borderRadius: 9,
-    alignItems: "center",
-    width: "100%",
-    marginTop: "5%",
+    alignItems: 'center',
+    width: '100%',
+    marginTop: '5%',
   },
 });
 

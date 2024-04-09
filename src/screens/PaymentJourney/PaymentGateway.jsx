@@ -1,21 +1,12 @@
-import {
-  ActivityIndicator,
-  StyleSheet,
-  View,
-  Image,
-  TouchableOpacity,
-} from "react-native";
-import React, { useEffect, useState } from "react";
-import WebView from "react-native-webview";
-import { useNavigation, useRoute } from "@react-navigation/native";
-import { Colors } from "../../theme/Variables";
-import { useTheme } from "../../hooks";
-import { Text } from "react-native";
-import RazorpayCheckout from "react-native-razorpay";
+import { StyleSheet, Alert } from 'react-native';
+import React, { useEffect, useState } from 'react';
+import { useNavigation, useRoute } from '@react-navigation/native';
+import { useTheme } from '../../hooks';
+import RazorpayCheckout from 'react-native-razorpay';
 
-export default PaymentGateway = () => {
+const PaymentGateway = () => {
   const { Layout, Images, Fonts } = useTheme();
-  const { payment,productId } = useRoute().params;
+  const { payment, productId } = useRoute().params;
   const navigation = useNavigation();
   const [loading, setLoading] = useState(false);
 
@@ -36,45 +27,45 @@ export default PaymentGateway = () => {
   useEffect(() => {
     if (payment) {
       var options = {
-        description: "ExamFactor payment gateway",
-        image: "https://i.imgur.com/3g7nmJC.jpg",
+        description: 'ExamFactor payment gateway',
+        image: 'https://i.imgur.com/3g7nmJC.jpg',
         currency: payment.currency,
         key: payment.keyId,
         amount: payment.amount,
-        name: "ExamFactor",
+        name: 'ExamFactor',
         order_id: payment.razorpayOrderId,
         prefill: {
-          contact: "9876543210",
-          name: "Twinkle Sharma",
-          email: "smtwinkle@gmail.com",
+          contact: '9876543210',
+          name: 'Twinkle Sharma',
+          email: 'smtwinkle@gmail.com',
         },
-        theme: { color: "#7AF4FC" },
+        theme: { color: '#7AF4FC' },
       };
       RazorpayCheckout.open(options)
         .then((data) => {
-          console.log("data from success payment", data);
-          goToPaymentCompletedScreen(data?.razorpay_payment_id, "SUCCESS");
+          console.log('data from success payment', data);
+          goToPaymentCompletedScreen(data?.razorpay_payment_id, 'SUCCESS');
         })
         .catch((error) => {
-          console.log("error from razorpay", error);
+          console.log('error from razorpay', error);
           if (error?.metadata?.payment_id) {
-            goToPaymentCompletedScreen(error.metadata?.payment_id, "FAILED");
+            goToPaymentCompletedScreen(error.metadata?.payment_id, 'FAILED');
           } else {
-            goToPaymentCompletedScreen("", "FAILED");
+            goToPaymentCompletedScreen('', 'FAILED');
           }
           if (error.error?.description) {
-            alert(`${error.error?.description}`);
+            Alert.alert(`${error.error?.description}`);
           }
         });
     }
   }, [payment]);
 
   const goToPaymentCompletedScreen = (transactionId, orderStatus) => {
-    navigation.navigate("PaymentCompleted", {
+    navigation.navigate('PaymentCompleted', {
       orderId: payment?.orderId,
       transactionId,
       orderStatus,
-      productId:productId
+      productId: productId,
     });
   };
 
@@ -188,9 +179,11 @@ export default PaymentGateway = () => {
 
 const styles = StyleSheet.create({
   loader: {
-    minHeight: "100%",
-    display: "flex",
-    justifyContent: "center",
-    alignItems: "center",
+    minHeight: '100%',
+    display: 'flex',
+    justifyContent: 'center',
+    alignItems: 'center',
   },
 });
+
+export default PaymentGateway;

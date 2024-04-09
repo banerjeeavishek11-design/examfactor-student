@@ -1,14 +1,14 @@
-import { StyleSheet, Text, View } from 'react-native'
-import React from 'react'
+import { StyleSheet, Text, View } from 'react-native';
+import React from 'react';
 
 const CompletedTab = () => {
   return (
     <View>
-      <Text style={{color:'green'}}>CompletedTab</Text>
+      <Text style={{ color: 'green' }}>CompletedTab</Text>
     </View>
-  )
-}
+  );
+};
 
-export default CompletedTab
+export default CompletedTab;
 
-const styles = StyleSheet.create({})
+const styles = StyleSheet.create({});

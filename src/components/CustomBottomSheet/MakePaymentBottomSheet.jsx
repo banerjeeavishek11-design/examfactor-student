@@ -28,19 +28,13 @@ var webengage = new WebEngage();
 
 const MakePaymentBottomSheet = (props) => {
   const navigation = useNavigation();
-  const {
-    setmakePaymentBottomSheetVisible,
-    makePaymentBottomSheetVisible,
-    keyFeature,
-  } = props;
+  const { setmakePaymentBottomSheetVisible, makePaymentBottomSheetVisible, keyFeature } = props;
   const { Layout, Images, Fonts } = useTheme();
   const dispatch = useDispatch();
   const [selectedPlan, setSelectedPlan] = useState(-1);
   const [showPlanDetails, setShowPlanDetails] = useState(false);
   const [loading, setLoading] = useState(false);
-  const selectedGoals = useSelector(
-    (state) => state.myGoalData.chooseMyGoalDataContainer
-  );
+  const selectedGoals = useSelector((state) => state.myGoalData.chooseMyGoalDataContainer);
   const coupon = useSelector((state) => state.coupon.couponDetails);
   const [planOptions, setPlansOptions] = useState([]);
   const [tableofContentsHtml, setTableofContentsHtml] = useState('');
@@ -79,9 +73,7 @@ const MakePaymentBottomSheet = (props) => {
             months: val.studentTenure,
             price: val.totalPriceAfterDiscount,
             summary: val.productDescription,
-            coupons: val.coupons.sort(
-              (a, b) => a.displayOrder - b.displayOrder
-            ),
+            coupons: val.coupons.sort((a, b) => a.displayOrder - b.displayOrder),
             productVisibility: val.productVisibility,
           };
         })
@@ -130,10 +122,7 @@ const MakePaymentBottomSheet = (props) => {
 
   useEffect(() => {
     if (showPlanDetails && planOptions.length) {
-      const tableofContents = planOptions[selectedPlan].summary.replace(
-        /\n|&nbsp;/g,
-        ''
-      );
+      const tableofContents = planOptions[selectedPlan].summary.replace(/\n|&nbsp;/g, '');
       console.log('tableofContentsfromuseeffect', tableofContents);
       setTableofContentsHtml(tableofContents);
     }
@@ -141,11 +130,7 @@ const MakePaymentBottomSheet = (props) => {
 
   return (
     <View style={styles.container}>
-      <Modal
-        visible={makePaymentBottomSheetVisible}
-        animationType='slide'
-        transparent={true}
-      >
+      <Modal visible={makePaymentBottomSheetVisible} animationType="slide" transparent={true}>
         <View style={styles.modalContainer}>
           <View
             style={[
@@ -158,7 +143,7 @@ const MakePaymentBottomSheet = (props) => {
               onPress={handleSlideDown}
               style={{ position: 'absolute', top: -35, left: '98%' }}
             >
-              <AntDesign name='close' size={24} color='gray' />
+              <AntDesign name="close" size={24} color="gray" />
             </TouchableOpacity>
             {loading ? (
               <View
@@ -168,10 +153,7 @@ const MakePaymentBottomSheet = (props) => {
                   height: '100%',
                 }}
               >
-                <ActivityIndicator
-                  size={'large'}
-                  color={Colors.buttonBackgroundColor}
-                />
+                <ActivityIndicator size={'large'} color={Colors.buttonBackgroundColor} />
               </View>
             ) : !planOptions.length ? (
               <View
@@ -181,13 +163,7 @@ const MakePaymentBottomSheet = (props) => {
                   alignItems: 'center',
                 }}
               >
-                <Text
-                  style={[
-                    Fonts.poppinsMedium,
-                    Fonts.fontSizeRegular,
-                    { color: Colors.white },
-                  ]}
-                >
+                <Text style={[Fonts.poppinsMedium, Fonts.fontSizeRegular, { color: Colors.white }]}>
                   No plans available!
                 </Text>
               </View>
@@ -199,20 +175,13 @@ const MakePaymentBottomSheet = (props) => {
                   contentContainerStyle={{ paddingBottom: '10%' }}
                 >
                   <View style={styles.center}>
-                    <TouchableOpacity
-                      style={styles.slideIndicator}
-                      onPress={handleSlideDown}
-                    >
-                      <AntDesign name='minus' size={24} color='#2F2B3A' />
+                    <TouchableOpacity style={styles.slideIndicator} onPress={handleSlideDown}>
+                      <AntDesign name="minus" size={24} color="#2F2B3A" />
                     </TouchableOpacity>
                   </View>
                   <View style={{ marginTop: '5%', width: '70%' }}>
                     <Text
-                      style={[
-                        Fonts.fontSizeLarge,
-                        Fonts.fontWeightLarge,
-                        { color: Colors.white },
-                      ]}
+                      style={[Fonts.fontSizeLarge, Fonts.fontWeightLarge, { color: Colors.white }]}
                     >
                       Get unlimited access to practice tools
                     </Text>
@@ -253,8 +222,7 @@ const MakePaymentBottomSheet = (props) => {
                                   { color: Colors.white, flex: 10 },
                                 ]}
                               >
-                                {/* {console.log(option.price)} */}₹{' '}
-                                {option.price}{' '}
+                                {/* {console.log(option.price)} */}₹ {option.price}{' '}
                                 <Text
                                   style={[
                                     Fonts.fontSizeSmall,
@@ -295,10 +263,7 @@ const MakePaymentBottomSheet = (props) => {
                       >
                         {planOptions[selectedPlan].months}-Month Plan
                       </Text>
-                      <HTMLView
-                        value={tableofContentsHtml}
-                        stylesheet={htmlstyle}
-                      />
+                      <HTMLView value={tableofContentsHtml} stylesheet={htmlstyle} />
                     </View>
                   ) : null}
                 </ScrollView>

@@ -664,7 +664,7 @@
 					"\"$(PODS_ROOT)/../../node_modules/react-native-app-auth/ios\"",
 				);
 				INFOPLIST_FILE = MyApp/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = ExamFactor;
+				INFOPLIST_KEY_CFBundleDisplayName = EF Learner;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.education";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -769,7 +769,7 @@
 					"\"$(PODS_ROOT)/../../node_modules/react-native-app-auth/ios\"",
 				);
 				INFOPLIST_FILE = MyApp/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = ExamFactor;
+				INFOPLIST_KEY_CFBundleDisplayName = EF Learner;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.education";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",

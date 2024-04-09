@@ -1,242 +1,238 @@
 export const offersDetails = {
-    PRODUCT_PURCHASED: {
-        name: "OFFERS",
-        card: [
-            {
-                "id": 1,
-                journeyType: 'ASSESSMENT',
-                "source1": require('../../theme/assets/images/percentage.png'),
-                "source2": require('../../theme/assets/images/copy.png'),
-                "content": "Mock Mastery",
-                "title": 'GRAB25',
-                "offers": 'Get 25% on total payable bill up to Rs. 150 '
-            },
-            {
+  PRODUCT_PURCHASED: {
+    name: 'OFFERS',
+    card: [
+      {
+        id: 1,
+        journeyType: 'ASSESSMENT',
+        source1: require('../../theme/assets/images/percentage.png'),
+        source2: require('../../theme/assets/images/copy.png'),
+        content: 'Mock Mastery',
+        title: 'GRAB25',
+        offers: 'Get 25% on total payable bill up to Rs. 150 ',
+      },
+      {
+        id: 2,
+        journeyType: 'PRACTICE',
+        source1: require('../../theme/assets/images/percentage.png'),
+        source2: require('../../theme/assets/images/copy.png'),
+        content: 'Mock Mastery',
+        title: 'FLAT50',
+        offers: 'Get 25% on total payable bill up to Rs. 150',
+      },
+      {
+        id: 3,
+        journeyType: 'ASSESSMENT',
+        source1: require('../../theme/assets/images/percentage.png'),
+        source2: require('../../theme/assets/images/copy.png'),
+        content: 'Mock Mastery',
+        title: 'GRAB25',
+        offers: 'Get 25% on total payable bill up to Rs. 150',
+      },
+      {
+        id: 4,
+        journeyType: 'PRACTICE',
+        source1: require('../../theme/assets/images/percentage.png'),
+        source2: require('../../theme/assets/images/copy.png'),
+        content: 'Mock Mastery',
+        title: 'FLAT50',
+        offers: 'Get 25% on total payable bill up to Rs. 150',
+      },
 
-                "id": 2,
-                journeyType: 'PRACTICE',
-                "source1": require('../../theme/assets/images/percentage.png'),
-                "source2": require('../../theme/assets/images/copy.png'),
-                "content": "Mock Mastery",
-                "title": 'FLAT50',
-                "offers": 'Get 25% on total payable bill up to Rs. 150'
-            },
-            {
+      {
+        id: 5,
+        journeyType: 'ASSESSMENT',
+        source1: require('../../theme/assets/images/percentage.png'),
+        source2: require('../../theme/assets/images/copy.png'),
+        content: 'Mock Mastery',
+        title: 'GRAB25',
+        offers: 'Get 25% on total payable bill up to Rs. 150',
+      },
+      {
+        id: 6,
+        journeyType: 'ASSESSMENT',
+        source1: require('../../theme/assets/images/percentage.png'),
+        source2: require('../../theme/assets/images/copy.png'),
+        content: 'Mock Mastery',
+        title: 'FLAT50',
+        offers: 'Get 25% on total payable bill up to Rs. 150',
+      },
+      {
+        id: 7,
+        journeyType: 'ASSESSMENT',
+        source1: require('../../theme/assets/images/percentage.png'),
+        source2: require('../../theme/assets/images/copy.png'),
+        content: 'Mock Mastery',
+        title: 'GRAB25',
+        offers: 'Get 25% on total payable bill up to Rs. 150',
+      },
+      {
+        id: 8,
+        journeyType: 'ASSESSMENT',
+        source1: require('../../theme/assets/images/percentage.png'),
+        source2: require('../../theme/assets/images/copy.png'),
+        content: 'Mock Mastery',
+        title: 'FLAT50',
+        offers: 'Get 25% on total payable bill up to Rs. 150',
+      },
+      {
+        id: 9,
+        journeyType: 'ASSESSMENT',
+        source1: require('../../theme/assets/images/percentage.png'),
+        source2: require('../../theme/assets/images/copy.png'),
+        content: 'Mock Mastery',
+        title: 'GRAB25',
+        offers: 'Get 25% on total payable bill up to Rs. 150',
+      },
+      {
+        id: 10,
+        journeyType: 'ASSESSMENT',
+        source1: require('../../theme/assets/images/percentage.png'),
+        source2: require('../../theme/assets/images/copy.png'),
+        content: 'Mock Mastery',
+        title: 'FLAT50',
+        offers: 'Get 25% on total payable bill up to Rs. 150',
+      },
+      {
+        id: 11,
+        journeyType: 'ASSESSMENT',
+        source1: require('../../theme/assets/images/percentage.png'),
+        source2: require('../../theme/assets/images/copy.png'),
+        content: 'Mock Mastery',
+        title: 'GRAB25',
+        offers: 'Get 25% on total payable bill up to Rs. 150',
+      },
 
-                "id": 3,
-                journeyType: 'ASSESSMENT',
-                "source1": require('../../theme/assets/images/percentage.png'),
-                "source2": require('../../theme/assets/images/copy.png'),
-                "content": "Mock Mastery",
-                "title": 'GRAB25',
-                "offers": 'Get 25% on total payable bill up to Rs. 150'
-            },
-            {
+      {
+        id: 12,
+        journeyType: 'ASSESSMENT',
+        source1: require('../../theme/assets/images/percentage.png'),
+        source2: require('../../theme/assets/images/copy.png'),
+        content: 'Mock Mastery',
+        title: 'FLAT50',
+        offers: 'Get 25% on total payable bill up to Rs. 150',
+      },
+      {
+        id: 13,
+        journeyType: 'ASSESSMENT',
+        source1: require('../../theme/assets/images/percentage.png'),
+        source2: require('../../theme/assets/images/copy.png'),
+        content: 'Mock Mastery',
+        title: 'GRAB25',
+        offers: 'Get 25% on total payable bill up to Rs. 150',
+      },
+      {
+        id: 14,
+        journeyType: 'ASSESSMENT',
+        source1: require('../../theme/assets/images/percentage.png'),
+        source2: require('../../theme/assets/images/copy.png'),
+        content: 'Mock Mastery',
+        title: 'FLAT50',
+        offers: 'Get 25% on total payable bill up to Rs. 150',
+      },
+      {
+        id: 15,
+        journeyType: 'ASSESSMENT',
+        source1: require('../../theme/assets/images/percentage.png'),
+        source2: require('../../theme/assets/images/copy.png'),
+        content: 'Mock Mastery',
+        title: 'GRAB25',
+        offers: 'Get 25% on total payable bill up to Rs. 150',
+      },
+      {
+        id: 16,
+        journeyType: 'ASSESSMENT',
+        source1: require('../../theme/assets/images/percentage.png'),
+        source2: require('../../theme/assets/images/copy.png'),
+        content: 'Mock Mastery',
+        title: 'FLAT50',
+        offers: 'Get 25% on total payable bill up to Rs. 150',
+      },
+      {
+        id: 17,
+        journeyType: 'ASSESSMENT',
+        source1: require('../../theme/assets/images/percentage.png'),
+        source2: require('../../theme/assets/images/copy.png'),
+        content: 'Mock Mastery',
+        title: 'GRAB25',
+        offers: 'Get 25% on total payable bill up to Rs. 150',
+      },
+      {
+        id: 18,
+        journeyType: 'ASSESSMENT',
+        source1: require('../../theme/assets/images/percentage.png'),
+        source2: require('../../theme/assets/images/copy.png'),
+        content: 'Mock Mastery',
+        title: 'FLAT50',
+        offers: 'Get 25% on total payable bill up to Rs. 150',
+      },
+      {
+        id: 19,
+        journeyType: 'ASSESSMENT',
+        source1: require('../../theme/assets/images/percentage.png'),
+        source2: require('../../theme/assets/images/copy.png'),
+        content: 'Mock Mastery',
+        title: 'FLAT50',
+        offers: 'Get 25% on total payable bill up to Rs. 150',
+      },
+      {
+        id: 20,
+        journeyType: 'ASSESSMENT',
+        source1: require('../../theme/assets/images/percentage.png'),
+        source2: require('../../theme/assets/images/copy.png'),
+        content: 'Mock Mastery',
+        title: 'FLAT50',
+        offers: 'Get 25% on total payable bill up to Rs. 150',
+      },
+      {
+        id: 21,
+        journeyType: 'ASSESSMENT',
+        source1: require('../../theme/assets/images/percentage.png'),
+        source2: require('../../theme/assets/images/copy.png'),
+        content: 'Mock Mastery',
+        title: 'FLAT50',
+        offers: 'Get 25% on total payable bill up to Rs. 150',
+      },
 
-                "id": 4,
-                journeyType: 'PRACTICE',
-                "source1": require('../../theme/assets/images/percentage.png'),
-                "source2": require('../../theme/assets/images/copy.png'),
-                "content": "Mock Mastery",
-                "title": 'FLAT50',
-                "offers": 'Get 25% on total payable bill up to Rs. 150'
-            },
+      {
+        id: 22,
+        journeyType: 'ASSESSMENT',
+        source1: require('../../theme/assets/images/percentage.png'),
+        source2: require('../../theme/assets/images/copy.png'),
+        content: 'Mock Mastery',
+        title: 'FLAT50',
+        offers: 'Get 25% on total payable bill up to Rs. 150',
+      },
 
-            {
-                "id": 5,
-                journeyType: 'ASSESSMENT',
-                "source1": require('../../theme/assets/images/percentage.png'),
-                "source2": require('../../theme/assets/images/copy.png'),
-                "content": "Mock Mastery",
-                "title": 'GRAB25',
-                "offers": 'Get 25% on total payable bill up to Rs. 150'
-            },
-            {
-                "id": 6,
-                journeyType: 'ASSESSMENT',
-                "source1": require('../../theme/assets/images/percentage.png'),
-                "source2": require('../../theme/assets/images/copy.png'),
-                "content": "Mock Mastery",
-                "title": 'FLAT50',
-                "offers": 'Get 25% on total payable bill up to Rs. 150'
-            },
-            {
-                "id": 7,
-                journeyType: 'ASSESSMENT',
-                "source1": require('../../theme/assets/images/percentage.png'),
-                "source2": require('../../theme/assets/images/copy.png'),
-                "content": "Mock Mastery",
-                "title": 'GRAB25',
-                "offers": 'Get 25% on total payable bill up to Rs. 150'
-            },
-            {
-                "id": 8,
-                journeyType: 'ASSESSMENT',
-                "source1": require('../../theme/assets/images/percentage.png'),
-                "source2": require('../../theme/assets/images/copy.png'),
-                "content": "Mock Mastery",
-                "title": 'FLAT50',
-                "offers": 'Get 25% on total payable bill up to Rs. 150'
-            },
-            {
-                "id": 9,
-                journeyType: 'ASSESSMENT',
-                "source1": require('../../theme/assets/images/percentage.png'),
-                "source2": require('../../theme/assets/images/copy.png'),
-                "content": "Mock Mastery",
-                "title": 'GRAB25',
-                "offers": 'Get 25% on total payable bill up to Rs. 150'
-            },
-            {
-                "id": 10,
-                journeyType: 'ASSESSMENT',
-                "source1": require('../../theme/assets/images/percentage.png'),
-                "source2": require('../../theme/assets/images/copy.png'),
-                "content": "Mock Mastery",
-                "title": 'FLAT50',
-                "offers": 'Get 25% on total payable bill up to Rs. 150'
-            },
-            {
-                "id": 11,
-                journeyType: 'ASSESSMENT',
-                "source1": require('../../theme/assets/images/percentage.png'),
-                "source2": require('../../theme/assets/images/copy.png'),
-                "content": "Mock Mastery",
-                "title": 'GRAB25',
-                "offers": 'Get 25% on total payable bill up to Rs. 150'
-            },
+      {
+        id: 23,
+        journeyType: 'ASSESSMENT',
+        source1: require('../../theme/assets/images/percentage.png'),
+        source2: require('../../theme/assets/images/copy.png'),
+        content: 'Mock Mastery',
+        title: 'FLAT50',
+        offers: 'Get 25% on total payable bill up to Rs. 150',
+      },
 
-            {
-                "id": 12,
-                journeyType: 'ASSESSMENT',
-                "source1": require('../../theme/assets/images/percentage.png'),
-                "source2": require('../../theme/assets/images/copy.png'),
-                "content": "Mock Mastery",
-                "title": 'FLAT50',
-                "offers": 'Get 25% on total payable bill up to Rs. 150'
-            },
-            {
-                "id": 13,
-                journeyType: 'ASSESSMENT',
-                "source1": require('../../theme/assets/images/percentage.png'),
-                "source2": require('../../theme/assets/images/copy.png'),
-                "content": "Mock Mastery",
-                "title": 'GRAB25',
-                "offers": 'Get 25% on total payable bill up to Rs. 150'
-            },
-            {
-                "id": 14,
-                journeyType: 'ASSESSMENT',
-                "source1": require('../../theme/assets/images/percentage.png'),
-                "source2": require('../../theme/assets/images/copy.png'),
-                "content": "Mock Mastery",
-                "title": 'FLAT50',
-                "offers": 'Get 25% on total payable bill up to Rs. 150'
-            },
-            {
-                "id": 15,
-                journeyType: 'ASSESSMENT',
-                "source1": require('../../theme/assets/images/percentage.png'),
-                "source2": require('../../theme/assets/images/copy.png'),
-                "content": "Mock Mastery",
-                "title": 'GRAB25',
-                "offers": 'Get 25% on total payable bill up to Rs. 150'
-            },
-            {
-                "id": 16,
-                journeyType: 'ASSESSMENT',
-                "source1": require('../../theme/assets/images/percentage.png'),
-                "source2": require('../../theme/assets/images/copy.png'),
-                "content": "Mock Mastery",
-                "title": 'FLAT50',
-                "offers": 'Get 25% on total payable bill up to Rs. 150'
-            },
-            {
-                "id": 17,
-                journeyType: 'ASSESSMENT',
-                "source1": require('../../theme/assets/images/percentage.png'),
-                "source2": require('../../theme/assets/images/copy.png'),
-                "content": "Mock Mastery",
-                "title": 'GRAB25',
-                "offers": 'Get 25% on total payable bill up to Rs. 150'
-            },
-            {
-                "id": 18,
-                journeyType: 'ASSESSMENT',
-                "source1": require('../../theme/assets/images/percentage.png'),
-                "source2": require('../../theme/assets/images/copy.png'),
-                "content": "Mock Mastery",
-                "title": 'FLAT50',
-                "offers": 'Get 25% on total payable bill up to Rs. 150'
-            },
-            {
-                "id": 19,
-                journeyType: 'ASSESSMENT',
-                "source1": require('../../theme/assets/images/percentage.png'),
-                "source2": require('../../theme/assets/images/copy.png'),
-                "content": "Mock Mastery",
-                "title": 'FLAT50',
-                "offers": 'Get 25% on total payable bill up to Rs. 150'
-            },
-            {
-                "id": 20,
-                journeyType: 'ASSESSMENT',
-                "source1": require('../../theme/assets/images/percentage.png'),
-                "source2": require('../../theme/assets/images/copy.png'),
-                "content": "Mock Mastery",
-                "title": 'FLAT50',
-                "offers": 'Get 25% on total payable bill up to Rs. 150'
-            },
-            {
-                "id": 21,
-                journeyType: 'ASSESSMENT',
-                "source1": require('../../theme/assets/images/percentage.png'),
-                "source2": require('../../theme/assets/images/copy.png'),
-                "content": "Mock Mastery",
-                "title": 'FLAT50',
-                "offers": 'Get 25% on total payable bill up to Rs. 150'
-            },
+      {
+        id: 24,
+        journeyType: 'ASSESSMENT',
+        source1: require('../../theme/assets/images/percentage.png'),
+        source2: require('../../theme/assets/images/copy.png'),
+        content: 'Mock Mastery',
+        title: 'FLAT50',
+        offers: 'Get 25% on total payable bill up to Rs. 150',
+      },
 
-            {
-                "id": 22,
-                journeyType: 'ASSESSMENT',
-                "source1": require('../../theme/assets/images/percentage.png'),
-                "source2": require('../../theme/assets/images/copy.png'),
-                "content": "Mock Mastery",
-                "title": 'FLAT50',
-                "offers": 'Get 25% on total payable bill up to Rs. 150'
-            },
-
-            {
-                "id": 23,
-                journeyType: 'ASSESSMENT',
-                "source1": require('../../theme/assets/images/percentage.png'),
-                "source2": require('../../theme/assets/images/copy.png'),
-                "content": "Mock Mastery",
-                "title": 'FLAT50',
-                "offers": 'Get 25% on total payable bill up to Rs. 150'
-            },
-
-            {
-                "id": 24,
-                journeyType: 'ASSESSMENT',
-                "source1": require('../../theme/assets/images/percentage.png'),
-                "source2": require('../../theme/assets/images/copy.png'),
-                "content": "Mock Mastery",
-                "title": 'FLAT50',
-                "offers": 'Get 25% on total payable bill up to Rs. 150'
-            },
-
-            {
-                "id": 25,
-                journeyType: 'ASSESSMENT',
-                "source1": require('../../theme/assets/images/percentage.png'),
-                "source2": require('../../theme/assets/images/copy.png'),
-                "content": "Mock Mastery",
-                "title": 'FLAT50',
-                "offers": 'Get 25% on total payable bill up to Rs. 150'
-            },
-
-        ]
-    },
-}
+      {
+        id: 25,
+        journeyType: 'ASSESSMENT',
+        source1: require('../../theme/assets/images/percentage.png'),
+        source2: require('../../theme/assets/images/copy.png'),
+        content: 'Mock Mastery',
+        title: 'FLAT50',
+        offers: 'Get 25% on total payable bill up to Rs. 150',
+      },
+    ],
+  },
+};

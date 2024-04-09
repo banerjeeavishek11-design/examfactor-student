@@ -39,10 +39,7 @@ const ForgotPasswordBottomSheet = ({ visible, closeModal }) => {
         >
           <TouchableWithoutFeedback onPress={handleOutsideTap}>
             <View
-              style={[
-                styles.bottomSheetContent,
-                { backgroundColor: '#1C1827', padding: '4%' },
-              ]}
+              style={[styles.bottomSheetContent, { backgroundColor: '#1C1827', padding: '4%' }]}
             >
               {/* <TouchableOpacity
                 onPress={closeModal}
@@ -53,15 +50,8 @@ const ForgotPasswordBottomSheet = ({ visible, closeModal }) => {
                 </Text>
               </TouchableOpacity> */}
               <View style={styles.center}>
-                <TouchableOpacity
-                  style={styles.slideIndicator}
-                  onPress={closeModal}
-                >
-                  <Text
-                    style={[Fonts.fontSizeRegular, { color: Colors.white }]}
-                  >
-                    -
-                  </Text>
+                <TouchableOpacity style={styles.slideIndicator} onPress={closeModal}>
+                  <Text style={[Fonts.fontSizeRegular, { color: Colors.white }]}>-</Text>
                 </TouchableOpacity>
               </View>
               <Text
@@ -73,9 +63,7 @@ const ForgotPasswordBottomSheet = ({ visible, closeModal }) => {
               >
                 Forgot password?
               </Text>
-              <Text
-                style={[Fonts.fontSizeExtraSmall, { color: Colors.shareText }]}
-              >
+              <Text style={[Fonts.fontSizeExtraSmall, { color: Colors.shareText }]}>
                 Please enter your email address to get the one time password
               </Text>
               <Formik
@@ -110,29 +98,11 @@ const ForgotPasswordBottomSheet = ({ visible, closeModal }) => {
                         </View>
                       </View>
                       <View>
-                        <View
-                          style={[
-                            Layout.row,
-                            Layout.alignItemsCenter,
-                            { marginTop: '6%' },
-                          ]}
-                        >
-                          <TouchableOpacity
-                            onPress={handleToggle}
-                            activeOpacity={0.8}
-                          >
-                            <View
-                              style={[
-                                styles.checkbox,
-                                isChecked && styles.checkboxChecked,
-                              ]}
-                            >
+                        <View style={[Layout.row, Layout.alignItemsCenter, { marginTop: '6%' }]}>
+                          <TouchableOpacity onPress={handleToggle} activeOpacity={0.8}>
+                            <View style={[styles.checkbox, isChecked && styles.checkboxChecked]}>
                               {isChecked && (
-                                <Ionicons
-                                  name="checkmark-outline"
-                                  size={18}
-                                  color="black"
-                                />
+                                <Ionicons name="checkmark-outline" size={18} color="black" />
                               )}
                             </View>
                           </TouchableOpacity>
@@ -162,12 +132,7 @@ const ForgotPasswordBottomSheet = ({ visible, closeModal }) => {
                           closeModal();
                         }}
                       >
-                        <View
-                          style={[
-                            styles.submitButton,
-                            Layout.justifyContentCenter,
-                          ]}
-                        >
+                        <View style={[styles.submitButton, Layout.justifyContentCenter]}>
                           <View
                             style={[
                               Layout.display,
@@ -190,11 +155,7 @@ const ForgotPasswordBottomSheet = ({ visible, closeModal }) => {
                             >
                               SAVE
                             </Text>
-                            <AntDesign
-                              name="arrowright"
-                              size={20}
-                              style={{ top: 1 }}
-                            />
+                            <AntDesign name="arrowright" size={20} style={{ top: 1 }} />
                           </View>
                         </View>
                       </TouchableOpacity>

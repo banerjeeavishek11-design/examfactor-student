@@ -73,10 +73,10 @@ const BookmarkedQuestionSolution = () => {
   };
 
   const answer = [
-    { id: "A", answer: "0.5m/s", correct: false },
-    { id: "B", answer: "5m/s", correct: true },
-    { id: "C", answer: "50m/s", correct: false },
-    { id: "D", answer: "100m/s", correct: false },
+    { id: 'A', answer: '0.5m/s', correct: false },
+    { id: 'B', answer: '5m/s', correct: true },
+    { id: 'C', answer: '50m/s', correct: false },
+    { id: 'D', answer: '100m/s', correct: false },
   ];
 
   return (
@@ -92,13 +92,7 @@ const BookmarkedQuestionSolution = () => {
             ]}
           >
             <TouchableOpacity onPress={() => navigation.goBack()}>
-              <View
-                style={[
-                  Layout.row,
-                  Layout.alignItemsCenter,
-                  { display: 'flex' },
-                ]}
-              >
+              <View style={[Layout.row, Layout.alignItemsCenter, { display: 'flex' }]}>
                 <Image
                   style={{
                     width: 7,
@@ -123,9 +117,9 @@ const BookmarkedQuestionSolution = () => {
           </View>
 
           {questions && (
-            <View pointerEvents='none'>
+            <View pointerEvents="none">
               <ContentParser
-              //  content={questions.questionContents} 
+              //  content={questions.questionContents}
               />
             </View>
           )}
@@ -140,9 +134,7 @@ const BookmarkedQuestionSolution = () => {
                         style={[
                           styles.SectionStyle,
                           {
-                            borderColor: item.correct
-                              ? '#3DD598'
-                              : Colors.white,
+                            borderColor: item.correct ? '#3DD598' : Colors.white,
                           },
                         ]}
                       >
@@ -158,13 +150,7 @@ const BookmarkedQuestionSolution = () => {
                               },
                             ]}
                           >
-                            {index === 0
-                              ? 'A'
-                              : index === 1
-                                ? 'B'
-                                : index === 2
-                                  ? 'C'
-                                  : 'D'}
+                            {index === 0 ? 'A' : index === 1 ? 'B' : index === 2 ? 'C' : 'D'}
                           </Text>
                           <View
                             style={[
@@ -196,11 +182,7 @@ const BookmarkedQuestionSolution = () => {
                                   alignItems: 'center',
                                 }}
                               >
-                                <FontAwesome
-                                  name='check'
-                                  size={12}
-                                  color='#3DD598'
-                                />
+                                <FontAwesome name="check" size={12} color="#3DD598" />
                               </View>
                             ) : null}
                           </View>
@@ -223,7 +205,7 @@ const BookmarkedQuestionSolution = () => {
               Fonts.fontWeightLarge,
               {
                 color: Colors.white,
-                marginTop: "5%",
+                marginTop: '5%',
                 opacity: Opacity.opacity,
               },
             ]}
@@ -239,7 +221,7 @@ const BookmarkedQuestionSolution = () => {
               {
                 backgroundColor: Colors.CardBackgroundColor,
                 borderRadius: 14,
-                marginTop: "5%",
+                marginTop: '5%',
               },
             ]}
           >
@@ -271,14 +253,14 @@ const BookmarkedQuestionSolution = () => {
                 Easy
               </Text>
             </View>
-            <Divider style={{ marginTop: "4%" }} />
+            <Divider style={{ marginTop: '4%' }} />
             <View
               style={[
                 Layout.display,
                 Layout.row,
                 Layout.justifyContentBetween,
                 Layout.alignItemsCenter,
-                { marginTop: "4%" },
+                { marginTop: '4%' },
               ]}
             >
               <Text
@@ -297,18 +279,17 @@ const BookmarkedQuestionSolution = () => {
                   { color: Colors.white, opacity: Opacity.opacity },
                 ]}
               >
-
                 45
               </Text>
             </View>
-            <Divider style={{ marginTop: "4%" }} />
+            <Divider style={{ marginTop: '4%' }} />
             <View
               style={[
                 Layout.display,
                 Layout.row,
                 Layout.justifyContentBetween,
                 Layout.alignItemsCenter,
-                { marginTop: "4%" },
+                { marginTop: '4%' },
               ]}
             >
               <Text
@@ -330,14 +311,14 @@ const BookmarkedQuestionSolution = () => {
                 67%
               </Text>
             </View>
-            <Divider style={{ marginTop: "4%" }} />
+            <Divider style={{ marginTop: '4%' }} />
             <View
               style={[
                 Layout.display,
                 Layout.row,
                 Layout.justifyContentBetween,
                 Layout.alignItemsCenter,
-                { marginTop: "4%" },
+                { marginTop: '4%' },
               ]}
             >
               <Text
@@ -356,7 +337,6 @@ const BookmarkedQuestionSolution = () => {
                   { color: Colors.white, opacity: Opacity.opacity },
                 ]}
               >
-
                 1 min 10 secs
               </Text>
             </View>
@@ -387,12 +367,10 @@ const BookmarkedQuestionSolution = () => {
                 marginTop: '3%',
               },
             ]}
-            pointerEvents='none'
+            pointerEvents="none"
           >
             <ContentParser content={questions.solution} />
           </View>
-
-
         </View>
       </ScrollView>
     </View>

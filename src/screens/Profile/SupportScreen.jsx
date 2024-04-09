@@ -1,11 +1,4 @@
-import {
-  StyleSheet,
-  Text,
-  View,
-  Image,
-  StatusBar,
-  Linking,
-} from 'react-native';
+import { StyleSheet, Text, View, Image, StatusBar, Linking } from 'react-native';
 import { TouchableOpacity } from 'react-native-gesture-handler';
 import React, { useState, useEffect } from 'react';
 import { Colors, Opacity } from '../../theme/Variables';
@@ -14,6 +7,7 @@ import FontAwesome from 'react-native-vector-icons/FontAwesome';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import { ScrollView } from 'react-native-gesture-handler';
 import { userActivity } from '../../utils/userActivity';
+import { notifyMessage } from 'ef-mobile-b2b-student/src/utils/error-toast-API';
 
 var buttonId = 1;
 
@@ -55,8 +49,8 @@ const SupportScreen = ({ navigation }) => {
   const phoneNumber = '9876543210';
 
   useEffect(() => {
-    const tabPath = `/post-login/HomeTab/SupportScreen/`;
-    userActivity(tabPath);
+    const tabPath = '/post-login/HomeTab/SupportScreen/';
+    userActivity(tabPath).catch(notifyMessage);
   }, []);
 
   const handleCallPress = () => {
@@ -74,9 +68,7 @@ const SupportScreen = ({ navigation }) => {
     let obj = {
       ...allAccordian,
     };
-    let selectedAccordianIndex = obj.buttonDetails.findIndex(
-      (ele) => ele.id == id
-    );
+    let selectedAccordianIndex = obj.buttonDetails.findIndex((ele) => ele.id == id);
     obj.buttonDetails[selectedAccordianIndex].isExpand = !isExpand;
     setAllAccordian(obj);
   };
@@ -87,7 +79,7 @@ const SupportScreen = ({ navigation }) => {
 
   return (
     <View style={styles.container}>
-      <StatusBar backgroundColor='#0D0D1B' barStyle='light-content' />
+      <StatusBar backgroundColor="#0D0D1B" barStyle="light-content" />
       <View style={[Layout.paddingForFullScreen]}>
         <View
           style={[
@@ -98,9 +90,7 @@ const SupportScreen = ({ navigation }) => {
           ]}
         >
           <TouchableOpacity onPress={goToProfileScreen}>
-            <View
-              style={[Layout.row, Layout.alignItemsCenter, { display: 'flex' }]}
-            >
+            <View style={[Layout.row, Layout.alignItemsCenter, { display: 'flex' }]}>
               <Image
                 style={{
                   width: 7,
@@ -145,9 +135,7 @@ const SupportScreen = ({ navigation }) => {
               ]}
               key={ele.id}
             >
-              <TouchableOpacity
-                onPress={() => toggleExpanded(ele.id, ele.isExpand)}
-              >
+              <TouchableOpacity onPress={() => toggleExpanded(ele.id, ele.isExpand)}>
                 <View style={[Layout.row, Layout.justifyContentBetween]}>
                   <View style={{ width: '95%' }}>
                     <Text
@@ -162,14 +150,14 @@ const SupportScreen = ({ navigation }) => {
                   </View>
                   {ele.isExpand ? (
                     <FontAwesome
-                      name='angle-up'
+                      name="angle-up"
                       color={'#27D4FA'}
                       size={20}
                       style={{ bottom: 3, color: Colors.buttonTextColor }}
                     />
                   ) : (
                     <FontAwesome
-                      name='angle-down'
+                      name="angle-down"
                       color={'#27D4FA'}
                       size={20}
                       style={{ color: Colors.buttonTextColor }}
@@ -224,20 +212,10 @@ const SupportScreen = ({ navigation }) => {
                 Layout.alignItemsCenter,
               ]}
             >
-              <Text
-                style={[
-                  Fonts.fontSizeTiny,
-                  Fonts.fontWeightSmall,
-                  { color: Colors.white },
-                ]}
-              >
+              <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}>
                 +91-{phoneNumber}
               </Text>
-              <Ionicons
-                name='call'
-                size={20}
-                style={{ color: Colors.buttonTextColor }}
-              />
+              <Ionicons name="call" size={20} style={{ color: Colors.buttonTextColor }} />
             </View>
           </TouchableOpacity>
         </View>

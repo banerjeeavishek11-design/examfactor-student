@@ -17,7 +17,7 @@ const ChapterWiseStepper = (data, handleCheckbox, handleReset) => {
 
   const [topicDetails, setTopicDetails] = useState(data.data);
   let i = 0;
-  console.log("current chapter data", topicDetails.topicchildren);
+  console.log('current chapter data', topicDetails.topicchildren);
 
   // const renderName = (ele) => {
   //   if (open) {
@@ -84,7 +84,6 @@ const ChapterWiseStepper = (data, handleCheckbox, handleReset) => {
   //   } else return null;
   // };
 
-
   // const renderLine = (ele, arr, index) => {
   //   if (open) {
   //     return (
@@ -126,46 +125,34 @@ const ChapterWiseStepper = (data, handleCheckbox, handleReset) => {
 
   return (
     <View>
-      <View style={[
-        Layout.fullWidth,
-        Layout.paddingForCard,
-        Layout.autoHeight,
-        {
-          backgroundColor: Colors.CardBackgroundColor,
-          borderRadius: 14,
-          height: 'auto'
-        },
-      ]}
+      <View
+        style={[
+          Layout.fullWidth,
+          Layout.paddingForCard,
+          Layout.autoHeight,
+          {
+            backgroundColor: Colors.CardBackgroundColor,
+            borderRadius: 14,
+            height: 'auto',
+          },
+        ]}
       >
         <View style={[{ display: 'flex', marginTop: 10 }, Layout.col]}>
-          <View
-            style={[
-              { display: 'flex' },
-              Layout.row,
-              Layout.justifyContentBetween,
-            ]}
-          >
+          <View style={[{ display: 'flex' }, Layout.row, Layout.justifyContentBetween]}>
             <View style={[{ display: 'flex', width: '95%' }, Layout.row]}>
               <View style={{ alignItems: 'center' }}>
                 <TouchableOpacity
                   // onPress={() => handleCheckbox(ele.id)}
                   style={[
                     // ele.isSelected ?
-                    styles.checkBox
+                    styles.checkBox,
                     // : styles.uncheckBox,
                   ]}
                 >
-                  <AntDesign name='check' color={'black'} size={15} />
+                  <AntDesign name="check" color={'black'} size={15} />
                 </TouchableOpacity>
-
               </View>
-              <View
-                style={[
-                  Layout.row,
-                  Layout.justifyContentBetween,
-                  { width: '100%' },
-                ]}
-              >
+              <View style={[Layout.row, Layout.justifyContentBetween, { width: '100%' }]}>
                 <TouchableOpacity
                   activeOpacity={1}
                   style={{
@@ -175,7 +162,7 @@ const ChapterWiseStepper = (data, handleCheckbox, handleReset) => {
                     gap: 5,
                     // alignItems: 'center',
                   }}
-                // onPress={toggleOpen}
+                  // onPress={toggleOpen}
                 >
                   <Text
                     style={[
@@ -193,24 +180,16 @@ const ChapterWiseStepper = (data, handleCheckbox, handleReset) => {
                   >
                     {topicDetails.topicname}
                   </Text>
-
                 </TouchableOpacity>
 
                 <TouchableOpacity
                   style={{ top: -3 }}
-                // onPress={() => handleReset(ele.topicId)}
+                  // onPress={() => handleReset(ele.topicId)}
                 >
-                  <SimpleLineIcons
-                    name='reload'
-                    color={Colors.white}
-                    size={18}
-                  />
+                  <SimpleLineIcons name="reload" color={Colors.white} size={18} />
                 </TouchableOpacity>
-
               </View>
-
             </View>
-
           </View>
 
           {/* {topicDetails.topicchildren.map((ele))}
@@ -221,30 +200,30 @@ const ChapterWiseStepper = (data, handleCheckbox, handleReset) => {
               styles.stepperText,
               Fonts.fontSizeSmall,
               Fonts.fontWeightSmall,
-              { color: '#3DD598' }
+              { color: '#3DD598' },
               // {
               //   color: ele.completedStatus ? '#3DD598' : '#96A7AF',
               // },
             ]}
-          >{'Rest and Motion'}</Text>
+          >
+            {'Rest and Motion'}
+          </Text>
           <Text
             style={[
               styles.stepperText,
               Fonts.fontSizeSmall,
               Fonts.fontWeightSmall,
-              { color: '#3DD598' }
+              { color: '#3DD598' },
               // {
               //   color: ele.completedStatus ? '#3DD598' : '#96A7AF',
               // },
             ]}
-          >{'Distance and Displacement'}</Text>
-
+          >
+            {'Distance and Displacement'}
+          </Text>
         </View>
       </View>
     </View>
-
-
-
 
     // <View>
     //   <View
@@ -276,8 +255,7 @@ const ChapterWiseStepper = (data, handleCheckbox, handleReset) => {
 
     //         >{`T${topicDetails.topicid}: ${topicDetails.topicname}`}</Text>
 
-
-    //       </View>
+  //       </View>
 
     //     </View>
 
@@ -285,7 +263,6 @@ const ChapterWiseStepper = (data, handleCheckbox, handleReset) => {
 
     // </View>
   );
-
 };
 
 export default ChapterWiseStepper;

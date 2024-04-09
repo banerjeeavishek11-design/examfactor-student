@@ -1,11 +1,11 @@
-import { createSlice } from "@reduxjs/toolkit";
+import { createSlice } from '@reduxjs/toolkit';
 
 const initialState = {
   couponDetails: null,
 };
 
 const couponSlice = createSlice({
-  name: "coupon",
+  name: 'coupon',
   initialState,
   reducers: {
     setSelectedCoupon(state, action) {

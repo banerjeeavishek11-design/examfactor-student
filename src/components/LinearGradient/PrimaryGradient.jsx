@@ -1,6 +1,6 @@
-import React from "react";
-import LinearGradient from "react-native-linear-gradient";
-import { Colors } from "../../theme/Variables";
+import React from 'react';
+import LinearGradient from 'react-native-linear-gradient';
+import { Colors } from '../../theme/Variables';
 
 const PrimaryGradient = ({ styleProp, children }) => {
   if (styleProp && styleProp.length) {

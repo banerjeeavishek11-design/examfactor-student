@@ -1,18 +1,18 @@
-import { createSlice } from "@reduxjs/toolkit";
+import { createSlice } from '@reduxjs/toolkit';
 
 const initialState = {
-    purchasedProductContainer: []
+  purchasedProductContainer: [],
 };
 
 const purchasedProductSlice = createSlice({
-    name: 'purchasedProduct',
-    initialState,
-    reducers: {
-        showPurchasedProduct(state, action) {
-            state.purchasedProductContainer = action.payload
-        }
-    }
-})
+  name: 'purchasedProduct',
+  initialState,
+  reducers: {
+    showPurchasedProduct(state, action) {
+      state.purchasedProductContainer = action.payload;
+    },
+  },
+});
 
 export const { showPurchasedProduct } = purchasedProductSlice.actions;
 

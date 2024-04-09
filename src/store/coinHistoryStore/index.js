@@ -1,11 +1,11 @@
-import { createSlice } from "@reduxjs/toolkit";
+import { createSlice } from '@reduxjs/toolkit';
 
 const initialState = {
   coinHistoryContainer: [],
 };
 
 const receiveCoinHistorySlice = createSlice({
-  name: "coinHistory",
+  name: 'coinHistory',
   initialState,
   reducers: {
     storeReceiveCoinHistoryDetails(state, action) {

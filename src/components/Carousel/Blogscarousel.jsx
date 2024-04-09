@@ -1,12 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import {
-  View,
-  StyleSheet,
-  Dimensions,
-  Image,
-  Text,
-  FlatList,
-} from 'react-native';
+import { View, StyleSheet, Dimensions, Image, Text, FlatList } from 'react-native';
 import Carousel, { Pagination } from 'react-native-snap-carousel';
 import { useTheme } from '../../hooks';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -22,9 +15,7 @@ const BORDER_RADIUS = 16;
 
 const CarouselCards = () => {
   const [selectedIndex, setSelectedIndex] = React.useState(0);
-  const [subjectCarouselData, setSubjecCarouselData] = useState([
-    ...carouselData,
-  ]);
+  const [subjectCarouselData, setSubjecCarouselData] = useState([...carouselData]);
   const isCarousel = React.useRef(null);
   const { Layout, Images, Fonts } = useTheme();
 
@@ -49,9 +40,7 @@ const CarouselCards = () => {
         keyExtractor={(item) => item.id}
         pagingEnabled
         onMomentumScrollEnd={(event) => {
-          const newIndex = Math.round(
-            event.nativeEvent.contentOffset.x / ITEM_LENGTH
-          );
+          const newIndex = Math.round(event.nativeEvent.contentOffset.x / ITEM_LENGTH);
           setSelectedIndex(newIndex);
         }}
       />
@@ -91,11 +80,7 @@ const CarouselCardItem = ({ item }) => {
     Linking.openURL(item.url);
   };
   return (
-    <TouchableOpacity
-      style={styles.container}
-      activeOpacity={1}
-      onPress={handlePress}
-    >
+    <TouchableOpacity style={styles.container} activeOpacity={1} onPress={handlePress}>
       <View style={[{ display: 'flex', flexDirection: 'row' }]}>
         <Image
           source={item.source}
@@ -119,18 +104,12 @@ const CarouselCardItem = ({ item }) => {
           },
         ]}
       >
-        <Text style={[{ color: '#96A7AF', fontSize: 12, fontWeight: '400' }]}>
-          {item.duration}
-        </Text>
+        <Text style={[{ color: '#96A7AF', fontSize: 12, fontWeight: '400' }]}>{item.duration}</Text>
         <View style={{ width: '80%', marginTop: '3%', minHeight: 50 }}>
           <Text
-            style={[
-              Fonts.fontSizeTiny,
-              Fonts.fontWeightLarge,
-              { color: Colors.white },
-            ]}
+            style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white }]}
             numberOfLines={3}
-            ellipsizeMode='tail'
+            ellipsizeMode="tail"
           >
             {item.text}
           </Text>
@@ -148,7 +127,7 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.29,
     shadowRadius: 4.65,
     elevation: 7,
-    height:231
+    height: 231,
   },
   header: {
     color: '#222',

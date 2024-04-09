@@ -1,29 +1,24 @@
-import React from "react";
-import { StyleSheet, View } from "react-native";
-import { WebView } from "react-native-webview";
+import React from 'react';
+import { StyleSheet, View } from 'react-native';
+import { WebView } from 'react-native-webview';
 
 const defaultOptions = {
-  messageStyle: "none",
-  extensions: ["tex2jax.js"],
-  jax: ["input/TeX", "output/HTML-CSS"],
+  messageStyle: 'none',
+  extensions: ['tex2jax.js'],
+  jax: ['input/TeX', 'output/HTML-CSS'],
   tex2jax: {
     inlineMath: [
-      ["$", "$"],
-      ["\\(", "\\)"],
+      ['$', '$'],
+      ['\\(', '\\)'],
     ],
     displayMath: [
-      ["$$", "$$"],
-      ["\\[", "\\]"],
+      ['$$', '$$'],
+      ['\\[', '\\]'],
     ],
     processEscapes: true,
   },
   TeX: {
-    extensions: [
-      "AMSmath.js",
-      "AMSsymbols.js",
-      "noErrors.js",
-      "noUndefined.js",
-    ],
+    extensions: ['AMSmath.js', 'AMSsymbols.js', 'noErrors.js', 'noUndefined.js'],
   },
 };
 
@@ -42,9 +37,7 @@ class MathJax extends React.Component {
   }
 
   wrapMathjax(content) {
-    const options = JSON.stringify(
-      Object.assign({}, defaultOptions, this.props.mathJaxOptions)
-    );
+    const options = JSON.stringify(Object.assign({}, defaultOptions, this.props.mathJaxOptions));
 
     return `
     	<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
@@ -63,53 +56,52 @@ class MathJax extends React.Component {
     		${content}
     	</div>
     `;
-  //   return `
-  //   <head>
-  //   <meta name="viewport" content="width=device-width, initial-scale=1">
-  //   <script>
-  //       MathJax = {
-  //       tex: {
-  //         inlineMath: [["$","$"],["\\(","\\)"]],
-  //         autoload: {
-  //           color: [],
-  //           colorv2: ['color']
-  //         },
-  //         packages: {'[+]': ['noerrors']}
-  //       },
-  //           chtml: {
-        
-  //        displayOverflow: 'linebreak'
-  //        },
-  //       options: {
-  //         ignoreHtmlClass: 'tex2jax_ignore',
-  //         processHtmlClass: 'tex2jax_process'
-  //       },
-  //       loader: {
-  //         load: ['[tex]/noerrors']
-  //       }
-  //     };
-  
-  //   MathJax.Hub.Queue(function() {
-  //           var height = document.documentElement.scrollHeight;
-  //           window.ReactNativeWebView.postMessage(String(height));
-  //           document.getElementById("formula").style.visibility = '';
-  //         });
-  //   </script>
-  //   <script src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0-beta.4/tex-mml-chtml.js" id="MathJax-script"></script>
-  // </head>
-  // <body>
-    
-  
-  //       <script>
-  //       window.onload = function() {
-  //         MathJax.typesetPromise();
-  //       }
-        
-  //     </script>
-  //     <div>
-  //       ${content}
-  //     </div>
-  // </body>`;
+    //   return `
+    //   <head>
+    //   <meta name="viewport" content="width=device-width, initial-scale=1">
+    //   <script>
+    //       MathJax = {
+    //       tex: {
+    //         inlineMath: [["$","$"],["\\(","\\)"]],
+    //         autoload: {
+    //           color: [],
+    //           colorv2: ['color']
+    //         },
+    //         packages: {'[+]': ['noerrors']}
+    //       },
+    //           chtml: {
+
+    //        displayOverflow: 'linebreak'
+    //        },
+    //       options: {
+    //         ignoreHtmlClass: 'tex2jax_ignore',
+    //         processHtmlClass: 'tex2jax_process'
+    //       },
+    //       loader: {
+    //         load: ['[tex]/noerrors']
+    //       }
+    //     };
+
+    //   MathJax.Hub.Queue(function() {
+    //           var height = document.documentElement.scrollHeight;
+    //           window.ReactNativeWebView.postMessage(String(height));
+    //           document.getElementById("formula").style.visibility = '';
+    //         });
+    //   </script>
+    //   <script src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0-beta.4/tex-mml-chtml.js" id="MathJax-script"></script>
+    // </head>
+    // <body>
+
+    //       <script>
+    //       window.onload = function() {
+    //         MathJax.typesetPromise();
+    //       }
+
+    //     </script>
+    //     <div>
+    //       ${content}
+    //     </div>
+    // </body>`;
   }
   render() {
     const html = this.wrapMathjax(this.props.html);

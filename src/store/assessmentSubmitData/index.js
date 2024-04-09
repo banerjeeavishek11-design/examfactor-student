@@ -18,7 +18,7 @@
 
 // export default chooseYourGoalDataSlice.reducer;
 
-import { createSlice } from "@reduxjs/toolkit";
+import { createSlice } from '@reduxjs/toolkit';
 
 const initialState = {
   getAssessmentSubmitData: [],
@@ -26,7 +26,7 @@ const initialState = {
 };
 
 const assessmentSubmitDataAfterSubmitSlice = createSlice({
-  name: "assessmentSubmitData",
+  name: 'assessmentSubmitData',
   initialState,
   reducers: {
     storeAssessmentSubmitData(state, action) {
@@ -45,7 +45,7 @@ const assessmentSubmitDataAfterSubmitSlice = createSlice({
 //   },
 // });
 
-export const { storeAssessmentSubmitData,storeViewReportDetailsData } =
+export const { storeAssessmentSubmitData, storeViewReportDetailsData } =
   assessmentSubmitDataAfterSubmitSlice.actions;
 
 export default assessmentSubmitDataAfterSubmitSlice.reducer;

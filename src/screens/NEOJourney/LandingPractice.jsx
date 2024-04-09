@@ -18,10 +18,8 @@ var webengage = new WebEngage();
 const LandingPractice = () => {
   const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
-  const [
-    changeYourCategoryBottomsheetVisible,
-    setchangeYourCategoryBottomsheetVisible,
-  ] = React.useState(false);
+  const [changeYourCategoryBottomsheetVisible, setchangeYourCategoryBottomsheetVisible] =
+    React.useState(false);
 
   useEffect(() => {
     // const tabPath = '/post-login/PracticeTab';
@@ -36,7 +34,7 @@ const LandingPractice = () => {
     navigation.navigate('Coins');
   };
 
-  const handleStartChapterWise =  () => {
+  const handleStartChapterWise = () => {
     // await analytics().logEvent('practice_tools', {
     //   module_name: 'chapter wise',
     // });
@@ -52,10 +50,7 @@ const LandingPractice = () => {
 
   return (
     <View style={[Layout.container]}>
-      <Header
-        goToCoinScreen={goToCoinScreen}
-        openCategoryBottomSheet={openCategoryBottomSheet}
-      />
+      <Header goToCoinScreen={goToCoinScreen} openCategoryBottomSheet={openCategoryBottomSheet} />
       <View style={[Layout.paddingForFullScreen]}>
         <ScrollView>
           {/* Practice */}
@@ -88,16 +83,8 @@ const LandingPractice = () => {
                 resizeMode="contain"
               />
             </View>
-            <View
-              style={{ marginTop: '3%', paddingLeft: '4%', paddingRight: '4%' }}
-            >
-              <Text
-                style={[
-                  Fonts.fontSizeRegular,
-                  Fonts.fontWeightLarge,
-                  { color: Colors.white },
-                ]}
-              >
+            <View style={{ marginTop: '3%', paddingLeft: '4%', paddingRight: '4%' }}>
+              <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge, { color: Colors.white }]}>
                 Home Work
               </Text>
               <Text
@@ -206,16 +193,8 @@ const LandingPractice = () => {
                 </Text>
               </View> */}
             </View>
-            <View
-              style={{ marginTop: '3%', paddingLeft: '4%', paddingRight: '4%' }}
-            >
-              <Text
-                style={[
-                  Fonts.fontSizeRegular,
-                  Fonts.fontWeightLarge,
-                  { color: Colors.white },
-                ]}
-              >
+            <View style={{ marginTop: '3%', paddingLeft: '4%', paddingRight: '4%' }}>
+              <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge, { color: Colors.white }]}>
                 Diagnostic buddy!
               </Text>
               <Text
@@ -254,12 +233,8 @@ const LandingPractice = () => {
         </ScrollView>
       </View>
       <ChangeYourCategoryBottomSheet
-        setchangeYourCategoryBottomsheetVisible={
-          setchangeYourCategoryBottomsheetVisible
-        }
-        changeYourCategoryBottomsheetVisible={
-          changeYourCategoryBottomsheetVisible
-        }
+        setchangeYourCategoryBottomsheetVisible={setchangeYourCategoryBottomsheetVisible}
+        changeYourCategoryBottomsheetVisible={changeYourCategoryBottomsheetVisible}
       />
     </View>
   );

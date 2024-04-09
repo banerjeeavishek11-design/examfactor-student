@@ -12,6 +12,7 @@ import {
   Storage,
 } from 'redux-persist';
 import { MMKV } from 'react-native-mmkv';
+import createDebugger from 'redux-flipper';
 import { api } from '../services/api';
 import theme from './theme';
 import assessmentData from './assessmentData';
@@ -81,7 +82,6 @@ const store = configureStore({
     }).concat(api.middleware);
 
     if (__DEV__ && !process.env.JEST_WORKER_ID) {
-      const createDebugger = require('redux-flipper').default;
       middlewares.push(createDebugger());
     }
 

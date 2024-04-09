@@ -1,6 +1,6 @@
-import React, { useState } from "react";
-import { View, Text, Image } from "react-native";
-import { Svg, Path, Circle } from "react-native-svg";
+import React, { useState } from 'react';
+import { View, Text, Image } from 'react-native';
+import { Svg, Path, Circle } from 'react-native-svg';
 
 const ArcComponent = (props) => {
   const { scorePercentage } = props;
@@ -87,31 +87,31 @@ const ArcComponent = (props) => {
               // strokeWidth={8}
               stroke={
                 scorePercentage >= 0 && scorePercentage <= 33.5
-                  ? "#F26D0C"
+                  ? '#F26D0C'
                   : scorePercentage > 33.5 && scorePercentage <= 66.5
-                  ? "#FDD649"
-                  : "#3DD598"
+                    ? '#FDD649'
+                    : '#3DD598'
               }
               strokeWidth={
                 scorePercentage >= 0 && scorePercentage <= 33.5
                   ? 8
                   : scorePercentage > 33.5 && scorePercentage <= 66.5
-                  ? 8
-                  : 8
+                    ? 8
+                    : 8
               }
             />
           </>
         )}
-        <View style={{ alignItems: "center", justifyContent: "center" }}>
+        <View style={{ alignItems: 'center', justifyContent: 'center' }}>
           {scorePercentage ? (
             <Text
               style={{
-                color: "white",
-                textAlign: "center",
-                marginTop: "25%",
+                color: 'white',
+                textAlign: 'center',
+                marginTop: '25%',
                 fontSize: 20,
                 fontWeight: 700,
-                fontFamily: "Poppins-Bold",
+                fontFamily: 'Poppins-Bold',
               }}
             >
               {scorePercentage}%
@@ -130,12 +130,12 @@ const ArcComponent = (props) => {
           ) : (
             <Text
               style={{
-                color: "white",
-                textAlign: "center",
-                marginTop: "25%",
+                color: 'white',
+                textAlign: 'center',
+                marginTop: '25%',
                 fontSize: 20,
                 fontWeight: 700,
-                fontFamily: "Poppins-Bold",
+                fontFamily: 'Poppins-Bold',
               }}
             >
               0
@@ -171,12 +171,12 @@ const ArcComponent = (props) => {
           <Text
             style={[
               {
-                color: "white",
-                textAlign: "center",
-                width: "55%",
+                color: 'white',
+                textAlign: 'center',
+                width: '55%',
                 fontSize: 10,
                 fontWeight: 400,
-                fontFamily: "Poppins-Regular",
+                fontFamily: 'Poppins-Regular',
                 opacity: 0.5,
               },
             ]}

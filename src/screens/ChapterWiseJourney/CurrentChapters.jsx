@@ -1,11 +1,4 @@
-import {
-  StyleSheet,
-  Text,
-  View,
-  Image,
-  ActivityIndicator,
-  Alert,
-} from 'react-native';
+import { StyleSheet, Text, View, Image, ActivityIndicator, Alert } from 'react-native';
 import { TouchableOpacity } from 'react-native-gesture-handler';
 import React, { useState, useEffect, useRef } from 'react';
 import { Colors, Opacity } from '../../theme/Variables';
@@ -17,11 +10,7 @@ import {
   PrimaryGradient,
   PracticeTestRefreshBottomSheet,
 } from '../../components';
-import {
-  chapterProgress,
-  resumeQuestion,
-  topicsList,
-} from '../../services/practiceService';
+import { chapterProgress, resumeQuestion, topicsList } from '../../services/practiceService';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useSelector } from 'react-redux';
 import { notifyMessage } from '../../utils/error-toast-API';
@@ -67,22 +56,15 @@ const CurrentChapters = () => {
       isActive: false,
     },
   ]);
-  const [
-    practiceTestRefreshBottomSheetVisible,
-    setPracticeTestRefreshBottomSheetVisible,
-  ] = useState(false);
+  const [practiceTestRefreshBottomSheetVisible, setPracticeTestRefreshBottomSheetVisible] =
+    useState(false);
   const [getTopicId, setGetTopicId] = useState();
 
-  const selectedGoals = useSelector(
-    (state) => state.myGoalData.chooseMyGoalDataContainer
-  );
-
-
+  const selectedGoals = useSelector((state) => state.myGoalData.chooseMyGoalDataContainer);
 
   // console.log("chaperDetails",chaperDetails);
   // console.log("chapterName",chapterName);
   // console.log("topicdata", topicData);
-
 
   // useEffect(() => {
   //   getTopicsList();
@@ -100,7 +82,6 @@ const CurrentChapters = () => {
   //     updateBtnText();
   //   }
   // }, [progress]);
-
 
   const goToCoinScreen = () => {
     navigation.navigate('Coins');
@@ -281,11 +262,8 @@ const CurrentChapters = () => {
 
   const handleStartPractice = () => {
     // navigation.navigate("ChapterWiseJourneyInstructions");
-    const practiceId =
-      progress.id && progress.state === 'INPROGRESS' ? progress.id : 0;
-    const selectedTopics = topicData
-      .filter((val) => val.data[0].isSelected)
-      .map((val) => val.id);
+    const practiceId = progress.id && progress.state === 'INPROGRESS' ? progress.id : 0;
+    const selectedTopics = topicData.filter((val) => val.data[0].isSelected).map((val) => val.id);
     navigateToPracticeAssessment(practiceId, selectedTopics);
   };
 
@@ -372,29 +350,14 @@ const CurrentChapters = () => {
     <View style={[Layout.container]}>
       {loading ? (
         <View style={styles.loader}>
-          <ActivityIndicator
-            size='large'
-            color={Colors.buttonBackgroundColor}
-          />
+          <ActivityIndicator size="large" color={Colors.buttonBackgroundColor} />
         </View>
       ) : (
         <View style={{ height: '100%', justifyContent: 'flex-start' }}>
           <View style={[Layout.paddingForFullScreen]}>
-            <View
-              style={[
-                Layout.rowHCenter,
-                Layout.justifyContentBetween,
-                Layout.display,
-              ]}
-            >
+            <View style={[Layout.rowHCenter, Layout.justifyContentBetween, Layout.display]}>
               <TouchableOpacity onPress={() => navigation.goBack()}>
-                <View
-                  style={[
-                    Layout.row,
-                    Layout.alignItemsCenter,
-                    { display: 'flex' },
-                  ]}
-                >
+                <View style={[Layout.row, Layout.alignItemsCenter, { display: 'flex' }]}>
                   <Image
                     style={{
                       width: 7,
@@ -423,25 +386,17 @@ const CurrentChapters = () => {
               ref={scrollViewRef}
             >
               <View
-                style={[
-                  Layout.row,
-                  { marginTop: '2%', marginBottom: '0%', paddingBottom: '1%' },
-                ]}
+                style={[Layout.row, { marginTop: '2%', marginBottom: '0%', paddingBottom: '1%' }]}
               >
                 {buttons.map((button, index) => (
                   <TouchableOpacity
                     key={button.id}
-                    style={[
-                      styles.button,
-                      button.isActive && styles.activeButton,
-                    ]}
+                    style={[styles.button, button.isActive && styles.activeButton]}
                     onPress={() => handleFilterChange(button.id, index)}
                   >
                     <Text
                       style={[
-                        button.isActive
-                          ? styles.activeButtonText
-                          : styles.buttonText,
+                        button.isActive ? styles.activeButtonText : styles.buttonText,
                         Fonts.fontSizeTiny,
                         Fonts.fontWeightLarge,
                       ]}
@@ -492,7 +447,6 @@ const CurrentChapters = () => {
                   No data available for this filter
                 </Text>
               )}
-
             </ScrollView>
             <View
               style={[
@@ -519,9 +473,7 @@ const CurrentChapters = () => {
                     Layout.justifyContentCenter,
                   ]}
                 >
-                  <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge]}>
-                    {btnText}
-                  </Text>
+                  <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge]}>{btnText}</Text>
                 </PrimaryGradient>
               </TouchableOpacity>
             </View>
@@ -529,12 +481,8 @@ const CurrentChapters = () => {
         </View>
       )}
       <PracticeTestRefreshBottomSheet
-        setPracticeTestRefreshBottomSheetVisible={
-          setPracticeTestRefreshBottomSheetVisible
-        }
-        practiceTestRefreshBottomSheetVisible={
-          practiceTestRefreshBottomSheetVisible
-        }
+        setPracticeTestRefreshBottomSheetVisible={setPracticeTestRefreshBottomSheetVisible}
+        practiceTestRefreshBottomSheetVisible={practiceTestRefreshBottomSheetVisible}
         getTopicId={getTopicId}
         resetTopic={resetTopic}
       />

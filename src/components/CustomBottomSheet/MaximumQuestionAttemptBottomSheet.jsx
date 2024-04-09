@@ -21,7 +21,7 @@ const MaximumQuestionAttemptBottomSheet = (props) => {
     <View style={styles.container}>
       <Modal
         visible={maximumQuestionAttemptBottomSheetVisible}
-        animationType='slide'
+        animationType="slide"
         transparent={true}
       >
         <View style={styles.modalContainer}>
@@ -36,26 +36,16 @@ const MaximumQuestionAttemptBottomSheet = (props) => {
               onPress={handleSlideDown}
               style={{ position: 'absolute', top: -35, left: '98%' }}
             >
-              <AntDesign name='close' size={24} color='gray' />
+              <AntDesign name="close" size={24} color="gray" />
             </TouchableOpacity>
             <View style={styles.center}>
-              <TouchableOpacity
-                style={styles.slideIndicator}
-                onPress={handleSlideDown}
-              >
-                <AntDesign name='minus' size={24} color='#2F2B3A' />
+              <TouchableOpacity style={styles.slideIndicator} onPress={handleSlideDown}>
+                <AntDesign name="minus" size={24} color="#2F2B3A" />
               </TouchableOpacity>
             </View>
             <View style={{ marginTop: '5%' }}>
-              <Text
-                style={[
-                  Fonts.fontSizeLarge,
-                  Fonts.fontWeightLarge,
-                  { color: '#F55757' },
-                ]}
-              >
-                {MaximumQuestionAtemptLength}/{QuestionsLength} questions
-                attempted
+              <Text style={[Fonts.fontSizeLarge, Fonts.fontWeightLarge, { color: '#F55757' }]}>
+                {MaximumQuestionAtemptLength}/{QuestionsLength} questions attempted
               </Text>
             </View>
             <View style={{ marginTop: '3%' }}>
@@ -70,9 +60,8 @@ const MaximumQuestionAttemptBottomSheet = (props) => {
                   },
                 ]}
               >
-                You have attempted {MaximumQuestionAtemptLength} questions which
-                is the maximum number of questions to be attempted , in case you
-                want to attempt any other question{' '}
+                You have attempted {MaximumQuestionAtemptLength} questions which is the maximum
+                number of questions to be attempted , in case you want to attempt any other question{' '}
                 <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge]}>
                   please clear your response and attempt.
                 </Text>
@@ -88,14 +77,10 @@ const MaximumQuestionAttemptBottomSheet = (props) => {
                     borderRadius: 14,
                   },
                 ]}
-                onPress={() =>
-                  setMaximumQuestionAttemptBottomSheetVisible(false)
-                }
+                onPress={() => setMaximumQuestionAttemptBottomSheetVisible(false)}
               >
                 <TouchableOpacity
-                  onPress={() =>
-                    setMaximumQuestionAttemptBottomSheetVisible(false)
-                  }
+                  onPress={() => setMaximumQuestionAttemptBottomSheetVisible(false)}
                 >
                   <Text
                     style={[

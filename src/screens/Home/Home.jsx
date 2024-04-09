@@ -7,57 +7,24 @@ import {
   ScrollView,
   Image,
   ImageBackground,
-  Animated,
   RefreshControl,
   Clipboard,
 } from 'react-native';
 import React, { useState, useEffect, useRef } from 'react';
 import { Colors, Opacity } from '../../theme/Variables';
 import { useTheme } from '../../hooks';
-import {
-  Header,
-  SubjectDetailsCarousel,
-  TestimonialsCarousel,
-  Blogscarousel,
-  NewStory,
-  ReferandearnBottomsheet,
-  ChangeYourCategoryBottomSheet,
-  PrimaryGradient,
-  SubjectPreparednessCarousel,
-  TestSubjectPreparednessCarousel,
-  CoinRedemptionBottomSheet,
-  MakepaymentBottomSheet,
-  CoinEarnModal,
-  SelectOptionBeforeMakePaymentBottomSheet,
-  AutoProfileBottomSheet,
-  ScholarShipTestAllSubjectBottomSheet,
-  SubjectPreparednessCard,
-} from '../../components';
-import AntDesign from 'react-native-vector-icons/AntDesign';
-import { useNavigation, useFocusEffect } from '@react-navigation/native';
+import { Header, SubjectPreparednessCard } from '../../components';
+import { useNavigation } from '@react-navigation/native';
 import { getCouponDetails } from '../../services/couponService';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import LinearGradient from 'react-native-linear-gradient';
 import { getDayStreak } from '../../services/streakService';
 import { useSelector } from 'react-redux';
 import { getProductsData } from '../../services/productService';
-import {
-  notifyMessage,
-  notifyWarningMessage,
-} from '../../utils/error-toast-API';
-import { getAssessmentsData } from '../../services/assessmentService';
-import {
-  getSocialProofText,
-  getScholarShipTestResult,
-} from '../../services/studentService';
+import { notifyMessage } from '../../utils/error-toast-API';
+import { getSocialProofText, getScholarShipTestResult } from '../../services/studentService';
 import WebEngage from 'react-native-webengage';
-import { userActivity } from '../../utils/userActivity';
-import {
-  getCoinDetails,
-  getCoinDetailsMsgUpdate,
-} from '../../services/coinService';
+import { getCoinDetails, getCoinDetailsMsgUpdate } from '../../services/coinService';
 import { getMyProfile } from '../../services/myProfileService';
-import moment from 'moment';
 
 var webengage = new WebEngage();
 
@@ -65,34 +32,23 @@ const Home = ({ route }) => {
   const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
   const [rating, setRating] = useState(5);
-  const [referAndEarnBottomsheetVisible, setreferAndEarnBottomsheetVisible] =
+  const [referAndEarnBottomsheetVisible, setreferAndEarnBottomsheetVisible] = React.useState(false);
+  const [changeYourCategoryBottomsheetVisible, setchangeYourCategoryBottomsheetVisible] =
     React.useState(false);
-  const [
-    changeYourCategoryBottomsheetVisible,
-    setchangeYourCategoryBottomsheetVisible,
-  ] = React.useState(false);
-  const [
-    coinRedemptionBottomSheetVisible,
-    setCoinRedemptionBottomSheetVisible,
-  ] = useState(false);
+  const [coinRedemptionBottomSheetVisible, setCoinRedemptionBottomSheetVisible] = useState(false);
   const [
     selectOptionBeforeMakePaymentBottomSheetVisible,
     setselectOptionBeforeMakePaymentBottomSheetVisibleVisible,
   ] = useState(false);
-  const [makePaymentBottomSheetVisible, setmakePaymentBottomSheetVisible] =
-    useState(false);
+  const [makePaymentBottomSheetVisible, setmakePaymentBottomSheetVisible] = useState(false);
   const [couponsDetails, setCouponsDetails] = useState([]);
   const [text, setText] = useState([]);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [dayStreak, setDayStreak] = useState();
   const [socialProofText, setSocialProofText] = useState();
 
-  const selectedGoals = useSelector(
-    (state) => state.myGoalData.chooseMyGoalDataContainer
-  );
-  const getCoinFromRedux = useSelector(
-    (state) => state.coinStore.coinContainer
-  );
+  const selectedGoals = useSelector((state) => state.myGoalData.chooseMyGoalDataContainer);
+  const getCoinFromRedux = useSelector((state) => state.coinStore.coinContainer);
 
   const [refreshing, setRefreshing] = React.useState(false);
   const [planOptions, setPlansOptions] = useState([]);
@@ -102,8 +58,7 @@ const Home = ({ route }) => {
   const [showModal, setShowModal] = useState(false);
   const [selectedSubjectCode, setSelectedSubjectCode] = useState('');
   const [showFetchCoinDetails, setShowFetchCoinDetails] = useState({});
-  const [showAutoProfileBottomSheet, setShowAutoProfileBottomSheet] =
-    useState(false);
+  const [showAutoProfileBottomSheet, setShowAutoProfileBottomSheet] = useState(false);
   const [
     openScholarShipTestAllSubjectBottomSheetVisible,
     setOpenScholarShipTestAllSubjectBottomSheetVisible,
@@ -140,16 +95,13 @@ const Home = ({ route }) => {
 
   useEffect(() => {
     //socialProofText is true
-    if (true) {
-      setText([
-        `${socialProofText?.questionAttempted || ''
-        } questions attempted in last 90 days`,
-        `${socialProofText?.subscriptionPurchased || ''
-        } subscription sold in last 90 days`,
-        `${socialProofText?.testAttempted || ''
-        } tests attempted by learners in last 90 days`,
-      ]);
-    }
+    //if (true) {
+    setText([
+      `${socialProofText?.questionAttempted || ''} questions attempted in last 90 days`,
+      `${socialProofText?.subscriptionPurchased || ''} subscription sold in last 90 days`,
+      `${socialProofText?.testAttempted || ''} tests attempted by learners in last 90 days`,
+    ]);
+    //}
   }, [socialProofText]);
 
   // useEffect(() => {
@@ -216,14 +168,14 @@ const Home = ({ route }) => {
       .then((res) => {
         setSocialProofText(res.data);
       })
-      .catch((error) => {
+      .catch(async (error) => {
         console.log('errorFromSocialProof', error);
         if (error.code === 'invalid_grant') {
           navigation.reset({
             index: 0,
             routes: [{ name: 'Login' }],
           });
-          AsyncStorage.removeItem('accessToken');
+          await AsyncStorage.removeItem('accessToken');
           notifyMessage('Login required');
         } else {
           notifyMessage('Something went wrong while fetching coupon details');
@@ -249,14 +201,14 @@ const Home = ({ route }) => {
         // );
         setCouponsDetails(res.data);
       })
-      .catch((error) => {
+      .catch(async (error) => {
         console.log('consolefromHomeForCoupons', error);
         if (error.code === 'invalid_grant') {
           navigation.reset({
             index: 0,
             routes: [{ name: 'Login' }],
           });
-          AsyncStorage.removeItem('accessToken');
+          await AsyncStorage.removeItem('accessToken');
           notifyMessage('Login required');
         } else {
           notifyMessage('Something went wrong while fetching coupon details');
@@ -270,14 +222,14 @@ const Home = ({ route }) => {
       .then((res) => {
         setDayStreak(res.data);
       })
-      .catch((error) => {
+      .catch(async (error) => {
         console.log('consolefromHomeForCoupons', error);
         if (error?.response?.status === 401 || error.code === 'invalid_grant') {
           navigation.reset({
             index: 0,
             routes: [{ name: 'Login' }],
           });
-          AsyncStorage.removeItem('accessToken');
+          await AsyncStorage.removeItem('accessToken');
           notifyMessage('Login required');
         } else {
           notifyMessage('Something went wrong while fetching day streak');
@@ -303,9 +255,7 @@ const Home = ({ route }) => {
             months: val.studentTenure,
             price: val.totalPriceAfterDiscount,
             summary: val.faqs,
-            coupons: val.coupons.sort(
-              (a, b) => a.displayOrder - b.displayOrder
-            ),
+            coupons: val.coupons.sort((a, b) => a.displayOrder - b.displayOrder),
           };
         })
       );
@@ -318,7 +268,7 @@ const Home = ({ route }) => {
           index: 0,
           routes: [{ name: 'Login' }],
         });
-        AsyncStorage.removeItem('accessToken');
+        await AsyncStorage.removeItem('accessToken');
         notifyMessage('Login required');
       } else {
         notifyMessage('Something went wrong while fetching prices');
@@ -330,23 +280,23 @@ const Home = ({ route }) => {
   const fetchMyProfileDetails = async () => {
     const accessToken = await AsyncStorage.getItem('accessToken');
     getMyProfile(accessToken)
-      .then((res) => {
+      .then(async (res) => {
         const { fullName, dob, email } = res.data;
         if (!fullName || !dob || !email) {
           setProfileData({ fullName, dob, email });
           setShowAutoProfileBottomSheet(true);
         } else {
-          fetchCoinDetails();
+          await fetchCoinDetails();
         }
       })
-      .catch((error) => {
+      .catch(async (error) => {
         console.log('errorFromFetchProfileDetails', error);
         if (error.code === 'invalid_grant') {
           navigation.reset({
             index: 0,
             routes: [{ name: 'Login' }],
           });
-          AsyncStorage.removeItem('accessToken');
+          await AsyncStorage.removeItem('accessToken');
           notifyMessage('Login required');
         } else {
           notifyMessage('Something went wrong while fetching Profile details');
@@ -369,7 +319,7 @@ const Home = ({ route }) => {
           setShowModal(false);
         }, 5000);
       })
-      .catch((error) => {
+      .catch(async (error) => {
         console.log('errorFromFetchCoinDetails', error);
         if (error.code === 'invalid_grant') {
           console.log('errorFromFetchCoinDetails', error);
@@ -377,7 +327,7 @@ const Home = ({ route }) => {
             index: 0,
             routes: [{ name: 'Login' }],
           });
-          AsyncStorage.removeItem('accessToken');
+          await AsyncStorage.removeItem('accessToken');
           notifyMessage('Login required');
         } else {
           notifyMessage('Something went wrong while fetching coupon details');
@@ -385,10 +335,10 @@ const Home = ({ route }) => {
       });
   };
 
-  const fetchCoinDetailsMsgUpdate = async (accessToken, id, userName) => {
+  const fetchCoinDetailsMsgUpdate = (accessToken, id, userName) => {
     getCoinDetailsMsgUpdate(accessToken, id, userName)
-      .then((res) => { })
-      .catch((error) => {
+      .then((res) => {})
+      .catch(async (error) => {
         console.log('errorFromFetchCoinDetails', error);
         if (error.code === 'invalid_grant') {
           console.log('assessmentsErr', error, error.code);
@@ -396,7 +346,7 @@ const Home = ({ route }) => {
             index: 0,
             routes: [{ name: 'Login' }],
           });
-          AsyncStorage.removeItem('accessToken');
+          await AsyncStorage.removeItem('accessToken');
           notifyMessage('Login required');
         } else {
           notifyMessage('Something went wrong while fetching coupon details');
@@ -416,14 +366,14 @@ const Home = ({ route }) => {
       .then((res) => {
         setScholarShipResult(res.data);
       })
-      .catch((error) => {
+      .catch(async (error) => {
         console.log('error from scholarship result', error);
         if (error.code === 'invalid_grant') {
           navigation.reset({
             index: 0,
             routes: [{ name: 'Login' }],
           });
-          AsyncStorage.removeItem('accessToken');
+          await AsyncStorage.removeItem('accessToken');
           notifyMessage('Login required');
         }
         console.log('error From scholarship result', error);
@@ -481,7 +431,7 @@ const Home = ({ route }) => {
   const goToCouponsDetailsScreen = (couponCode) => {
     // navigation.navigate("CouponsDetails", { couponCode });
   };
-  const goToSubjectInsightsScreen = async () => {
+  const goToSubjectInsightsScreen = () => {
     navigation.navigate('SubjectInsights', { subjectId: selectedSubjectCode });
   };
 
@@ -502,11 +452,7 @@ const Home = ({ route }) => {
         addCoin={showFetchCoinDetails.addCoin}
         coinExpiryDate={showFetchCoinDetails.coinExpiryDate}
       /> */}
-      <ScrollView
-        refreshControl={
-          <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
-        }
-      >
+      <ScrollView refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}>
         <View
           style={[
             Layout.paddingForFullScreen,
@@ -515,8 +461,6 @@ const Home = ({ route }) => {
             },
           ]}
         >
-
-
           {text.length ? (
             <View
               style={[
@@ -527,9 +471,7 @@ const Home = ({ route }) => {
                 },
               ]}
             >
-              <View
-                style={[Layout.display, Layout.row, Layout.alignItemsCenter]}
-              >
+              <View style={[Layout.display, Layout.row, Layout.alignItemsCenter]}>
                 <Image
                   style={{ width: 46, height: 25 }}
                   source={Images.homeScreen.group}
@@ -561,15 +503,13 @@ const Home = ({ route }) => {
             </View>
           ) : null}
 
-
-
           <View
             style={[
               Layout.display,
               Layout.row,
               Layout.justifyContentBetween,
               Layout.alignItemsCenter,
-              { marginTop: 15 }
+              { marginTop: 15 },
             ]}
           >
             <View style={{ width: '70%' }}>
@@ -597,7 +537,7 @@ const Home = ({ route }) => {
                 <Image
                   style={{ width: 7, height: 11, top: -1 }}
                   source={Images.assessment.seeAllArrow}
-                  resizeMode='contain'
+                  resizeMode="contain"
                 />
               </View>
             </TouchableOpacity>
@@ -614,7 +554,6 @@ const Home = ({ route }) => {
               setSelectedSubjectCode={setSelectedSubjectCode}
             /> */}
           </View>
-
 
           {/* <View
             style={[
@@ -923,15 +862,8 @@ const Home = ({ route }) => {
                 />
               </View>
               <View style={{ marginLeft: '5%' }}>
-                <Text
-                  style={[
-                    Fonts.fontSizeLarge,
-                    Fonts.fontWeightLarge,
-                    { color: Colors.white },
-                  ]}
-                >
-                  {/* {dayStreak?.streakCount} */}
-                  5 day streak
+                <Text style={[Fonts.fontSizeLarge, Fonts.fontWeightLarge, { color: Colors.white }]}>
+                  {/* {dayStreak?.streakCount} */}5 day streak
                 </Text>
                 <Text
                   style={[
@@ -945,15 +877,10 @@ const Home = ({ route }) => {
               </View>
             </View>
             <View
-              style={[
-                Layout.row,
-                Layout.justifyContentBetween,
-                { marginTop: '5%', width: '90%' },
-              ]}
+              style={[Layout.row, Layout.justifyContentBetween, { marginTop: '5%', width: '90%' }]}
             >
               {dayStreak?.streaks.map((ele, index) => (
-                <View>
-
+                <View key={`streaks-${index}`}>
                   <View style={[Layout.alignItemsCenter]}>
                     <View
                       style={[
@@ -973,7 +900,6 @@ const Home = ({ route }) => {
                       10
                     </Text>
                   </View>
-
                 </View>
               ))}
             </View>
@@ -1269,30 +1195,34 @@ const Home = ({ route }) => {
             >
               TESTIMONIALS
             </Text>
-
           </View>
-
 
           <View style={{ marginTop: '2%' }}>
             {/* <TestimonialsCarousel rating={20} refresh={refreshing} /> */}
-            <View style={[
-              Layout.fullWidth,
-              {
-                backgroundColor: Colors.CardBackgroundColor,
-                height: 172,
-                borderRadius: 12,
-                padding: 20
-              }
-
-            ]}>
-              <View style={{
-                height: 56,
-                width: 56,
-                borderRadius: 28,
-                backgroundColor: Colors.textGray800,
-                justifyContent: 'center'
-              }}>
-                <Image source={Images.homeScreen.toDo} style={{ height: 30, width: 30, resizeMode: 'contain', alignSelf: 'center' }} />
+            <View
+              style={[
+                Layout.fullWidth,
+                {
+                  backgroundColor: Colors.CardBackgroundColor,
+                  height: 172,
+                  borderRadius: 12,
+                  padding: 20,
+                },
+              ]}
+            >
+              <View
+                style={{
+                  height: 56,
+                  width: 56,
+                  borderRadius: 28,
+                  backgroundColor: Colors.textGray800,
+                  justifyContent: 'center',
+                }}
+              >
+                <Image
+                  source={Images.homeScreen.toDo}
+                  style={{ height: 30, width: 30, resizeMode: 'contain', alignSelf: 'center' }}
+                />
               </View>
               <Text
                 style={[
@@ -1304,11 +1234,7 @@ const Home = ({ route }) => {
                 See Details
               </Text>
               <Text
-                style={[
-
-                  Fonts.fontSizeSmall,
-                  { color: Colors.white, opacity: Opacity.opacity },
-                ]}
+                style={[Fonts.fontSizeSmall, { color: Colors.white, opacity: Opacity.opacity }]}
               >
                 Know your details on one click and get all information
               </Text>

@@ -1,22 +1,14 @@
-import React, { useState, useRef, useEffect } from "react";
-import {
-  View,
-  Button,
-  Modal,
-  StyleSheet,
-  TouchableOpacity,
-  Text,
-  Image,
-} from "react-native";
-import { Colors } from "../../theme/Variables";
-import { useTheme } from "../../hooks";
-import AntDesign from "react-native-vector-icons/AntDesign";
-import Feather from "react-native-vector-icons/Feather";
-import { TextInput } from "react-native-gesture-handler";
-import { useNavigation } from "@react-navigation/native";
-import AsyncStorage from "@react-native-async-storage/async-storage";
-import { removeBookmarksQuestions } from "../../services/bookmarkService";
-import { notifyMessage } from "../../utils/error-toast-API";
+import React, { useState, useRef, useEffect } from 'react';
+import { View, Button, Modal, StyleSheet, TouchableOpacity, Text, Image } from 'react-native';
+import { Colors } from '../../theme/Variables';
+import { useTheme } from '../../hooks';
+import AntDesign from 'react-native-vector-icons/AntDesign';
+import Feather from 'react-native-vector-icons/Feather';
+import { TextInput } from 'react-native-gesture-handler';
+import { useNavigation } from '@react-navigation/native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { removeBookmarksQuestions } from '../../services/bookmarkService';
+import { notifyMessage } from '../../utils/error-toast-API';
 
 const RemoveBookmarkQuestionBottomSheet = (props) => {
   const {
@@ -24,12 +16,10 @@ const RemoveBookmarkQuestionBottomSheet = (props) => {
     openRemoveBookmarkQuestionBottomSheet,
     bookmarkQuestionId,
     getBookmarkQuestions,
-    setIsLoading
+    setIsLoading,
   } = props;
   const navigation = useNavigation();
   const { Layout, Images, Fonts } = useTheme();
-
-
 
   const handleSlideDown = () => {
     setOpenRemoveBookmarkQuestionBottomSheet(false);
@@ -37,27 +27,27 @@ const RemoveBookmarkQuestionBottomSheet = (props) => {
 
   const removeBookmarkQuestion = async () => {
     setIsLoading(true);
-    const accessToken = await AsyncStorage.getItem("accessToken");
+    const accessToken = await AsyncStorage.getItem('accessToken');
     await removeBookmarksQuestions(accessToken, bookmarkQuestionId)
       .then((res) => {
         getBookmarkQuestions();
         setIsLoading(false);
-        setOpenRemoveBookmarkQuestionBottomSheet(false)
+        setOpenRemoveBookmarkQuestionBottomSheet(false);
       })
       .catch((error) => {
         setIsLoading(false);
-        if (error.code === "invalid_grant") {
-          console.log("Bookmark Questions Error", error, error.code);
+        if (error.code === 'invalid_grant') {
+          console.log('Bookmark Questions Error', error, error.code);
           navigation.reset({
             index: 0,
-            routes: [{ name: "Login" }],
+            routes: [{ name: 'Login' }],
           });
-          AsyncStorage.removeItem("accessToken");
-          notifyMessage("Login required");
+          AsyncStorage.removeItem('accessToken');
+          notifyMessage('Login required');
         } else {
-          notifyMessage("Something went wrong while remove Bookmark Questions");
+          notifyMessage('Something went wrong while remove Bookmark Questions');
         }
-        console.log("errorFromFetchDetails", error);
+        console.log('errorFromFetchDetails', error);
       });
   };
 
@@ -78,15 +68,12 @@ const RemoveBookmarkQuestionBottomSheet = (props) => {
           >
             <TouchableOpacity
               onPress={handleSlideDown}
-              style={{ position: "absolute", top: -35, left: "98%" }}
+              style={{ position: 'absolute', top: -35, left: '98%' }}
             >
               <AntDesign name="close" size={24} color="white" />
             </TouchableOpacity>
             <View style={styles.center}>
-              <TouchableOpacity
-                style={styles.slideIndicator}
-                onPress={handleSlideDown}
-              >
+              <TouchableOpacity style={styles.slideIndicator} onPress={handleSlideDown}>
                 <AntDesign name="minus" size={24} color="#2F2B3A" />
               </TouchableOpacity>
             </View>
@@ -98,7 +85,7 @@ const RemoveBookmarkQuestionBottomSheet = (props) => {
                 {
                   backgroundColor: Colors.CardBackgroundColor,
                   borderRadius: 12,
-                  marginTop: "5%",
+                  marginTop: '5%',
                   height: 52,
                 },
               ]}
@@ -108,13 +95,13 @@ const RemoveBookmarkQuestionBottomSheet = (props) => {
                 name="bookmark"
                 size={24}
                 color={Colors.white}
-                style={{ marginLeft: "3%" }}
+                style={{ marginLeft: '3%' }}
               />
               <Text
                 style={[
                   Fonts.fontSizeTiny,
                   Fonts.fontWeightTiny,
-                  { color: Colors.white, marginLeft: "2%" },
+                  { color: Colors.white, marginLeft: '2%' },
                 ]}
               >
                 Remove From Bookmark
@@ -130,13 +117,13 @@ const RemoveBookmarkQuestionBottomSheet = (props) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    justifyContent: "center",
-    alignItems: "center",
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   modalContainer: {
     flex: 1,
-    justifyContent: "flex-end",
-    backgroundColor: "rgba(0, 0, 0, 0.9)",
+    justifyContent: 'flex-end',
+    backgroundColor: 'rgba(0, 0, 0, 0.9)',
   },
   bottomSheetContent: {
     height: 130,
@@ -146,31 +133,31 @@ const styles = StyleSheet.create({
     borderColor: Colors.textGray,
   },
   center: {
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "center",
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   slideIndicator: {
     width: 88,
     height: 8,
-    backgroundColor: "#2F2B3A",
+    backgroundColor: '#2F2B3A',
     borderRadius: 20,
-    alignSelf: "center",
+    alignSelf: 'center',
   },
   line: {
-    position: "absolute",
-    top: "70%",
+    position: 'absolute',
+    top: '70%',
     left: 18,
     right: 18,
     borderBottomWidth: 1,
-    borderBottomColor: "white",
+    borderBottomColor: 'white',
   },
   button: {
     backgroundColor: Colors.buttonBackgroundColor,
     padding: 10,
     paddingTop: 11,
     borderRadius: 15,
-    alignItems: "center",
+    alignItems: 'center',
   },
   textInputView: {
     borderBottomWidth: 1,

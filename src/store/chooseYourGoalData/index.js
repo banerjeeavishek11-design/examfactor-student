@@ -1,18 +1,18 @@
-import { createSlice } from "@reduxjs/toolkit";
+import { createSlice } from '@reduxjs/toolkit';
 
 const initialState = {
-    chooseYourGoalDataContainer: []
+  chooseYourGoalDataContainer: [],
 };
 
 const chooseYourGoalDataSlice = createSlice({
-    name: 'chooseYourGoal',
-    initialState,
-    reducers: {
-        showChooseYourGoalData(state, action) {
-            state.chooseYourGoalDataContainer = action.payload
-        }
-    }
-})
+  name: 'chooseYourGoal',
+  initialState,
+  reducers: {
+    showChooseYourGoalData(state, action) {
+      state.chooseYourGoalDataContainer = action.payload;
+    },
+  },
+});
 
 export const { showChooseYourGoalData } = chooseYourGoalDataSlice.actions;
 

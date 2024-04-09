@@ -1,9 +1,9 @@
-import { StyleSheet, Text, View } from "react-native";
-import React, { useEffect, useState } from "react";
-import { useRoute } from "@react-navigation/native";
-import { Colors } from "../../theme/Variables";
-import { useTheme } from "../../hooks";
-import * as Animatable from "react-native-animatable";
+import { StyleSheet, Text, View } from 'react-native';
+import React, { useEffect, useState } from 'react';
+import { useRoute } from '@react-navigation/native';
+import { Colors } from '../../theme/Variables';
+import { useTheme } from '../../hooks';
+import * as Animatable from 'react-native-animatable';
 
 const CountdownModal = ({ navigation }) => {
   const { Layout, Images, Fonts } = useTheme();
@@ -16,7 +16,7 @@ const CountdownModal = ({ navigation }) => {
     assessmentName,
     getIdFromInstruction,
     type,
-    scholarShipTestSubjectId
+    scholarShipTestSubjectId,
   } = route.params;
   const [time, setTime] = useState(3);
   const [modalVisible, setModalVisible] = React.useState(false);
@@ -33,15 +33,15 @@ const CountdownModal = ({ navigation }) => {
       setTime(1);
     }, 3000);
     setTimeout(() => {
-      navigation.replace("Assessment", {
+      navigation.replace('Assessment', {
         assessmentDetails,
         assessmentId,
         productId,
         scholarShipTestName,
         assessmentName,
         getIdFromInstruction,
-        type:type,
-        scholarShipTestSubjectId
+        type: type,
+        scholarShipTestSubjectId,
       });
       setTime(null);
     }, 3500);
@@ -49,21 +49,13 @@ const CountdownModal = ({ navigation }) => {
 
   const renderCountdown = () => {
     return (
-      <Animatable.Text
-        animation="zoomInDown"
-        duration={5000}
-        style={styles.countdownText}
-      >
+      <Animatable.Text animation="zoomInDown" duration={5000} style={styles.countdownText}>
         {time}
       </Animatable.Text>
     );
   };
 
-  return (
-    <View style={styles.container}>
-      {time !== null ? renderCountdown() : null}
-    </View>
-  );
+  return <View style={styles.container}>{time !== null ? renderCountdown() : null}</View>;
 };
 
 export default CountdownModal;
@@ -72,14 +64,14 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: Colors.screenBackgroundColor,
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "center",
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   countdownText: {
     fontSize: 90,
-    fontWeight: "bold",
-    color: "white",
-    textAlign: "center",
+    fontWeight: 'bold',
+    color: 'white',
+    textAlign: 'center',
   },
 });

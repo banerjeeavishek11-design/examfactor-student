@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState } from 'react';
 import {
   View,
   Modal,
@@ -8,13 +8,13 @@ import {
   Image,
   Clipboard,
   Dimensions,
-} from "react-native";
-import { Colors } from "../../theme/Variables";
-import { useTheme } from "../../hooks";
-import AntDesign from "react-native-vector-icons/AntDesign";
-import { ScrollView } from "react-native-gesture-handler";
+} from 'react-native';
+import { Colors } from '../../theme/Variables';
+import { useTheme } from '../../hooks';
+import AntDesign from 'react-native-vector-icons/AntDesign';
+import { ScrollView } from 'react-native-gesture-handler';
 
-const deviceHeight = Dimensions.get("window").height;
+const deviceHeight = Dimensions.get('window').height;
 const bottomSheetHeight = deviceHeight * 0.5;
 
 const AllSubjectBottomSheet = (props) => {
@@ -41,21 +41,21 @@ const AllSubjectBottomSheet = (props) => {
 
   const allSubjectsObject = {
     id: subjectObjects.length,
-    name: "All Subjects",
+    name: 'All Subjects',
   };
   const allSubjectObjects = [allSubjectsObject, ...subjectObjects];
 
   const subjectMapping = {
-    GT: "GENERAL TEST",
+    GT: 'GENERAL TEST',
   };
   const simplifySubjectName = (fullName) => {
     if (fullName) {
-      const words = fullName.split("_");
+      const words = fullName.split('_');
       const lastPart = words[words.length - 1];
       const simplifiedName = subjectMapping[lastPart] || lastPart;
       return simplifiedName.charAt(0).toUpperCase() + simplifiedName.slice(1);
     } else {
-      return "Unknown Subject";
+      return 'Unknown Subject';
     }
   };
 
@@ -66,11 +66,7 @@ const AllSubjectBottomSheet = (props) => {
 
   return (
     <View style={styles.container}>
-      <Modal
-        visible={allSubjectBottomSheetVisible}
-        animationType="slide"
-        transparent={true}
-      >
+      <Modal visible={allSubjectBottomSheetVisible} animationType="slide" transparent={true}>
         <View style={styles.modalContainer}>
           <View
             style={[
@@ -81,22 +77,19 @@ const AllSubjectBottomSheet = (props) => {
           >
             <TouchableOpacity
               onPress={handleSlideDown}
-              style={{ position: "absolute", top: -35, left: "98%" }}
+              style={{ position: 'absolute', top: -35, left: '98%' }}
             >
               <AntDesign name="close" size={24} color="gray" />
             </TouchableOpacity>
             <View style={styles.center}>
-              <TouchableOpacity
-                style={styles.slideIndicator}
-                onPress={handleSlideDown}
-              >
+              <TouchableOpacity style={styles.slideIndicator} onPress={handleSlideDown}>
                 <AntDesign name="minus" size={24} color="#2F2B3A" />
               </TouchableOpacity>
             </View>
             <ScrollView
               contentContainerStyle={[
                 styles.scrollContentContainer,
-                { flexGrow: 1, paddingBottom: "10%" },
+                { flexGrow: 1, paddingBottom: '10%' },
               ]}
               showsVerticalScrollIndicator={false}
             >
@@ -109,18 +102,14 @@ const AllSubjectBottomSheet = (props) => {
                     Layout.paddingForCard,
                     {
                       backgroundColor: Colors.coinScreenCardColor,
-                      marginTop: "5%",
+                      marginTop: '5%',
                       borderRadius: 14,
                     },
                   ]}
                   onPress={() => getAssessmentsAsPerSubject(ele.name)}
                 >
                   <Text
-                    style={[
-                      Fonts.fontSizeTiny,
-                      Fonts.fontWeightSmall,
-                      { color: Colors.white },
-                    ]}
+                    style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}
                   >
                     {ele.name}
                   </Text>
@@ -137,13 +126,13 @@ const AllSubjectBottomSheet = (props) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    justifyContent: "center",
-    alignItems: "center",
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   modalContainer: {
     flex: 1,
-    justifyContent: "flex-end",
-    backgroundColor: "rgba(0, 0, 0, 0.9)",
+    justifyContent: 'flex-end',
+    backgroundColor: 'rgba(0, 0, 0, 0.9)',
   },
   bottomSheetContent: {
     height: bottomSheetHeight,
@@ -153,20 +142,20 @@ const styles = StyleSheet.create({
     borderColor: Colors.textGray,
   },
   center: {
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "center",
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   slideIndicator: {
     width: 88,
     height: 8,
-    backgroundColor: "#2F2B3A",
+    backgroundColor: '#2F2B3A',
     borderRadius: 20,
-    alignSelf: "center",
+    alignSelf: 'center',
   },
   line: {
-    position: "absolute",
-    top: "70%",
+    position: 'absolute',
+    top: '70%',
     left: 18,
     right: 18,
     borderBottomWidth: 1,
@@ -177,7 +166,7 @@ const styles = StyleSheet.create({
     padding: 10,
     paddingTop: 11,
     borderRadius: 9,
-    alignItems: "center",
+    alignItems: 'center',
   },
 });
 

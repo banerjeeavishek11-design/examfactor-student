@@ -26,22 +26,11 @@ import { useDispatch } from 'react-redux';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { assessmentSubmit } from '../../services/studentService';
 import { storeAssessmentSubmitData } from '../../store/assessmentSubmitData';
-import {
-  ExperienceBottomSheet,
-  MaximumQuestionAttemptBottomSheet,
-} from '../../components';
+import { ExperienceBottomSheet, MaximumQuestionAttemptBottomSheet } from '../../components';
 import { userActivity } from '../../utils/userActivity';
-import {
-  GoalChangeConfirmationBottomSheet,
-  ContentParser,
-} from '../../components';
+import { GoalChangeConfirmationBottomSheet, ContentParser } from '../../components';
 
-import {
-  PrimaryGradient,
-  MathJax,
-  Timer,
-  QuestionTable,
-} from '../../components';
+import { PrimaryGradient, MathJax, Timer, QuestionTable } from '../../components';
 import { notifyMessage } from '../../utils/error-toast-API';
 import { Platform } from 'react-native';
 
@@ -68,11 +57,9 @@ const Assessment = (props) => {
   const [sectionIndex, setSectionIndex] = useState(0);
   const [sectionQustions, setSectionQuestions] = useState([]);
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
-  const [finishAssessmentBottomSheet, setFinishAssessmentBottomSheet] =
-    useState(false);
+  const [finishAssessmentBottomSheet, setFinishAssessmentBottomSheet] = useState(false);
   const [questionGridBottomSheet, setQuestionGridBottomSheet] = useState(false);
-  const [bookmarkAndReportbottomSheet, setbookmarkAndReportBottomSheet] =
-    useState(false);
+  const [bookmarkAndReportbottomSheet, setbookmarkAndReportBottomSheet] = useState(false);
   const [assessmentInstruction, setAssessmentInstruction] = useState([]);
   const [questionAfterAddProperty, setQuestionAfterAddProperty] = useState([]);
   const [visible, setVisible] = React.useState(true);
@@ -90,10 +77,8 @@ const Assessment = (props) => {
     SetExitFromExamConfirmationBottomSheetVisible,
   ] = useState(false);
   const [isTestSubmitted, setIsTestSubmitted] = useState(false);
-  const [
-    maximumQuestionAttemptBottomSheetVisible,
-    setMaximumQuestionAttemptBottomSheetVisible,
-  ] = useState(false);
+  const [maximumQuestionAttemptBottomSheetVisible, setMaximumQuestionAttemptBottomSheetVisible] =
+    useState(false);
 
   const [totalAnswered, setTotalAnswered] = useState(0);
 
@@ -120,14 +105,9 @@ const Assessment = (props) => {
 
   useEffect(() => {
     setIsLoading(true);
-    if (
-      route.params &&
-      route.params.assessmentDetails.assessment.assessmentSections
-    ) {
+    if (route.params && route.params.assessmentDetails.assessment.assessmentSections) {
       // console.log(' route.params.assessmentDetails?.assessment?.assessmentSections', route.params.assessmentDetails?.assessment?.assessmentSections)
-      setAssessmentInstruction(
-        route.params.assessmentDetails?.assessment?.assessmentSections
-      );
+      setAssessmentInstruction(route.params.assessmentDetails?.assessment?.assessmentSections);
       setIsLoading(false);
     }
     setTotalTime(route.params.assessmentDetails.assessment.totalTime);
@@ -147,18 +127,18 @@ const Assessment = (props) => {
       assessmentInstruction[sectionIndex]?.questions
     ) {
       setSectionQuestions(assessmentInstruction[sectionIndex].questions);
-      let allSectionsQuestionsAfterAddProperty = assessmentInstruction[
-        sectionIndex
-      ].questions.map((ques) => {
-        let obj = {
-          questionId: ques.id,
-          answers: [],
-          visited: false,
-          marked: false,
-          timeSpent: 0,
-        };
-        return obj;
-      });
+      let allSectionsQuestionsAfterAddProperty = assessmentInstruction[sectionIndex].questions.map(
+        (ques) => {
+          let obj = {
+            questionId: ques.id,
+            answers: [],
+            visited: false,
+            marked: false,
+            timeSpent: 0,
+          };
+          return obj;
+        }
+      );
       let sectionQuestionsObj = {
         sectionId: sectionId,
         answers: [...allSectionsQuestionsAfterAddProperty],
@@ -180,10 +160,7 @@ const Assessment = (props) => {
   }, [assessmentInstruction[sectionIndex]?.timeDuration]);
 
   useEffect(() => {
-    const backHandler = BackHandler.addEventListener(
-      'hardwareBackPress',
-      handleBackPress
-    );
+    const backHandler = BackHandler.addEventListener('hardwareBackPress', handleBackPress);
     return () => {
       backHandler.remove();
     };
@@ -192,11 +169,9 @@ const Assessment = (props) => {
   useEffect(() => {
     if (sectionQustions) {
       questionIdForReportQuestion = sectionQustions[currentQuestionIndex]?.id;
-      console.log('questionIdForReportQuestion from assessment',questionIdForReportQuestion)
+      console.log('questionIdForReportQuestion from assessment', questionIdForReportQuestion);
       const ta = sectionQustions.filter(
-        (val) =>
-          val.status === 'SAVE_AND_NEXT' ||
-          val.status === 'SAVE_AND_MARK_FOR_REVIEW'
+        (val) => val.status === 'SAVE_AND_NEXT' || val.status === 'SAVE_AND_MARK_FOR_REVIEW'
       );
       setTotalAnswered(ta.length);
     }
@@ -217,9 +192,7 @@ const Assessment = (props) => {
   };
   //RenderQuestions
   const allQuestionsContent = () => {
-    const qcs = sectionQustions
-      ? sectionQustions[currentQuestionIndex]?.questionContents
-      : null;
+    const qcs = sectionQustions ? sectionQustions[currentQuestionIndex]?.questionContents : null;
     if (!qcs) return [];
 
     let questionparts = [];
@@ -283,8 +256,7 @@ const Assessment = (props) => {
   //saveQuestionsButton
   const saveAndNextQuestion = async (status, currentIndex) => {
     if (
-      totalAnswered + 1 >
-        assessmentInstruction[sectionIndex]?.maxQuestionToAttempt &&
+      totalAnswered + 1 > assessmentInstruction[sectionIndex]?.maxQuestionToAttempt &&
       !(
         status === 'SAVE_AND_NEXT' &&
         sectionQustions[currentIndex].status === 'SAVE_AND_MARK_FOR_REVIEW'
@@ -304,18 +276,14 @@ const Assessment = (props) => {
       questionAfterAddProperty.answers[currentQuestionIndex].answers = [];
       questionAfterAddProperty.answers[currentQuestionIndex].visited = true;
       questionAfterAddProperty.answers[currentQuestionIndex].marked = true;
-      questionAfterAddProperty.answers[currentQuestionIndex].timeSpent =
-        timeSpentForEachQuestion;
+      questionAfterAddProperty.answers[currentQuestionIndex].timeSpent = timeSpentForEachQuestion;
       setQuestionAfterAddProperty(questionAfterAddProperty);
     } else {
       updatedSectionQuestions[currentIndex].selectedId = selected;
-      questionAfterAddProperty.answers[currentQuestionIndex].answers = [
-        selected,
-      ];
+      questionAfterAddProperty.answers[currentQuestionIndex].answers = [selected];
       questionAfterAddProperty.answers[currentQuestionIndex].visited = true;
       questionAfterAddProperty.answers[currentQuestionIndex].marked = false;
-      questionAfterAddProperty.answers[currentQuestionIndex].timeSpent =
-        timeSpentForEachQuestion;
+      questionAfterAddProperty.answers[currentQuestionIndex].timeSpent = timeSpentForEachQuestion;
       setQuestionAfterAddProperty(questionAfterAddProperty);
     }
 
@@ -331,13 +299,9 @@ const Assessment = (props) => {
 
   //notAnsweredPropertyAdded
   const getSectionIndex = (index) => {
-    if (
-      currentQuestionIndex != index &&
-      !sectionQustions[currentQuestionIndex].status
-    ) {
+    if (currentQuestionIndex != index && !sectionQustions[currentQuestionIndex].status) {
       const updatedSectionQuestionsForNotAnswered = [...sectionQustions];
-      updatedSectionQuestionsForNotAnswered[currentQuestionIndex].status =
-        'NOt_Answered';
+      updatedSectionQuestionsForNotAnswered[currentQuestionIndex].status = 'NOt_Answered';
       setSectionQuestions(updatedSectionQuestionsForNotAnswered);
     }
     setSelected(null);
@@ -357,11 +321,7 @@ const Assessment = (props) => {
         sectionAnswers: allSectionAnswers,
       };
       try {
-        const res = await assessmentSubmit(
-          accessToken,
-          getIdFromInstruction,
-          submitBody
-        );
+        const res = await assessmentSubmit(accessToken, getIdFromInstruction, submitBody);
         setSubmitting(false);
         dispatch(storeAssessmentSubmitData(res.data));
         AsyncStorage.setItem('assessmentSubmitData', JSON.stringify(res.data));
@@ -439,10 +399,7 @@ const Assessment = (props) => {
     <View style={styles.container}>
       {isLoading ? (
         <View style={styles.loader}>
-          <ActivityIndicator
-            size='large'
-            color={Colors.buttonBackgroundColor}
-          />
+          <ActivityIndicator size="large" color={Colors.buttonBackgroundColor} />
         </View>
       ) : (
         <>
@@ -477,9 +434,7 @@ const Assessment = (props) => {
             >
               {assessmentInstruction && assessmentInstruction.length ? (
                 <Timer
-                  totalDuration={
-                    assessmentInstruction[sectionIndex]?.timeDuration
-                  }
+                  totalDuration={assessmentInstruction[sectionIndex]?.timeDuration}
                   goToFinishTestSuccessScreen={goToFinishTestSuccessScreen}
                   isTestSubmitted={isTestSubmitted}
                 />
@@ -558,12 +513,11 @@ const Assessment = (props) => {
                             { color: '#27D4FA' },
                           ]}
                         >
-                          Section {ele.sectionName} - Question{' '}
-                          {currentQuestionIndex + 1}/
+                          Section {ele.sectionName} - Question {currentQuestionIndex + 1}/
                           {sectionQustions && sectionQustions.length}
                         </Text>
                         <Downarrow
-                          name='angle-down'
+                          name="angle-down"
                           color={'#27D4FA'}
                           size={20}
                           style={{ marginLeft: '3%', top: -3 }}
@@ -571,14 +525,8 @@ const Assessment = (props) => {
                       </View>
                     </TouchableOpacity>
 
-                    <TouchableOpacity
-                      onPress={() => setbookmarkAndReportBottomSheet(true)}
-                    >
-                      <Tripledot
-                        name='dots-three-vertical'
-                        color={'#FFFFFF'}
-                        size={20}
-                      />
+                    <TouchableOpacity onPress={() => setbookmarkAndReportBottomSheet(true)}>
+                      <Tripledot name="dots-three-vertical" color={'#FFFFFF'} size={20} />
                     </TouchableOpacity>
                   </View>
                   <View
@@ -599,8 +547,7 @@ const Assessment = (props) => {
                         {
                           width: '25%',
                           height: 30,
-                          backgroundColor:
-                            Colors.categoryScreenbuttonBackgroundColor,
+                          backgroundColor: Colors.categoryScreenbuttonBackgroundColor,
                           borderRadius: 8,
                           padding: 5,
                           // paddingBottom:5
@@ -643,8 +590,7 @@ const Assessment = (props) => {
                         {
                           width: '25%',
                           height: 30,
-                          backgroundColor:
-                            Colors.categoryScreenbuttonBackgroundColor,
+                          backgroundColor: Colors.categoryScreenbuttonBackgroundColor,
                           borderRadius: 8,
                           padding: 5,
                           marginLeft: '2%',
@@ -687,7 +633,7 @@ const Assessment = (props) => {
             </>
           ))}
 
-          <ScrollView overScrollMode='never'>
+          <ScrollView overScrollMode="never">
             <View
               style={[
                 Layout.paddingForFullScreen,
@@ -763,84 +709,68 @@ const Assessment = (props) => {
                 : null} */}
 
               {sectionQustions && (
-                <View pointerEvents='none'>
+                <View pointerEvents="none">
                   <ContentParser
-                    content={
-                      sectionQustions[currentQuestionIndex]?.questionContents
-                    }
+                    content={sectionQustions[currentQuestionIndex]?.questionContents}
                   />
                 </View>
               )}
 
               {sectionQustions &&
                 sectionQustions.length > currentQuestionIndex &&
-                sectionQustions[currentQuestionIndex].optionChoices.map(
-                  (item, index) => {
-                    const id =
-                      item.id + sectionQustions[currentQuestionIndex].id;
-                    // const answerType =
-                    //   sectionQustions[currentQuestionIndex].answerRenderType;
-                    return (
-                      <TouchableOpacity
-                        key={id}
-                        onPress={() => handleClick(item.id)}
-                        style={{ marginTop: '0%' }}
+                sectionQustions[currentQuestionIndex].optionChoices.map((item, index) => {
+                  const id = item.id + sectionQustions[currentQuestionIndex].id;
+                  // const answerType =
+                  //   sectionQustions[currentQuestionIndex].answerRenderType;
+                  return (
+                    <TouchableOpacity
+                      key={id}
+                      onPress={() => handleClick(item.id)}
+                      style={{ marginTop: '0%' }}
+                    >
+                      <View
+                        style={[
+                          styles.SectionStyle,
+                          {
+                            borderColor:
+                              item.id === sectionQustions[currentQuestionIndex]?.selectedId
+                                ? '#27D4FA'
+                                : '1px solid rgba(255, 255, 255, 0.2);',
+                          },
+                        ]}
+                        pointerEvents="none"
                       >
-                        <View
-                          style={[
-                            styles.SectionStyle,
-                            {
-                              borderColor:
-                                item.id ===
-                                sectionQustions[currentQuestionIndex]
-                                  ?.selectedId
-                                  ? '#27D4FA'
-                                  : '1px solid rgba(255, 255, 255, 0.2);',
-                            },
-                          ]}
-                          pointerEvents='none'
-                        >
-                          <View
-                            style={[Layout.rowHCenter]}
-                            pointerEvents='none'
+                        <View style={[Layout.rowHCenter]} pointerEvents="none">
+                          <Text
+                            style={[
+                              Fonts.fontSizeTiny,
+                              Fonts.fontWeightLarge,
+                              {
+                                color: Colors.white,
+                                flex: 1,
+                                marginLeft: '5%',
+                              },
+                            ]}
                           >
-                            <Text
-                              style={[
-                                Fonts.fontSizeTiny,
-                                Fonts.fontWeightLarge,
-                                {
-                                  color: Colors.white,
-                                  flex: 1,
-                                  marginLeft: '5%',
-                                },
-                              ]}
-                            >
-                              {index === 0
-                                ? 'A'
-                                : index === 1
-                                ? 'B'
-                                : index === 2
-                                ? 'C'
-                                : 'D'}
-                            </Text>
-                            <View
-                              style={[
-                                Fonts.fontSizeTiny,
-                                Fonts.fontWeightSmall,
-                                {
-                                  color: Colors.white,
-                                  flex: 11,
-                                },
-                              ]}
-                            >
-                              {renderOption(item.answerChoiceContents)}
-                            </View>
+                            {index === 0 ? 'A' : index === 1 ? 'B' : index === 2 ? 'C' : 'D'}
+                          </Text>
+                          <View
+                            style={[
+                              Fonts.fontSizeTiny,
+                              Fonts.fontWeightSmall,
+                              {
+                                color: Colors.white,
+                                flex: 11,
+                              },
+                            ]}
+                          >
+                            {renderOption(item.answerChoiceContents)}
                           </View>
                         </View>
-                      </TouchableOpacity>
-                    );
-                  }
-                )}
+                      </View>
+                    </TouchableOpacity>
+                  );
+                })}
             </View>
           </ScrollView>
         </>
@@ -893,22 +823,14 @@ const Assessment = (props) => {
           SetExitFromExamConfirmationBottomSheetVisible={
             SetExitFromExamConfirmationBottomSheetVisible
           }
-          exitFromExamConfirmationBottomSheetVisible={
-            exitFromExamConfirmationBottomSheetVisible
-          }
+          exitFromExamConfirmationBottomSheetVisible={exitFromExamConfirmationBottomSheetVisible}
           productId={productId}
         />
         <MaximumQuestionAttemptBottomSheet
-          setMaximumQuestionAttemptBottomSheetVisible={
-            setMaximumQuestionAttemptBottomSheetVisible
-          }
-          maximumQuestionAttemptBottomSheetVisible={
-            maximumQuestionAttemptBottomSheetVisible
-          }
+          setMaximumQuestionAttemptBottomSheetVisible={setMaximumQuestionAttemptBottomSheetVisible}
+          maximumQuestionAttemptBottomSheetVisible={maximumQuestionAttemptBottomSheetVisible}
           QuestionsLength={sectionQustions?.length}
-          MaximumQuestionAtemptLength={
-            assessmentInstruction[sectionIndex]?.maxQuestionToAttempt
-          }
+          MaximumQuestionAtemptLength={assessmentInstruction[sectionIndex]?.maxQuestionToAttempt}
         />
       </View>
       <View style={{ position: 'absolute', bottom: 0, left: 0, right: 0 }}>
@@ -941,24 +863,15 @@ const Assessment = (props) => {
                       Layout.justifyContentCenter,
                       {
                         backgroundColor: Colors.CardBackgroundColor,
-                        opacity: sectionQustions[currentQuestionIndex]
-                          ?.selectedId
-                          ? 1
-                          : 0.5,
+                        opacity: sectionQustions[currentQuestionIndex]?.selectedId ? 1 : 0.5,
                         borderColor: Colors.white,
                         // borderWidth: 1,
                       },
-                      clickedButton === 'SaveAndMarkForReview' &&
-                        styles.clickedButton,
+                      clickedButton === 'SaveAndMarkForReview' && styles.clickedButton,
                     ]}
-                    disabled={
-                      !sectionQustions[currentQuestionIndex]?.selectedId
-                    }
+                    disabled={!sectionQustions[currentQuestionIndex]?.selectedId}
                     onPress={() =>
-                      saveAndNextQuestion(
-                        'SAVE_AND_MARK_FOR_REVIEW',
-                        currentQuestionIndex
-                      )
+                      saveAndNextQuestion('SAVE_AND_MARK_FOR_REVIEW', currentQuestionIndex)
                     }
                   >
                     <Text
@@ -979,30 +892,18 @@ const Assessment = (props) => {
                       Layout.justifyContentCenter,
                       {
                         backgroundColor: Colors.CardBackgroundColor,
-                        opacity: sectionQustions[currentQuestionIndex]
-                          ?.selectedId
-                          ? 1
-                          : 0.5,
+                        opacity: sectionQustions[currentQuestionIndex]?.selectedId ? 1 : 0.5,
                         borderColor: Colors.white,
                         // borderWidth: 1,
                       },
                     ]}
-                    disabled={
-                      !sectionQustions[currentQuestionIndex]?.selectedId
-                    }
+                    disabled={!sectionQustions[currentQuestionIndex]?.selectedId}
                     onPress={() =>
-                      saveAndNextQuestion(
-                        'MARK_FOR_REVIEW_AND_NEXT',
-                        currentQuestionIndex
-                      )
+                      saveAndNextQuestion('MARK_FOR_REVIEW_AND_NEXT', currentQuestionIndex)
                     }
                   >
                     <Text
-                      style={[
-                        Fonts.fontSizeSmall,
-                        Fonts.fontWeightLarge,
-                        { color: Colors.white },
-                      ]}
+                      style={[Fonts.fontSizeSmall, Fonts.fontWeightLarge, { color: Colors.white }]}
                     >
                       Mark for review & next
                     </Text>
@@ -1019,9 +920,7 @@ const Assessment = (props) => {
                     Layout.justifyContentCenter,
                     {
                       backgroundColor: Colors.CardBackgroundColor,
-                      opacity: sectionQustions[currentQuestionIndex]?.selectedId
-                        ? 1
-                        : 0.5,
+                      opacity: sectionQustions[currentQuestionIndex]?.selectedId ? 1 : 0.5,
                       borderColor: Colors.white,
                       // borderWidth: 1,
                     },
@@ -1071,9 +970,7 @@ const Assessment = (props) => {
 
                 <TouchableOpacity
                   disabled={!sectionQustions[currentQuestionIndex]?.selectedId}
-                  onPress={() =>
-                    saveAndNextQuestion('SAVE_AND_NEXT', currentQuestionIndex)
-                  }
+                  onPress={() => saveAndNextQuestion('SAVE_AND_NEXT', currentQuestionIndex)}
                   style={{ width: '98%', marginLeft: '2.5%' }}
                 >
                   <PrimaryGradient
@@ -1084,10 +981,7 @@ const Assessment = (props) => {
                       Layout.justifyContentCenter,
                       {
                         backgroundColor: Colors.buttonTextColor,
-                        opacity: sectionQustions[currentQuestionIndex]
-                          ?.selectedId
-                          ? 1
-                          : 0.5,
+                        opacity: sectionQustions[currentQuestionIndex]?.selectedId ? 1 : 0.5,
                         borderColor: Colors.white,
                       },
                     ]}

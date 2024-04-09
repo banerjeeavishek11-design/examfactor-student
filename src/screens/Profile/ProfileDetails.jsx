@@ -1,4 +1,4 @@
-import { StyleSheet, Text, View, Image, ActivityIndicator } from 'react-native';
+import { StyleSheet, Text, View, Image, ActivityIndicator, Linking } from 'react-native';
 import { TouchableOpacity } from 'react-native-gesture-handler';
 import React, { useState, useEffect } from 'react';
 import { Colors, Opacity } from '../../theme/Variables';
@@ -6,25 +6,17 @@ import { useTheme } from '../../hooks';
 import { useNavigation } from '@react-navigation/native';
 import { ScrollView } from 'react-native-gesture-handler';
 import { Divider } from 'react-native-paper';
-import {
-  EditProfileDetailsBottomSheet,
-  EditAcademicDetailsBottomSheet,
-} from '../../components';
+import { EditProfileDetailsBottomSheet, EditAcademicDetailsBottomSheet } from '../../components';
 import { launchImageLibrary } from 'react-native-image-picker';
 import { useRoute } from '@react-navigation/native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import moment from 'moment';
-import {
-  getMyProfile,
-  uploadProfilePic,
-} from '../../services/myProfileService';
+import { getMyProfile, uploadProfilePic } from '../../services/myProfileService';
 import { showProfileDetails } from '../../store/profileDetails';
 import { useDispatch } from 'react-redux';
-import { userActivity } from '../../utils/userActivity';
 import { notifyMessage } from '../../utils/error-toast-API';
 import RNFS from 'react-native-fs';
 import Toast from 'react-native-toast-message';
-import { isPhoneNumber } from '../../utils/utility-methods';
 
 const ProfileDetails = () => {
   const { Layout, Images, Fonts } = useTheme();
@@ -35,10 +27,8 @@ const ProfileDetails = () => {
   const phoneNumber = '931-356-2823';
   // const { profile } = route.params;
 
-  const [editProfileDetailsBottomSheet, setEditProfileDetailsBottomSheet] =
-    useState(false);
-  const [editAcademicDetailsBottomSheet, setEditAcademicDetailsBottomSheet] =
-    useState(false);
+  const [editProfileDetailsBottomSheet, setEditProfileDetailsBottomSheet] = useState(false);
+  const [editAcademicDetailsBottomSheet, setEditAcademicDetailsBottomSheet] = useState(false);
 
   const [loading, setLoading] = useState(false);
   const [profile, setprofile] = useState();
@@ -81,11 +71,7 @@ const ProfileDetails = () => {
     const response = await launchImageLibrary(options);
     console.log('response', response);
     if (response && response.assets && response.assets.length > 0) {
-      upload(
-        response.assets[0].uri,
-        response.assets[0].fileName,
-        response.assets[0].type
-      );
+      await upload(response.assets[0].uri, response.assets[0].fileName, response.assets[0].type);
     }
   };
   const MAX_UPLOAD_SIZE = 2 * 1024 * 1024;
@@ -100,7 +86,7 @@ const ProfileDetails = () => {
           Toast.show({
             type: 'error',
             text1: 'File Size Exceeded',
-            text2: `The selected file exceeds the maximum allowed size of 2 MB`,
+            text2: 'The selected file exceeds the maximum allowed size of 2 MB',
             position: 'bottom',
           });
           return;
@@ -112,7 +98,7 @@ const ProfileDetails = () => {
           type: imageType,
         });
         const uploadResponse = await uploadProfilePic(accessToken, formData);
-        getMyProfileDetails();
+        await getMyProfileDetails();
       } else {
         Toast.show({
           type: 'error',
@@ -130,22 +116,21 @@ const ProfileDetails = () => {
     setIsLoading(true);
     const accessToken = await AsyncStorage.getItem('accessToken');
     getMyProfile(accessToken)
-      .then((res) => {
+      .then(async (res) => {
         setprofile(res.data);
         console.log('profile detail', res.data);
         dispatch(showProfileDetails(res.data));
-        AsyncStorage.setItem('userProfileData', JSON.stringify(res.data));
+        await AsyncStorage.setItem('userProfileData', JSON.stringify(res.data));
       })
-      .catch((error) => {
+      .catch(async (error) => {
         console.log('errorfromprofile', error);
         if (error.code === 'invalid_grant') {
           navigation.reset({
             index: 0,
             routes: [{ name: 'Login' }],
           });
-          AsyncStorage.removeItem('accessToken');
+          await AsyncStorage.removeItem('accessToken');
           notifyMessage('Login required');
-          e;
         } else {
           notifyMessage('Something went wrong while fetching profile details');
         }
@@ -156,9 +141,7 @@ const ProfileDetails = () => {
       });
   };
 
-  const formattedDate = profile?.dob
-    ? moment(profile.dob).format('DD-MM-YYYY')
-    : '--';
+  const formattedDate = profile?.dob ? moment(profile.dob).format('DD-MM-YYYY') : '--';
 
   const openEditModal = () => {
     setEditProfileDetailsBottomSheet(true);
@@ -218,13 +201,7 @@ const ProfileDetails = () => {
             ]}
           >
             <TouchableOpacity onPress={goToProfileScreen}>
-              <View
-                style={[
-                  Layout.row,
-                  Layout.alignItemsCenter,
-                  { display: 'flex' },
-                ]}
-              >
+              <View style={[Layout.row, Layout.alignItemsCenter, { display: 'flex' }]}>
                 <Image
                   style={{ width: 7, height: 11, top: -1 }}
                   source={Images.header.backArrow}
@@ -318,11 +295,10 @@ const ProfileDetails = () => {
 
           <View style={[Layout.alignItemsCenter]}>
             <TouchableOpacity
-              style={[
-                Layout.alignItemsCenter,
-                { width: '60%', marginTop: '2%' },
-              ]}
-              onPress={imagePicker}
+              style={[Layout.alignItemsCenter, { width: '60%', marginTop: '2%' }]}
+              onPress={() => {
+                imagePicker().catch(notifyMessage);
+              }}
             >
               <Text
                 style={[
@@ -415,13 +391,7 @@ const ProfileDetails = () => {
                 >
                   Phone number
                 </Text>
-                <Text
-                  style={[
-                    Fonts.fontSizeTiny,
-                    Fonts.fontWeightSmall,
-                    { color: Colors.white },
-                  ]}
-                >
+                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}>
                   +91 9876543210
                 </Text>
                 {/* {isPhoneNumber(studentId) ? (
@@ -452,11 +422,8 @@ const ProfileDetails = () => {
                 },
               ]}
             >
-              To update your mobile number, please give a missed call to our
-              customer support at{' '}
-              <Text style={{ color: Colors.buttonBorderColor }}>
-                +91 931-356-2823
-              </Text>
+              To update your mobile number, please give a missed call to our customer support at{' '}
+              <Text style={{ color: Colors.buttonBorderColor }}>+91 931-356-2823</Text>
             </Text>
 
             {/* <TouchableOpacity style={[]} onPress={handleCallPress}>
@@ -571,11 +538,7 @@ const ProfileDetails = () => {
                       Full Name
                     </Text>
                     <Text
-                      style={[
-                        Fonts.fontSizeTiny,
-                        Fonts.fontWeightSmall,
-                        { color: Colors.white },
-                      ]}
+                      style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}
                     >
                       {/* {profile?.fullName || '--'} */}
                       Viney Dua
@@ -601,11 +564,7 @@ const ProfileDetails = () => {
                       User ID
                     </Text>
                     <Text
-                      style={[
-                        Fonts.fontSizeTiny,
-                        Fonts.fontWeightSmall,
-                        { color: Colors.white },
-                      ]}
+                      style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}
                     >
                       {/* {profile?.fullName || '--'} */}
                       viney.dua@davcps.com
@@ -631,11 +590,7 @@ const ProfileDetails = () => {
                       DOB
                     </Text>
                     <Text
-                      style={[
-                        Fonts.fontSizeTiny,
-                        Fonts.fontWeightSmall,
-                        { color: Colors.white },
-                      ]}
+                      style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}
                     >
                       {/* {formattedDate || '--'} */}
                       18
@@ -661,11 +616,7 @@ const ProfileDetails = () => {
                       Gender
                     </Text>
                     <Text
-                      style={[
-                        Fonts.fontSizeTiny,
-                        Fonts.fontWeightSmall,
-                        { color: Colors.white },
-                      ]}
+                      style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}
                     >
                       {/* {profile?.gender || '--'} */}
                       Male
@@ -691,11 +642,7 @@ const ProfileDetails = () => {
                       City
                     </Text>
                     <Text
-                      style={[
-                        Fonts.fontSizeTiny,
-                        Fonts.fontWeightSmall,
-                        { color: Colors.white },
-                      ]}
+                      style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}
                     >
                       {/* {profile?.city || '--'} */}
                       New Delhi
@@ -787,11 +734,7 @@ const ProfileDetails = () => {
                       Parents/Guardian number
                     </Text>
                     <Text
-                      style={[
-                        Fonts.fontSizeTiny,
-                        Fonts.fontWeightSmall,
-                        { color: Colors.white },
-                      ]}
+                      style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}
                     >
                       {/* {encryptNumber(profile?.guardianNumber) || '--'} */}
                       9*****3210
@@ -851,9 +794,7 @@ const ProfileDetails = () => {
                 >
                   ACADEMIC
                 </Text>
-                <TouchableOpacity
-                  onPress={() => setEditAcademicDetailsBottomSheet(true)}
-                >
+                <TouchableOpacity onPress={() => setEditAcademicDetailsBottomSheet(true)}>
                   <Text
                     style={[
                       Fonts.fontWeightTiny,
@@ -878,13 +819,7 @@ const ProfileDetails = () => {
                   },
                 ]}
               >
-                <View
-                  style={[
-                    Layout.display,
-                    Layout.row,
-                    Layout.justifyContentBetween,
-                  ]}
-                >
+                <View style={[Layout.display, Layout.row, Layout.justifyContentBetween]}>
                   <View style={{ width: '55%' }}>
                     <Text
                       style={[
@@ -929,11 +864,7 @@ const ProfileDetails = () => {
                     Coaching Class{' '}
                   </Text>
                   <Text
-                    style={[
-                      Fonts.fontSizeTiny,
-                      Fonts.fontWeightSmall,
-                      { color: Colors.white },
-                    ]}
+                    style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}
                   >
                     {/* {profile?.academic?.coachingClass || '--'} */}
                     Aakash Institute
@@ -959,11 +890,7 @@ const ProfileDetails = () => {
                     Target Year
                   </Text>
                   <Text
-                    style={[
-                      Fonts.fontSizeTiny,
-                      Fonts.fontWeightSmall,
-                      { color: Colors.white },
-                    ]}
+                    style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}
                   >
                     {/* {profile?.academic?.targetYear || '--'} */}
                     2023
@@ -989,11 +916,7 @@ const ProfileDetails = () => {
                     Current grade
                   </Text>
                   <Text
-                    style={[
-                      Fonts.fontSizeTiny,
-                      Fonts.fontWeightSmall,
-                      { color: Colors.white },
-                    ]}
+                    style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}
                   >
                     {/* {profile?.academic?.currentGrade || '--'} */}
                     12th

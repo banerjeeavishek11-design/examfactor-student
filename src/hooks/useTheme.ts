@@ -1,15 +1,7 @@
 import { useColorScheme } from 'react-native';
 import { useSelector } from 'react-redux';
 import { DarkTheme, DefaultTheme } from '@react-navigation/native';
-import {
-  Common,
-  Fonts,
-  Gutters,
-  Images,
-  Layout,
-  themes,
-  DefaultVariables,
-} from '../theme';
+import { Common, Fonts, Gutters, Images, Layout, themes, DefaultVariables } from '../theme';
 import { ThemeState } from '../store/theme';
 import {
   ThemeVariables,
@@ -23,12 +15,8 @@ export default function () {
   const colorScheme = useColorScheme();
 
   // Get current theme from the store
-  const currentTheme = useSelector(
-    (state: { theme: ThemeState }) => state.theme.theme
-  );
-  const isDark = useSelector(
-    (state: { theme: ThemeState }) => state.theme.darkMode
-  );
+  const currentTheme = useSelector((state: { theme: ThemeState }) => state.theme.theme);
+  const isDark = useSelector((state: { theme: ThemeState }) => state.theme.darkMode);
   const darkMode = isDark === null ? colorScheme === 'dark' : isDark;
 
   let variables = {};
@@ -118,12 +106,12 @@ const mergeVariables = (
   darkThemeConfig: Partial<ThemeVariables>
 ) => {
   return Object.entries(DefaultVariables).reduce((acc, [group, vars]) => {
-    const theme:
-      | Record<keyof typeof DefaultVariables, typeof vars>
-      | undefined = (themeConfig as any)[group];
-    const darkTheme:
-      | Record<keyof typeof DefaultVariables, typeof vars>
-      | undefined = (darkThemeConfig as any)[group];
+    const theme: Record<keyof typeof DefaultVariables, typeof vars> | undefined = (
+      themeConfig as any
+    )[group];
+    const darkTheme: Record<keyof typeof DefaultVariables, typeof vars> | undefined = (
+      darkThemeConfig as any
+    )[group];
 
     return {
       ...acc,
@@ -163,17 +151,17 @@ const mergeTheme = <F, G, I, L, C>(
   theme: Partial<Theme<F, G, I, L, C>>,
   darkTheme: Partial<Theme<F, G, I, L, C>>
 ) =>
-  Object.entries(baseTheme).reduce(
-    (acc, [key, value]) => ({
-      ...acc,
-      [key]: {
-        ...((value as any) || {}),
-        ...((theme as any)[key] || {}),
-        ...((darkTheme as any)[key] || {}),
-      },
-    }),
-    baseTheme
-  ) as typeof baseTheme;
+    Object.entries(baseTheme).reduce(
+      (acc, [key, value]) => ({
+        ...acc,
+        [key]: {
+          ...((value as any) || {}),
+          ...((theme as any)[key] || {}),
+          ...((darkTheme as any)[key] || {}),
+        },
+      }),
+      baseTheme
+    );
 
 /**
  * Merge the React Navigation Theme

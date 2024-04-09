@@ -6,7 +6,7 @@ import { TouchableOpacity } from 'react-native-gesture-handler';
 import DiagonisticTopicAndSubtopicBottomSheet from '../CustomBottomSheet/DiagonisticTopicAndSubtopicBottomSheet';
 import { Colors, Opacity } from '../../theme/Variables';
 
-const ChapterStepper = ({ list, handlePress}) => {
+const ChapterStepper = ({ list, handlePress }) => {
   const { Layout, Images, Fonts } = useTheme();
   const [
     diagonisticTopicAndSubTopicBottomSheetVisible,
@@ -35,20 +35,14 @@ const ChapterStepper = ({ list, handlePress}) => {
           .map((subTopic) => {
             return {
               ...subTopic,
-              completedStatus:
-                ele.state === 'COMPLETED'
-                  ? 2
-                  : ele.state === 'INPROGRESS'
-                  ? 1
-                  : 0,
+              completedStatus: ele.state === 'COMPLETED' ? 2 : ele.state === 'INPROGRESS' ? 1 : 0,
             };
           })
           .sort((a, b) => a.displaySeq - b.displaySeq);
 
         return {
           ...ele,
-          completedStatus:
-            ele.state === 'COMPLETED' ? 2 : ele.state === 'INPROGRESS' ? 1 : 0,
+          completedStatus: ele.state === 'COMPLETED' ? 2 : ele.state === 'INPROGRESS' ? 1 : 0,
           subTopics,
         };
       })
@@ -110,7 +104,7 @@ const ChapterStepper = ({ list, handlePress}) => {
                     style={[styles.buttonImage, { width: 70, height: 70 }]}
                   />
                 ) : ele.completedStatus == 1 ? (
-                  <AntDesign name='check' color={'black'} size={18} />
+                  <AntDesign name="check" color={'black'} size={18} />
                 ) : null}
               </View>
               <View>
@@ -119,18 +113,14 @@ const ChapterStepper = ({ list, handlePress}) => {
                     style={[
                       styles.stepperBoxVerticalLine,
                       {
-                        backgroundColor:
-                          ele.completedStatus === 1 ? '#3DD598' : '#4E4E58',
+                        backgroundColor: ele.completedStatus === 1 ? '#3DD598' : '#4E4E58',
                       },
                     ]}
                   ></View>
                 ) : null}
               </View>
             </View>
-            <Pressable
-              style={{ marginLeft: '10%' }}
-              onPress={() => handleChapterPress(ele.id)}
-            >
+            <Pressable style={{ marginLeft: '10%' }} onPress={() => handleChapterPress(ele.id)}>
               <Text
                 style={[
                   Fonts.fontSizeTiny,
@@ -140,8 +130,8 @@ const ChapterStepper = ({ list, handlePress}) => {
                       ele.completedStatus === 1
                         ? '#3DD598'
                         : selectedId === ele.id
-                        ? Colors.buttonBorderColor
-                        : '#FFFFFF',
+                          ? Colors.buttonBorderColor
+                          : '#FFFFFF',
                   },
                 ]}
               >
@@ -166,13 +156,13 @@ const ChapterStepper = ({ list, handlePress}) => {
           <View style={{ paddingRight: '4%' }}>
             <TouchableOpacity onPress={() => buttonClick(ele.name, ele.id)}>
               <AntDesign
-                name='right'
+                name="right"
                 color={
                   ele.completedStatus === 1
                     ? '#3DD598'
                     : selectedId === ele.id
-                    ? Colors.buttonBorderColor
-                    : '#FFFFFF'
+                      ? Colors.buttonBorderColor
+                      : '#FFFFFF'
                 }
                 size={18}
               />

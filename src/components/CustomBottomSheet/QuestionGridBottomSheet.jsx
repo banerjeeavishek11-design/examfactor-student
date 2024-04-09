@@ -494,8 +494,7 @@
 
 // export default QuestionGridBottmsheet;
 
-
-import React, { useState } from "react";
+import React, { useState } from 'react';
 import {
   View,
   Button,
@@ -505,13 +504,13 @@ import {
   Text,
   Image,
   ScrollView,
-} from "react-native";
-import { Colors, Opacity } from "../../theme/Variables";
-import { useTheme } from "../../hooks";
-import AntDesign from "react-native-vector-icons/AntDesign";
-import { sampleQuestion } from "../Modal/SampleQuestions";
-import { useSelector, useDispatch } from "react-redux";
-import { storeCurrentQuestionIndex } from "mobile-app-rn/src/store/questionGridBottomSheetData";
+} from 'react-native';
+import { Colors, Opacity } from '../../theme/Variables';
+import { useTheme } from '../../hooks';
+import AntDesign from 'react-native-vector-icons/AntDesign';
+import { sampleQuestion } from '../Modal/SampleQuestions';
+import { useSelector, useDispatch } from 'react-redux';
+import { storeCurrentQuestionIndex } from 'mobile-app-rn/src/store/questionGridBottomSheetData';
 
 const QuestionGridBottmsheet = (props) => {
   const {
@@ -564,15 +563,12 @@ const QuestionGridBottmsheet = (props) => {
           >
             <TouchableOpacity
               onPress={handleSlideDown}
-              style={{ position: "absolute", top: -35, left: "98%" }}
+              style={{ position: 'absolute', top: -35, left: '98%' }}
             >
               <AntDesign name="close" size={24} color="gray" />
             </TouchableOpacity>
             <View style={styles.center}>
-              <TouchableOpacity
-                style={styles.slideIndicator}
-                onPress={handleSlideDown}
-              >
+              <TouchableOpacity style={styles.slideIndicator} onPress={handleSlideDown}>
                 <AntDesign name="minus" size={24} color="#2F2B3A" />
               </TouchableOpacity>
             </View>
@@ -588,25 +584,25 @@ const QuestionGridBottmsheet = (props) => {
                   {
                     backgroundColor: Colors.CardBackgroundColor,
                     borderRadius: 12,
-                    marginTop: "5%",
+                    marginTop: '5%',
                   },
                 ]}
               >
-                {openFrom === "assessment" ? (
+                {openFrom === 'assessment' ? (
                   <View>
                     <View
                       style={[
                         Layout.row,
                         Layout.justifyContentBetween,
-                        { paddingLeft: "3%", paddingRight: "3%" },
+                        { paddingLeft: '3%', paddingRight: '3%' },
                       ]}
                     >
                       <View>
                         <View style={[Layout.rowHCenter]}>
                           <Image
-                            style={{ width: 20, height: 20, marginRight: "5%" }}
+                            style={{ width: 20, height: 20, marginRight: '5%' }}
                             source={Images.instructions.notAnswered}
-                            resizeMode={"contain"}
+                            resizeMode={'contain'}
                           />
                           <Text
                             style={[
@@ -618,11 +614,11 @@ const QuestionGridBottmsheet = (props) => {
                             Not answered
                           </Text>
                         </View>
-                        <View style={[Layout.rowHCenter, { marginTop: "4%" }]}>
+                        <View style={[Layout.rowHCenter, { marginTop: '4%' }]}>
                           <Image
-                            style={{ width: 20, height: 20, marginRight: "5%" }}
+                            style={{ width: 20, height: 20, marginRight: '5%' }}
                             source={Images.instructions.notVisited}
-                            resizeMode={"contain"}
+                            resizeMode={'contain'}
                           />
                           <Text
                             style={[
@@ -634,11 +630,11 @@ const QuestionGridBottmsheet = (props) => {
                             Not visited
                           </Text>
                         </View>
-                        <View style={[Layout.rowHCenter, { marginTop: "4%" }]}>
+                        <View style={[Layout.rowHCenter, { marginTop: '4%' }]}>
                           <Image
-                            style={{ width: 20, height: 20, marginRight: "5%" }}
+                            style={{ width: 20, height: 20, marginRight: '5%' }}
                             source={Images.instructions.current}
-                            resizeMode={"contain"}
+                            resizeMode={'contain'}
                           />
                           <Text
                             style={[
@@ -654,9 +650,9 @@ const QuestionGridBottmsheet = (props) => {
                       <View>
                         <View style={[Layout.rowHCenter]}>
                           <Image
-                            style={{ width: 20, height: 20, marginRight: "5%" }}
+                            style={{ width: 20, height: 20, marginRight: '5%' }}
                             source={Images.instructions.attempted}
-                            resizeMode={"contain"}
+                            resizeMode={'contain'}
                           />
                           <Text
                             style={[
@@ -668,11 +664,11 @@ const QuestionGridBottmsheet = (props) => {
                             Correct Answered
                           </Text>
                         </View>
-                        <View style={[Layout.rowHCenter, { marginTop: "4%" }]}>
+                        <View style={[Layout.rowHCenter, { marginTop: '4%' }]}>
                           <Image
-                            style={{ width: 20, height: 20, marginRight: "5%" }}
+                            style={{ width: 20, height: 20, marginRight: '5%' }}
                             source={Images.instructions.markedAndAnswered}
-                            resizeMode={"contain"}
+                            resizeMode={'contain'}
                           />
                           <Text
                             style={[
@@ -684,11 +680,11 @@ const QuestionGridBottmsheet = (props) => {
                             Marked & answered
                           </Text>
                         </View>
-                        <View style={[Layout.rowHCenter, { marginTop: "4%" }]}>
+                        <View style={[Layout.rowHCenter, { marginTop: '4%' }]}>
                           <Image
-                            style={{ width: 20, height: 20, marginRight: "5%" }}
+                            style={{ width: 20, height: 20, marginRight: '5%' }}
                             source={Images.instructions.marked}
-                            resizeMode={"contain"}
+                            resizeMode={'contain'}
                           />
                           <Text
                             style={[
@@ -709,15 +705,15 @@ const QuestionGridBottmsheet = (props) => {
                       style={[
                         Layout.row,
                         Layout.justifyContentBetween,
-                        { paddingLeft: "3%", paddingRight: "3%" },
+                        { paddingLeft: '3%', paddingRight: '3%' },
                       ]}
                     >
                       <View>
                         <View style={[Layout.rowHCenter]}>
                           <Image
-                            style={{ width: 20, height: 20, marginRight: "5%" }}
+                            style={{ width: 20, height: 20, marginRight: '5%' }}
                             source={Images.instructions.notAnswered}
-                            resizeMode={"contain"}
+                            resizeMode={'contain'}
                           />
                           <Text
                             style={[
@@ -729,11 +725,11 @@ const QuestionGridBottmsheet = (props) => {
                             Incorrect answered
                           </Text>
                         </View>
-                        <View style={[Layout.rowHCenter, { marginTop: "4%" }]}>
+                        <View style={[Layout.rowHCenter, { marginTop: '4%' }]}>
                           <Image
-                            style={{ width: 20, height: 20, marginRight: "5%" }}
+                            style={{ width: 20, height: 20, marginRight: '5%' }}
                             source={Images.instructions.current}
-                            resizeMode={"contain"}
+                            resizeMode={'contain'}
                           />
                           <Text
                             style={[
@@ -749,9 +745,9 @@ const QuestionGridBottmsheet = (props) => {
                       <View>
                         <View style={[Layout.rowHCenter]}>
                           <Image
-                            style={{ width: 20, height: 20, marginRight: "5%" }}
+                            style={{ width: 20, height: 20, marginRight: '5%' }}
                             source={Images.instructions.attempted}
-                            resizeMode={"contain"}
+                            resizeMode={'contain'}
                           />
                           <Text
                             style={[
@@ -787,14 +783,14 @@ const QuestionGridBottmsheet = (props) => {
 
               {assessmentInstruction?.map((ele, i) => (
                 <View key={ele.sectionName}>
-                  {scholarShipName === "Scholarship Test" ? (
+                  {scholarShipName === 'Scholarship Test' ? (
                     <Text
                       style={[
                         Fonts.fontSizeTiny,
                         Fonts.fontWeightLarge,
                         {
                           color: Colors.white,
-                          marginTop: "6%",
+                          marginTop: '6%',
                           opacity: Opacity.opacity,
                         },
                       ]}
@@ -808,7 +804,7 @@ const QuestionGridBottmsheet = (props) => {
                         Fonts.fontWeightLarge,
                         {
                           color: Colors.white,
-                          marginTop: "6%",
+                          marginTop: '6%',
                           opacity: Opacity.opacity,
                         },
                       ]}
@@ -819,17 +815,17 @@ const QuestionGridBottmsheet = (props) => {
                 </View>
               ))}
 
-              <View style={{ flexDirection: "row", flexWrap: "wrap" }}>
-                {openFrom === "assessment"
+              <View style={{ flexDirection: 'row', flexWrap: 'wrap' }}>
+                {openFrom === 'assessment'
                   ? sectionQustions?.map((ele, index) => (
                       <View
                         key={ele.id}
                         style={{
-                          flexDirection: "row",
-                          marginRight: "2.5%",
+                          flexDirection: 'row',
+                          marginRight: '2.5%',
                           // flexWrap:'wrap',
-                          marginBottom: "3%",
-                          marginTop: "5%",
+                          marginBottom: '3%',
+                          marginTop: '5%',
                         }}
                       >
                         <TouchableOpacity
@@ -841,25 +837,25 @@ const QuestionGridBottmsheet = (props) => {
                             {
                               borderColor:
                                 currentQuestionIndex === index
-                                  ? "#6696E0"
-                                  : ele.status === "SAVE_AND_MARK_FOR_REVIEW"
-                                  ? "#B98A23"
-                                  : ele.status === "MARK_FOR_REVIEW_AND_NEXT"
-                                  ? "#B98A23"
-                                  : ele.status === "SAVE_AND_NEXT"
-                                  ? "#007A4B"
-                                  : ele.status === "NOt_Answered"
-                                  ? "red"
-                                  : "#69788C",
+                                  ? '#6696E0'
+                                  : ele.status === 'SAVE_AND_MARK_FOR_REVIEW'
+                                    ? '#B98A23'
+                                    : ele.status === 'MARK_FOR_REVIEW_AND_NEXT'
+                                      ? '#B98A23'
+                                      : ele.status === 'SAVE_AND_NEXT'
+                                        ? '#007A4B'
+                                        : ele.status === 'NOt_Answered'
+                                          ? 'red'
+                                          : '#69788C',
                             },
                           ]}
                         >
                           <Text
                             style={{
-                              color: "#fff",
+                              color: '#fff',
                               fontSize: 14,
-                              fontWeight: "700",
-                              textAlign: "center",
+                              fontWeight: '700',
+                              textAlign: 'center',
                             }}
                           >
                             {index + 1}
@@ -870,7 +866,7 @@ const QuestionGridBottmsheet = (props) => {
                                 {
                                   width: 20,
                                   height: 20,
-                                  position: "absolute",
+                                  position: 'absolute',
                                   top: -9,
                                   left: 28,
                                 },
@@ -878,13 +874,13 @@ const QuestionGridBottmsheet = (props) => {
                               source={Images.instructions.current}
                               resizeMode="contain"
                             />
-                          ) : ele.status === "SAVE_AND_MARK_FOR_REVIEW" ? (
+                          ) : ele.status === 'SAVE_AND_MARK_FOR_REVIEW' ? (
                             <Image
                               style={[
                                 {
                                   width: 20,
                                   height: 20,
-                                  position: "absolute",
+                                  position: 'absolute',
                                   top: -9,
                                   left: 28,
                                 },
@@ -892,13 +888,13 @@ const QuestionGridBottmsheet = (props) => {
                               source={Images.instructions.markedAndAnswered}
                               resizeMode="contain"
                             />
-                          ) : ele.status === "MARK_FOR_REVIEW_AND_NEXT" ? (
+                          ) : ele.status === 'MARK_FOR_REVIEW_AND_NEXT' ? (
                             <Image
                               style={[
                                 {
                                   width: 20,
                                   height: 20,
-                                  position: "absolute",
+                                  position: 'absolute',
                                   top: -9,
                                   left: 28,
                                 },
@@ -906,13 +902,13 @@ const QuestionGridBottmsheet = (props) => {
                               source={Images.instructions.marked}
                               resizeMode="contain"
                             />
-                          ) : ele.status === "SAVE_AND_NEXT" ? (
+                          ) : ele.status === 'SAVE_AND_NEXT' ? (
                             <Image
                               style={[
                                 {
                                   width: 20,
                                   height: 20,
-                                  position: "absolute",
+                                  position: 'absolute',
                                   top: -9,
                                   left: 28,
                                 },
@@ -920,13 +916,13 @@ const QuestionGridBottmsheet = (props) => {
                               source={Images.instructions.attempted}
                               resizeMode="contain"
                             />
-                          ) : ele.status === "NOt_Answered" ? (
+                          ) : ele.status === 'NOt_Answered' ? (
                             <Image
                               style={[
                                 {
                                   width: 20,
                                   height: 20,
-                                  position: "absolute",
+                                  position: 'absolute',
                                   top: -9,
                                   left: 28,
                                 },
@@ -940,7 +936,7 @@ const QuestionGridBottmsheet = (props) => {
                                 {
                                   width: 20,
                                   height: 20,
-                                  position: "absolute",
+                                  position: 'absolute',
                                   top: -9,
                                   left: 28,
                                 },
@@ -956,11 +952,11 @@ const QuestionGridBottmsheet = (props) => {
                       <View
                         key={i}
                         style={{
-                          flexDirection: "row",
-                          marginRight: "2.5%",
+                          flexDirection: 'row',
+                          marginRight: '2.5%',
                           // flexWrap:'wrap',
-                          marginBottom: "3%",
-                          marginTop: "5%",
+                          marginBottom: '3%',
+                          marginTop: '5%',
                         }}
                       >
                         <TouchableOpacity
@@ -972,74 +968,72 @@ const QuestionGridBottmsheet = (props) => {
                             {
                               borderColor:
                                 currentQuestionIndexFromSolution === i
-                                  ? "#6696E0"
-                                  : item?.true === "SAVE_AND_MARK_FOR_REVIEW"
-                                  ? "#B98A23"
-                                  : item?.status === "MARK_FOR_REVIEW_AND_NEXT"
-                                  ? "#B98A23"
-                                  : item?.correct === true
-                                  ? "green"
-                                  : item?.correct === false
-                                  ? "red"
-                                  : "#69788C",
+                                  ? '#6696E0'
+                                  : item?.true === 'SAVE_AND_MARK_FOR_REVIEW'
+                                    ? '#B98A23'
+                                    : item?.status === 'MARK_FOR_REVIEW_AND_NEXT'
+                                      ? '#B98A23'
+                                      : item?.correct === true
+                                        ? 'green'
+                                        : item?.correct === false
+                                          ? 'red'
+                                          : '#69788C',
                             },
                           ]}
                         >
                           <Text
                             style={{
-                              color: "#fff",
+                              color: '#fff',
                               fontSize: 14,
-                              fontWeight: "700",
-                              textAlign: "center",
+                              fontWeight: '700',
+                              textAlign: 'center',
                             }}
                           >
                             {i + 1}
                           </Text>
-                          {item?.correct === true &&
-                          currentQuestionIndexFromSolution !== i ? (
-                            <Image
+                          {item?.correct === true && currentQuestionIndexFromSolution !== i ? (
+                          <Image
+                            style={[
+                              {
+                                width: 20,
+                                height: 20,
+                                position: 'absolute',
+                                top: -9,
+                                left: 28,
+                              },
+                            ]}
+                            source={Images.instructions.attempted}
+                            resizeMode="contain"
+                          />
+                        ) : item?.correct === false && currentQuestionIndexFromSolution !== i ? (
+                          <Image
                               style={[
-                                {
+                              {
                                   width: 20,
                                   height: 20,
-                                  position: "absolute",
-                                  top: -9,
-                                  left: 28,
-                                },
-                              ]}
-                              source={Images.instructions.attempted}
-                              resizeMode="contain"
-                            />
-                          ) : item?.correct === false &&
-                            currentQuestionIndexFromSolution !== i ? (
-                            <Image
-                              style={[
-                                {
-                                  width: 20,
-                                  height: 20,
-                                  position: "absolute",
-                                  top: -9,
+                                  position: 'absolute',
+                                top: -9,
                                   left: 28,
                                 },
                               ]}
                               source={Images.instructions.notAnswered}
                               resizeMode="contain"
-                            />
+                          />
                           ) : currentQuestionIndexFromSolution == i ? (
                             <Image
                               style={[
-                                {
+                              {
                                   width: 20,
                                   height: 20,
-                                  position: "absolute",
-                                  top: -9,
+                                  position: 'absolute',
+                                top: -9,
                                   left: 28,
                                 },
-                              ]}
+                            ]}
                               source={Images.instructions.current}
                               resizeMode="contain"
                             />
-                          ) : null}
+                        ) : null}
                         </TouchableOpacity>
                       </View>
                     ))}
@@ -1055,13 +1049,13 @@ const QuestionGridBottmsheet = (props) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    justifyContent: "center",
-    alignItems: "center",
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   modalContainer: {
     flex: 1,
-    justifyContent: "flex-end",
-    backgroundColor: "rgba(0, 0, 0, 0.9)",
+    justifyContent: 'flex-end',
+    backgroundColor: 'rgba(0, 0, 0, 0.9)',
   },
   bottomSheetContent: {
     height: 450,
@@ -1072,28 +1066,28 @@ const styles = StyleSheet.create({
   },
   scrollContentContainer: {
     flexGrow: 1,
-    paddingBottom: "5%",
+    paddingBottom: '5%',
   },
   center: {
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "center",
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   slideIndicator: {
     width: 88,
     height: 8,
-    backgroundColor: "#2F2B3A",
+    backgroundColor: '#2F2B3A',
     borderRadius: 20,
-    alignSelf: "center",
+    alignSelf: 'center',
   },
   questionsGridBox: {
     width: 46,
     height: 45,
     borderWidth: 1,
-    borderColor: "#fff",
+    borderColor: '#fff',
     borderRadius: 8,
-    justifyContent: "center",
-    alignItems: "center",
+    justifyContent: 'center',
+    alignItems: 'center',
   },
 });
 

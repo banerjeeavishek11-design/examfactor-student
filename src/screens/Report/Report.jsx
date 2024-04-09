@@ -1,31 +1,14 @@
-import {
-  StyleSheet,
-  Text,
-  View,
-  ScrollView,
-  Image,
-  ActivityIndicator,
-  Alert,
-} from 'react-native';
+import { StyleSheet, Text, View, ScrollView, Image } from 'react-native';
 import { TouchableOpacity } from 'react-native-gesture-handler';
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { Divider } from 'react-native-paper';
 import { Colors, Opacity } from '../../theme/Variables';
 import { useTheme } from '../../hooks';
-import { useSelector, useDispatch } from 'react-redux';
+import { useDispatch } from 'react-redux';
 import { useNavigation } from '@react-navigation/native';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import { useRoute } from '@react-navigation/native';
 import { Reportcharts } from '../../components';
-import { formatSecond2 } from '../../utils/date-time-utility';
-import TopicWiseTable from './TopicWiseTable';
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import {
-  getViewReportByAssessmentSubmitId,
-  getLeaderBoardDetails,
-} from '../../services/studentService';
-import { notifyMessage } from '../../utils/error-toast-API';
-import { showViewReport } from '../../store/viewReportData';
 
 const Report = () => {
   const { Layout, Images, Fonts } = useTheme();
@@ -148,49 +131,48 @@ const Report = () => {
 
   const displayedData = [
     {
-      id: 1
+      id: 1,
     },
     {
-      id: 2
-    }
-  ]
+      id: 2,
+    },
+  ];
 
   const demoLeaderBoard = [
     {
       id: 1,
       name: 'Jann',
-      rank: 1
+      rank: 1,
     },
     {
       id: 1,
       name: 'Shyam',
-      rank: 2
+      rank: 2,
     },
     {
       id: 1,
       name: 'Rakesh',
-      rank: 3
+      rank: 3,
     },
     {
       id: 1,
       name: 'Madhu',
-      rank: 3
+      rank: 3,
     },
     {
       id: 1,
       name: 'Ritu',
-      rank: 4
+      rank: 4,
     },
     {
       id: 1,
       name: 'Riuyan',
-      rank: 5
+      rank: 5,
     },
-  ]
+  ];
 
   return (
     <View style={[Layout.container]}>
-
       <View>
         <View style={[Layout.paddingForFullScreen, { paddingBottom: '0%' }]}>
           <View
@@ -202,13 +184,7 @@ const Report = () => {
             ]}
           >
             <TouchableOpacity onPress={() => navigation.goBack()}>
-              <View
-                style={[
-                  Layout.row,
-                  Layout.alignItemsCenter,
-                  { display: 'flex' },
-                ]}
-              >
+              <View style={[Layout.row, Layout.alignItemsCenter, { display: 'flex' }]}>
                 <Image
                   style={{
                     width: 7,
@@ -232,7 +208,6 @@ const Report = () => {
             </TouchableOpacity>
           </View>
 
-
           <Text
             style={[
               Fonts.fontSizeRegular,
@@ -244,7 +219,7 @@ const Report = () => {
               },
             ]}
           >
-            Report: 2.1 Science  -  Thermodynamics
+            Report: 2.1 Science - Thermodynamics
           </Text>
         </View>
         <ScrollView
@@ -276,7 +251,6 @@ const Report = () => {
                   Layout.alignItemsCenter,
                   Layout.justifyContentBetween,
                 ]}
-
               >
                 <Text
                   style={[
@@ -292,7 +266,7 @@ const Report = () => {
                   VIEW SOLUTION
                 </Text>
                 <AntDesign
-                  name='arrowright'
+                  name="arrowright"
                   size={20}
                   style={{
                     paddingRight: '3%',
@@ -315,9 +289,7 @@ const Report = () => {
               },
             ]}
           >
-            <View
-              style={[Layout.display, Layout.row, Layout.alignItemsCenter]}
-            >
+            <View style={[Layout.display, Layout.row, Layout.alignItemsCenter]}>
               <Image
                 style={{
                   width: 20,
@@ -329,12 +301,7 @@ const Report = () => {
                 resizeMode={'contain'}
               />
               <View
-                style={[
-                  Layout.display,
-                  Layout.row,
-                  Layout.justifyContentBetween,
-                  { width: '88%' },
-                ]}
+                style={[Layout.display, Layout.row, Layout.justifyContentBetween, { width: '88%' }]}
               >
                 <Text
                   style={[
@@ -345,13 +312,7 @@ const Report = () => {
                 >
                   Score
                 </Text>
-                <Text
-                  style={[
-                    Fonts.fontSizeTiny,
-                    Fonts.fontWeightTiny,
-                    { color: Colors.white },
-                  ]}
-                >
+                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightTiny, { color: Colors.white }]}>
                   80/100
                 </Text>
               </View>
@@ -359,12 +320,7 @@ const Report = () => {
             <Divider style={{ marginTop: '5%' }} />
 
             <View
-              style={[
-                Layout.display,
-                Layout.row,
-                Layout.alignItemsCenter,
-                { marginTop: '5%' },
-              ]}
+              style={[Layout.display, Layout.row, Layout.alignItemsCenter, { marginTop: '5%' }]}
             >
               <Image
                 style={{ width: 20, height: 20, marginRight: '5%' }}
@@ -372,12 +328,7 @@ const Report = () => {
                 resizeMode={'contain'}
               />
               <View
-                style={[
-                  Layout.display,
-                  Layout.row,
-                  Layout.justifyContentBetween,
-                  { width: '88%' },
-                ]}
+                style={[Layout.display, Layout.row, Layout.justifyContentBetween, { width: '88%' }]}
               >
                 <Text
                   style={[
@@ -388,29 +339,16 @@ const Report = () => {
                 >
                   Accuracy
                 </Text>
-                <Text
-                  style={[
-                    Fonts.fontSizeTiny,
-                    Fonts.fontWeightTiny,
-                    { color: Colors.white },
-                  ]}
-                >
+                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightTiny, { color: Colors.white }]}>
                   50%
                 </Text>
               </View>
             </View>
 
-
-
             <Divider style={{ marginTop: '5%' }} />
 
             <View
-              style={[
-                Layout.display,
-                Layout.row,
-                Layout.alignItemsCenter,
-                { marginTop: '5%' },
-              ]}
+              style={[Layout.display, Layout.row, Layout.alignItemsCenter, { marginTop: '5%' }]}
             >
               <Image
                 style={{
@@ -423,12 +361,7 @@ const Report = () => {
                 resizeMode={'contain'}
               />
               <View
-                style={[
-                  Layout.display,
-                  Layout.row,
-                  Layout.justifyContentBetween,
-                  { width: '88%' },
-                ]}
+                style={[Layout.display, Layout.row, Layout.justifyContentBetween, { width: '88%' }]}
               >
                 <Text
                   style={[
@@ -439,25 +372,14 @@ const Report = () => {
                 >
                   Percentage
                 </Text>
-                <Text
-                  style={[
-                    Fonts.fontSizeTiny,
-                    Fonts.fontWeightTiny,
-                    { color: Colors.white },
-                  ]}
-                >
+                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightTiny, { color: Colors.white }]}>
                   70%
                 </Text>
               </View>
             </View>
             <Divider style={{ marginTop: '5%' }} />
             <View
-              style={[
-                Layout.display,
-                Layout.row,
-                Layout.alignItemsCenter,
-                { marginTop: '5%' },
-              ]}
+              style={[Layout.display, Layout.row, Layout.alignItemsCenter, { marginTop: '5%' }]}
             >
               <Image
                 style={{ width: 20, height: 20, marginRight: '5%' }}
@@ -465,12 +387,7 @@ const Report = () => {
                 resizeMode={'contain'}
               />
               <View
-                style={[
-                  Layout.display,
-                  Layout.row,
-                  Layout.justifyContentBetween,
-                  { width: '88%' },
-                ]}
+                style={[Layout.display, Layout.row, Layout.justifyContentBetween, { width: '88%' }]}
               >
                 <Text
                   style={[
@@ -481,13 +398,7 @@ const Report = () => {
                 >
                   Percentile
                 </Text>
-                <Text
-                  style={[
-                    Fonts.fontSizeTiny,
-                    Fonts.fontWeightTiny,
-                    { color: Colors.white },
-                  ]}
-                >
+                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightTiny, { color: Colors.white }]}>
                   20
                 </Text>
               </View>
@@ -512,33 +423,21 @@ const Report = () => {
               >
                 LEADERBOARD
               </Text>
-
             </View>
             <View style={styles.content}>
-
               <View>
-
                 <View style={styles.header}>
                   <Text
-                    style={[
-                      Fonts.fontSizeTiny,
-                      Fonts.fontWeightLarge,
-                      { color: Colors.white },
-                    ]}
+                    style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white }]}
                   >
                     Student Name
                   </Text>
                   <Text
-                    style={[
-                      Fonts.fontSizeTiny,
-                      Fonts.fontWeightLarge,
-                      { color: Colors.white },
-                    ]}
+                    style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white }]}
                   >
                     (your rank) 20
                   </Text>
                 </View>
-
               </View>
 
               {demoLeaderBoard?.map((item, index) => (
@@ -557,17 +456,11 @@ const Report = () => {
                       { color: Colors.textGray, width: '75%' },
                     ]}
                   >
-
                     {item?.name}
                   </Text>
                   <Text
-                    style={[
-                      Fonts.fontSizeTiny,
-                      Fonts.fontWeightSmall,
-                      { color: Colors.textGray },
-                    ]}
+                    style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.textGray }]}
                   >
-
                     {item?.rank}
                   </Text>
                 </View>
@@ -602,11 +495,7 @@ const Report = () => {
               >
                 <View>
                   <Text
-                    style={[
-                      Fonts.fontSizeTiny,
-                      Fonts.fontWeightLarge,
-                      { color: Colors.white },
-                    ]}
+                    style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white }]}
                   >
                     Score
                   </Text>
@@ -668,7 +557,6 @@ const Report = () => {
                         60/100
                       </Text>
                     </View>
-
                   </View>
                 </View>
                 <View>
@@ -739,7 +627,6 @@ const Report = () => {
                         50%
                       </Text>
                     </View>
-
                   </View>
                 </View>
                 <View>
@@ -788,7 +675,6 @@ const Report = () => {
                       >
                         <View
                           style={{
-
                             height: 6,
                             borderRadius: 6,
                             backgroundColor: Colors.correctAnswerColor,
@@ -805,11 +691,9 @@ const Report = () => {
                           },
                         ]}
                       >
-
                         20
                       </Text>
                     </View>
-
                   </View>
                 </View>
               </View>
@@ -821,7 +705,6 @@ const Report = () => {
           </>
         </ScrollView>
       </View>
-
     </View>
   );
 };
