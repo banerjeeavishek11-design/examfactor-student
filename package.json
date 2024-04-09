@@ -1,6 +1,6 @@
 {
   "name": "MyApp",
-  "version": "1.0.24",
+  "version": "0.0.3",
   "private": true,
   "scripts": {
     "android": "react-native run-android --active-arch-only",
