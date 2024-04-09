@@ -101,6 +101,9 @@ android {
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode versionMajor * 10000 + versionMinor * 100 + versionPatch
         versionName "${versionMajor}.${versionMinor}.${versionPatch}"
+
+        println "#### | Version code: $versionCode"
+        println "#### | Version name: $versionName"
         manifestPlaceholders = [appAuthRedirectScheme: 'com.examfactor.learner']
     }
 
