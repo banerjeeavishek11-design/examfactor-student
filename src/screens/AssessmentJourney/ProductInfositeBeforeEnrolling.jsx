@@ -352,7 +352,6 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                   </Text>
                 </View>
               </TouchableOpacity>
-              <HeaderCoin />
             </View>
           </View>
 

@@ -1,12 +1,12 @@
-import React, { useEffect } from 'react';
-import { SafeAreaView, StatusBar } from 'react-native';
-import { createStackNavigator } from '@react-navigation/stack';
+import React, { useEffect } from "react";
+import { SafeAreaView, StatusBar } from "react-native";
+import { createStackNavigator } from "@react-navigation/stack";
 import {
   DarkTheme,
   NavigationContainer,
   useNavigationContainerRef,
-} from '@react-navigation/native';
-import { Colors } from '../theme/Variables';
+} from "@react-navigation/native";
+import { Colors } from "../theme/Variables";
 import {
   AppGuideScreen,
   AssessmentInsights,
@@ -51,28 +51,29 @@ import {
   ScholarShipTestResult,
   BookmarkedQuestionSolution,
   SaptarshiLoginScreen,
-  PaymentGateway,
+  // NotificationTab
   // LoginScreen
-} from '../screens';
-import { useTheme } from '../hooks';
-import MainNavigator from './Main';
-import { useFlipper } from '@react-navigation/devtools';
-import { ApplicationStackParamList } from '../../@types/navigation';
-import UnauthorizedStack from './UnauthorizedStack';
-import AuthorizecStack from './AuthorizecStack';
-import { Assessment, NewStory, SubjectDetailsCarousel } from '../components';
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import { getUserActivity } from '../services/studentService';
-import DiagnosTicsAssessment from '../screens/NEOJourney/DiagnosTicsAssessment';
-import PaymentFailure from '../screens/SaptarshiLoginFlow/PaymentFailure';
-import SidebarUnAuthed from '../screens/SidebarAuthed/SidebarAuthed';
+} from "../screens";
+import { useTheme } from "../hooks";
+import MainNavigator from "./Main";
+import { useFlipper } from "@react-navigation/devtools";
+import { ApplicationStackParamList } from "../../@types/navigation";
+import UnauthorizedStack from "./UnauthorizedStack";
+import AuthorizecStack from "./AuthorizecStack";
+import { Assessment, NewStory, SubjectDetailsCarousel } from "../components";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { getUserActivity } from "../services/studentService";
+import DiagnosTicsAssessment from "../screens/NEOJourney/DiagnosTicsAssessment";
+import PaymentFailure from "../screens/SaptarshiLoginFlow/PaymentFailure";
+import SidebarUnAuthed from "../screens/SidebarAuthed/SidebarAuthed";
+import Notification from "../screens/Notifications/Notification";
 
 const Stack = createStackNavigator();
 // const Stack = createStackNavigator<ApplicationStackParamList>();
 
 // @refresh reset
 const ApplicationNavigator = (props) => {
-  console.log('props', props);
+  console.log("props", props);
   const { Layout, darkMode, NavigationTheme } = useTheme();
   const { colors } = NavigationTheme;
 
@@ -81,13 +82,19 @@ const ApplicationNavigator = (props) => {
   useFlipper(navigationRef);
 
   const linking = {
-    prefixes: ['examfactor://'],
+    prefixes: ["examfactor://"],
   };
 
   return (
-    <SafeAreaView style={[Layout.fill, { backgroundColor: Colors.screenBackgroundColor }]}>
-      <NavigationContainer linking={linking} theme={DarkTheme} ref={navigationRef}>
-        <StatusBar barStyle={darkMode ? 'light-content' : 'dark-content'} />
+    <SafeAreaView
+      style={[Layout.fill, { backgroundColor: Colors.screenBackgroundColor }]}
+    >
+      <NavigationContainer
+        linking={linking}
+        theme={DarkTheme}
+        ref={navigationRef}
+      >
+        <StatusBar barStyle={darkMode ? "light-content" : "dark-content"} />
         <Stack.Navigator screenOptions={{ headerShown: false }}>
           <Stack.Screen name="Startup" component={Startup} />
           {/* <Stack.Screen name="Main" component={MainNavigator} /> */}
@@ -98,11 +105,14 @@ const ApplicationNavigator = (props) => {
             name="Forgot"
             component={Forgot}
             options={{
-              drawerLabelStyle: { fontWeight: 'bold', fontSize: 16 },
+              drawerLabelStyle: { fontWeight: "bold", fontSize: 16 },
               drawerContentContainerStyle: { paddingVertical: 20 },
             }}
           />
-          <Stack.Screen name="PaymentFailureScreen" component={PaymentFailure} />
+          <Stack.Screen
+            name="PaymentFailureScreen"
+            component={PaymentFailure}
+          />
 
           {/* <Stack.Screen
             name="Profile"
@@ -119,7 +129,7 @@ const ApplicationNavigator = (props) => {
             name="Coins"
             component={Coins}
             options={{
-              drawerLabelStyle: { fontWeight: 'bold', fontSize: 16 },
+              drawerLabelStyle: { fontWeight: "bold", fontSize: 16 },
               drawerContentContainerStyle: { paddingVertical: 20 },
             }}
           />
@@ -127,7 +137,7 @@ const ApplicationNavigator = (props) => {
             name="Coinhistory"
             component={Coinhistory}
             options={{
-              drawerLabelStyle: { fontWeight: 'bold', fontSize: 16 },
+              drawerLabelStyle: { fontWeight: "bold", fontSize: 16 },
               drawerContentContainerStyle: { paddingVertical: 20 },
             }}
           />
@@ -135,7 +145,7 @@ const ApplicationNavigator = (props) => {
             name="NewStory"
             component={NewStory}
             options={{
-              drawerLabelStyle: { fontWeight: 'bold', fontSize: 16 },
+              drawerLabelStyle: { fontWeight: "bold", fontSize: 16 },
               drawerContentContainerStyle: { paddingVertical: 20 },
             }}
           />
@@ -143,16 +153,16 @@ const ApplicationNavigator = (props) => {
             name="SubjectDetailsCarousel"
             component={SubjectDetailsCarousel}
             options={{
-              drawerLabelStyle: { fontWeight: 'bold', fontSize: 16 },
+              drawerLabelStyle: { fontWeight: "bold", fontSize: 16 },
               drawerContentContainerStyle: { paddingVertical: 20 },
-              cardStyle: { backgroundColor: 'white' },
+              cardStyle: { backgroundColor: "white" },
             }}
           />
           <Stack.Screen
             name="CouponsDetails"
             component={CouponsDetails}
             options={{
-              drawerLabelStyle: { fontWeight: 'bold', fontSize: 16 },
+              drawerLabelStyle: { fontWeight: "bold", fontSize: 16 },
               drawerContentContainerStyle: { paddingVertical: 20 },
             }}
           />
@@ -160,7 +170,7 @@ const ApplicationNavigator = (props) => {
             name="SubjectInsights"
             component={SubjectInsights}
             options={{
-              drawerLabelStyle: { fontWeight: 'bold', fontSize: 16 },
+              drawerLabelStyle: { fontWeight: "bold", fontSize: 16 },
               drawerContentContainerStyle: { paddingVertical: 20 },
             }}
           />
@@ -168,7 +178,7 @@ const ApplicationNavigator = (props) => {
             name="BookmarkedQuestions"
             component={BookmarkedQuestions}
             options={{
-              drawerLabelStyle: { fontWeight: 'bold', fontSize: 16 },
+              drawerLabelStyle: { fontWeight: "bold", fontSize: 16 },
               drawerContentContainerStyle: { paddingVertical: 20 },
             }}
           />
@@ -176,7 +186,7 @@ const ApplicationNavigator = (props) => {
             name="BookmarkedQuestionSolution"
             component={BookmarkedQuestionSolution}
             options={{
-              drawerLabelStyle: { fontWeight: 'bold', fontSize: 16 },
+              drawerLabelStyle: { fontWeight: "bold", fontSize: 16 },
               drawerContentContainerStyle: { paddingVertical: 20 },
             }}
           />
@@ -184,7 +194,7 @@ const ApplicationNavigator = (props) => {
             name="BlogsScreen"
             component={BlogsScreen}
             options={{
-              drawerLabelStyle: { fontWeight: 'bold', fontSize: 16 },
+              drawerLabelStyle: { fontWeight: "bold", fontSize: 16 },
               drawerContentContainerStyle: { paddingVertical: 20 },
             }}
           />
@@ -192,7 +202,7 @@ const ApplicationNavigator = (props) => {
             name="TestimonialScreen"
             component={TestimonialScreen}
             options={{
-              drawerLabelStyle: { fontWeight: 'bold', fontSize: 16 },
+              drawerLabelStyle: { fontWeight: "bold", fontSize: 16 },
               drawerContentContainerStyle: { paddingVertical: 20 },
             }}
           />
@@ -200,7 +210,7 @@ const ApplicationNavigator = (props) => {
             name="ScholarShipTestInstruction"
             component={ScholarShipTestInstruction}
             options={{
-              drawerLabelStyle: { fontWeight: 'bold', fontSize: 16 },
+              drawerLabelStyle: { fontWeight: "bold", fontSize: 16 },
               drawerContentContainerStyle: { paddingVertical: 20 },
             }}
           />
@@ -208,7 +218,7 @@ const ApplicationNavigator = (props) => {
             name="ScholarShipTestResult"
             component={ScholarShipTestResult}
             options={{
-              drawerLabelStyle: { fontWeight: 'bold', fontSize: 16 },
+              drawerLabelStyle: { fontWeight: "bold", fontSize: 16 },
               drawerContentContainerStyle: { paddingVertical: 20 },
             }}
           />
@@ -216,7 +226,7 @@ const ApplicationNavigator = (props) => {
             name="NEOInsights"
             component={NEOInsights}
             options={{
-              drawerLabelStyle: { fontWeight: 'bold', fontSize: 16 },
+              drawerLabelStyle: { fontWeight: "bold", fontSize: 16 },
               drawerContentContainerStyle: { paddingVertical: 20 },
             }}
           />
@@ -224,7 +234,7 @@ const ApplicationNavigator = (props) => {
             name="TestInsights"
             component={AssessmentInsights}
             options={{
-              drawerLabelStyle: { fontWeight: 'bold', fontSize: 16 },
+              drawerLabelStyle: { fontWeight: "bold", fontSize: 16 },
               drawerContentContainerStyle: { paddingVertical: 20 },
             }}
           />
@@ -232,7 +242,7 @@ const ApplicationNavigator = (props) => {
             name="ProductPurchased"
             component={ProductPurchased}
             options={{
-              drawerLabelStyle: { fontWeight: 'bold', fontSize: 16 },
+              drawerLabelStyle: { fontWeight: "bold", fontSize: 16 },
               drawerContentContainerStyle: { paddingVertical: 20 },
             }}
           />
@@ -240,7 +250,7 @@ const ApplicationNavigator = (props) => {
             name="Recommended"
             component={Recommended}
             options={{
-              drawerLabelStyle: { fontWeight: 'bold', fontSize: 16 },
+              drawerLabelStyle: { fontWeight: "bold", fontSize: 16 },
               drawerContentContainerStyle: { paddingVertical: 20 },
             }}
           />
@@ -248,7 +258,7 @@ const ApplicationNavigator = (props) => {
             name="ProductInfositeBeforeEnroll"
             component={ProductInfositeBeforeEnroll}
             options={{
-              drawerLabelStyle: { fontWeight: 'bold', fontSize: 16 },
+              drawerLabelStyle: { fontWeight: "bold", fontSize: 16 },
               drawerContentContainerStyle: { paddingVertical: 20 },
             }}
           />
@@ -256,7 +266,7 @@ const ApplicationNavigator = (props) => {
             name="ProductInfositeAfterEnroll"
             component={ProductInfositeAfterEnroll}
             options={{
-              drawerLabelStyle: { fontWeight: 'bold', fontSize: 16 },
+              drawerLabelStyle: { fontWeight: "bold", fontSize: 16 },
               drawerContentContainerStyle: { paddingVertical: 20 },
             }}
           />
@@ -264,7 +274,7 @@ const ApplicationNavigator = (props) => {
             name="PaynowAfterEnroll"
             component={PaynowAfterEnroll}
             options={{
-              drawerLabelStyle: { fontWeight: 'bold', fontSize: 16 },
+              drawerLabelStyle: { fontWeight: "bold", fontSize: 16 },
               drawerContentContainerStyle: { paddingVertical: 20 },
             }}
           />
@@ -272,7 +282,7 @@ const ApplicationNavigator = (props) => {
             name="CountdownScreen"
             component={CountdownScreen}
             options={{
-              drawerLabelStyle: { fontWeight: 'bold', fontSize: 16 },
+              drawerLabelStyle: { fontWeight: "bold", fontSize: 16 },
               drawerContentContainerStyle: { paddingVertical: 20 },
             }}
           />
@@ -280,7 +290,7 @@ const ApplicationNavigator = (props) => {
             name="Instructions"
             component={Instructions}
             options={{
-              drawerLabelStyle: { fontWeight: 'bold', fontSize: 16 },
+              drawerLabelStyle: { fontWeight: "bold", fontSize: 16 },
               drawerContentContainerStyle: { paddingVertical: 20 },
             }}
           />
@@ -288,7 +298,7 @@ const ApplicationNavigator = (props) => {
             name="Assessment"
             component={Assessment}
             options={{
-              drawerLabelStyle: { fontWeight: 'bold', fontSize: 16 },
+              drawerLabelStyle: { fontWeight: "bold", fontSize: 16 },
               drawerContentContainerStyle: { paddingVertical: 20 },
             }}
           />
@@ -296,7 +306,7 @@ const ApplicationNavigator = (props) => {
             name="FinishTestSuccess"
             component={FinishTestSuccess}
             options={{
-              drawerLabelStyle: { fontWeight: 'bold', fontSize: 16 },
+              drawerLabelStyle: { fontWeight: "bold", fontSize: 16 },
               drawerContentContainerStyle: { paddingVertical: 20 },
             }}
           />
@@ -304,7 +314,7 @@ const ApplicationNavigator = (props) => {
             name="SolutionScreen"
             component={SolutionScreen}
             options={{
-              drawerLabelStyle: { fontWeight: 'bold', fontSize: 16 },
+              drawerLabelStyle: { fontWeight: "bold", fontSize: 16 },
               drawerContentContainerStyle: { paddingVertical: 20 },
             }}
           />
@@ -312,7 +322,7 @@ const ApplicationNavigator = (props) => {
             name="NEOJourney"
             component={NEOJourney}
             options={{
-              drawerLabelStyle: { fontWeight: 'bold', fontSize: 16 },
+              drawerLabelStyle: { fontWeight: "bold", fontSize: 16 },
               drawerContentContainerStyle: { paddingVertical: 20 },
             }}
           />
@@ -320,7 +330,7 @@ const ApplicationNavigator = (props) => {
             name="NEOJourneyInstructions"
             component={NEOJourneyInstructions}
             options={{
-              drawerLabelStyle: { fontWeight: 'bold', fontSize: 16 },
+              drawerLabelStyle: { fontWeight: "bold", fontSize: 16 },
               drawerContentContainerStyle: { paddingVertical: 20 },
             }}
           />
@@ -328,7 +338,7 @@ const ApplicationNavigator = (props) => {
             name="DiagnosTicsAssessment"
             component={DiagnosTicsAssessment}
             options={{
-              drawerLabelStyle: { fontWeight: 'bold', fontSize: 16 },
+              drawerLabelStyle: { fontWeight: "bold", fontSize: 16 },
               drawerContentContainerStyle: { paddingVertical: 20 },
             }}
           />
@@ -336,7 +346,7 @@ const ApplicationNavigator = (props) => {
             name="Practice"
             component={Practice}
             options={{
-              drawerLabelStyle: { fontWeight: 'bold', fontSize: 16 },
+              drawerLabelStyle: { fontWeight: "bold", fontSize: 16 },
               drawerContentContainerStyle: { paddingVertical: 20 },
             }}
           />
@@ -344,7 +354,7 @@ const ApplicationNavigator = (props) => {
             name="FinishNEOTestSuccess"
             component={FinishNEOTestSuccess}
             options={{
-              drawerLabelStyle: { fontWeight: 'bold', fontSize: 16 },
+              drawerLabelStyle: { fontWeight: "bold", fontSize: 16 },
               drawerContentContainerStyle: { paddingVertical: 20 },
             }}
           />
@@ -352,7 +362,7 @@ const ApplicationNavigator = (props) => {
             name="ChapterWisePreparation"
             component={ChapterWisePreparation}
             options={{
-              drawerLabelStyle: { fontWeight: 'bold', fontSize: 16 },
+              drawerLabelStyle: { fontWeight: "bold", fontSize: 16 },
               drawerContentContainerStyle: { paddingVertical: 20 },
             }}
           />
@@ -360,7 +370,7 @@ const ApplicationNavigator = (props) => {
             name="CurrentChapters"
             component={CurrentChapters}
             options={{
-              drawerLabelStyle: { fontWeight: 'bold', fontSize: 16 },
+              drawerLabelStyle: { fontWeight: "bold", fontSize: 16 },
               drawerContentContainerStyle: { paddingVertical: 20 },
             }}
           />
@@ -368,7 +378,7 @@ const ApplicationNavigator = (props) => {
             name="ChapterWiseJourneyInstructions"
             component={ChapterWiseJourneyInstructions}
             options={{
-              drawerLabelStyle: { fontWeight: 'bold', fontSize: 16 },
+              drawerLabelStyle: { fontWeight: "bold", fontSize: 16 },
               drawerContentContainerStyle: { paddingVertical: 20 },
             }}
           />
@@ -376,7 +386,7 @@ const ApplicationNavigator = (props) => {
             name="ChapterWiseFinish"
             component={ChapterWiseFinish}
             options={{
-              drawerLabelStyle: { fontWeight: 'bold', fontSize: 16 },
+              drawerLabelStyle: { fontWeight: "bold", fontSize: 16 },
               drawerContentContainerStyle: { paddingVertical: 20 },
             }}
           />
@@ -384,7 +394,7 @@ const ApplicationNavigator = (props) => {
             name="PayNowScreen"
             component={PayNowScreen}
             options={{
-              drawerLabelStyle: { fontWeight: 'bold', fontSize: 16 },
+              drawerLabelStyle: { fontWeight: "bold", fontSize: 16 },
               drawerContentContainerStyle: { paddingVertical: 20 },
             }}
           />
@@ -392,7 +402,7 @@ const ApplicationNavigator = (props) => {
             name="CouponsScreen"
             component={CouponsScreen}
             options={{
-              drawerLabelStyle: { fontWeight: 'bold', fontSize: 16 },
+              drawerLabelStyle: { fontWeight: "bold", fontSize: 16 },
               drawerContentContainerStyle: { paddingVertical: 20 },
             }}
           />
@@ -400,7 +410,7 @@ const ApplicationNavigator = (props) => {
             name="PaymentGateway"
             component={PaymentGateway}
             options={{
-              drawerLabelStyle: { fontWeight: 'bold', fontSize: 16 },
+              drawerLabelStyle: { fontWeight: "bold", fontSize: 16 },
               drawerContentContainerStyle: { paddingVertical: 20 },
             }}
           />
@@ -408,7 +418,7 @@ const ApplicationNavigator = (props) => {
             name="PaymentCompleted"
             component={PaymentCompleted}
             options={{
-              drawerLabelStyle: { fontWeight: 'bold', fontSize: 16 },
+              drawerLabelStyle: { fontWeight: "bold", fontSize: 16 },
               drawerContentContainerStyle: { paddingVertical: 20 },
             }}
           />
@@ -416,7 +426,7 @@ const ApplicationNavigator = (props) => {
             name="ReportScreen"
             component={ReportScreen}
             options={{
-              drawerLabelStyle: { fontWeight: 'bold', fontSize: 16 },
+              drawerLabelStyle: { fontWeight: "bold", fontSize: 16 },
               drawerContentContainerStyle: { paddingVertical: 20 },
             }}
           />
@@ -424,7 +434,7 @@ const ApplicationNavigator = (props) => {
             name="ChapterwiseReport"
             component={ChapterwiseReport}
             options={{
-              drawerLabelStyle: { fontWeight: 'bold', fontSize: 16 },
+              drawerLabelStyle: { fontWeight: "bold", fontSize: 16 },
               drawerContentContainerStyle: { paddingVertical: 20 },
             }}
           />
@@ -432,7 +442,7 @@ const ApplicationNavigator = (props) => {
             name="LeaderboardScreen"
             component={LeaderboardScreen}
             options={{
-              drawerLabelStyle: { fontWeight: 'bold', fontSize: 16 },
+              drawerLabelStyle: { fontWeight: "bold", fontSize: 16 },
               drawerContentContainerStyle: { paddingVertical: 20 },
             }}
           />
@@ -440,7 +450,7 @@ const ApplicationNavigator = (props) => {
             name="ProfileDetails"
             component={ProfileDetails}
             options={{
-              drawerLabelStyle: { fontWeight: 'bold', fontSize: 16 },
+              drawerLabelStyle: { fontWeight: "bold", fontSize: 16 },
               drawerContentContainerStyle: { paddingVertical: 20 },
             }}
           />
@@ -448,7 +458,7 @@ const ApplicationNavigator = (props) => {
             name="SupportScreen"
             component={SupportScreen}
             options={{
-              drawerLabelStyle: { fontWeight: 'bold', fontSize: 16 },
+              drawerLabelStyle: { fontWeight: "bold", fontSize: 16 },
               drawerContentContainerStyle: { paddingVertical: 20 },
             }}
           />
@@ -456,10 +466,12 @@ const ApplicationNavigator = (props) => {
             name="AppGuideScreen"
             component={AppGuideScreen}
             options={{
-              drawerLabelStyle: { fontWeight: 'bold', fontSize: 16 },
+              drawerLabelStyle: { fontWeight: "bold", fontSize: 16 },
               drawerContentContainerStyle: { paddingVertical: 20 },
             }}
           />
+
+          <Stack.Screen name="Notification" component={Notification} />
         </Stack.Navigator>
       </NavigationContainer>
     </SafeAreaView>

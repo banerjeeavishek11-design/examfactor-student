@@ -14,9 +14,10 @@ const ProgressBar = ({ percentage }) => {
           Layout.row,
           Layout.justifyContentBetween,
           {
-            position: 'absolute',
-            top: -30,
-            width: '100%',
+            position: "absolute",
+            top: -25,
+            width: "100%",
+            // backgroundColor:'red',
           },
         ]}
       >
@@ -27,9 +28,11 @@ const ProgressBar = ({ percentage }) => {
           style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, styles.progressText]}
         >{`${percentage}% Complete`}</Text>
       </View>
-      <View style={styles.progressBarBackground}>
-        <View style={[styles.progressBar, { width: progressWidth }]} />
-      </View>
+
+        <View style={styles.progressBarBackground}>
+          <View style={[styles.progressBar, { width: progressWidth }]} />
+        </View>
+
     </View>
   );
 };
@@ -40,8 +43,9 @@ const styles = StyleSheet.create({
   progressBarContainer: {
     width: '90%',
     height: 3,
-    top: -50,
-    backgroundColor: '#474752',
+    top: -70,
+    backgroundColor: "#474752",
+    // backgroundColor:'green',
     borderRadius: 5,
     position: 'relative',
   },
@@ -52,10 +56,15 @@ const styles = StyleSheet.create({
   progressBarBackground: {
     flex: 1,
     borderRadius: 5,
-    overflow: 'hidden',
+    overflow: "hidden",
+    // marginTop:-80
+    // backgroundColor:'blue',
   },
   progressBar: {
-    height: '100%',
-    backgroundColor: '#FF575F',
+    height: "100%",
+    backgroundColor: "#FF575F",
+
   },
 });
+
+

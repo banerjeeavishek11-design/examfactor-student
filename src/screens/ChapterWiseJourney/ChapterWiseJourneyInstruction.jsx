@@ -1,9 +1,16 @@
-import { StyleSheet, Text, View, StatusBar, Image, Dimensions } from 'react-native';
-import React from 'react';
-import { Colors, Opacity } from '../../theme/Variables';
-import { useTheme } from '../../hooks';
-import { ScrollView, TouchableOpacity } from 'react-native-gesture-handler';
-import { useNavigation } from '@react-navigation/native';
+import {
+  StyleSheet,
+  Text,
+  View,
+  StatusBar,
+  Image,
+  Dimensions,
+} from "react-native";
+import React from "react";
+import { Colors, Opacity } from "../../theme/Variables";
+import { useTheme } from "../../hooks";
+import { ScrollView, TouchableOpacity } from "react-native-gesture-handler";
+import { useNavigation } from "@react-navigation/native";
 
 const data = [
   { id: 1, text: 'This assessment consists of 50 questions and 5 sections.' },
@@ -76,7 +83,7 @@ const ChapterWiseJourneyInstruction = () => {
             GENERAL INSTRUCTIONS
           </Text>
           <ScrollView>
-            <View
+            {/* <View
               style={[
                 Layout.fullWidth,
                 Layout.autoHeight,
@@ -92,7 +99,8 @@ const ChapterWiseJourneyInstruction = () => {
               <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightLarge, { color: Colors.white }]}>
                 Read the instruction carefully before attempting the questions
               </Text>
-              <View style={{ marginLeft: '2%' }}>
+              
+              <View style={{ marginLeft: "2%" }}>
                 {data.map((ele, index) => (
                   <View key={index}>
                     <View style={{ flexDirection: 'row', alignItems: 'flex-start' }}>
@@ -117,6 +125,103 @@ const ChapterWiseJourneyInstruction = () => {
                     </View>
                   </View>
                 ))}
+              </View>
+
+            </View> */}
+            <View style={{ flexDirection: "row" }}>
+              <View
+                style={[
+                  Layout.fullWidth,
+                  Layout.paddingForCard,
+                  Layout.autoHeight,
+                  {
+                    height: "auto",
+                    backgroundColor: Colors.CardBackgroundColor,
+                    borderRadius: 14,
+                    height: "auto",
+                    flexDirection: "column",
+                    paddingBottom: 20,
+                  },
+                ]}
+              >
+                <View style={[{ display: "flex", marginTop: 10 }, Layout.col]}>
+                  <Text
+                    style={[
+                      styles.stepperText,
+                      Fonts.fontSizeTiny,
+                      Fonts.fontWeightSmall,
+                      { color: Colors.streakTextColor },
+                    ]}
+                  >
+                    Estimated Time
+                  </Text>
+                  <Text
+                    style={[
+                      styles.fontSizeRegular,
+                      Fonts.fontSizeRegular,
+                      Fonts.fontSizeRegular,
+                      { color: "#FFFFFF" },
+                    ]}
+                  >
+                    30-50 minutes
+                  </Text>
+                </View>
+
+                <View style={[{ display: "flex", marginTop: 20 }, Layout.col]}>
+                  <Text
+                    style={[
+                      styles.stepperText,
+                      Fonts.fontSizeTiny,
+                      Fonts.fontWeightSmall,
+                      { color: Colors.streakTextColor },
+                    ]}
+                  >
+                    Type
+                  </Text>
+                  <Text
+                    style={[
+                      styles.fontSizeRegular,
+                      Fonts.fontSizeRegular,
+                      Fonts.fontSizeRegular,
+                      { color: "#FFFFFF" },
+                    ]}
+                  >
+                    Multiple Choice Questions
+                  </Text>
+                </View>
+
+                <View style={[{ display: "flex", marginTop: 20 }, Layout.col]}>
+                  <Text
+                    style={[
+                      styles.stepperText,
+                      Fonts.fontSizeTiny,
+                      Fonts.fontWeightSmall,
+                      { color: Colors.streakTextColor },
+                    ]}
+                  >
+                    Description
+                  </Text>
+                  <Text
+                    style={[
+                      styles.fontSizeRegular,
+                      Fonts.fontSizeRegular,
+                      Fonts.fontSizeRegular,
+                      { color: "#FFFFFF" },
+                    ]}
+                  >
+                    Practice your stronger and{" "}
+                  </Text>
+                  <Text
+                    style={[
+                      styles.fontSizeRegular,
+                      Fonts.fontSizeRegular,
+                      Fonts.fontSizeRegular,
+                      { color: "#FFFFFF" },
+                    ]}
+                  >
+                    weaker areas
+                  </Text>
+                </View>
               </View>
             </View>
           </ScrollView>

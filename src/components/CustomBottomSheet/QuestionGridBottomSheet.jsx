@@ -829,9 +829,9 @@ const QuestionGridBottmsheet = (props) => {
                         }}
                       >
                         <TouchableOpacity
-                          onPress={() => {
-                            getSectionIndex(index);
-                          }}
+                          // onPress={() => {
+                          //   getSectionIndex(index);
+                          // }}
                           style={[
                             styles.questionsGridBox,
                             {

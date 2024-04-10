@@ -10,9 +10,12 @@ const SubjectPreparednessCard = ({ item }) => {
   const navigation = useNavigation();
   const { Layout, Images, Fonts } = useTheme();
 
+  // console.log("item",item)
   const handleImproveScore = () => {
     navigation.navigate('ChapterWisePreparation', {
-      subjectCode: item.subjectCode,
+      // subjectCode: item.subjectCode,
+      subjectCode: 'Physics',
+
     });
   };
 
@@ -21,7 +24,7 @@ const SubjectPreparednessCard = ({ item }) => {
       style={[
         styles.subjectAchieveScoreView,
         // Layout.fullWidth,
-        { height: 300, width: '100%' },
+        { height:275, width: '100%' },
       ]}
     >
       <Text
@@ -31,14 +34,17 @@ const SubjectPreparednessCard = ({ item }) => {
           { color: Colors.white, marginTop: '5%' },
         ]}
       >
-        {/* {item ? item.subject : null} */} Exam Subject
+         {/* {item ? item.subject : null} */} Physics
       </Text>
-      <View style={{ marginTop: '3%' }}>
+
+      <View >
         {/* <Concentrix scorePercentage={item ? item?.achievableScore.toFixed(2) : null} /> */}
-        <Concentrix scorePercentage={75} />
+        <Concentrix scorePercentage={75}/>
       </View>
       <Progressbar percentage={60} />
-      <TouchableOpacity style={{ top: '-12%' }} onPress={handleImproveScore}>
+      <TouchableOpacity 
+      style={{ top: '-20%' }}
+       onPress={handleImproveScore}>
         {item?.completionPercentage === 0 ? (
           <Text
             style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.buttonTextColor }]}
@@ -49,7 +55,8 @@ const SubjectPreparednessCard = ({ item }) => {
           <Text
             style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.buttonTextColor }]}
           >
-            Attempt Homework
+            {/* Attempt Homework */}
+            ATTEMPT HOMEWORK
           </Text>
         )}
       </TouchableOpacity>

@@ -1,23 +1,20 @@
-import React, { useEffect, useState } from 'react';
-import { View, StyleSheet, Dimensions, Image, Text, FlatList } from 'react-native';
-import Carousel, { Pagination } from 'react-native-snap-carousel';
+import React, { useState } from 'react';
+import { View, StyleSheet, Dimensions, Image, Text, FlatList, ImageBackground } from 'react-native';
 import { useTheme } from '../../hooks';
-import AsyncStorage from '@react-native-async-storage/async-storage';
 import { TouchableOpacity } from 'react-native-gesture-handler';
-import { Linking } from 'react-native';
-import { Colors, Opacity } from '../../theme/Variables';
-import { Fonts } from 'mobile-app-rn/src/theme';
+import { Colors } from '../../theme/Variables';
+import { AirbnbRating } from 'react-native-ratings';
 
 const { width } = Dimensions.get('window');
-const SPACING = 3;
+// const SPACING = 3;
 const ITEM_LENGTH = width * 0.92;
-const BORDER_RADIUS = 16;
+// const BORDER_RADIUS = 16;
 
 const CarouselCards = () => {
   const [selectedIndex, setSelectedIndex] = React.useState(0);
-  const [subjectCarouselData, setSubjecCarouselData] = useState([...carouselData]);
-  const isCarousel = React.useRef(null);
-  const { Layout, Images, Fonts } = useTheme();
+  const [subjectCarouselData /* , setSubjecCarouselData */] = useState([...carouselData]);
+  // const isCarousel = React.useRef(null);
+  const { Layout /* , Images, Fonts */ } = useTheme();
 
   return (
     <View>
@@ -77,23 +74,41 @@ const CarouselCardItem = ({ item }) => {
   const { Layout, Images, Fonts } = useTheme();
 
   const handlePress = () => {
-    Linking.openURL(item.url);
+    // Linking.openURL(item.url);
   };
   return (
     <TouchableOpacity style={styles.container} activeOpacity={1} onPress={handlePress}>
-      <View style={[{ display: 'flex', flexDirection: 'row' }]}>
+      <View style={[{ width: '100%', display: 'flex', flexDirection: 'row' }]}>
         <Image
-          source={item.source}
-          style={{
-            height: 110,
-            width: '100%',
-            borderRadius: 14,
-            borderBottomLeftRadius: 0,
-            borderBottomRightRadius: 0,
-          }}
+          source={item.profilePhoto}
+          style={{ width: 56, height: 56, margin: '6%', marginRight: '3%' }}
         />
+        <View style={{ marginRight: 'auto', marginTop: '7%' }}>
+          <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightSmall, { color: '#FFFFFF' }]}>
+            {item.name}
+          </Text>
+          <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: '#96A7AF' }]}>
+            {item.occupation}
+          </Text>
+          <View style={{ marginRight: 'auto' }}>
+            <AirbnbRating
+              count={5}
+              defaultRating={item.rating}
+              size={12}
+              showRating={false}
+              isDisabled
+            />
+          </View>
+        </View>
+        <View style={{ marginLeft: 'auto', width: '40%' }}>
+          <ImageBackground
+            source={Images.homeScreen.testimonialBg}
+            style={[styles.backgroundImage, Layout.fill, { right: 0 }]}
+          ></ImageBackground>
+        </View>
       </View>
-      <View
+
+      {/* <View
         style={[
           {
             width: '100%',
@@ -101,20 +116,23 @@ const CarouselCardItem = ({ item }) => {
             backgroundColor: Colors.CardBackgroundColor,
             borderBottomLeftRadius: 14,
             borderBottomRightRadius: 14,
+            // backgroundColor:'red'
           },
         ]}
+      > */}
+
+      <View
+        style={{ width: '100%', marginTop: '2%', paddingTop: 0, paddingBottom: 0, padding: '6%' }}
       >
-        <Text style={[{ color: '#96A7AF', fontSize: 12, fontWeight: '400' }]}>{item.duration}</Text>
-        <View style={{ width: '80%', marginTop: '3%', minHeight: 50 }}>
-          <Text
-            style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white }]}
-            numberOfLines={3}
-            ellipsizeMode="tail"
-          >
-            {item.text}
-          </Text>
-        </View>
+        <Text
+          style={[Fonts.fontSizeTiny, Fonts.fontWeightTiny, { color: Colors.white }]}
+          // numberOfLines={3}
+          ellipsizeMode="tail"
+        >
+          {item.text}
+        </Text>
       </View>
+      {/* </View> */}
     </TouchableOpacity>
   );
 };
@@ -127,7 +145,8 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.29,
     shadowRadius: 4.65,
     elevation: 7,
-    height: 231,
+    height: 209,
+    // backgroundColor:'red'
   },
   header: {
     color: '#222',
@@ -139,7 +158,6 @@ const styles = StyleSheet.create({
   body: {
     color: '#222',
     fontSize: 18,
-    paddingLeft: 20,
     paddingLeft: 20,
     paddingRight: 20,
   },
@@ -169,26 +187,53 @@ const styles = StyleSheet.create({
 const carouselData = [
   {
     id: 1,
-    source: require('../../theme/assets/images/blog1.jpg'),
-    type: 'image',
-    url: 'https://www.examfactor.com/blog/Unlocking-the-Potential.html',
-    duration: '3 day to go',
-    text: 'Unlocking the Potential: The Importance of Olympiads and NTSE Exams for Class 10th Students',
+    name: 'Sarthak Chadha',
+    occupation: 'Student',
+    rating: 5,
+    profilePhoto: require('../../theme/assets/images/testimonial1.png'),
+    text: 'Super smooth process. I am very thankful that I came across you on Google. I was stressed about the Exam. Thank you very very much! :).',
   },
   {
     id: 2,
-    source: require('../../theme/assets/images/blog2.jpg'),
-    type: 'image',
-    url: 'https://www.examfactor.com/blog/A-Roadmap-to-Crack-the-CUET-2024-with-ExamFactor.html',
-    duration: '3 day to go',
-    text: 'A Roadmap to Crack the CUET 2024 with ExamFactor',
+    name: 'Sarthak Chadha',
+    occupation: 'Student',
+    rating: 5,
+    profilePhoto: require('../../theme/assets/images/testimonial1.png'),
+    text: 'Super smooth process. I am very thankful that I came across you on Google. I was stressed about the Exam. Thank you very very much! :).',
   },
   {
     id: 3,
-    source: require('../../theme/assets/images/blog3.jpg'),
-    type: 'image',
-    url: 'https://www.examfactor.com/blog/Bouncing-Back-A-Guide-for-Class-12-Students-Reappearing-in-the-CUET-Examination-2024.html',
-    duration: '3 day to go',
-    text: 'Bouncing Back: A Guide for Class 12 Students Reappearing in the CUET Examination 2024',
+    name: 'Sarthak Chadha',
+    occupation: 'Student',
+    rating: 5,
+    profilePhoto: require('../../theme/assets/images/testimonial1.png'),
+    text: 'Super smooth process. I am very thankful that I came across you on Google. I was stressed about the Exam. Thank you very very much! :).',
   },
 ];
+
+// const carouselData = [
+//   {
+//     id: 1,
+//     source: require('../../theme/assets/images/blog1.jpg'),
+//     type: 'image',
+//     url: 'https://www.examfactor.com/blog/Unlocking-the-Potential.html',
+//     duration: '3 day to go',
+//     text: 'Unlocking the Potential: The Importance of Olympiads and NTSE Exams for Class 10th Students',
+//   },
+//   {
+//     id: 2,
+//     source: require('../../theme/assets/images/blog2.jpg'),
+//     type: 'image',
+//     url: 'https://www.examfactor.com/blog/A-Roadmap-to-Crack-the-CUET-2024-with-ExamFactor.html',
+//     duration: '3 day to go',
+//     text: 'A Roadmap to Crack the CUET 2024 with ExamFactor',
+//   },
+//   {
+//     id: 3,
+//     source: require('../../theme/assets/images/blog3.jpg'),
+//     type: 'image',
+//     url: 'https://www.examfactor.com/blog/Bouncing-Back-A-Guide-for-Class-12-Students-Reappearing-in-the-CUET-Examination-2024.html',
+//     duration: '3 day to go',
+//     text: 'Bouncing Back: A Guide for Class 12 Students Reappearing in the CUET Examination 2024',
+//   },
+// ];

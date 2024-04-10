@@ -84,8 +84,14 @@ const LoginScreen = () => {
               <Image source={Images.logo} style={styles.logo} />
             </View>
             <View style={{ width: '65%' }}>
-              <Text style={[Fonts.fontSizeExtraLarge, Fonts.fontWeightLarge, styles.heading]}>
-                ExamFactor Learner App
+              <Text
+                style={[
+                  Fonts.fontSizeExtraLarge,
+                  Fonts.fontWeightLarge,
+                  styles.heading,
+                ]}
+              >
+                ExamFactor
               </Text>
             </View>
             <View style={{ width: '80%' }}>

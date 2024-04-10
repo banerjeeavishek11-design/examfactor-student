@@ -148,7 +148,6 @@ const ScholarShipTestResultScreen = () => {
                   </Text>
                 </View>
               </TouchableOpacity>
-              <HeaderCoin />
             </View>
           </View>
           <ScrollView

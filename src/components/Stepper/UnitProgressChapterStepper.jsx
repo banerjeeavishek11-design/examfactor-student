@@ -35,7 +35,12 @@ const ChapterStepper = ({ list, handlePress }) => {
           .map((subTopic) => {
             return {
               ...subTopic,
-              completedStatus: ele.state === 'COMPLETED' ? 2 : ele.state === 'INPROGRESS' ? 1 : 0,
+              completedStatus:
+                ele.state === 'COMPLETED'
+                  ? 2
+                  : ele.state === 'INPROGRESS'
+                    ? 1
+                    : 0,
             };
           })
           .sort((a, b) => a.displaySeq - b.displaySeq);
@@ -81,11 +86,17 @@ const ChapterStepper = ({ list, handlePress }) => {
                 width: '70%',
                 paddingLeft: '4%',
                 paddingRight: '4%',
+                // backgroundColor: 'grey',
+                alignItems: 'center',
               },
               Layout.row,
             ]}
           >
-            <View style={{ alignItems: 'center' }}>
+            <View style={{
+              alignItems: 'center',
+              // backgroundColor: 'red'
+
+            }}>
               <View
                 style={[
                   styles.stepperBox,
@@ -108,36 +119,56 @@ const ChapterStepper = ({ list, handlePress }) => {
                 ) : null}
               </View>
               <View>
-                {index != list?.length - 1 ? (
+                {/* {index != list?.length - 1 ? (
                   <View
                     style={[
                       styles.stepperBoxVerticalLine,
                       {
-                        backgroundColor: ele.completedStatus === 1 ? '#3DD598' : '#4E4E58',
+                        backgroundColor:
+                          ele.completedStatus === 1 ? '#3DD598' : '#4E4E58',
+                        // backgroundColor:'yellow'
                       },
                     ]}
                   ></View>
-                ) : null}
+                ) : null} */}
+
+                <View
+                  style={[
+                    styles.stepperBoxVerticalLine,
+                    {
+                      backgroundColor:
+                        ele.completedStatus === 1 ? '#3DD598' : '#4E4E58',
+                    },
+                  ]}
+                ></View>
+
               </View>
             </View>
-            <Pressable style={{ marginLeft: '10%' }} onPress={() => handleChapterPress(ele.id)}>
-              <Text
-                style={[
-                  Fonts.fontSizeTiny,
-                  Fonts.fontWeightLarge,
-                  {
-                    color:
-                      ele.completedStatus === 1
-                        ? '#3DD598'
-                        : selectedId === ele.id
-                          ? Colors.buttonBorderColor
-                          : '#FFFFFF',
-                  },
-                ]}
+
+            <View style={{ alignItems: 'center', top: "-15%" }}>
+              <Pressable
+                style={{ marginLeft: '10%', }}
+                onPress={() => handleChapterPress(ele.id)}
               >
-                {ele?.name}
-              </Text>
-              {/* {ele?.description ? (
+                <Text
+                  style={[
+                    Fonts.fontSizeTiny,
+                    Fonts.fontWeightLarge,
+                    {
+                      color:
+                        ele.completedStatus === 1
+                          ? '#3DD598'
+                          : selectedId === ele.id
+                            ? Colors.buttonBorderColor
+                            : '#FFFFFF',
+                      // backgroundColor:"red"
+                      marginRight: 'auto'
+                    },
+                  ]}
+                >
+                  {ele?.name}
+                </Text>
+                {/* {ele?.description ? (
                 <Text
                   numberOfLines={1}
                   style={[
@@ -151,9 +182,11 @@ const ChapterStepper = ({ list, handlePress }) => {
                   {ele.description}
                 </Text>
               ) : null} */}
-            </Pressable>
+              </Pressable>
+            </View>
+
           </View>
-          <View style={{ paddingRight: '4%' }}>
+          <View style={{ paddingRight: '4%', top: '-9%' }}>
             <TouchableOpacity onPress={() => buttonClick(ele.name, ele.id)}>
               <AntDesign
                 name="right"
@@ -189,8 +222,8 @@ export default ChapterStepper;
 
 const styles = StyleSheet.create({
   stepperBox: {
-    width: 25,
-    height: 25,
+    width: 20,
+    height: 20,
     borderRadius: 15,
     borderWidth: 1,
     justifyContent: 'center',
@@ -200,6 +233,7 @@ const styles = StyleSheet.create({
     width: 1,
     height: 70,
     backgroundColor: '#3DD598',
+    // bottom:0
   },
 });
 

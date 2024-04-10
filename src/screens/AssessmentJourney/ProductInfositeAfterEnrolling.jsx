@@ -468,7 +468,6 @@ const ProductInfositeAfterEnrolling = () => {
                   </Text>
                 </View>
               </TouchableOpacity>
-              <HeaderCoin />
             </View>
 
             <ScrollView

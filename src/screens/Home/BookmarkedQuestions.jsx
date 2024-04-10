@@ -4,11 +4,9 @@ import {
   View,
   // TouchableOpacity,
   Image,
-  ActivityIndicator,
-  Alert,
 } from 'react-native';
 import React, { useState, useEffect } from 'react';
-import { Colors, Opacity } from '../../theme/Variables';
+import { Colors } from '../../theme/Variables';
 import { useTheme } from '../../hooks';
 import { useRoute, useNavigation } from '@react-navigation/native';
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
@@ -17,19 +15,12 @@ import { ScrollView, TouchableOpacity } from 'react-native-gesture-handler';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {
   BookmarkQuestionsFilterBottomsheet,
-  MathJax,
-  PrimaryGradient,
-  ContentParser,
   RemoveBookmarkQuestionBottomSheet,
 } from '../../components';
-import {
-  getChaptersWithTopics,
-  getbookMarkedQuestionsListAfterSearch,
-} from '../../services/filterChapterService';
-import { bookMarkedQuestionsList, removeBookmarksQuestions } from '../../services/bookmarkService';
+import { getbookMarkedQuestionsListAfterSearch } from '../../services/filterChapterService';
+import { bookMarkedQuestionsList } from '../../services/bookmarkService';
 import { userActivity } from '../../utils/userActivity';
 import { notifyMessage } from '../../utils/error-toast-API';
-import { colors } from 'react-native-elements';
 
 const BookmarkedQuestions = () => {
   const { Layout, Images, Fonts } = useTheme();
@@ -72,15 +63,17 @@ const BookmarkedQuestions = () => {
   const { selectedSubject } = route.params;
   const [bookmarkQuestionsFilterBottomsheetVisible, setBookmarkQuestionsFilterBottomsheetVisible] =
     useState(false);
-  const [allChapterWithTopics, setAllChapterWithTopics] = useState([]);
+  const [allChapterWithTopics /* , setAllChapterWithTopics */] = useState([]);
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
-  const [scrollViewHeight, setScrollViewHeight] = useState(0);
-  const [isLastQuestion, setIsLastQuestion] = useState(false);
-  const [isFirstQuestion, setIsFirstQuestion] = useState(false);
-  const [isLoading, setIsLoading] = useState(true);
+  // const [scrollViewHeight, setScrollViewHeight] = useState(0);
+  // const [isLastQuestion, setIsLastQuestion] = useState(false);
+  // const [isFirstQuestion, setIsFirstQuestion] = useState(false);
+  const [/* isLoading, */ setIsLoading] = useState(true);
   const [bookmarkQuestionId, setBookmarkQuestionId] = useState();
   const [allBookmarkedQuestionsDetails, setAllBookmarkedQuestionsDetails] = useState([]);
-  const [allBookmarkedQuestionsAfterFilter, setAllBookmarkedQuestionsAfterFilter] = useState([]);
+  const [/* allBookmarkedQuestionsAfterFilter, */ setAllBookmarkedQuestionsAfterFilter] = useState(
+    []
+  );
   const [chapTopicList, setChapTopicList] = useState([]);
   const [openRemoveBookmarkQuestionBottomSheet, setOpenRemoveBookmarkQuestionBottomSheet] =
     useState(false);
@@ -110,6 +103,7 @@ const BookmarkedQuestions = () => {
   //   );
   // }, [currentQuestionIndex, allBookmarkedQuestionsDetails]);
 
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const mmlOptions = {
     styles: {
       '#formula': {
@@ -120,6 +114,8 @@ const BookmarkedQuestions = () => {
     },
     jax: ['input/MathML'],
   };
+
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const mathjaxStyles = {
     mathjaxContainer: {
       backgroundColor: 'transparent',
@@ -223,8 +219,9 @@ const BookmarkedQuestions = () => {
       });
   };
 
-  let subjectIdOfBookmarkSubject = allBookmarkedQuestionsDetails[0]?.question.subjectCode;
+  // let subjectIdOfBookmarkSubject = allBookmarkedQuestionsDetails[0]?.question.subjectCode;
 
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const allQuestionsContent = () => {
     const qcs = allBookmarkedQuestionsDetails
       ? allBookmarkedQuestionsDetails[currentQuestionIndex]?.question.questionContents
@@ -254,6 +251,7 @@ const BookmarkedQuestions = () => {
     return questionparts;
   };
 
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const allQuestionsSolutions = () => {
     const qcs = allBookmarkedQuestionsDetails[currentQuestionIndex]?.question.solution
       ? allBookmarkedQuestionsDetails[currentQuestionIndex]?.question.solution
@@ -283,12 +281,14 @@ const BookmarkedQuestions = () => {
     return questionparts;
   };
 
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const goToNextQuestion = () => {
     if (currentQuestionIndex < allBookmarkedQuestionsDetails.length - 1) {
       setCurrentQuestionIndex(currentQuestionIndex + 1);
     }
   };
 
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const goToPreviousQuestion = () => {
     if (currentQuestionIndex > 0) {
       setCurrentQuestionIndex(currentQuestionIndex - 1);
@@ -299,8 +299,8 @@ const BookmarkedQuestions = () => {
     navigation.navigate('BookmarkedQuestionSolution', { questions: questions });
   };
 
-  const questionContent = allQuestionsContent();
-  const questionsSolutions = allQuestionsSolutions();
+  /* const questionContent = allQuestionsContent();
+  const questionsSolutions = allQuestionsSolutions(); */
 
   return (
     <View
@@ -381,7 +381,7 @@ const BookmarkedQuestions = () => {
         >
           <View style={[Layout.row, Layout.justifyContentBetween]}>
             <View style={{ width: '100%', height: 'auto' }}>
-              {demoData.map((questions, index) => {
+              {demoData.map((questions /* , index */) => {
                 // const concatenatedData =
                 //   questions?.question?.questionContents
                 //     .filter((ele) => ele.contentType === 'TEXT')
@@ -423,7 +423,11 @@ const BookmarkedQuestions = () => {
                         </Text>
                       </View>
 
-                      <TouchableOpacity onPress={() => removeFromBookmark(questions.id)}>
+                      <TouchableOpacity
+                        onPress={() => {
+                          removeFromBookmark(questions.id).catch(notifyMessage);
+                        }}
+                      >
                         <Tripledot name="dots-three-vertical" color={'#FFFFFF'} size={20} />
                       </TouchableOpacity>
                     </View>

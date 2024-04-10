@@ -35,12 +35,12 @@ const SubjectInsights = () => {
       sub: 'Physics',
     },
     {
-      id: 1,
-      sub: 'Chemistry',
+      id: 2,
+      sub: 'Chemistry'
     },
     {
-      id: 1,
-      sub: 'Mathematics',
+      id: 3,
+      sub: 'Mathematics'
     },
   ]);
   const [getSubjectDetailsAfterClick, setGetSubjectDetailsAfterClick] = useState();
@@ -248,18 +248,22 @@ const SubjectInsights = () => {
       <View style={[Layout.paddingForFullScreen, { paddingBottom: '0%', paddingTop: '2%' }]}>
         <ScrollView ref={scrollViewRef} horizontal={true} showsHorizontalScrollIndicator={false}>
           <View style={[Layout.row]}>
-            {subjectData.map((subject, i) => {
-              // const isSelected =
-              //   subject.subjectId === selectedSubject.subjectId;
-              return (
-                <TouchableOpacity
-                  key={subject.subjectId}
-                  style={[
-                    styles.button,
-                    {
-                      borderColor: Colors.buttonBorderColor,
-                    },
-                  ]}
+            {
+              subjectData.map((subject, i) => {
+                // const isSelected =
+                //   subject.subjectId === selectedSubject.subjectId;
+                return (
+                  <TouchableOpacity
+                    // key={subject.subjectId}
+                    key={subject.id}
+
+                    style={[
+                      styles.button,
+                      {
+                        borderColor: Colors.buttonBorderColor,
+
+                      },
+                    ]}
                   // onPress={() => {
                   //   handleButtonPress(subject, i);
                   // }}
@@ -291,7 +295,7 @@ const SubjectInsights = () => {
           {/* <SubjectPreparednessCard
               item={selectSubjectInsightDetails?.summary}
             /> */}
-          <TestSubjectPreparednessCard item={mockSummaryData[0]} />
+          <TestSubjectPreparednessCard item={mockSummaryData[75]} />
           {/* <View
               style={[
                 Layout.display,

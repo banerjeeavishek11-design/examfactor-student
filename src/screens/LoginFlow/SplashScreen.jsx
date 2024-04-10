@@ -14,6 +14,7 @@ const CarouselCards = () => {
   const [shouldNavigateToLogin, setShouldNavigateToLogin] = useState(false);
   const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
+  const flatListRef = useRef(null);
 
   const handleEndReached = () => {
     if (!shouldNavigateToLogin) {
@@ -34,6 +35,26 @@ const CarouselCards = () => {
       routes: [{ name: 'Login' }],
     });
   };
+
+  const handleScrollToIndex = () => {
+    const newIndex = (selectedIndex + 1) % carouselData.length;
+    setSelectedIndex(newIndex);
+    flatListRef.current.scrollToIndex({ index: newIndex, animated: true });
+    if (newIndex === carouselData.length - 1) {
+      setTimeout(() => {
+        goToLoginScreen();
+      }, 1000); // Navigate to Login after 1 second
+    }
+  };
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      handleScrollToIndex();
+    }, 2000); // Change interval as needed (in milliseconds)
+
+    return () => clearInterval(interval);
+  }, [selectedIndex]);
+
 
   return (
     <View>
@@ -60,6 +81,7 @@ const CarouselCards = () => {
         </TouchableOpacity>
       </View>
       <FlatList
+       ref={flatListRef}
         data={subjectCarouselData}
         renderItem={({ item, index }) => {
           return (

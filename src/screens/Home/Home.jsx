@@ -9,22 +9,54 @@ import {
   ImageBackground,
   RefreshControl,
   Clipboard,
-} from 'react-native';
-import React, { useState, useEffect, useRef } from 'react';
-import { Colors, Opacity } from '../../theme/Variables';
-import { useTheme } from '../../hooks';
-import { Header, SubjectPreparednessCard } from '../../components';
-import { useNavigation } from '@react-navigation/native';
-import { getCouponDetails } from '../../services/couponService';
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import { getDayStreak } from '../../services/streakService';
-import { useSelector } from 'react-redux';
-import { getProductsData } from '../../services/productService';
-import { notifyMessage } from '../../utils/error-toast-API';
-import { getSocialProofText, getScholarShipTestResult } from '../../services/studentService';
-import WebEngage from 'react-native-webengage';
-import { getCoinDetails, getCoinDetailsMsgUpdate } from '../../services/coinService';
-import { getMyProfile } from '../../services/myProfileService';
+} from "react-native";
+import React, { useState, useEffect, useRef } from "react";
+import { Colors, Opacity } from "../../theme/Variables";
+import { useTheme } from "../../hooks";
+import {
+  Header,
+  SubjectDetailsCarousel,
+  TestimonialsCarousel,
+  Blogscarousel,
+  NewStory,
+  ReferandearnBottomsheet,
+  ChangeYourCategoryBottomSheet,
+  PrimaryGradient,
+  SubjectPreparednessCarousel,
+  TestSubjectPreparednessCarousel,
+  CoinRedemptionBottomSheet,
+  MakepaymentBottomSheet,
+  CoinEarnModal,
+  SelectOptionBeforeMakePaymentBottomSheet,
+  AutoProfileBottomSheet,
+  ScholarShipTestAllSubjectBottomSheet,
+  SubjectPreparednessCard,
+} from "../../components";
+import AntDesign from "react-native-vector-icons/AntDesign";
+import { useNavigation, useFocusEffect } from "@react-navigation/native";
+import { getCouponDetails } from "../../services/couponService";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import LinearGradient from "react-native-linear-gradient";
+import { getDayStreak } from "../../services/streakService";
+import { useSelector } from "react-redux";
+import { getProductsData } from "../../services/productService";
+import {
+  notifyMessage,
+  notifyWarningMessage,
+} from "../../utils/error-toast-API";
+import { getAssessmentsData } from "../../services/assessmentService";
+import {
+  getSocialProofText,
+  getScholarShipTestResult,
+} from "../../services/studentService";
+import WebEngage from "react-native-webengage";
+import { userActivity } from "../../utils/userActivity";
+import {
+  getCoinDetails,
+  getCoinDetailsMsgUpdate,
+} from "../../services/coinService";
+import { getMyProfile } from "../../services/myProfileService";
+import moment from "moment";
 
 var webengage = new WebEngage();
 
@@ -44,7 +76,44 @@ const Home = ({ route }) => {
   const [couponsDetails, setCouponsDetails] = useState([]);
   const [text, setText] = useState([]);
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [dayStreak, setDayStreak] = useState();
+  // const [dayStreak, setDayStreak] = useState();
+  const dayStreak = [
+    {
+      id: 1,
+      day: "M",
+      select: true,
+    },
+    {
+      id: 2,
+      day: "T",
+      select: true,
+    },
+    {
+      id: 3,
+      day: "W",
+      select: true,
+    },
+    {
+      id: 4,
+      day: "T",
+      select: true,
+    },
+    {
+      id: 5,
+      day: "F",
+      select: false,
+    },
+    {
+      id: 6,
+      day: "S",
+      select: false,
+    },
+    {
+      id: 7,
+      day: "S",
+      select: false,
+    },
+  ];
   const [socialProofText, setSocialProofText] = useState();
 
   const selectedGoals = useSelector((state) => state.myGoalData.chooseMyGoalDataContainer);
@@ -56,7 +125,7 @@ const Home = ({ route }) => {
   const [assessmentId, setAssessmentId] = useState();
   const [isCodeCopied, setIsCodeCopied] = useState(false);
   const [showModal, setShowModal] = useState(false);
-  const [selectedSubjectCode, setSelectedSubjectCode] = useState('');
+  const [selectedSubjectCode, setSelectedSubjectCode] = useState("");
   const [showFetchCoinDetails, setShowFetchCoinDetails] = useState({});
   const [showAutoProfileBottomSheet, setShowAutoProfileBottomSheet] = useState(false);
   const [
@@ -95,13 +164,16 @@ const Home = ({ route }) => {
 
   useEffect(() => {
     //socialProofText is true
-    //if (true) {
-    setText([
-      `${socialProofText?.questionAttempted || ''} questions attempted in last 90 days`,
-      `${socialProofText?.subscriptionPurchased || ''} subscription sold in last 90 days`,
-      `${socialProofText?.testAttempted || ''} tests attempted by learners in last 90 days`,
-    ]);
-    //}
+    if (true) {
+      setText([
+        `${socialProofText?.questionAttempted || ""
+        } questions attempted in last 90 days`,
+        `${socialProofText?.subscriptionPurchased || ""
+        } subscription sold in last 90 days`,
+        `${socialProofText?.testAttempted || ""
+        } tests attempted by learners in last 90 days`,
+      ]);
+    }
   }, [socialProofText]);
 
   // useEffect(() => {
@@ -163,22 +235,22 @@ const Home = ({ route }) => {
   }, [selectedGoals]);
 
   const showSocialProofText = async () => {
-    const accessToken = await AsyncStorage.getItem('accessToken');
+    const accessToken = await AsyncStorage.getItem("accessToken");
     await getSocialProofText(accessToken)
       .then((res) => {
         setSocialProofText(res.data);
       })
-      .catch(async (error) => {
-        console.log('errorFromSocialProof', error);
-        if (error.code === 'invalid_grant') {
+      .catch((error) => {
+        console.log("errorFromSocialProof", error);
+        if (error.code === "invalid_grant") {
           navigation.reset({
             index: 0,
-            routes: [{ name: 'Login' }],
+            routes: [{ name: "Login" }],
           });
-          await AsyncStorage.removeItem('accessToken');
-          notifyMessage('Login required');
+          AsyncStorage.removeItem("accessToken");
+          notifyMessage("Login required");
         } else {
-          notifyMessage('Something went wrong while fetching coupon details');
+          notifyMessage("Something went wrong while fetching coupon details");
         }
       });
   };
@@ -190,64 +262,64 @@ const Home = ({ route }) => {
       active: true,
       categoryId: selectedGoals[0].categoryName,
       examId: selectedGoals[0].exams[0].examId,
-      couponType: 'GENERAL_DISCOUNT',
+      couponType: "GENERAL_DISCOUNT",
     };
-    const accessToken = await AsyncStorage.getItem('accessToken');
+    const accessToken = await AsyncStorage.getItem("accessToken");
     await getCouponDetails(accessToken, params)
       .then((res) => {
-        console.log('res from coupon', res.data);
+        console.log("res from coupon", res.data);
         // let filteredCoupon = res.data.content.filter(
         //   (ele) => ele.couponType === 'GENERAL_DISCOUNT'
         // );
         setCouponsDetails(res.data);
       })
-      .catch(async (error) => {
-        console.log('consolefromHomeForCoupons', error);
-        if (error.code === 'invalid_grant') {
+      .catch((error) => {
+        console.log("consolefromHomeForCoupons", error);
+        if (error.code === "invalid_grant") {
           navigation.reset({
             index: 0,
-            routes: [{ name: 'Login' }],
+            routes: [{ name: "Login" }],
           });
-          await AsyncStorage.removeItem('accessToken');
-          notifyMessage('Login required');
+          AsyncStorage.removeItem("accessToken");
+          notifyMessage("Login required");
         } else {
-          notifyMessage('Something went wrong while fetching coupon details');
+          notifyMessage("Something went wrong while fetching coupon details");
         }
       });
   };
 
   const getDayStreakDetailsByToken = async () => {
-    const accessToken = await AsyncStorage.getItem('accessToken');
+    const accessToken = await AsyncStorage.getItem("accessToken");
     await getDayStreak(accessToken)
       .then((res) => {
         setDayStreak(res.data);
       })
-      .catch(async (error) => {
-        console.log('consolefromHomeForCoupons', error);
-        if (error?.response?.status === 401 || error.code === 'invalid_grant') {
+      .catch((error) => {
+        console.log("consolefromHomeForCoupons", error);
+        if (error?.response?.status === 401 || error.code === "invalid_grant") {
           navigation.reset({
             index: 0,
-            routes: [{ name: 'Login' }],
+            routes: [{ name: "Login" }],
           });
-          await AsyncStorage.removeItem('accessToken');
-          notifyMessage('Login required');
+          AsyncStorage.removeItem("accessToken");
+          notifyMessage("Login required");
         } else {
-          notifyMessage('Something went wrong while fetching day streak');
+          notifyMessage("Something went wrong while fetching day streak");
         }
       });
   };
 
   const loadPlans = async () => {
     setLoading(true);
-    const accessToken = await AsyncStorage.getItem('accessToken');
+    const accessToken = await AsyncStorage.getItem("accessToken");
     try {
       const res = await getProductsData(accessToken, {
         active: true,
         catagoryCode: selectedGoals[0].categoryName,
         examId: selectedGoals[0].exams[0].examId,
-        keyFeature: 'PRACTICE',
-        state: 'PUBLISHED',
-        sort: 'rowCreatedDate dsc',
+        keyFeature: "PRACTICE",
+        state: "PUBLISHED",
+        sort: "rowCreatedDate dsc",
       });
       setPlansOptions(
         res.data.content.map((val) => {
@@ -261,24 +333,24 @@ const Home = ({ route }) => {
       );
       setLoading(false);
     } catch (error) {
-      console.log('product list error', error);
+      console.log("product list error", error);
       setLoading(false);
-      if (error?.response?.status === 401 || error.code === 'invalid_grant') {
+      if (error?.response?.status === 401 || error.code === "invalid_grant") {
         navigation.reset({
           index: 0,
-          routes: [{ name: 'Login' }],
+          routes: [{ name: "Login" }],
         });
-        await AsyncStorage.removeItem('accessToken');
-        notifyMessage('Login required');
+        AsyncStorage.removeItem("accessToken");
+        notifyMessage("Login required");
       } else {
-        notifyMessage('Something went wrong while fetching prices');
+        notifyMessage("Something went wrong while fetching prices");
         setmakePaymentBottomSheetVisible(false);
       }
     }
   };
 
   const fetchMyProfileDetails = async () => {
-    const accessToken = await AsyncStorage.getItem('accessToken');
+    const accessToken = await AsyncStorage.getItem("accessToken");
     getMyProfile(accessToken)
       .then(async (res) => {
         const { fullName, dob, email } = res.data;
@@ -289,28 +361,28 @@ const Home = ({ route }) => {
           await fetchCoinDetails();
         }
       })
-      .catch(async (error) => {
-        console.log('errorFromFetchProfileDetails', error);
-        if (error.code === 'invalid_grant') {
+      .catch((error) => {
+        console.log("errorFromFetchProfileDetails", error);
+        if (error.code === "invalid_grant") {
           navigation.reset({
             index: 0,
-            routes: [{ name: 'Login' }],
+            routes: [{ name: "Login" }],
           });
-          await AsyncStorage.removeItem('accessToken');
-          notifyMessage('Login required');
+          AsyncStorage.removeItem("accessToken");
+          notifyMessage("Login required");
         } else {
-          notifyMessage('Something went wrong while fetching Profile details');
+          notifyMessage("Something went wrong while fetching Profile details");
         }
       });
   };
 
   const fetchCoinDetails = async () => {
-    const accessToken = await AsyncStorage.getItem('accessToken');
-    const userName = await AsyncStorage.getItem('studentId');
+    const accessToken = await AsyncStorage.getItem("accessToken");
+    const userName = await AsyncStorage.getItem("studentId");
     getCoinDetails(accessToken, userName)
       .then((res) => {
         setShowFetchCoinDetails(res.data);
-        if (res.data?.status === 'success') {
+        if (res.data?.status === "success") {
           setShowModal(true);
           const id = res.data.id;
           fetchCoinDetailsMsgUpdate(accessToken, id, userName);
@@ -319,64 +391,64 @@ const Home = ({ route }) => {
           setShowModal(false);
         }, 5000);
       })
-      .catch(async (error) => {
-        console.log('errorFromFetchCoinDetails', error);
-        if (error.code === 'invalid_grant') {
-          console.log('errorFromFetchCoinDetails', error);
+      .catch((error) => {
+        console.log("errorFromFetchCoinDetails", error);
+        if (error.code === "invalid_grant") {
+          console.log("errorFromFetchCoinDetails", error);
           navigation.reset({
             index: 0,
-            routes: [{ name: 'Login' }],
+            routes: [{ name: "Login" }],
           });
-          await AsyncStorage.removeItem('accessToken');
-          notifyMessage('Login required');
+          AsyncStorage.removeItem("accessToken");
+          notifyMessage("Login required");
         } else {
-          notifyMessage('Something went wrong while fetching coupon details');
+          notifyMessage("Something went wrong while fetching coupon details");
         }
       });
   };
 
   const fetchCoinDetailsMsgUpdate = (accessToken, id, userName) => {
     getCoinDetailsMsgUpdate(accessToken, id, userName)
-      .then((res) => {})
-      .catch(async (error) => {
-        console.log('errorFromFetchCoinDetails', error);
-        if (error.code === 'invalid_grant') {
-          console.log('assessmentsErr', error, error.code);
+      .then((res) => { })
+      .catch((error) => {
+        console.log("errorFromFetchCoinDetails", error);
+        if (error.code === "invalid_grant") {
+          console.log("assessmentsErr", error, error.code);
           navigation.reset({
             index: 0,
-            routes: [{ name: 'Login' }],
+            routes: [{ name: "Login" }],
           });
-          await AsyncStorage.removeItem('accessToken');
-          notifyMessage('Login required');
+          AsyncStorage.removeItem("accessToken");
+          notifyMessage("Login required");
         } else {
-          notifyMessage('Something went wrong while fetching coupon details');
+          notifyMessage("Something went wrong while fetching coupon details");
         }
-        console.log('errorFromFetchDetails', error);
+        console.log("errorFromFetchDetails", error);
       });
   };
 
   const getScholarShipTestResultDetailsByStudentId = async () => {
-    const accessToken = await AsyncStorage.getItem('accessToken');
-    const studentId = await AsyncStorage.getItem('studentId');
+    const accessToken = await AsyncStorage.getItem("accessToken");
+    const studentId = await AsyncStorage.getItem("studentId");
     let queryParams = {
       studentId: studentId,
-      result: 'assigncoupon',
+      result: "assigncoupon",
     };
     getScholarShipTestResult(accessToken, queryParams)
       .then((res) => {
         setScholarShipResult(res.data);
       })
-      .catch(async (error) => {
-        console.log('error from scholarship result', error);
-        if (error.code === 'invalid_grant') {
+      .catch((error) => {
+        console.log("error from scholarship result", error);
+        if (error.code === "invalid_grant") {
           navigation.reset({
             index: 0,
-            routes: [{ name: 'Login' }],
+            routes: [{ name: "Login" }],
           });
-          await AsyncStorage.removeItem('accessToken');
-          notifyMessage('Login required');
+          AsyncStorage.removeItem("accessToken");
+          notifyMessage("Login required");
         }
-        console.log('error From scholarship result', error);
+        console.log("error From scholarship result", error);
       });
   };
 
@@ -412,8 +484,8 @@ const Home = ({ route }) => {
 
   const openMakePaymentBottomSheet = () => {
     setselectOptionBeforeMakePaymentBottomSheetVisibleVisible(true);
-    webengage.track('select_plan_button_clicked', {
-      select_plan_button_clicked: 'clicked',
+    webengage.track("select_plan_button_clicked", {
+      select_plan_button_clicked: "clicked",
     });
   };
 
@@ -426,19 +498,19 @@ const Home = ({ route }) => {
   };
 
   const goToCoinScreen = () => {
-    navigation.navigate('Coins');
+    navigation.navigate("Coins");
   };
   const goToCouponsDetailsScreen = (couponCode) => {
     // navigation.navigate("CouponsDetails", { couponCode });
   };
-  const goToSubjectInsightsScreen = () => {
-    navigation.navigate('SubjectInsights', { subjectId: selectedSubjectCode });
+  const goToSubjectInsightsScreen = async () => {
+    navigation.navigate("SubjectInsights", { subjectId: selectedSubjectCode });
   };
 
   return (
     <View style={[Layout.container]}>
       <StatusBar backgroundColor="#0D0D1B" barStyle="light-content" />
-      <View style={{ backgroundColor: '#0D0D1B' }}>
+      <View style={{ backgroundColor: "#0D0D1B" }}>
         <Header
           goToCoinScreen={goToCoinScreen}
           openCategoryBottomSheet={openCategoryBottomSheet}
@@ -457,7 +529,7 @@ const Home = ({ route }) => {
           style={[
             Layout.paddingForFullScreen,
             {
-              paddingBottom: '15%',
+              paddingBottom: "15%",
             },
           ]}
         >
@@ -467,7 +539,7 @@ const Home = ({ route }) => {
                 styles.memberTookTestCard,
                 Layout.fullWidth,
                 {
-                  paddingHorizontal: '4%',
+                  paddingHorizontal: "4%",
                 },
               ]}
             >
@@ -475,15 +547,15 @@ const Home = ({ route }) => {
                 <Image
                   style={{ width: 46, height: 25 }}
                   source={Images.homeScreen.group}
-                  resizeMode={'contain'}
+                  resizeMode={"contain"}
                 />
                 <View
                   style={{
                     minHeight: 40,
-                    width: '90%',
-                    justifyContent: 'center',
-                    alignItems: 'flex-start',
-                    flexWrap: 'wrap',
+                    width: "90%",
+                    justifyContent: "center",
+                    alignItems: "flex-start",
+                    flexWrap: "wrap",
                   }}
                 >
                   <Text
@@ -492,7 +564,7 @@ const Home = ({ route }) => {
                       Fonts.fontWeightSmall,
                       {
                         color: Colors.memberTookTestTextColor,
-                        paddingLeft: '2%',
+                        paddingLeft: "2%",
                       },
                     ]}
                   >
@@ -512,7 +584,7 @@ const Home = ({ route }) => {
               { marginTop: 15 },
             ]}
           >
-            <View style={{ width: '70%' }}>
+            <View style={{ width: "70%" }}>
               <Text
                 style={[
                   Fonts.fontSizeTiny,
@@ -549,10 +621,10 @@ const Home = ({ route }) => {
               setSelectedSubjectCode={setSelectedSubjectCode}
             /> */}
             <SubjectPreparednessCard />
-            {/* <TestSubjectPreparednessCarousel
-              refresh={refreshing}
+            <TestSubjectPreparednessCarousel
+              refresh={false}
               setSelectedSubjectCode={setSelectedSubjectCode}
-            /> */}
+            />
           </View>
 
           {/* <View
@@ -844,7 +916,7 @@ const Home = ({ route }) => {
               styles.daystreakView,
               Layout.fullWidth,
               Layout.paddingForCard,
-              { minHeight: 192 },
+              { minHeight: 166, },
             ]}
           >
             <View style={styles.backgroundContainer}>
@@ -858,11 +930,17 @@ const Home = ({ route }) => {
                 <Image
                   style={{ width: 32, height: 40 }}
                   source={Images.homeScreen.streak}
-                  resizeMode={'contain'}
+                  resizeMode={"contain"}
                 />
               </View>
-              <View style={{ marginLeft: '5%' }}>
-                <Text style={[Fonts.fontSizeLarge, Fonts.fontWeightLarge, { color: Colors.white }]}>
+              <View style={{ marginLeft: "5%" }}>
+                <Text
+                  style={[
+                    Fonts.fontSizeLarge,
+                    Fonts.fontWeightLarge,
+                    { color: Colors.white },
+                  ]}
+                >
                   {/* {dayStreak?.streakCount} */}5 day streak
                 </Text>
                 <Text
@@ -877,27 +955,50 @@ const Home = ({ route }) => {
               </View>
             </View>
             <View
-              style={[Layout.row, Layout.justifyContentBetween, { marginTop: '5%', width: '90%' }]}
+              style={[
+                Layout.row,
+                Layout.justifyContentBetween,
+                { marginTop: "3%", width: "90%" },
+              ]}
             >
-              {dayStreak?.streaks.map((ele, index) => (
-                <View key={`streaks-${index}`}>
+              {dayStreak?.map((ele, index) => (
+                <View key={index}>
                   <View style={[Layout.alignItemsCenter]}>
                     <View
                       style={[
                         styles.circleIcon2,
                         Layout.justifyContentCenter,
                         Layout.alignItemsCenter,
+                        {
+                          backgroundColor: ele?.select
+                            ? "#3DD598"
+                            : Colors.textGray,
+                        },
                       ]}
-                    ></View>
+                    >
+                      {ele?.select &&
+                        <View>
+                          <Image
+                            style={{ width: 10, height: 8 }}
+                            source={Images.homeScreen.checkIcon}
+                            resizeMode={"contain"}
+                          />
+                        </View>
+                      }
+                    </View>
                     <Text
                       style={[
                         Fonts.fontSizeSmall,
                         Fonts.fontWeightSmall,
-                        { color: Colors.textGray, top: 5 },
+                        {
+                          color:
+                            ele?.select !== true ? Colors.textGray : "#3DD598",
+                          top: 5,
+                        },
                       ]}
                     >
                       {/* {ele.day.charAt(0)} */}
-                      10
+                      {ele?.day}
                     </Text>
                   </View>
                 </View>
@@ -909,18 +1010,18 @@ const Home = ({ route }) => {
                 Fonts.fontWeightSmall,
                 {
                   color: Colors.white,
-                  marginTop: '5%',
+                  marginTop: "6%",
                   opacity: Opacity.opacity,
                 },
               ]}
             >
               Daily Goal: Practice for 10 mins or attempt 5 questions
             </Text>
-            <View style={[Layout.rowHCenter, { marginTop: '5%' }]}>
+            {/* <View style={[Layout.rowHCenter, { marginTop: "5%" }]}>
               <Image
-                style={{ width: 20, height: 20, marginRight: '5%' }}
+                style={{ width: 20, height: 20, marginRight: "5%" }}
                 source={Images.header.coin}
-                resizeMode={'contain'}
+                resizeMode={"contain"}
               />
               <Text
                 style={[
@@ -931,8 +1032,9 @@ const Home = ({ route }) => {
               >
                 Earn 50 coins on 7 day streak
               </Text>
-            </View>
+            </View> */}
           </View>
+
           {/* <View
             style={[
               styles.planCard,
@@ -1032,7 +1134,8 @@ const Home = ({ route }) => {
           >
             OFFERS
           </Text> */}
-          {/* <ScrollView horizontal showsHorizontalScrollIndicator={false}>
+{/*           
+          <ScrollView horizontal showsHorizontalScrollIndicator={false}>
             {couponsDetails?.map((item, i) => (
               <View style={styles.offersCard} key={i}>
                 <View onPress={() => goToCouponsDetailsScreen(item.code)}>
@@ -1106,8 +1209,8 @@ const Home = ({ route }) => {
               </View>
             ))}
           </ScrollView> */}
-
-          {/* <View
+{/* 
+          <View
             style={[
               styles.reedemCard,
               Layout.fullWidth,
@@ -1178,12 +1281,13 @@ const Home = ({ route }) => {
               </View>
             </View>
           </View> */}
+
           <View
             style={[
               Layout.display,
               Layout.rowHCenter,
               Layout.justifyContentBetween,
-              { marginTop: '6%', width: '100%' },
+              { marginTop: "6%", width: "100%" },
             ]}
           >
             <Text
@@ -1196,50 +1300,63 @@ const Home = ({ route }) => {
               TESTIMONIALS
             </Text>
           </View>
+          {/* 
+          <View style={{ marginTop: "2%" }}>
+            <TestimonialsCarousel rating={20} refresh={refreshing} />
 
-          <View style={{ marginTop: '2%' }}>
-            {/* <TestimonialsCarousel rating={20} refresh={refreshing} /> */}
+            {/* <Text style={{color:'white'}}>kkkkk</Text> */}
+{/* 
+          <View
+            style={[
+              Layout.fullWidth,
+              {
+                backgroundColor: Colors.CardBackgroundColor,
+                height: 172,
+                borderRadius: 12,
+                padding: 20,
+              },
+            ]}
+          >
             <View
+              style={{
+                height: 56,
+                width: 56,
+                borderRadius: 28,
+                backgroundColor: Colors.textGray800,
+                justifyContent: "center",
+              }}
+            >
+              <Image
+                source={Images.homeScreen.toDo}
+                style={{
+                  height: 30,
+                  width: 30,
+                  resizeMode: "contain",
+                  alignSelf: "center",
+                }}
+              />
+            </View>
+            <Text
               style={[
-                Layout.fullWidth,
-                {
-                  backgroundColor: Colors.CardBackgroundColor,
-                  height: 172,
-                  borderRadius: 12,
-                  padding: 20,
-                },
+                Fonts.fontSizeExtraSmall,
+                Fonts.fontWeightLarge,
+                { color: Colors.white, marginTop: "2%" },
               ]}
             >
-              <View
-                style={{
-                  height: 56,
-                  width: 56,
-                  borderRadius: 28,
-                  backgroundColor: Colors.textGray800,
-                  justifyContent: 'center',
-                }}
-              >
-                <Image
-                  source={Images.homeScreen.toDo}
-                  style={{ height: 30, width: 30, resizeMode: 'contain', alignSelf: 'center' }}
-                />
-              </View>
-              <Text
-                style={[
-                  Fonts.fontSizeExtraSmall,
-                  Fonts.fontWeightLarge,
-                  { color: Colors.white, marginTop: '2%' },
-                ]}
-              >
-                See Details
-              </Text>
-              <Text
-                style={[Fonts.fontSizeSmall, { color: Colors.white, opacity: Opacity.opacity }]}
-              >
-                Know your details on one click and get all information
-              </Text>
-            </View>
-          </View>
+              See Details
+            </Text>
+            <Text
+              style={[
+                Fonts.fontSizeSmall,
+                { color: Colors.white, opacity: Opacity.opacity },
+              ]}
+            >
+              Know your details on one click and get all information
+            </Text>
+          </View> */}
+
+          {/* </View> */}
+
 
           {/* <View
             style={[
@@ -1259,12 +1376,13 @@ const Home = ({ route }) => {
             >
               BLOGS
             </Text>
-          </View> */}
+          </View>  */}
 
-          {/* <View style={{ marginTop: '2%' }}>
-            <Blogscarousel />
-          </View> */}
-          {/* <Text
+          <View style={{ marginTop: '2%', }}>
+             <Blogscarousel />
+           </View> 
+
+          <Text
             style={[
               Fonts.fontSizeTiny,
               Fonts.fontWeightSmall,
@@ -1272,12 +1390,15 @@ const Home = ({ route }) => {
               {
                 color: Colors.white,
                 opacity: Opacity.opacity,
+                marginTop: '3%'
               },
             ]}
           >
             Made with ❤️ in India
-          </Text> */}
+          </Text>
+
         </View>
+
       </ScrollView>
       {/* <ReferandearnBottomsheet
         setreferAndEarnBottomsheetVisible={setreferAndEarnBottomsheetVisible}
@@ -1340,62 +1461,62 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     backgroundColor: Colors.memberTookTestCardBackgroundColor,
     height: 60,
-    alignContent: 'center',
-    justifyContent: 'center',
+    alignContent: "center",
+    justifyContent: "center",
   },
   subjectAchiveScoreView: {
     backgroundColor: Colors.commonCardBackgroundColor,
     borderRadius: 12,
-    marginTop: '3%',
-    alignItems: 'center',
-    paddingBottom: '4%',
+    marginTop: "3%",
+    alignItems: "center",
+    paddingBottom: "4%",
   },
   progresJourneyView: {
-    marginTop: '8%',
+    marginTop: "8%",
     borderWidth: 2,
     borderColor: Colors.earnAdisCountCOuponText,
     borderRadius: 16,
-    backgroundColor: 'rgba(255, 171, 72, 0.2)',
-    position: 'relative',
+    backgroundColor: "rgba(255, 171, 72, 0.2)",
+    position: "relative",
   },
   calloutArrow: {
     width: 0,
     height: 0,
-    backgroundColor: 'transparent',
-    borderStyle: 'solid',
+    backgroundColor: "transparent",
+    borderStyle: "solid",
     borderTopWidth: 0,
     borderRightWidth: 10,
     borderBottomWidth: 10,
     borderLeftWidth: 10,
-    borderTopColor: 'transparent',
-    borderRightColor: 'transparent',
-    borderBottomColor: '#3E2906',
-    borderLeftColor: 'transparent',
-    position: 'absolute',
+    borderTopColor: "transparent",
+    borderRightColor: "transparent",
+    borderBottomColor: "#3E2906",
+    borderLeftColor: "transparent",
+    position: "absolute",
     top: -10,
-    left: '55%',
+    left: "55%",
     transform: [{ translateX: -5 }],
   },
   calloutArrow2: {
     width: 0,
     height: 0,
-    backgroundColor: 'transparent',
-    borderStyle: 'solid',
+    backgroundColor: "transparent",
+    borderStyle: "solid",
     borderTopWidth: 0,
     borderRightWidth: 10,
     borderBottomWidth: 10,
     borderLeftWidth: 10,
-    borderTopColor: 'transparent',
-    borderRightColor: 'transparent',
+    borderTopColor: "transparent",
+    borderRightColor: "transparent",
     borderBottomColor: Colors.earnAdisCountCOuponText,
-    borderLeftColor: 'transparent',
-    position: 'absolute',
+    borderLeftColor: "transparent",
+    position: "absolute",
     top: -12,
-    left: '55%',
+    left: "55%",
     transform: [{ translateX: -5 }],
   },
   calloutText: {
-    color: 'white',
+    color: "white",
     fontSize: 16,
   },
   scholarshipTestcard: {
@@ -1404,16 +1525,16 @@ const styles = StyleSheet.create({
     borderRadius: 14,
   },
   getRewardView: {
-    width: 'auto',
+    width: "auto",
     height: 20,
     borderRadius: 3,
-    justifyContent: 'center',
-    paddingLeft: '2%',
-    paddingRight: '2%',
-    paddingTop: '1%',
-    paddingBottom: '0%',
+    justifyContent: "center",
+    paddingLeft: "2%",
+    paddingRight: "2%",
+    paddingTop: "1%",
+    paddingBottom: "0%",
     backgroundColor: Colors.getRewardCardBackgroundColor,
-    position: 'absolute',
+    position: "absolute",
     top: -10,
     left: 12,
   },
@@ -1423,11 +1544,11 @@ const styles = StyleSheet.create({
     paddingLeft: 14,
     paddingTop: 10,
     borderRadius: 9,
-    display: 'flex',
-    alignItems: 'center',
+    display: "flex",
+    alignItems: "center",
   },
   backgroundContainerBatch: {
-    position: 'absolute',
+    position: "absolute",
     top: 0,
     right: 5,
     width: 55,
@@ -1436,17 +1557,17 @@ const styles = StyleSheet.create({
   daystreakView: {
     backgroundColor: Colors.CardBackgroundColor,
     borderRadius: 14,
-    marginTop: '8%',
+    marginTop: "8%",
   },
   backgroundContainer: {
-    position: 'absolute',
+    position: "absolute",
     top: 0,
     right: 0,
     width: 110,
     height: 166,
   },
   backgroundImage: {
-    resizeMode: 'cover',
+    resizeMode: "cover",
   },
   circleIcon1: {
     width: 24,
@@ -1463,7 +1584,7 @@ const styles = StyleSheet.create({
   planCard: {
     height: 103,
     borderRadius: 14,
-    marginTop: '8%',
+    marginTop: "8%",
     elevation: 5,
     borderBottomWidth: 2,
     borderBottomColor: Colors.mocksSubTitleColor,
@@ -1471,13 +1592,13 @@ const styles = StyleSheet.create({
     borderLeftColor: Colors.mocksSubTitleColor,
   },
   backgroundContainerStar: {
-    position: 'absolute',
+    position: "absolute",
     width: 90,
     height: 88,
   },
   offersCard: {
     width: 270,
-    height: 'auto',
+    height: "auto",
     borderRadius: 16,
     marginHorizontal: 15,
     marginLeft: 0,
@@ -1486,12 +1607,12 @@ const styles = StyleSheet.create({
   offersSmallCard: {
     height: 20,
     borderRadius: 3,
-    justifyContent: 'center',
-    padding: '2%',
+    justifyContent: "center",
+    padding: "2%",
     paddingTop: 0,
     paddingBottom: 0,
     backgroundColor: Colors.offersSmallCardBackgroundColor,
-    position: 'absolute',
+    position: "absolute",
     top: -10,
     left: 15,
     zIndex: 5,
@@ -1499,11 +1620,11 @@ const styles = StyleSheet.create({
   reedemCard: {
     height: 89,
     borderRadius: 14,
-    marginTop: '8%',
+    marginTop: "8%",
     elevation: 5,
   },
   backgroundContainerCoin: {
-    position: 'absolute',
+    position: "absolute",
     width: 80,
     height: 77,
   },
@@ -1516,16 +1637,16 @@ const styles = StyleSheet.create({
     marginLeft: 8,
   },
   selectedStoryContainer: {
-    borderColor: 'transparent',
+    borderColor: "transparent",
   },
   notSelectedStoryContainer: {
-    borderColor: '#FF575F',
+    borderColor: "#FF575F",
   },
   storyImage: {
     width: 36,
     height: 36,
     borderRadius: 50,
-    borderColor: '#fff',
+    borderColor: "#fff",
     borderWidth: 1,
   },
 });

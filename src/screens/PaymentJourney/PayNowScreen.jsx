@@ -148,7 +148,6 @@ const PayNowScreen = () => {
               </Text>
             </View>
           </TouchableOpacity>
-          <HeaderCoin />
         </View>
         <Text
           style={[

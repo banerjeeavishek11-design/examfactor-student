@@ -9,7 +9,7 @@ import Progressbar from '../Progressbar/Progressbar';
 const TestSubjectPreparednessCard = ({ item }) => {
   // console.log("item from card",item)
   const navigation = useNavigation();
-  const { Layout, Images, Fonts } = useTheme();
+  const { /* Layout, Images, */ Fonts } = useTheme();
 
   const handleImproveScore = (item) => {
     if (item?.enrolledProdCount === 0) {
@@ -26,10 +26,10 @@ const TestSubjectPreparednessCard = ({ item }) => {
       style={[
         styles.subjectAchieveScoreView,
         // Layout.fullWidth,
-        { height: 300, width: '100%' },
+        { height: 240, width: '100%' },
       ]}
     >
-      <Text
+      {/* <Text
         style={[
           Fonts.fontSizeLarge,
           Fonts.fontSizeExtraSmall,
@@ -37,18 +37,15 @@ const TestSubjectPreparednessCard = ({ item }) => {
         ]}
       >
         {item ? item.subject : null}
-      </Text>
+      </Text> */}
       <View style={{ marginTop: '3%' }}>
-        <Concentrix scorePercentage={item ? item?.avgGivenMock.toFixed(2) : null} />
+        {/* <Concentrix scorePercentage={item ? item?.avgGivenMock.toFixed(2) : null} /> */}
+        <Concentrix scorePercentage={75} />
       </View>
-      <Progressbar
-        percentage={
-          item && item.progressMockPercentage !== undefined
-            ? item.progressMockPercentage.toFixed(2)
-            : '0'
-        }
-      />
-      <TouchableOpacity style={{ top: '-12%' }} onPress={() => handleImproveScore(item)}>
+      {/* <Progressbar percentage={item && item.progressMockPercentage !== undefined ? item.progressMockPercentage.toFixed(2) : "0"} /> */}
+      <Progressbar percentage={60} />
+
+      <TouchableOpacity style={{ top: '-22%' }} onPress={() => handleImproveScore(item)}>
         <Text
           style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.buttonTextColor }]}
         >

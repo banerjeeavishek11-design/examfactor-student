@@ -369,8 +369,10 @@ const ProfileDetails = () => {
                 Layout.paddingForCard,
                 {
                   backgroundColor: Colors.CardBackgroundColor,
+                  // backgroundColor:'red',
                   borderRadius: 14,
                   marginTop: '5%',
+                  height:50
                 },
               ]}
             >
@@ -597,6 +599,7 @@ const ProfileDetails = () => {
                     </Text>
                   </View>
                   <Divider style={{ marginTop: '4%' }} />
+                  
                   <View
                     style={[
                       Layout.display,
@@ -903,7 +906,7 @@ const ProfileDetails = () => {
                     Layout.row,
                     Layout.justifyContentBetween,
                     Layout.alignItemsCenter,
-                    { marginTop: '4%' },
+                    { marginTop: '4%',marginBottom:'3%' },
                   ]}
                 >
                   <Text

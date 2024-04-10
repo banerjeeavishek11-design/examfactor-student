@@ -1,4 +1,4 @@
-import { Text, View, TouchableOpacity, Animated, ScrollView, Dimensions } from 'react-native';
+import { Text, View, TouchableOpacity, Animated, ScrollView } from 'react-native';
 import React, { useEffect, useRef, useState } from 'react';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import { Colors } from '../../theme/Variables';
@@ -14,35 +14,28 @@ const buttons = {
       { id: 2, title: 'Commerce' },
       { id: 3, title: 'Humanities' },
       { id: 4, title: 'Compulsary' },
-    ]
+    ],
   },
   CBSE: {
     name: 'CBSE',
     buttonDetails: [
       { id: 5, title: 'Class IX' },
       { id: 6, title: 'Class X' },
-    ]
+    ],
   },
   ICSE: {
     name: 'ICSE',
     buttonDetails: [
       { id: 7, title: 'Class IX' },
       { id: 8, title: 'Class X' },
-    ]
-  },
-  ICSE: {
-    name: 'ICSE',
-    buttonDetails: [
-      { id: 7, title: 'Class IX' },
-      { id: 8, title: 'Class X' },
-    ]
+    ],
   },
 };
 
-const Bottomsheet = ({ isBottomSheetVisible, onDismiss, children, height }) => {
-  const [open, setOpen] = useState(isBottomSheetVisible)
+const Bottomsheet = ({ isBottomSheetVisible, onDismiss /* , children */, height }) => {
+  const [open, setOpen] = useState(isBottomSheetVisible);
   const bottom = useRef(new Animated.Value(-bottomSheetHeight)).current;
-  const { Layout, Images, Fonts } = useTheme();
+  const { /* Layout, Images, */ Fonts } = useTheme();
   const bottomSheetHeight = React.useMemo(() => new Animated.Value(0), []);
   const overlayOpacity = React.useMemo(() => new Animated.Value(0), []);
 
@@ -63,7 +56,7 @@ const Bottomsheet = ({ isBottomSheetVisible, onDismiss, children, height }) => {
   }, [isBottomSheetVisible, bottomSheetHeight, height]);
 
   const handleSlideDown = () => {
-    onDismiss()
+    onDismiss();
   };
 
   useEffect(() => {
@@ -83,7 +76,7 @@ const Bottomsheet = ({ isBottomSheetVisible, onDismiss, children, height }) => {
         setOpen(false);
       });
     }
-  }, [isBottomSheetVisible])
+  }, [isBottomSheetVisible]);
 
   if (!open) {
     return null;
@@ -96,7 +89,7 @@ const Bottomsheet = ({ isBottomSheetVisible, onDismiss, children, height }) => {
           <Animated.View style={[styles.overlayBackground, { opacity: overlayOpacity }]} />
         </TouchableOpacity>
       )}
-      <Animated.View style={[styles.bottomSheet, { height: bottomSheetHeight }]} >
+      <Animated.View style={[styles.bottomSheet, { height: bottomSheetHeight }]}>
         <View style={{ position: 'relative', zIndex: 390, top: -10, backgroundColor: 'black' }}>
           <TouchableOpacity onPress={onDismiss}>
             <AntDesign name="close" size={24} color="white" />
@@ -108,15 +101,26 @@ const Bottomsheet = ({ isBottomSheetVisible, onDismiss, children, height }) => {
           </TouchableOpacity>
         </View>
         <View>
-          <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge, { color: Colors.white, paddingBottom: '4%' }]}>Choose your category</Text>
+          <Text
+            style={[
+              Fonts.fontSizeRegular,
+              Fonts.fontWeightLarge,
+              { color: Colors.white, paddingBottom: '4%' },
+            ]}
+          >
+            Choose your category
+          </Text>
           <ScrollView showsVerticalScrollIndicator={false} style={{ paddingBottom: '10%' }}>
             <View style={{ marginTop: '5%' }}>
-              <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.textGray }]}>{buttons.CUET.name}</Text>
+              <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.textGray }]}>
+                {buttons.CUET.name}
+              </Text>
             </View>
             <View style={{}}>
-              {buttons.CUET.buttonDetails.map((ele) =>
+              {buttons.CUET.buttonDetails.map((ele) => (
                 <View key={ele.id}>
-                  <CommonButton title={ele.title}
+                  <CommonButton
+                    title={ele.title}
                     subTitle={ele.subtitle}
                     // onPress={gotoDropdown}
                     icon={<Rightarrow name="arrowright" color={'#27D4FA'} size={20} />}
@@ -124,48 +128,78 @@ const Bottomsheet = ({ isBottomSheetVisible, onDismiss, children, height }) => {
                     // subTitleColor={Colors.buttonTextColor}
                   />
                 </View>
-              )}
+              ))}
             </View>
             <View style={{ marginTop: '5%' }}>
-              <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.textGray }]}>{buttons.CBSE.name}</Text>
+              <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.textGray }]}>
+                {buttons.CBSE.name}
+              </Text>
             </View>
             <View style={{}}>
-              {buttons.CBSE.buttonDetails.map((ele) =>
+              {buttons.CBSE.buttonDetails.map((ele) => (
                 <View key={ele.id}>
-                  <CommonButton title={ele.title}
+                  <CommonButton
+                    title={ele.title}
                     subTitle={ele.subtitle}
                     onPress={() => console.log('category')}
-                    icon={<Rightarrow name="arrowright" color={'#27D4FA'} size={20} style={{ marginTop: '2%' }} />}
+                    icon={
+                      <Rightarrow
+                        name="arrowright"
+                        color={'#27D4FA'}
+                        size={20}
+                        style={{ marginTop: '2%' }}
+                      />
+                    }
                     titleColor={Colors.white}
                   />
                 </View>
-              )}
+              ))}
             </View>
             <View style={{ marginTop: '5%' }}>
-              <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.textGray }]}>{buttons.ICSE.name}</Text>
+              <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.textGray }]}>
+                {buttons.ICSE.name}
+              </Text>
             </View>
             <View style={{ paddingBottom: '5%' }}>
-              {buttons.ICSE.buttonDetails.map((ele) =>
+              {buttons.ICSE.buttonDetails.map((ele) => (
                 <View key={ele.id}>
-                  <CommonButton title={ele.title}
+                  <CommonButton
+                    title={ele.title}
                     subTitle={ele.subtitle}
                     onPress={() => console.log('category')}
-                    icon={<Rightarrow name="arrowright" color={'#27D4FA'} size={20} style={{ marginTop: '2%' }} />}
+                    icon={
+                      <Rightarrow
+                        name="arrowright"
+                        color={'#27D4FA'}
+                        size={20}
+                        style={{ marginTop: '2%' }}
+                      />
+                    }
                     titleColor={Colors.white}
                   />
                 </View>
-              )}
+              ))}
             </View>
             <View style={{ marginTop: '5%' }}>
-              <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.textGray }]}>{buttons.ICSE.name}</Text>
+              <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.textGray }]}>
+                {buttons.ICSE.name}
+              </Text>
             </View>
             <View style={{ paddingBottom: '5%' }}>
-              {buttons.ICSE.buttonDetails.map((ele) =>
+              {buttons.ICSE.buttonDetails.map((ele) => (
                 <View key={ele.id}>
-                  <CommonButton title={ele.title}
+                  <CommonButton
+                    title={ele.title}
                     subTitle={ele.subtitle}
                     onPress={() => console.log('category')}
-                    icon={<Rightarrow name="arrowright" color={'#27D4FA'} size={20} style={{ marginTop: '2%' }} />}
+                    icon={
+                      <Rightarrow
+                        name="arrowright"
+                        color={'#27D4FA'}
+                        size={20}
+                        style={{ marginTop: '2%' }}
+                      />
+                    }
                     titleColor={Colors.white}
                   />
                 </View>
@@ -214,7 +248,7 @@ const styles = {
     width: 88,
     height: 8,
     backgroundColor: '#2F2B3A',
-    borderRadius: 3
+    borderRadius: 3,
   },
   slideIndicator: {
     width: 88,
@@ -235,7 +269,7 @@ const styles = {
     borderWidth: 1,
     paddingLeft: '4%',
     paddingRight: '4%',
-    marginTop: '3%'
+    marginTop: '3%',
   },
   btnText: {
     color: 'white',
@@ -248,9 +282,8 @@ const styles = {
   textstyle: {
     fontSize: 14,
     fontWeight: 700,
-    color: Colors.white
-  }
-
+    color: Colors.white,
+  },
 };
 
 // import React from 'react';

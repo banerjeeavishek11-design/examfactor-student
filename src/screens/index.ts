@@ -54,5 +54,3 @@ export { default as ScholarShipTestResult } from './ScholarShipTest/ScholarShipT
 export { default as LandingReport } from './LandingReport/LandingReport';
 export { default as SaptarshiLoginScreen } from './SaptarshiLoginFlow/LoginScreen';
 export { default as PaymentFailureScreen } from './SaptarshiLoginFlow/PaymentFailure';
-export { default as TodoTab } from './ChapterWiseJourney/TodoTab';
-export { default as CompletedTab } from './ChapterWiseJourney/CompletedTab';

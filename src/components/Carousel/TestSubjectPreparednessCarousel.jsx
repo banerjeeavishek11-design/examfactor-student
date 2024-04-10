@@ -1,12 +1,19 @@
-import { View, Dimensions, ActivityIndicator, StyleSheet, FlatList } from 'react-native';
+import {
+  View,
+  Dimensions,
+  ActivityIndicator,
+  StyleSheet,
+  FlatList,
+} from 'react-native';
 import React from 'react';
 import TestSubjectPreparednessCard from '../Card/TestSubjectPreparednessCard';
+import Carousel, { Pagination } from 'react-native-snap-carousel';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { getTestMockSummaryReport } from '../../services/subjectPreparednessService';
 import { useSelector } from 'react-redux';
 import { useTheme } from '../../hooks';
+import { useIsFocused } from '@react-navigation/native';
 import { notifyMessage } from '../../utils/error-toast-API';
-import { useNavigation } from '@react-navigation/native';
 
 // const SLIDER_WIDTH = Dimensions.get("window").width;
 // const ITEM_WIDTH = Math.round(SLIDER_WIDTH);
@@ -15,24 +22,37 @@ const ITEM_LENGTH = width * 0.92;
 
 const TestSubjectPreparednessCarousel = ({ refresh, setSelectedSubjectCode }) => {
   // const isFocused = useIsFocused();
-  const [subjectData, setSubjectData] = React.useState([]);
+  // const [subjectData, setSubjectData] = React.useState([]);
+  const subjectData = [
+    {
+      id: 1
+    },
+    {
+      id: 2
+    },
+    {
+      id: 3
+    },
+  ]
   const [loader, setLoader] = React.useState(true);
   const [selectedIndex, setSelectedIndex] = React.useState(0);
   const isCarousel = React.useRef(null);
-  const selectedGoals = useSelector((state) => state.myGoalData.chooseMyGoalDataContainer);
+  const selectedGoals = useSelector(
+    (state) => state.myGoalData.chooseMyGoalDataContainer
+  );
 
   const { Layout } = useTheme();
-  const navigation = useNavigation();
 
   React.useEffect(() => {
-    getSubjectPreparednessList().catch(notifyMessage);
+    getSubjectPreparednessList();
   }, []);
 
   React.useEffect(() => {
-    if (refresh) getSubjectPreparednessList().catch(notifyMessage);
+    if (refresh) getSubjectPreparednessList();
   }, [refresh]);
 
-  React.useEffect(() => {}, [selectedIndex]);
+  React.useEffect(() => {
+  }, [selectedIndex]);
 
   const getSubjectPreparednessList = async () => {
     setLoader(true);
@@ -50,7 +70,7 @@ const TestSubjectPreparednessCarousel = ({ refresh, setSelectedSubjectCode }) =>
           index: 0,
           routes: [{ name: 'Login' }],
         });
-        await AsyncStorage.removeItem('accessToken');
+        AsyncStorage.removeItem('accessToken');
         setLoader(false);
         notifyMessage('Login required');
       } else {
@@ -72,72 +92,76 @@ const TestSubjectPreparednessCarousel = ({ refresh, setSelectedSubjectCode }) =>
     return temp;
   };
 
+
   return (
     <View>
-      {loader ? (
-        <View
-          style={{
-            height: 300,
-            width: '92%',
-            justifyContent: 'center',
-            alignItems: 'center',
-          }}
-        >
-          <ActivityIndicator />
-        </View>
-      ) : (
-        <View style={styles.container}>
-          <FlatList
-            data={subjectData}
-            renderItem={({ item, index }) => {
-              return (
-                <View
-                  key={index}
-                  style={{
-                    width: ITEM_LENGTH,
-                    justifyContent: 'center',
-                    alignItems: 'center',
-                  }}
-                >
-                  <TestSubjectPreparednessCard item={item} />
-                </View>
-              );
-            }}
-            horizontal
-            showsHorizontalScrollIndicator={false}
-            keyExtractor={(item, i) => `${i}-${Math.random()}`}
-            pagingEnabled
-            onMomentumScrollEnd={(event) => {
-              const newIndex = Math.round(event.nativeEvent.contentOffset.x / ITEM_LENGTH);
-              setSelectedIndex(newIndex);
-            }}
-          />
+      {/* {loader ? (
           <View
-            style={[
-              Layout.row,
-              Layout.alignItemsCenter,
-              Layout.justifyContentCenter,
-              styles.pagination,
-            ]}
+            style={{
+              height: 300,
+              width: '92%',
+              justifyContent: 'center',
+              alignItems: 'center',
+            }}
           >
-            {subjectData.map((item, index) => {
-              return (
-                <View
-                  key={index}
-                  style={{
-                    marginTop: 10,
-                    width: selectedIndex == index ? 20 : 8,
-                    height: selectedIndex == index ? 10 : 8,
-                    borderRadius: selectedIndex == index ? 5 : 4,
-                    backgroundColor: selectedIndex == index ? '#FFFFFF' : 'gray',
-                    marginLeft: 5,
-                  }}
-                ></View>
-              );
-            })}
+            <ActivityIndicator />
           </View>
+        ) : ( */}
+      <View style={styles.container}>
+        <FlatList
+          data={subjectData}
+          renderItem={({ item, index }) => {
+            return (
+              <View
+                key={index}
+                style={{
+                  width: ITEM_LENGTH,
+                  justifyContent: 'center',
+                  alignItems: 'center',
+                }}
+              >
+                {/* <TestSubjectPreparednessCard item={item} /> */}
+              </View>
+            );
+          }}
+          horizontal
+          showsHorizontalScrollIndicator={false}
+          keyExtractor={(item, i) => `${i}-${Math.random()}`}
+          pagingEnabled
+          onMomentumScrollEnd={(event) => {
+            const newIndex = Math.round(
+              event.nativeEvent.contentOffset.x / ITEM_LENGTH
+            );
+            setSelectedIndex(newIndex);
+          }}
+        />
+        <View
+          style={[
+            Layout.row,
+            Layout.alignItemsCenter,
+            Layout.justifyContentCenter,
+            styles.pagination,
+          ]}
+        >
+          {subjectData.map((item, index) => {
+            return (
+              <View
+                key={index}
+                style={{
+                  marginTop: 10,
+                  width: selectedIndex == index ? 20 : 8,
+                  height: selectedIndex == index ? 10 : 8,
+                  borderRadius: selectedIndex == index ? 5 : 4,
+                  backgroundColor:
+                    selectedIndex == index ? '#FFFFFF' : 'gray',
+                  marginLeft: 5,
+                }}
+              ></View>
+            );
+          })}
         </View>
-      )}
+      </View>
+      {/* )} */}
     </View>
   );
 };
@@ -147,12 +171,13 @@ export default TestSubjectPreparednessCarousel;
 const styles = StyleSheet.create({
   container: {
     width: '100%',
+    // backgroundColor:'red'
   },
   pagination: {
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
     marginTop: '5%',
-    marginBottom: '10%',
+    marginBottom: '4%',
   },
 });
