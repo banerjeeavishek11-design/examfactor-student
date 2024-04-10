@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-misused-promises */
 import {
   StyleSheet,
   Text,
@@ -10,6 +11,7 @@ import {
   TouchableWithoutFeedback,
   Keyboard,
   ActivityIndicator,
+  Platform,
 } from 'react-native';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 
@@ -18,7 +20,8 @@ import { Colors } from '../../theme/Variables';
 import { ForgotPasswordBottomSheet, PrimaryGradient } from '../../components';
 import { useTheme } from '../../hooks';
 import { useForm, Controller } from 'react-hook-form';
-import { DrawerActions, useNavigation } from '@react-navigation/native';
+import { useNavigation } from '@react-navigation/native';
+import { notifyMessage } from 'ef-mobile-b2b-student/src/utils/error-toast-API';
 
 const LoginScreen = () => {
   const [textInputValues, setTextInputValues] = useState({
@@ -48,7 +51,7 @@ const LoginScreen = () => {
   };
 
   //handle login submit using username and password
-  const handleUsernameLogin = async (data) => {
+  const handleUsernameLogin = (data) => {
     navigation.reset({
       index: 0,
       routes: [{ name: 'AuthorizecStack' }],
@@ -56,11 +59,11 @@ const LoginScreen = () => {
   };
 
   const openPrivacyPolicy = () => {
-    Linking.openURL('https://www.examfactor.com/privacy-policy/');
+    Linking.openURL('https://www.examfactor.com/privacy-policy/').catch(notifyMessage);
   };
 
   const openTermsAndCondition = () => {
-    Linking.openURL('https://www.examfactor.com/terms-and-conditions/');
+    Linking.openURL('https://www.examfactor.com/terms-and-conditions/').catch(notifyMessage);
   };
 
   const handleOutsideTap = () => {
@@ -92,13 +95,7 @@ const LoginScreen = () => {
               </Text>
             </View>
             <View style={{ width: '80%' }}>
-              <Text
-                style={[
-                  Fonts.fontSizeExtraSmall,
-                  Fonts.fontWeightSmall,
-                  styles.subheading,
-                ]}
-              >
+              <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightSmall, styles.subheading]}>
                 Login with Username & Password
               </Text>
             </View>
@@ -268,10 +265,7 @@ const LoginScreen = () => {
                 onPress={openTermsAndCondition}
               >
                 <Text
-                  style={[
-                    Fonts.fontSizeSmall,
-                    { color: Colors.buttonTextColor, opacity: 0.7 },
-                  ]}
+                  style={[Fonts.fontSizeSmall, { color: Colors.buttonTextColor, opacity: 0.7 }]}
                 >
                   T&C
                 </Text>
@@ -286,10 +280,7 @@ const LoginScreen = () => {
               </Text>
               <TouchableOpacity onPress={openPrivacyPolicy}>
                 <Text
-                  style={[
-                    Fonts.fontSizeSmall,
-                    { color: Colors.buttonTextColor, opacity: 0.7 },
-                  ]}
+                  style={[Fonts.fontSizeSmall, { color: Colors.buttonTextColor, opacity: 0.7 }]}
                 >
                   Privacy policy
                 </Text>
@@ -302,23 +293,12 @@ const LoginScreen = () => {
                 paddingHorizontal: '4%',
               }}
             >
-              <TouchableOpacity
-                onPress={handleSubmit(handleUsernameLogin)}
-                disabled={isLoading}
-              >
-                <PrimaryGradient
-                  styleProp={[styles.loginButton, Layout.justifyContentCenter]}
-                >
+              <TouchableOpacity onPress={handleSubmit(handleUsernameLogin)} disabled={isLoading}>
+                <PrimaryGradient styleProp={[styles.loginButton, Layout.justifyContentCenter]}>
                   {isLoading ? (
                     <ActivityIndicator size="large" color={Colors.black} />
                   ) : (
-                    <View
-                      style={[
-                        Layout.display,
-                        Layout.row,
-                        Layout.alignItemsCenter,
-                      ]}
-                    >
+                    <View style={[Layout.display, Layout.row, Layout.alignItemsCenter]}>
                       <Text
                         style={[
                           Fonts.fontSizeRegular,

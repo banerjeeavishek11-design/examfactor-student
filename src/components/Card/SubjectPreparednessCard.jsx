@@ -47,21 +47,13 @@ const SubjectPreparednessCard = ({ item }) => {
        onPress={handleImproveScore}>
         {item?.completionPercentage === 0 ? (
           <Text
-            style={[
-              Fonts.fontSizeTiny,
-              Fonts.fontWeightLarge,
-              { color: Colors.buttonTextColor },
-            ]}
+            style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.buttonTextColor }]}
           >
             CHECK YOUR SCORE
           </Text>
         ) : (
           <Text
-            style={[
-              Fonts.fontSizeTiny,
-              Fonts.fontWeightLarge,
-              { color: Colors.buttonTextColor },
-            ]}
+            style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.buttonTextColor }]}
           >
             {/* Attempt Homework */}
             ATTEMPT HOMEWORK

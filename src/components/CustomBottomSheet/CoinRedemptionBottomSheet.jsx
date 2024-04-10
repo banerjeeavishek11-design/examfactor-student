@@ -1,11 +1,4 @@
-import {
-  StyleSheet,
-  Text,
-  View,
-  Modal,
-  TouchableOpacity,
-  Image,
-} from 'react-native';
+import { StyleSheet, Text, View, Modal, TouchableOpacity, Image } from 'react-native';
 import React, { useState } from 'react';
 import { Colors } from '../../theme/Variables';
 import { useTheme } from '../../hooks';
@@ -17,18 +10,12 @@ import Rightarrow from 'react-native-vector-icons/AntDesign';
 import MakePaymentBottomSheet from './MakePaymentBottomSheet';
 
 const CoinRedemptionBottomsheet = (props) => {
-  const {
-    setCoinRedemptionBottomSheetVisible,
-    coinRedemptionBottomSheetVisible,
-  } = props;
+  const { setCoinRedemptionBottomSheetVisible, coinRedemptionBottomSheetVisible } = props;
   const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
 
-  const getCoinFromRedux = useSelector(
-    (state) => state.coinStore.coinContainer
-  );
-  const [makePaymentBottomSheetVisible, setmakePaymentBottomSheetVisible] =
-    useState(false);
+  const getCoinFromRedux = useSelector((state) => state.coinStore.coinContainer);
+  const [makePaymentBottomSheetVisible, setmakePaymentBottomSheetVisible] = useState(false);
 
   const handleSlideDown = () => {
     setCoinRedemptionBottomSheetVisible(false);
@@ -49,11 +36,7 @@ const CoinRedemptionBottomsheet = (props) => {
   };
   return (
     <View style={styles.container}>
-      <Modal
-        visible={coinRedemptionBottomSheetVisible}
-        animationType='slide'
-        transparent={true}
-      >
+      <Modal visible={coinRedemptionBottomSheetVisible} animationType="slide" transparent={true}>
         <View style={styles.modalContainer}>
           <View
             style={[
@@ -68,14 +51,11 @@ const CoinRedemptionBottomsheet = (props) => {
               onPress={handleSlideDown}
               style={{ position: 'absolute', top: -35, left: '98%' }}
             >
-              <AntDesign name='close' size={24} color='gray' />
+              <AntDesign name="close" size={24} color="gray" />
             </TouchableOpacity>
             <View style={styles.center}>
-              <TouchableOpacity
-                style={styles.slideIndicator}
-                onPress={handleSlideDown}
-              >
-                <AntDesign name='minus' size={24} color='#2F2B3A' />
+              <TouchableOpacity style={styles.slideIndicator} onPress={handleSlideDown}>
+                <AntDesign name="minus" size={24} color="#2F2B3A" />
               </TouchableOpacity>
             </View>
             <View style={[Layout.rowHCenter, { marginTop: '5%' }]}>
@@ -85,11 +65,7 @@ const CoinRedemptionBottomsheet = (props) => {
                 resizeMode={'contain'}
               />
               <Text
-                style={[
-                  Fonts.fontSizeExtraSmall,
-                  Fonts.fontWeightLarge,
-                  { color: Colors.white },
-                ]}
+                style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, { color: Colors.white }]}
               >
                 You have {getCoinFromRedux} coins to redeem
               </Text>
@@ -106,9 +82,7 @@ const CoinRedemptionBottomsheet = (props) => {
                   title={'Buy Tests'}
                   // onPress={() => }
                   onPress={openAssessmentScreen}
-                  icon={
-                    <Rightarrow name='arrowright' color={'#27D4FA'} size={20} />
-                  }
+                  icon={<Rightarrow name="arrowright" color={'#27D4FA'} size={20} />}
                   titleColor={Colors.white}
                 />
               </View>
@@ -116,9 +90,7 @@ const CoinRedemptionBottomsheet = (props) => {
                 <CommonButton
                   title={'Subscribe to practice tools'}
                   onPress={openMakePaymentBottomSheet}
-                  icon={
-                    <Rightarrow name='arrowright' color={'#27D4FA'} size={20} />
-                  }
+                  icon={<Rightarrow name="arrowright" color={'#27D4FA'} size={20} />}
                   titleColor={Colors.white}
                 />
               </View>

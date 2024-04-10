@@ -15,21 +15,14 @@ import { useTheme } from '../../hooks';
 import { useLazyFetchOneQuery } from '../../services/modules/users';
 import { changeTheme, ThemeState } from '../../store/theme';
 import i18next from 'i18next';
+import { notifyMessage } from 'ef-mobile-b2b-student/src/utils/error-toast-API';
 
 const Example = () => {
   const { t } = useTranslation(['example', 'welcome']);
-  const {
-    Common,
-    Fonts,
-    Gutters,
-    Layout,
-    Images,
-    darkMode: isDark,
-  } = useTheme();
+  const { Common, Fonts, Gutters, Layout, Images, darkMode: isDark } = useTheme();
   const dispatch = useDispatch();
 
-  const [fetchOne, { data, isSuccess, isLoading, isFetching }] =
-    useLazyFetchOneQuery();
+  const [fetchOne, { data, isSuccess, isLoading, isFetching }] = useLazyFetchOneQuery();
 
   useEffect(() => {
     if (isSuccess && data?.name) {
@@ -37,12 +30,12 @@ const Example = () => {
     }
   }, [isSuccess, data]);
 
-  const onChangeTheme = ({ theme, darkMode }: Partial<ThemeState>) => {
+  const onChangeTheme = ({ theme, darkMode }) => {
     dispatch(changeTheme({ theme, darkMode }));
   };
 
-  const onChangeLanguage = (lang: 'fr' | 'en') => {
-    i18next.changeLanguage(lang);
+  const onChangeLanguage = async (lang) => {
+    await i18next.changeLanguage(lang);
   };
 
   return (
@@ -178,27 +171,20 @@ const Example = () => {
       >
         <View>
           <Text style={[Fonts.titleRegular]}>{t('welcome:title')}</Text>
-          <Text
-            style={[Fonts.textBold, Fonts.textRegular, Gutters.regularBMargin]}
-          >
+          <Text style={[Fonts.textBold, Fonts.textRegular, Gutters.regularBMargin]}>
             {t('welcome:subtitle')}
           </Text>
-          <Text style={[Fonts.textSmall, Fonts.textLight]}>
-            {t('welcome:description')}
-          </Text>
+          <Text style={[Fonts.textSmall, Fonts.textLight]}>{t('welcome:description')}</Text>
         </View>
 
         <View
-          style={[
-            Layout.row,
-            Layout.justifyContentBetween,
-            Layout.fullWidth,
-            Gutters.smallTMargin,
-          ]}
+          style={[Layout.row, Layout.justifyContentBetween, Layout.fullWidth, Gutters.smallTMargin]}
         >
           <TouchableOpacity
             style={[Common.button.circle, Gutters.regularBMargin]}
-            onPress={() => fetchOne(`${Math.ceil(Math.random() * 10 + 1)}`)}
+            onPress={() => {
+              fetchOne(`${Math.ceil(Math.random() * 10 + 1)}`).catch(notifyMessage);
+            }}
           >
             {isFetching || isLoading ? (
               <ActivityIndicator />
@@ -222,9 +208,9 @@ const Example = () => {
 
           <TouchableOpacity
             style={[Common.button.circle, Gutters.regularBMargin]}
-            onPress={() =>
-              onChangeLanguage(i18next.language === 'fr' ? 'en' : 'fr')
-            }
+            onPress={() => {
+              onChangeLanguage(i18next.language === 'fr' ? 'en' : 'fr').catch(notifyMessage);
+            }}
           >
             <Image
               source={Images.icons.translate}

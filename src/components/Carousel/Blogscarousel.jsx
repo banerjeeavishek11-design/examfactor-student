@@ -1,34 +1,20 @@
-import React, { useEffect, useState } from 'react';
-import {
-  View,
-  StyleSheet,
-  Dimensions,
-  Image,
-  Text,
-  FlatList,
-  ImageBackground
-} from 'react-native';
-import Carousel, { Pagination } from 'react-native-snap-carousel';
+import React, { useState } from 'react';
+import { View, StyleSheet, Dimensions, Image, Text, FlatList, ImageBackground } from 'react-native';
 import { useTheme } from '../../hooks';
-import AsyncStorage from '@react-native-async-storage/async-storage';
 import { TouchableOpacity } from 'react-native-gesture-handler';
-import { Linking } from 'react-native';
-import { Colors, Opacity } from '../../theme/Variables';
-import { Fonts } from 'mobile-app-rn/src/theme';
+import { Colors } from '../../theme/Variables';
 import { AirbnbRating } from 'react-native-ratings';
 
 const { width } = Dimensions.get('window');
-const SPACING = 3;
+// const SPACING = 3;
 const ITEM_LENGTH = width * 0.92;
-const BORDER_RADIUS = 16;
+// const BORDER_RADIUS = 16;
 
 const CarouselCards = () => {
   const [selectedIndex, setSelectedIndex] = React.useState(0);
-  const [subjectCarouselData, setSubjecCarouselData] = useState([
-    ...carouselData,
-  ]);
-  const isCarousel = React.useRef(null);
-  const { Layout, Images, Fonts } = useTheme();
+  const [subjectCarouselData /* , setSubjecCarouselData */] = useState([...carouselData]);
+  // const isCarousel = React.useRef(null);
+  const { Layout /* , Images, Fonts */ } = useTheme();
 
   return (
     <View>
@@ -51,9 +37,7 @@ const CarouselCards = () => {
         keyExtractor={(item) => item.id}
         pagingEnabled
         onMomentumScrollEnd={(event) => {
-          const newIndex = Math.round(
-            event.nativeEvent.contentOffset.x / ITEM_LENGTH
-          );
+          const newIndex = Math.round(event.nativeEvent.contentOffset.x / ITEM_LENGTH);
           setSelectedIndex(newIndex);
         }}
       />
@@ -93,17 +77,19 @@ const CarouselCardItem = ({ item }) => {
     // Linking.openURL(item.url);
   };
   return (
-    <TouchableOpacity
-      style={styles.container}
-      activeOpacity={1}
-      onPress={handlePress}
-    >
-      <View style={[{ width: '100%', display: 'flex', flexDirection: 'row', }]}>
-
-        <Image source={item.profilePhoto} style={{ width: 56, height: 56, margin: '6%', marginRight: '3%' }} />
-        <View style={{ marginRight: 'auto', marginTop: '7%', }}>
-          <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightSmall, { color: '#FFFFFF' }]}>{item.name}</Text>
-          <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: '#96A7AF' }]}>{item.occupation}</Text>
+    <TouchableOpacity style={styles.container} activeOpacity={1} onPress={handlePress}>
+      <View style={[{ width: '100%', display: 'flex', flexDirection: 'row' }]}>
+        <Image
+          source={item.profilePhoto}
+          style={{ width: 56, height: 56, margin: '6%', marginRight: '3%' }}
+        />
+        <View style={{ marginRight: 'auto', marginTop: '7%' }}>
+          <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightSmall, { color: '#FFFFFF' }]}>
+            {item.name}
+          </Text>
+          <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: '#96A7AF' }]}>
+            {item.occupation}
+          </Text>
           <View style={{ marginRight: 'auto' }}>
             <AirbnbRating
               count={5}
@@ -113,15 +99,13 @@ const CarouselCardItem = ({ item }) => {
               isDisabled
             />
           </View>
-
         </View>
-        <View style={{ marginLeft: 'auto', width: '40%', }}>
+        <View style={{ marginLeft: 'auto', width: '40%' }}>
           <ImageBackground
             source={Images.homeScreen.testimonialBg}
             style={[styles.backgroundImage, Layout.fill, { right: 0 }]}
           ></ImageBackground>
         </View>
-
       </View>
 
       {/* <View
@@ -137,15 +121,13 @@ const CarouselCardItem = ({ item }) => {
         ]}
       > */}
 
-      <View style={{ width: '100%', marginTop: '2%', paddingTop: 0,paddingBottom:0, padding: '6%' }}>
+      <View
+        style={{ width: '100%', marginTop: '2%', paddingTop: 0, paddingBottom: 0, padding: '6%' }}
+      >
         <Text
-          style={[
-            Fonts.fontSizeTiny,
-            Fonts.fontWeightTiny,
-            { color: Colors.white },
-          ]}
-        // numberOfLines={3}
-        ellipsizeMode='tail'
+          style={[Fonts.fontSizeTiny, Fonts.fontWeightTiny, { color: Colors.white }]}
+          // numberOfLines={3}
+          ellipsizeMode="tail"
         >
           {item.text}
         </Text>
@@ -177,7 +159,6 @@ const styles = StyleSheet.create({
     color: '#222',
     fontSize: 18,
     paddingLeft: 20,
-    paddingLeft: 20,
     paddingRight: 20,
   },
   backgroundContainerStar: {
@@ -186,7 +167,7 @@ const styles = StyleSheet.create({
     height: 87,
   },
   backgroundImage: {
-    resizeMode: "cover",
+    resizeMode: 'cover',
   },
   pagination: {
     flexDirection: 'row',

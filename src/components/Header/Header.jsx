@@ -22,9 +22,7 @@ const Header = ({ goToCoinScreen, openCategoryBottomSheet, refresh }) => {
   const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
   const dispatch = useDispatch();
-  const selectedGoals = useSelector(
-    (state) => state.myGoalData.chooseMyGoalDataContainer
-  );
+  const selectedGoals = useSelector((state) => state.myGoalData.chooseMyGoalDataContainer);
   const coinVal = useSelector((state) => state.coinStore.coinContainer);
 
   useEffect(() => {
@@ -99,13 +97,7 @@ const Header = ({ goToCoinScreen, openCategoryBottomSheet, refresh }) => {
             CBSE Class IX
           </Text>
         </View>
-        <View
-          style={[
-            Layout.rowHCenter,
-            Layout.justifyContentBetween,
-            Layout.display,
-          ]}
-        >
+        <View style={[Layout.rowHCenter, Layout.justifyContentBetween, Layout.display]}>
           <TouchableOpacity
             style={{ borderColor: "transparent", borderWidth: 1,bottom:3 }}
             onPress={goToNotificationScreen}
@@ -115,11 +107,7 @@ const Header = ({ goToCoinScreen, openCategoryBottomSheet, refresh }) => {
               <View style={styles.badge}>
                 {/* <Text style={styles.badgeText}>{coinVal}</Text> */}
               </View>
-              <Image
-                style={styles.icon}
-                source={Images.header.notification}
-                resizeMode="contain"
-              />
+              <Image style={styles.icon} source={Images.header.notification} resizeMode="contain" />
             </View>
           </TouchableOpacity>
 

@@ -1,14 +1,13 @@
-import "react-native-gesture-handler";
-import React from "react";
-import { Provider } from "react-redux";
-import { PersistGate } from "redux-persist/lib/integration/react";
-import { store, persistor } from "./store";
-import ApplicationNavigator from "./navigators/Application";
-import "./translations";
-import Toast from "react-native-toast-message";
-import { toastConfig } from "./utils/toast.config";
-import { decode, encode } from "base-64";
-
+import 'react-native-gesture-handler';
+import React from 'react';
+import { Provider } from 'react-redux';
+import { PersistGate } from 'redux-persist/lib/integration/react';
+import { store, persistor } from './store';
+import ApplicationNavigator from './navigators/Application';
+import './translations';
+import Toast from 'react-native-toast-message';
+import { toastConfig } from './utils/toast.config';
+import { decode, encode } from 'base-64';
 
 if (!global.btoa) {
   global.btoa = encode;

@@ -21,19 +21,16 @@ export const neoQuestionList = async (token, requiredBody) => {
 };
 
 export const resumeNeoJourney = async (token, id) => {
-  return await api.patch(
-    `${studentService}/v1/my-diagnostics/${id}?action=resume`,
-    {
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${token}`,
-        Host: host,
-      },
-      params: {
-        active: true,
-      },
-    }
-  );
+  return await api.patch(`${studentService}/v1/my-diagnostics/${id}?action=resume`, {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${token}`,
+      Host: host,
+    },
+    params: {
+      active: true,
+    },
+  });
 };
 
 export const submitNeoJourney = async (token, id, body) => {
@@ -53,16 +50,12 @@ export const submitNeoJourney = async (token, id, body) => {
   );
 };
 
-
 export const getDiagnosticsResult = async (token, id) => {
-  return await api.get(
-    `${studentService}/v1/my-diagnostics/${id}`,
-    {
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${token}`,
-        Host: host,
-      },
-    }
-  );
+  return await api.get(`${studentService}/v1/my-diagnostics/${id}`, {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${token}`,
+      Host: host,
+    },
+  });
 };

@@ -15,7 +15,8 @@ const baseQueryWithInterceptor: BaseQueryFn<
   unknown,
   FetchBaseQueryError
 > = async (args, api, extraOptions) => {
-  let result = await baseQuery(args, api, extraOptions);
+  const result = await baseQuery(args, api, extraOptions);
+  // eslint-disable-next-line no-empty
   if (result.error && result.error.status === 401) {
   }
   return result;

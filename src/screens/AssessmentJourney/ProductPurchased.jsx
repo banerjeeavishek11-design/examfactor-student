@@ -11,16 +11,13 @@ const ProductPurchased = () => {
   const navigation = useNavigation();
   const scrollViewRef = useRef(null);
   const [filterData, setFilterData] = useState([]);
-  const [filteredRecommendedProducts, setFilteredRecommendedProducts] =
-    useState([]);
+  const [filteredRecommendedProducts, setFilteredRecommendedProducts] = useState([]);
 
   const getPurchasedProductFromRedux = useSelector(
     (state) => state.purchasedProduct.purchasedProductContainer
   );
   let data = getPurchasedProductFromRedux.map((item) => item);
-  const selectedGoals = useSelector(
-    (state) => state.myGoalData.chooseMyGoalDataContainer
-  );
+  const selectedGoals = useSelector((state) => state.myGoalData.chooseMyGoalDataContainer);
 
   useEffect(() => {
     setFilteredRecommendedProducts(data);
@@ -37,10 +34,7 @@ const ProductPurchased = () => {
       let obj = { ...item, isChecked: false };
       return obj;
     });
-    let filterTypeList = [
-      { subject: 'ALL', isChecked: true, subjectId: 'ALL' },
-      ...allSubjectList,
-    ];
+    let filterTypeList = [{ subject: 'ALL', isChecked: true, subjectId: 'ALL' }, ...allSubjectList];
     setFilterData(filterTypeList);
   };
 
@@ -70,9 +64,7 @@ const ProductPurchased = () => {
     navigation.goBack();
   };
 
-  const gotoProductInfositeAfterEnrollScreenAfterPurchaseProduct = (
-    productId
-  ) => {
+  const gotoProductInfositeAfterEnrollScreenAfterPurchaseProduct = (productId) => {
     navigation.navigate('ProductInfositeAfterEnroll', { productId });
   };
 
@@ -130,9 +122,7 @@ const ProductPurchased = () => {
     <View style={styles.container}>
       <View style={[Layout.paddingForFullScreen, { paddingBottom: '30%' }]}>
         <TouchableOpacity onPress={backToLandingAssessmentScreen}>
-          <View
-            style={[Layout.row, Layout.alignItemsCenter, { display: 'flex' }]}
-          >
+          <View style={[Layout.row, Layout.alignItemsCenter, { display: 'flex' }]}>
             <Image
               style={{
                 width: 7,
@@ -154,11 +144,7 @@ const ProductPurchased = () => {
             </Text>
           </View>
         </TouchableOpacity>
-        <ScrollView
-          ref={scrollViewRef}
-          horizontal={true}
-          showsHorizontalScrollIndicator={false}
-        >
+        <ScrollView ref={scrollViewRef} horizontal={true} showsHorizontalScrollIndicator={false}>
           <View
             style={[
               Layout.row,
@@ -183,9 +169,7 @@ const ProductPurchased = () => {
               >
                 <Text
                   style={[
-                    item.isChecked == true
-                      ? styles.activeButton
-                      : styles.buttonText,
+                    item.isChecked == true ? styles.activeButton : styles.buttonText,
                     Fonts.fontSizeTiny,
                     Fonts.fontWeightLarge,
                   ]}
@@ -196,7 +180,10 @@ const ProductPurchased = () => {
             ))}
           </View>
         </ScrollView>
-        <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{paddingBottom:'10%'}}>
+        <ScrollView
+          showsVerticalScrollIndicator={false}
+          contentContainerStyle={{ paddingBottom: '10%' }}
+        >
           {filteredRecommendedProducts?.map((item) => {
             return (
               <View
@@ -214,10 +201,7 @@ const ProductPurchased = () => {
                 ]}
               >
                 <View>
-                  <Image
-                    source={{ uri: item?.prop?.product.imageUrl }}
-                    style={styles.image}
-                  />
+                  <Image source={{ uri: item?.prop?.product.imageUrl }} style={styles.image} />
                 </View>
 
                 <Text
@@ -231,17 +215,12 @@ const ProductPurchased = () => {
                     },
                   ]}
                   numberOfLines={2}
-                  ellipsizeMode='tail'
+                  ellipsizeMode="tail"
                 >
                   {item?.prop?.product?.productName}
                 </Text>
 
-                <View
-                  style={[
-                    Layout.rowHCenter,
-                    { width: '60%', marginLeft: '5%' },
-                  ]}
-                >
+                <View style={[Layout.rowHCenter, { width: '60%', marginLeft: '5%' }]}>
                   <Text
                     style={[
                       Fonts.fontSizeSmall,
@@ -257,8 +236,7 @@ const ProductPurchased = () => {
                       : null}
                   </Text>
 
-                  {item?.prop?.product?.productLineItems[0]?.subjects?.length >
-                  0 ? (
+                  {item?.prop?.product?.productLineItems[0]?.subjects?.length > 0 ? (
                     <>
                       <View
                         style={{
@@ -278,12 +256,10 @@ const ProductPurchased = () => {
                           },
                         ]}
                       >
-                        {item?.prop?.product?.productLineItems[0]?.subjects
-                          ?.length === 1 ? (
+                        {item?.prop?.product?.productLineItems[0]?.subjects?.length === 1 ? (
                           <>
                             {mapSubjectName(
-                              item?.prop?.product?.productLineItems[0]
-                                ?.subjects[0]?.id
+                              item?.prop?.product?.productLineItems[0]?.subjects[0]?.id
                             )}
                           </>
                         ) : (
@@ -330,8 +306,7 @@ const ProductPurchased = () => {
                       },
                     ]}
                   >
-                    {item?.prop?.product?.totalPriceAfterDiscount ==
-                    item?.totalPrice ? (
+                    {item?.prop?.product?.totalPriceAfterDiscount == item?.totalPrice ? (
                       <View style={[Layout.rowHCenter]}>
                         <Image
                           style={{
@@ -341,12 +316,10 @@ const ProductPurchased = () => {
                             marginLeft: '4%',
                           }}
                           source={Images.header.coin}
-                          resizeMode='contain'
+                          resizeMode="contain"
                         />
                         <View style={styles.overlay} />
-                        <Text
-                          style={[styles.text, { left: 3, color: '#FEE98D' }]}
-                        >
+                        <Text style={[styles.text, { left: 3, color: '#FEE98D' }]}>
                           {Math.floor(item?.prop?.product?.totalPrice)}
                         </Text>
                       </View>
@@ -360,7 +333,7 @@ const ProductPurchased = () => {
                           // left: 10,
                         }}
                         source={Images.header.coin}
-                        resizeMode='contain'
+                        resizeMode="contain"
                       />
                       <Text
                         style={[
@@ -369,9 +342,7 @@ const ProductPurchased = () => {
                           { left: 5, color: Colors.white },
                         ]}
                       >
-                        {Math.floor(
-                          item?.prop?.product?.totalPriceAfterDiscount
-                        )}
+                        {Math.floor(item?.prop?.product?.totalPriceAfterDiscount)}
                       </Text>
                     </View>
 
@@ -397,10 +368,7 @@ const ProductPurchased = () => {
                           { left: 15, color: Colors.white },
                         ]}
                       >
-                        ₹
-                        {Math.floor(
-                          item?.prop?.product?.totalPriceAfterDiscount
-                        )}
+                        ₹{Math.floor(item?.prop?.product?.totalPriceAfterDiscount)}
                       </Text>
                     </View>
                   </View>

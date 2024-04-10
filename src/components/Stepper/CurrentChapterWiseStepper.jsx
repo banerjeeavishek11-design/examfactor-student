@@ -221,7 +221,6 @@ const ChapterWiseStepper = (data, handleCheckbox, handleReset) => {
   const [topicDetails, setTopicDetails] = useState(data.data);
   let i = 0;
 
-
   // const renderName = (ele) => {
   //   if (open) {
   //     return (

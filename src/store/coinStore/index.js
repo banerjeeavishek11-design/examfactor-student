@@ -1,11 +1,11 @@
-import { createSlice } from "@reduxjs/toolkit";
+import { createSlice } from '@reduxjs/toolkit';
 
 const initialState = {
   coinContainer: [],
 };
 
 const coinSlice = createSlice({
-  name: "getCoin",
+  name: 'getCoin',
   initialState,
   reducers: {
     storeAllCoin(state, action) {

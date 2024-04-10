@@ -18,10 +18,8 @@ var webengage = new WebEngage();
 const LandingPractice = () => {
   const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
-  const [
-    changeYourCategoryBottomsheetVisible,
-    setchangeYourCategoryBottomsheetVisible,
-  ] = React.useState(false);
+  const [changeYourCategoryBottomsheetVisible, setchangeYourCategoryBottomsheetVisible] =
+    React.useState(false);
 
   useEffect(() => {
     // const tabPath = '/post-login/PracticeTab';
@@ -255,12 +253,8 @@ const LandingPractice = () => {
         </ScrollView>
       </View>
       <ChangeYourCategoryBottomSheet
-        setchangeYourCategoryBottomsheetVisible={
-          setchangeYourCategoryBottomsheetVisible
-        }
-        changeYourCategoryBottomsheetVisible={
-          changeYourCategoryBottomsheetVisible
-        }
+        setchangeYourCategoryBottomsheetVisible={setchangeYourCategoryBottomsheetVisible}
+        changeYourCategoryBottomsheetVisible={changeYourCategoryBottomsheetVisible}
       />
     </View>
   );

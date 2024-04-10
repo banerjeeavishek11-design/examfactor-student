@@ -4,11 +4,7 @@ import { useNavigation } from '@react-navigation/native';
 
 let interval;
 
-const Timer = ({
-  totalDuration,
-  goToFinishTestSuccessScreen,
-  isTestSubmitted,
-}) => {
+const Timer = ({ totalDuration, goToFinishTestSuccessScreen, isTestSubmitted }) => {
   const [endTime, setEndTime] = useState(new Date());
   const [remainingTime, setRemainingTime] = useState(totalDuration * 60); // Convert minutes to seconds
   // const [remainingTime, setRemainingTime] = useState(10);

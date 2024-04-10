@@ -131,10 +131,7 @@ const Instructions = () => {
       <View style={[{ display: "flex", flex: 1,}]}>
         {/* {isLoading ? (
           <View style={styles.loader}>
-            <ActivityIndicator
-              size='large'
-              color={Colors.buttonBackgroundColor}
-            />
+            <ActivityIndicator size="large" color={Colors.buttonBackgroundColor} />
           </View>
         ) : ( */}
         <View style={[Layout.paddingForFullScreen]}>

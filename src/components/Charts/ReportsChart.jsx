@@ -7,9 +7,7 @@ import { useSelector } from 'react-redux';
 
 const ReportsChart = () => {
   const { Layout, Images, Fonts } = useTheme();
-  const viewReportDetails = useSelector(
-    (state) => state.viewReportData.viewReportContainer
-  );
+  const viewReportDetails = useSelector((state) => state.viewReportData.viewReportContainer);
 
   const questionStatus = {
     correct: 10,
@@ -17,14 +15,9 @@ const ReportsChart = () => {
     unAttemptedCount: 25,
     notvisite:45
   };
-  const totalQuestions = Object.values(questionStatus).reduce(
-    (sum, value) => sum + value,
-    0
-  );
+  const totalQuestions = Object.values(questionStatus).reduce((sum, value) => sum + value, 0);
 
-  const values = Object.values(questionStatus).map(
-    (value) => (value / totalQuestions) * 100
-  );
+  const values = Object.values(questionStatus).map((value) => (value / totalQuestions) * 100);
 
   const colors = ['#3DD598', '#FF575F', '#FFC542', '#3D3D4B'];
 
@@ -50,8 +43,7 @@ const ReportsChart = () => {
     const strokeWidth = 10; // Width of the donut
 
     return angles.map((angle, index) => {
-      const startAngle =
-        index === 0 ? -Math.PI / 2 : cumulativeAngles[index - 1] - Math.PI / 2;
+      const startAngle = index === 0 ? -Math.PI / 2 : cumulativeAngles[index - 1] - Math.PI / 2;
       const endAngle = cumulativeAngles[index] - Math.PI / 2;
 
       const startX = centerX + Math.cos(startAngle) * radius;
@@ -64,17 +56,16 @@ const ReportsChart = () => {
       const pathData = `
             M ${startX} ${startY}
             A ${radius} ${radius} 0 ${largeArcFlag} 1 ${endX} ${endY}
-            L ${centerX + Math.cos(endAngle) * (radius - strokeWidth)} ${centerY + Math.sin(endAngle) * (radius - strokeWidth)
-        }
-            A ${radius - strokeWidth} ${radius - strokeWidth
-        } 0 ${largeArcFlag} 0 ${centerX + Math.cos(startAngle) * (radius - strokeWidth)
-        } ${centerY + Math.sin(startAngle) * (radius - strokeWidth)}
+            L ${centerX + Math.cos(endAngle) * (radius - strokeWidth)} ${
+  centerY + Math.sin(endAngle) * (radius - strokeWidth)
+}
+            A ${radius - strokeWidth} ${radius - strokeWidth} 0 ${largeArcFlag} 0 ${
+  centerX + Math.cos(startAngle) * (radius - strokeWidth)
+} ${centerY + Math.sin(startAngle) * (radius - strokeWidth)}
             Z
           `;
 
-      return (
-        <Path key={`segment-${index}`} d={pathData} fill={colors[index]} />
-      );
+      return <Path key={`segment-${index}`} d={pathData} fill={colors[index]} />;
     });
   };
 
@@ -87,7 +78,7 @@ const ReportsChart = () => {
             <Text
               x={100}
               y={100}
-              fill='#000'
+              fill="#000"
               style={[
                 Fonts.fontSizeSmall,
                 Fonts.fontWeightSmall,

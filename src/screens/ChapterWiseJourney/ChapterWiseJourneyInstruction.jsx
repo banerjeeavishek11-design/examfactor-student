@@ -13,21 +13,21 @@ import { ScrollView, TouchableOpacity } from "react-native-gesture-handler";
 import { useNavigation } from "@react-navigation/native";
 
 const data = [
-  { id: 1, text: "This assessment consists of 50 questions and 5 sections." },
+  { id: 1, text: 'This assessment consists of 50 questions and 5 sections.' },
   {
     id: 2,
-    text: "Each of 4 section consists of total of questions reSpectively. ",
+    text: 'Each of 4 section consists of total of questions reSpectively. ',
   },
   {
     id: 3,
-    text: "Your clock will be set at the server. The countdown timer at the top right corner of screen will display the remaining time available for you to complete the examination.",
+    text: 'Your clock will be set at the server. The countdown timer at the top right corner of screen will display the remaining time available for you to complete the examination.',
   },
-  { id: 4, text: "No Negative marking" },
-  { id: 5, text: "All questions are of different type" },
-  { id: 6, text: "All answers will be autosaved" },
+  { id: 4, text: 'No Negative marking' },
+  { id: 5, text: 'All questions are of different type' },
+  { id: 6, text: 'All answers will be autosaved' },
 ];
 
-const windowWidth = Dimensions.get("window").width;
+const windowWidth = Dimensions.get('window').width;
 
 const ChapterWiseJourneyInstruction = () => {
   const { Layout, Images, Fonts } = useTheme();
@@ -36,23 +36,11 @@ const ChapterWiseJourneyInstruction = () => {
   return (
     <View style={styles.container}>
       <StatusBar backgroundColor="#0D0D1B" barStyle="light-content" />
-      <View style={[{ display: "flex", flex: 1 }]}>
+      <View style={[{ display: 'flex', flex: 1 }]}>
         <View style={[Layout.paddingForFullScreen]}>
-          <View
-            style={[
-              Layout.rowHCenter,
-              Layout.justifyContentBetween,
-              Layout.display,
-            ]}
-          >
+          <View style={[Layout.rowHCenter, Layout.justifyContentBetween, Layout.display]}>
             <TouchableOpacity onPress={() => navigation.goBack()}>
-              <View
-                style={[
-                  Layout.row,
-                  Layout.alignItemsCenter,
-                  { display: "flex" },
-                ]}
-              >
+              <View style={[Layout.row, Layout.alignItemsCenter, { display: 'flex' }]}>
                 <Image
                   style={{
                     width: 7,
@@ -61,13 +49,13 @@ const ChapterWiseJourneyInstruction = () => {
                     tintColor: Colors.streakTextColor,
                   }}
                   source={Images.header.backArrow}
-                  resizeMode={"contain"}
+                  resizeMode={'contain'}
                 />
                 <Text
                   style={[
                     Fonts.fontSizeExtraSmall,
                     Fonts.fontWeightLarge,
-                    { color: Colors.streakTextColor, marginLeft: "7%" },
+                    { color: Colors.streakTextColor, marginLeft: '7%' },
                   ]}
                 >
                   Back
@@ -76,9 +64,9 @@ const ChapterWiseJourneyInstruction = () => {
             </TouchableOpacity>
           </View>
           <Image
-            style={{ width: "100%", height: 210, marginTop: "3%" }}
+            style={{ width: '100%', height: 210, marginTop: '3%' }}
             source={Images.chapterWiseJourney.instructions}
-            resizeMode={"contain"}
+            resizeMode={'contain'}
           />
 
           <Text
@@ -87,7 +75,7 @@ const ChapterWiseJourneyInstruction = () => {
               Fonts.fontWeightLarge,
               {
                 color: Colors.white,
-                marginTop: "5%",
+                marginTop: '5%',
                 opacity: Opacity.opacity,
               },
             ]}
@@ -108,27 +96,19 @@ const ChapterWiseJourneyInstruction = () => {
                 },
               ]}
             >
-              <Text
-                style={[
-                  Fonts.fontSizeSmall,
-                  Fonts.fontWeightLarge,
-                  { color: Colors.white },
-                ]}
-              >
+              <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightLarge, { color: Colors.white }]}>
                 Read the instruction carefully before attempting the questions
               </Text>
               
               <View style={{ marginLeft: "2%" }}>
                 {data.map((ele, index) => (
                   <View key={index}>
-                    <View
-                      style={{ flexDirection: "row", alignItems: "flex-start" }}
-                    >
+                    <View style={{ flexDirection: 'row', alignItems: 'flex-start' }}>
                       <Text
                         style={[
                           Fonts.fontSizeSmall,
                           Fonts.fontWeightSmall,
-                          { color: Colors.white, marginRight: "2%" },
+                          { color: Colors.white, marginRight: '2%' },
                         ]}
                       >
                         {index + 1}.
@@ -249,7 +229,7 @@ const ChapterWiseJourneyInstruction = () => {
 
         <View style={[styles.footerContainer]}>
           <TouchableOpacity
-            onPress={() => navigation.navigate("Practice")}
+            onPress={() => navigation.navigate('Practice')}
             style={[
               styles.enrollBtn,
               Layout.alignItemsCenter,
@@ -289,21 +269,21 @@ const styles = StyleSheet.create({
     borderRadius: 10,
   },
   footerContainer: {
-    position: "absolute",
+    position: 'absolute',
     bottom: 0,
     left: 0,
     right: 0,
-    alignItems: "center",
-    justifyContent: "center",
-    paddingLeft: "4%",
-    paddingRight: "4%",
-    paddingBottom: "3%",
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingLeft: '4%',
+    paddingRight: '4%',
+    paddingBottom: '3%',
   },
   gradientBackground: {
     flex: 1,
-    justifyContent: "center",
-    alignItems: "center",
+    justifyContent: 'center',
+    alignItems: 'center',
     borderRadius: 10,
-    overflow: "hidden",
+    overflow: 'hidden',
   },
 });

@@ -7,7 +7,6 @@ import {
   ScrollView,
   Image,
   ImageBackground,
-  Animated,
   RefreshControl,
   Clipboard,
 } from "react-native";
@@ -65,22 +64,15 @@ const Home = ({ route }) => {
   const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
   const [rating, setRating] = useState(5);
-  const [referAndEarnBottomsheetVisible, setreferAndEarnBottomsheetVisible] =
+  const [referAndEarnBottomsheetVisible, setreferAndEarnBottomsheetVisible] = React.useState(false);
+  const [changeYourCategoryBottomsheetVisible, setchangeYourCategoryBottomsheetVisible] =
     React.useState(false);
-  const [
-    changeYourCategoryBottomsheetVisible,
-    setchangeYourCategoryBottomsheetVisible,
-  ] = React.useState(false);
-  const [
-    coinRedemptionBottomSheetVisible,
-    setCoinRedemptionBottomSheetVisible,
-  ] = useState(false);
+  const [coinRedemptionBottomSheetVisible, setCoinRedemptionBottomSheetVisible] = useState(false);
   const [
     selectOptionBeforeMakePaymentBottomSheetVisible,
     setselectOptionBeforeMakePaymentBottomSheetVisibleVisible,
   ] = useState(false);
-  const [makePaymentBottomSheetVisible, setmakePaymentBottomSheetVisible] =
-    useState(false);
+  const [makePaymentBottomSheetVisible, setmakePaymentBottomSheetVisible] = useState(false);
   const [couponsDetails, setCouponsDetails] = useState([]);
   const [text, setText] = useState([]);
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -124,12 +116,8 @@ const Home = ({ route }) => {
   ];
   const [socialProofText, setSocialProofText] = useState();
 
-  const selectedGoals = useSelector(
-    (state) => state.myGoalData.chooseMyGoalDataContainer
-  );
-  const getCoinFromRedux = useSelector(
-    (state) => state.coinStore.coinContainer
-  );
+  const selectedGoals = useSelector((state) => state.myGoalData.chooseMyGoalDataContainer);
+  const getCoinFromRedux = useSelector((state) => state.coinStore.coinContainer);
 
   const [refreshing, setRefreshing] = React.useState(false);
   const [planOptions, setPlansOptions] = useState([]);
@@ -139,8 +127,7 @@ const Home = ({ route }) => {
   const [showModal, setShowModal] = useState(false);
   const [selectedSubjectCode, setSelectedSubjectCode] = useState("");
   const [showFetchCoinDetails, setShowFetchCoinDetails] = useState({});
-  const [showAutoProfileBottomSheet, setShowAutoProfileBottomSheet] =
-    useState(false);
+  const [showAutoProfileBottomSheet, setShowAutoProfileBottomSheet] = useState(false);
   const [
     openScholarShipTestAllSubjectBottomSheetVisible,
     setOpenScholarShipTestAllSubjectBottomSheetVisible,
@@ -340,9 +327,7 @@ const Home = ({ route }) => {
             months: val.studentTenure,
             price: val.totalPriceAfterDiscount,
             summary: val.faqs,
-            coupons: val.coupons.sort(
-              (a, b) => a.displayOrder - b.displayOrder
-            ),
+            coupons: val.coupons.sort((a, b) => a.displayOrder - b.displayOrder),
           };
         })
       );
@@ -367,13 +352,13 @@ const Home = ({ route }) => {
   const fetchMyProfileDetails = async () => {
     const accessToken = await AsyncStorage.getItem("accessToken");
     getMyProfile(accessToken)
-      .then((res) => {
+      .then(async (res) => {
         const { fullName, dob, email } = res.data;
         if (!fullName || !dob || !email) {
           setProfileData({ fullName, dob, email });
           setShowAutoProfileBottomSheet(true);
         } else {
-          fetchCoinDetails();
+          await fetchCoinDetails();
         }
       })
       .catch((error) => {
@@ -422,7 +407,7 @@ const Home = ({ route }) => {
       });
   };
 
-  const fetchCoinDetailsMsgUpdate = async (accessToken, id, userName) => {
+  const fetchCoinDetailsMsgUpdate = (accessToken, id, userName) => {
     getCoinDetailsMsgUpdate(accessToken, id, userName)
       .then((res) => { })
       .catch((error) => {
@@ -539,11 +524,7 @@ const Home = ({ route }) => {
         addCoin={showFetchCoinDetails.addCoin}
         coinExpiryDate={showFetchCoinDetails.coinExpiryDate}
       /> */}
-      <ScrollView
-        refreshControl={
-          <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
-        }
-      >
+      <ScrollView refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}>
         <View
           style={[
             Layout.paddingForFullScreen,
@@ -562,9 +543,7 @@ const Home = ({ route }) => {
                 },
               ]}
             >
-              <View
-                style={[Layout.display, Layout.row, Layout.alignItemsCenter]}
-              >
+              <View style={[Layout.display, Layout.row, Layout.alignItemsCenter]}>
                 <Image
                   style={{ width: 46, height: 25 }}
                   source={Images.homeScreen.group}

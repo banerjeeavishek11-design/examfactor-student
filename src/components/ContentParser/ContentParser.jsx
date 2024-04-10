@@ -124,13 +124,17 @@ const ContentParser = ({ content }) => {
       })
       }
     </View> */}
-      <Text style={{
-        fontSize: 14,
-        color: Colors.white
-      }}>A block of mass 2 kg is moving with a speed of 5 m/s on a frictionless surface. It collides with a stationary block of mass 3 kg. After the collision, the two blocks stick together. What is their common velocity after the collision?</Text>
-
+      <Text
+        style={{
+          fontSize: 14,
+          color: Colors.white,
+        }}
+      >
+        A block of mass 2 kg is moving with a speed of 5 m/s on a frictionless surface. It collides
+        with a stationary block of mass 3 kg. After the collision, the two blocks stick together.
+        What is their common velocity after the collision?
+      </Text>
     </>
-
   );
 };
 

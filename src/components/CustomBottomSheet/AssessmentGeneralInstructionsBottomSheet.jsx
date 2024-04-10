@@ -1,24 +1,16 @@
-import React, { useState, useEffect } from "react";
-import {
-  View,
-  Button,
-  Modal,
-  StyleSheet,
-  TouchableOpacity,
-  Text,
-  Image,
-} from "react-native";
-import { Colors, Opacity } from "../../theme/Variables";
-import { useTheme } from "../../hooks";
-import AntDesign from "react-native-vector-icons/AntDesign";
-import { ScrollView } from "react-native-gesture-handler";
-import HTMLView from "react-native-htmlview";
-import AsyncStorage from "@react-native-async-storage/async-storage";
+import React, { useState, useEffect } from 'react';
+import { View, Button, Modal, StyleSheet, TouchableOpacity, Text, Image } from 'react-native';
+import { Colors, Opacity } from '../../theme/Variables';
+import { useTheme } from '../../hooks';
+import AntDesign from 'react-native-vector-icons/AntDesign';
+import { ScrollView } from 'react-native-gesture-handler';
+import HTMLView from 'react-native-htmlview';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import {
   getAssessmentsByAssessmentId,
   getAssessmentsByAssessmentIdAndProductId,
-} from "../../services/assessmentService";
-import { notifyMessage } from "../../utils/error-toast-API";
+} from '../../services/assessmentService';
+import { notifyMessage } from '../../utils/error-toast-API';
 
 const AssessmentGeneralInstructions = (props) => {
   const {
@@ -29,26 +21,26 @@ const AssessmentGeneralInstructions = (props) => {
 
   const { Layout, Images, Fonts } = useTheme();
   const [isLoading, setIsLoading] = useState(true);
-  const [assessmentInstruction, setAssessmentInstruction] = useState("");
+  const [assessmentInstruction, setAssessmentInstruction] = useState('');
 
   const customStyles = {
     p: {
       // Add your custom styles for the span tag here
       fontSize: 12,
-      fontWeight: "400",
-      color: "white",
-      marginTop: "2%",
-      textAlign: "left",
+      fontWeight: '400',
+      color: 'white',
+      marginTop: '2%',
+      textAlign: 'left',
       // marginTop: 0,
     },
     li: {
-      color: "white",
+      color: 'white',
     },
     ul: {
-      color: "white",
+      color: 'white',
     },
     ol: {
-      color: "white",
+      color: 'white',
     },
     'img[src="https://lh4.googleusercontent.com/OqmT1i0fdOvt0sBMdhW3N6FpI_FRY-4RZSaEycgInNgw-ASoArpxpdHdStkXmHFFOuyEBCJyqd6JqVMaBpmDFO7-CHxvCO24o43HLV8mEH0kujUDnJu4X06MLK056WgWtunCJmPM9EAuPPtNmiTXMKY"]':
       {
@@ -67,24 +59,24 @@ const AssessmentGeneralInstructions = (props) => {
 
   const getAssessmentInstructionById = async () => {
     let queryParams = {
-      mode: "INSTRUCTION",
+      mode: 'INSTRUCTION',
     };
-    const accessToken = await AsyncStorage.getItem("accessToken");
+    const accessToken = await AsyncStorage.getItem('accessToken');
     await getAssessmentsByAssessmentId(accessToken, queryParams, assessmentId)
       .then((res) => {
         setAssessmentInstruction(res.data.instructions);
         setIsLoading(false);
       })
       .catch((error) => {
-        if (error?.response?.status === 401 || error.code === "invalid_grant") {
+        if (error?.response?.status === 401 || error.code === 'invalid_grant') {
           navigation.reset({
             index: 0,
-            routes: [{ name: "Login" }],
+            routes: [{ name: 'Login' }],
           });
-          AsyncStorage.removeItem("accessToken");
-          notifyMessage("Login required");
+          AsyncStorage.removeItem('accessToken');
+          notifyMessage('Login required');
         } else {
-          notifyMessage("Something went wrong while fetching instruction");
+          notifyMessage('Something went wrong while fetching instruction');
         }
       });
   };
@@ -108,26 +100,17 @@ const AssessmentGeneralInstructions = (props) => {
           >
             <TouchableOpacity
               onPress={handleSlideDown}
-              style={{ position: "absolute", top: -35, left: "98%" }}
+              style={{ position: 'absolute', top: -35, left: '98%' }}
             >
               <AntDesign name="close" size={24} color="gray" />
             </TouchableOpacity>
             <View style={styles.center}>
-              <TouchableOpacity
-                style={styles.slideIndicator}
-                onPress={handleSlideDown}
-              >
+              <TouchableOpacity style={styles.slideIndicator} onPress={handleSlideDown}>
                 <AntDesign name="minus" size={24} color="#2F2B3A" />
               </TouchableOpacity>
             </View>
-            <View style={{ marginTop: "5%" }}>
-              <Text
-                style={[
-                  Fonts.fontSizeRegular,
-                  Fonts.fontWeightLarge,
-                  { color: Colors.white },
-                ]}
-              >
+            <View style={{ marginTop: '5%' }}>
+              <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge, { color: Colors.white }]}>
                 General Instructions
               </Text>
             </View>
@@ -246,12 +229,12 @@ const AssessmentGeneralInstructions = (props) => {
               showsVerticalScrollIndicator={false}
               contentContainerStyle={{ paddingBottom: "10%" }}
             > */}
-            <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{paddingBottom:'10%'}}>
-              <View style={{ marginLeft: "2%" }}>
-                <HTMLView
-                  value={assessmentInstruction}
-                  stylesheet={customStyles}
-                />
+            <ScrollView
+              showsVerticalScrollIndicator={false}
+              contentContainerStyle={{ paddingBottom: '10%' }}
+            >
+              <View style={{ marginLeft: '2%' }}>
+                <HTMLView value={assessmentInstruction} stylesheet={customStyles} />
               </View>
             </ScrollView>
 
@@ -266,13 +249,13 @@ const AssessmentGeneralInstructions = (props) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    justifyContent: "center",
-    alignItems: "center",
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   modalContainer: {
     flex: 1,
-    justifyContent: "flex-end",
-    backgroundColor: "rgba(0, 0, 0, 0.9)",
+    justifyContent: 'flex-end',
+    backgroundColor: 'rgba(0, 0, 0, 0.9)',
   },
   bottomSheetContent: {
     height: 450,
@@ -282,31 +265,31 @@ const styles = StyleSheet.create({
     borderColor: Colors.textGray,
   },
   center: {
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "center",
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   slideIndicator: {
     width: 88,
     height: 8,
-    backgroundColor: "#2F2B3A",
+    backgroundColor: '#2F2B3A',
     borderRadius: 20,
-    alignSelf: "center",
+    alignSelf: 'center',
   },
   line: {
-    position: "absolute",
-    top: "70%",
+    position: 'absolute',
+    top: '70%',
     left: 18,
     right: 18,
     borderBottomWidth: 1,
-    borderBottomColor: "white",
+    borderBottomColor: 'white',
   },
   button: {
     backgroundColor: Colors.buttonBackgroundColor,
     padding: 10,
     paddingTop: 11,
     borderRadius: 9,
-    alignItems: "center",
+    alignItems: 'center',
   },
 });
 

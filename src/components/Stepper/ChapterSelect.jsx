@@ -25,11 +25,7 @@ const ChapterSelect = ({ isStarted, isCompleted, reverse, name }) => {
           },
         ]}
       >
-        <TouchableOpacity
-          disabled={true}
-          style={{}}
-          onPress={() => buttonClick()}
-        >
+        <TouchableOpacity disabled={true} style={{}} onPress={() => buttonClick()}>
           <Text
             style={[
               Fonts.fontSizeSmall,
@@ -48,9 +44,7 @@ const ChapterSelect = ({ isStarted, isCompleted, reverse, name }) => {
         <Image
           style={[styles.image]}
           source={
-            isCompleted
-              ? Images.practiceJourney.completedIcon
-              : Images.practiceJourney.lockedIcon
+            isCompleted ? Images.practiceJourney.completedIcon : Images.practiceJourney.lockedIcon
           }
           resizeMode={'contain'}
         />
@@ -69,9 +63,7 @@ const ChapterSelect = ({ isStarted, isCompleted, reverse, name }) => {
         <Image
           style={[styles.image]}
           source={
-            isCompleted
-              ? Images.practiceJourney.completedIcon
-              : Images.practiceJourney.lockedIcon
+            isCompleted ? Images.practiceJourney.completedIcon : Images.practiceJourney.lockedIcon
           }
           resizeMode={'contain'}
         />

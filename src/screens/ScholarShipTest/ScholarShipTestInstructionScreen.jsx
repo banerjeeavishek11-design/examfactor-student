@@ -5,30 +5,25 @@ import {
   ActivityIndicator,
   // TouchableOpacity,
   Image,
-} from "react-native";
-import React, { useEffect, useState } from "react";
-import { TouchableOpacity } from "react-native-gesture-handler";
-import { Colors, Opacity } from "../../theme/Variables";
-import { useTheme } from "../../hooks";
-import { useNavigation } from "@react-navigation/native";
-import { useRoute } from "@react-navigation/native";
-import { PrimaryGradient, TimeSpentTimer } from "../../components";
-import { ScrollView } from "react-native-gesture-handler";
-import { getScholarShipTestInstructionDetails } from "../../services/studentService";
+} from 'react-native';
+import React, { useEffect, useState } from 'react';
+import { TouchableOpacity } from 'react-native-gesture-handler';
+import { Colors, Opacity } from '../../theme/Variables';
+import { useTheme } from '../../hooks';
+import { useNavigation } from '@react-navigation/native';
+import { useRoute } from '@react-navigation/native';
+import { ScrollView } from 'react-native-gesture-handler';
+import { getScholarShipTestInstructionDetails } from '../../services/studentService';
 import {
   getAssessmentsByAssessmentIdAndProductId,
   getAssessmentsByAssessmentId,
-} from "../../services/assessmentService";
-import AsyncStorage from "@react-native-async-storage/async-storage";
-import {
-  notifyMessage,
-  notifyWarningMessage,
-  notifyInfoMessage,
-} from "../../utils/error-toast-API";
+} from '../../services/assessmentService';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { notifyMessage, notifyInfoMessage } from '../../utils/error-toast-API';
 
-import WebEngage from "react-native-webengage";
-import { useDispatch } from "react-redux";
-import { setSubjectName } from "../../store/scholarshipSubject";
+import WebEngage from 'react-native-webengage';
+import { useDispatch } from 'react-redux';
+import { setSubjectName } from '../../store/scholarshipSubject';
 
 var webengage = new WebEngage();
 
@@ -39,43 +34,39 @@ const ScholarShipTestInstructionScreen = () => {
   const { subjectId, subjectName } = route.params;
   const [isLoading, setIsLoading] = useState(false);
   const [assessmentInstruction, setAssessmentInstruction] = useState([]);
-  const [scholarShipInstructionsDetails, setScholarShipInstructionsDetails] =
-    useState();
+  const [scholarShipInstructionsDetails, setScholarShipInstructionsDetails] = useState();
   const dispatch = useDispatch();
 
   useEffect(() => {
-    getScholarShipDetails();
+    getScholarShipDetails().catch(notifyInfoMessage);
   }, []);
 
   const getScholarShipDetails = async () => {
     setIsLoading(true);
     let queryParams = {
       subjectId: subjectId,
-      state: "PUBLISHED",
+      state: 'PUBLISHED',
     };
-    const accessToken = await AsyncStorage.getItem("accessToken");
+    const accessToken = await AsyncStorage.getItem('accessToken');
     getScholarShipTestInstructionDetails(accessToken, queryParams)
-      .then((res) => {
-        console.log("res From ScholarShip", res.data.assessment);
+      .then(async (res) => {
+        console.log('res From ScholarShip', res.data.assessment);
         setAssessmentInstruction(res.data.assessment);
-        getScholarShipInstructionsById(res?.data?.assessment?.id);
+        await getScholarShipInstructionsById(res?.data?.assessment?.id);
         setIsLoading(false);
       })
-      .catch((error) => {
-        console.log(
-          "error From Scholarship Instruction",
-          error.response.data.message
-        );
-        if (error.code === "invalid_grant") {
-          console.log("assessmentsErr", error, error.code);
+      .catch(async (error) => {
+        console.log('error From Scholarship Instruction', error.response.data.message);
+        if (error.code === 'invalid_grant') {
+          console.log('assessmentsErr', error, error.code);
           navigation.reset({
             index: 0,
-            routes: [{ name: "Login" }],
+            routes: [{ name: 'Login' }],
           });
-          AsyncStorage.removeItem("accessToken");
-          notifyMessage("Login required");
-        } else if (error.response.data.message === "Assessment not found") {
-          notifyInfoMessage("No Scholarship Test Present For This Subject");
+          await AsyncStorage.removeItem('accessToken');
+          notifyMessage('Login required');
+        } else if (error.response.data.message === 'Assessment not found') {
+          notifyInfoMessage('No Scholarship Test Present For This Subject');
           navigation.goBack();
         }
         setIsLoading(false);
@@ -84,39 +75,36 @@ const ScholarShipTestInstructionScreen = () => {
 
   const getScholarShipInstructionsById = async (id) => {
     let queryParams = {
-      mode: "INSTRUCTION",
+      mode: 'INSTRUCTION',
     };
-    const accessToken = await AsyncStorage.getItem("accessToken");
+    const accessToken = await AsyncStorage.getItem('accessToken');
     await getAssessmentsByAssessmentId(accessToken, queryParams, id)
       .then((res) => {
         setScholarShipInstructionsDetails(res.data);
         setIsLoading(false);
       })
-      .catch((error) => {
-        console.log("assessmentInstruction", error);
-        if (error?.response?.status === 401 || error.code === "invalid_grant") {
+      .catch(async (error) => {
+        console.log('assessmentInstruction', error);
+        if (error?.response?.status === 401 || error.code === 'invalid_grant') {
           navigation.reset({
             index: 0,
-            routes: [{ name: "Login" }],
+            routes: [{ name: 'Login' }],
           });
-          AsyncStorage.removeItem("accessToken");
-          notifyMessage("Login required");
+          await AsyncStorage.removeItem('accessToken');
+          notifyMessage('Login required');
         } else {
-          notifyMessage("Something went wrong while fetching instruction");
+          notifyMessage('Something went wrong while fetching instruction');
         }
       });
   };
 
   const goToAssessmentScreen = async (assessmentIdAndProductId) => {
-    const accessToken = await AsyncStorage.getItem("accessToken");
+    const accessToken = await AsyncStorage.getItem('accessToken');
     const { assessmentId, productId } = assessmentIdAndProductId;
     try {
       const apiParams = productId ? assessmentIdAndProductId : { assessmentId };
-      const res = await getAssessmentsByAssessmentIdAndProductId(
-        accessToken,
-        apiParams
-      );
-      navigation.replace("CountdownScreen", {
+      const res = await getAssessmentsByAssessmentIdAndProductId(accessToken, apiParams);
+      navigation.replace('CountdownScreen', {
         assessmentDetails: res?.data,
         assessmentId,
         productId,
@@ -125,32 +113,32 @@ const ScholarShipTestInstructionScreen = () => {
         scholarShipTestSubjectId: subjectId,
       });
     } catch (error) {
-      console.log("error From Scholarship Test", error);
-      if (error.code === "invalid_grant") {
-        console.log("assessmentsErr", error, error.code);
+      console.log('error From Scholarship Test', error);
+      if (error.code === 'invalid_grant') {
+        console.log('assessmentsErr', error, error.code);
         navigation.reset({
           index: 0,
-          routes: [{ name: "Login" }],
+          routes: [{ name: 'Login' }],
         });
-        AsyncStorage.removeItem("accessToken");
-        notifyMessage("Login required");
+        await AsyncStorage.removeItem('accessToken');
+        notifyMessage('Login required');
       } else {
         notifyMessage(error.response.data.message);
       }
-      console.log("errorFromFetchTestDetails", error);
+      console.log('errorFromFetchTestDetails', error);
     }
   };
 
-  const handleStart = () => {
+  const handleStart = async () => {
     dispatch(setSubjectName(subjectName));
-    webengage.track("Scholarship_Test_Started", {
+    webengage.track('Scholarship_Test_Started', {
       Scholarship_Test_Initiated: new Date(),
       Scholarship_Subject_Chosen: subjectName,
       Goal_Name: assessmentInstruction?.examId,
     });
-    goToAssessmentScreen({
+    await goToAssessmentScreen({
       assessmentId: assessmentInstruction?.id,
-      productId: "",
+      productId: '',
     });
   };
 
@@ -158,28 +146,13 @@ const ScholarShipTestInstructionScreen = () => {
     <View style={styles.container}>
       {isLoading ? (
         <View style={styles.loader}>
-          <ActivityIndicator
-            size="large"
-            color={Colors.buttonBackgroundColor}
-          />
+          <ActivityIndicator size="large" color={Colors.buttonBackgroundColor} />
         </View>
       ) : (
         <View style={[Layout.paddingForFullScreen]}>
-          <View
-            style={[
-              Layout.rowHCenter,
-              Layout.justifyContentBetween,
-              Layout.display,
-            ]}
-          >
+          <View style={[Layout.rowHCenter, Layout.justifyContentBetween, Layout.display]}>
             <TouchableOpacity onPress={() => navigation.goBack()}>
-              <View
-                style={[
-                  Layout.row,
-                  Layout.alignItemsCenter,
-                  { display: "flex" },
-                ]}
-              >
+              <View style={[Layout.row, Layout.alignItemsCenter, { display: 'flex' }]}>
                 <Image
                   style={{
                     width: 7,
@@ -188,13 +161,13 @@ const ScholarShipTestInstructionScreen = () => {
                     tintColor: Colors.streakTextColor,
                   }}
                   source={Images.header.backArrow}
-                  resizeMode={"contain"}
+                  resizeMode={'contain'}
                 />
                 <Text
                   style={[
                     Fonts.fontSizeExtraSmall,
                     Fonts.fontWeightLarge,
-                    { color: Colors.streakTextColor, marginLeft: "7%" },
+                    { color: Colors.streakTextColor, marginLeft: '7%' },
                   ]}
                 >
                   Back
@@ -209,26 +182,20 @@ const ScholarShipTestInstructionScreen = () => {
             <View>
               <Image
                 style={{
-                  width: "100%",
+                  width: '100%',
                   height: 300,
-                  top: "3%",
+                  top: '3%',
                 }}
                 source={Images.scholarShipTest.scholarshipInstruction}
-                resizeMode={"contain"}
+                resizeMode={'contain'}
               />
             </View>
-            <View style={{ marginTop: "5%" }}>
+            <View style={{ marginTop: '5%' }}>
               <Text
-                style={[
-                  Fonts.fontSizeExtraRegular,
-                  Fonts.fontWeightLarge,
-                  { color: Colors.white },
-                ]}
+                style={[Fonts.fontSizeExtraRegular, Fonts.fontWeightLarge, { color: Colors.white }]}
               >
-                Scholarship Test of{" "}
-                <Text style={{ color: Colors.buttonBackgroundColor }}>
-                  {subjectName}
-                </Text>
+                Scholarship Test of{' '}
+                <Text style={{ color: Colors.buttonBackgroundColor }}>{subjectName}</Text>
               </Text>
               <Text
                 style={[
@@ -250,30 +217,24 @@ const ScholarShipTestInstructionScreen = () => {
                 {
                   backgroundColor: Colors.CardBackgroundColor,
                   borderRadius: 14,
-                  top: "1%",
-                  height: "auto",
+                  top: '1%',
+                  height: 'auto',
                 },
               ]}
             >
-              <Text
-                style={[
-                  Fonts.fontSizeTiny,
-                  Fonts.fontWeightSmall,
-                  { color: Colors.white },
-                ]}
-              >
+              <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}>
                 Read the instruction carefully before attempting the questions.
               </Text>
-              <View style={[Layout.rowHCenter, { marginTop: "2%" }]}>
+              <View style={[Layout.rowHCenter, { marginTop: '2%' }]}>
                 <Image
                   style={{
                     width: 48,
                     height: 48,
                   }}
                   source={Images.scholarShipTest.estimitedTime}
-                  resizeMode={"contain"}
+                  resizeMode={'contain'}
                 />
-                <View style={{ left: "30%" }}>
+                <View style={{ left: '30%' }}>
                   <Text
                     style={[
                       Fonts.fontSizeTiny,
@@ -284,27 +245,23 @@ const ScholarShipTestInstructionScreen = () => {
                     Estimated Time
                   </Text>
                   <Text
-                    style={[
-                      Fonts.fontSizeRegular,
-                      Fonts.fontWeightSmall,
-                      { color: Colors.white },
-                    ]}
+                    style={[Fonts.fontSizeRegular, Fonts.fontWeightSmall, { color: Colors.white }]}
                   >
                     {scholarShipInstructionsDetails?.totalTime} minutes
                   </Text>
                 </View>
               </View>
 
-              <View style={[Layout.rowHCenter, { marginTop: "5%" }]}>
+              <View style={[Layout.rowHCenter, { marginTop: '5%' }]}>
                 <Image
                   style={{
                     width: 48,
                     height: 48,
                   }}
                   source={Images.scholarShipTest.type}
-                  resizeMode={"contain"}
+                  resizeMode={'contain'}
                 />
-                <View style={{ left: "30%" }}>
+                <View style={{ left: '30%' }}>
                   <Text
                     style={[
                       Fonts.fontSizeTiny,
@@ -315,29 +272,24 @@ const ScholarShipTestInstructionScreen = () => {
                     Type
                   </Text>
                   <Text
-                    style={[
-                      Fonts.fontSizeRegular,
-                      Fonts.fontWeightSmall,
-                      { color: Colors.white },
-                    ]}
+                    style={[Fonts.fontSizeRegular, Fonts.fontWeightSmall, { color: Colors.white }]}
                   >
-                    {scholarShipInstructionsDetails?.totalNoOfQuestions}{" "}
-                    Multiple Choice Questions
+                    {scholarShipInstructionsDetails?.totalNoOfQuestions} Multiple Choice Questions
                   </Text>
                 </View>
               </View>
 
-              <View style={[Layout.rowHCenter, { marginTop: "5%" }]}>
+              <View style={[Layout.rowHCenter, { marginTop: '5%' }]}>
                 <Image
                   style={{
                     width: 48,
                     height: 48,
-                    bottom: "4%",
+                    bottom: '4%',
                   }}
                   source={Images.scholarShipTest.description}
-                  resizeMode={"contain"}
+                  resizeMode={'contain'}
                 />
-                <View style={{ left: "20%" }}>
+                <View style={{ left: '20%' }}>
                   <Text
                     style={[
                       Fonts.fontSizeTiny,
@@ -347,7 +299,7 @@ const ScholarShipTestInstructionScreen = () => {
                   >
                     Description
                   </Text>
-                  <View style={{ width: "90%", marginTop: "2%" }}>
+                  <View style={{ width: '90%', marginTop: '2%' }}>
                     <Text
                       style={[
                         Fonts.fontSizeRegular,
@@ -374,7 +326,9 @@ const ScholarShipTestInstructionScreen = () => {
               { backgroundColor: Colors.buttonBackgroundColor },
               // { width: windowWidth - 32 },
             ]}
-            onPress={handleStart}
+            onPress={() => {
+              handleStart().catch(notifyMessage);
+            }}
           >
             {isLoading ? (
               <ActivityIndicator size="large" color={Colors.black} />
@@ -404,24 +358,24 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.screenBackgroundColor,
   },
   loader: {
-    minHeight: "100%",
-    display: "flex",
-    justifyContent: "center",
-    alignItems: "center",
+    minHeight: '100%',
+    display: 'flex',
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   scrollViewContent: {
     flexGrow: 1,
-    paddingBottom: "30%",
+    paddingBottom: '30%',
   },
   enrollBtn: {
-    width: "100%",
+    width: '100%',
     height: 48,
     borderRadius: 10,
   },
   footerContainer: {
-    position: "absolute",
+    position: 'absolute',
     bottom: 0,
-    width: "100%",
+    width: '100%',
     backgroundColor: Colors.screenBackgroundColor,
     // paddingBottom: 3,
   },

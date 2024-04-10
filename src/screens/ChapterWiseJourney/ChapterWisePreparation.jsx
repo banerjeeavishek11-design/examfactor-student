@@ -40,15 +40,14 @@ const S = StyleSheet.create({
 const ChapterWisePreparation = (props) => {
   const { Layout, Images, Fonts, Common } = useTheme();
   const navigation = useNavigation();
-  const [makePaymentBottomSheetVisible, setmakePaymentBottomSheetVisible] =
-    useState(false);
+  const [makePaymentBottomSheetVisible, setmakePaymentBottomSheetVisible] = useState(false);
   const [mainChapList, setMainChapList] = useState([]);
   const [chapterList, setChapterList] = useState(todo);
   const [mainLockedChapList, setMainLockedChapList] = useState([]);
   const [lockedChapList, setLockedChapList] = useState([]);
   const [locked, setLocked] = useState(true);
   const [loading, setLoading] = useState(false);
-  const [searchText, setSearchText] = useState("");
+  const [searchText, setSearchText] = useState('');
   const routeParams = useRoute().params;
 
   const selectedGoals = useSelector(
@@ -76,15 +75,15 @@ const ChapterWisePreparation = (props) => {
       setMainChapList([]);
       setMainLockedChapList([]);
       setLockedChapList([]);
-      getChapterList();
+      getChapterList().catch(notifyMessage);
     }
   }, [selectedSubject]);
 
   useEffect(() => {
-    console.log("chap list", chapterList);
+    console.log('chap list', chapterList);
   }, [chapterList]);
   useEffect(() => {
-    console.log("locked chap list", lockedChapList);
+    console.log('locked chap list', lockedChapList);
   }, [lockedChapList]);
 
   const getProductsList = async () => {
@@ -169,14 +168,14 @@ const ChapterWisePreparation = (props) => {
   };
 
   const goToCoinScreen = () => {
-    navigation.navigate("Coins");
+    navigation.navigate('Coins');
   };
 
   const handleButtonPress = (subject, index) => {
-    console.log("subject", subject);
-    webengage.track("course_selected", {
+    console.log('subject', subject);
+    webengage.track('course_selected', {
       course_name: subject.subjectId,
-      course_url: "",
+      course_url: '',
     });
     setSelectedSubject(subject);
     const buttonWidth = 100; // Adjust this value as needed for your button width
@@ -233,26 +232,18 @@ const ChapterWisePreparation = (props) => {
 
   const openToast = () => {
     Toast.show({
-      type: "error",
-      text2: "Something went wrong while fetching product details",
-      position: "bottom",
+      type: 'error',
+      text2: 'Something went wrong while fetching product details',
+      position: 'bottom',
     });
   };
 
   return (
     <View>
       <View style={[Layout.paddingForFullScreen]}>
-        <View
-          style={[
-            Layout.rowHCenter,
-            Layout.justifyContentBetween,
-            Layout.display,
-          ]}
-        >
+        <View style={[Layout.rowHCenter, Layout.justifyContentBetween, Layout.display]}>
           <TouchableOpacity onPress={() => navigation.goBack()}>
-            <View
-              style={[Layout.row, Layout.alignItemsCenter, { display: "flex" }]}
-            >
+            <View style={[Layout.row, Layout.alignItemsCenter, { display: 'flex' }]}>
               <Image
                 style={{
                   width: 7,
@@ -261,13 +252,13 @@ const ChapterWisePreparation = (props) => {
                   tintColor: Colors.streakTextColor,
                 }}
                 source={Images.header.backArrow}
-                resizeMode={"contain"}
+                resizeMode={'contain'}
               />
               <Text
                 style={[
                   Fonts.fontSizeExtraSmall,
                   Fonts.fontWeightLarge,
-                  { color: Colors.streakTextColor, marginLeft: "3%" },
+                  { color: Colors.streakTextColor, marginLeft: '3%' },
                 ]}
               >
                 Chapter-wise Preparation
@@ -279,18 +270,14 @@ const ChapterWisePreparation = (props) => {
         {/* <TouchableOpacity onPress={openToast}>
           <Text style={{ color: "white" }}>Open Payment</Text>
         </TouchableOpacity> */}
-        <ScrollView
-          ref={scrollViewRef}
-          horizontal={true}
-          showsHorizontalScrollIndicator={false}
-        >
+        <ScrollView ref={scrollViewRef} horizontal={true} showsHorizontalScrollIndicator={false}>
           {/* {!searchText && ( */}
           <View
             style={{
-              paddingBottom: "2%",
+              paddingBottom: '2%',
               marginTop: 10,
               marginBottom: 5,
-              flexDirection: "row",
+              flexDirection: 'row',
             }}
           >
             {subjectList.map((ele, i) => (
@@ -308,10 +295,7 @@ const ChapterWisePreparation = (props) => {
                 // }}
               >
                 <Text
-                  style={[
-                    i === 0 ? styles.activeButton : styles.buttonText,
-                    Fonts.fontWeightLarge,
-                  ]}
+                  style={[i === 0 ? styles.activeButton : styles.buttonText, Fonts.fontWeightLarge]}
                 >
                   {ele.subject}
                 </Text>
@@ -351,8 +335,8 @@ const ChapterWisePreparation = (props) => {
         </ScrollView>
         <View
           style={{
-            marginTop: "4%",
-            paddingBottom: "4%",
+            marginTop: '4%',
+            paddingBottom: '4%',
           }}
         >
           <Searchbar
@@ -362,20 +346,14 @@ const ChapterWisePreparation = (props) => {
             inputStyle={[Fonts.fontSizeTiny, { color: Colors.white }]}
             onChangeText={onSearchChapters}
             style={{
-              backgroundColor: "#09070E",
-              borderColor: "rgba(275, 275, 275, 0.5)",
+              backgroundColor: '#09070E',
+              borderColor: 'rgba(275, 275, 275, 0.5)',
               borderWidth: 1,
               borderRadius: 8,
               fontSize: 20,
             }}
             clearButtonMode="while-editing"
-            clearIcon={() =>
-              searchText ? (
-                <Cross name="close" color={"gray"} size={20} />
-              ) : (
-                <></>
-              )
-            }
+            clearIcon={() => (searchText ? <Cross name="close" color={'gray'} size={20} /> : <></>)}
             selectionColor={Colors.buttonTextColor}
           />
 
@@ -484,9 +462,9 @@ export default ActivateTopTabNavigator;
 
 const styles = StyleSheet.create({
   loader: {
-    marginTop: "50%",
-    justifyContent: "center",
-    alignItems: "center",
+    marginTop: '50%',
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   button: {
     height: 42,
@@ -494,8 +472,8 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.CardBackgroundColor,
     paddingLeft: 22,
     paddingRight: 22,
-    alignItems: "center",
-    justifyContent: "center",
+    alignItems: 'center',
+    justifyContent: 'center',
     margin: 6,
     marginLeft: 0,
     marginTop: 0,
@@ -511,6 +489,6 @@ const styles = StyleSheet.create({
   },
   divider: {
     height: 1,
-    backgroundColor: "#0B0B18",
+    backgroundColor: '#0B0B18',
   },
 });

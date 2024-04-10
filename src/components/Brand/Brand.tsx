@@ -6,7 +6,7 @@ type Props = {
   height?: number | string;
   width?: number | string;
   mode?: 'contain' | 'cover' | 'stretch' | 'repeat' | 'center';
-  leftAlign?: Boolean;
+  leftAlign?: boolean;
 };
 
 const Brand = ({ height, width, mode, leftAlign }: Props) => {

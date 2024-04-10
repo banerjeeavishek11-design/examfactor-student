@@ -1,3 +1,4 @@
+/* eslint-disable prettier/prettier */
 import {
   StyleSheet,
   Text,
@@ -6,74 +7,60 @@ import {
   Image,
   ScrollView,
   ActivityIndicator,
-} from "react-native";
-import React, { useState, useEffect } from "react";
+} from 'react-native';
+import React, { useState, useEffect } from 'react';
 // import { TouchableOpacity } from 'react-native-gesture-handler';
-import { Colors, Opacity } from "../../theme/Variables";
-import { useTheme } from "../../hooks";
-import { useNavigation } from "@react-navigation/native";
-import FontAwesome from "react-native-vector-icons/FontAwesome";
-import Entypo from "react-native-vector-icons/Entypo";
-import Tripledot from "react-native-vector-icons/Entypo";
-import AntDesign from "react-native-vector-icons/AntDesign";
-import { Divider } from "react-native-paper";
-import AsyncStorage from "@react-native-async-storage/async-storage";
-import { useSelector, useDispatch } from "react-redux";
-import {
-  QuestionGridBottomSheet,
-  BookmarkAndReportBottomSheet,
-} from "../../components";
-import { testAllQuestionSolution } from "../../services/testViewSolutionService";
-import {
-  PrimaryGradient,
-  MathJax,
-  QuestionTable,
-  ContentParser,
-} from "../../components";
+import { Colors, Opacity } from '../../theme/Variables';
+import { useTheme } from '../../hooks';
+import { useNavigation } from '@react-navigation/native';
+import FontAwesome from 'react-native-vector-icons/FontAwesome';
+import Entypo from 'react-native-vector-icons/Entypo';
+import Tripledot from 'react-native-vector-icons/Entypo';
+import AntDesign from 'react-native-vector-icons/AntDesign';
+import { Divider } from 'react-native-paper';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { useSelector, useDispatch } from 'react-redux';
+import { QuestionGridBottomSheet, BookmarkAndReportBottomSheet } from '../../components';
+import { testAllQuestionSolution } from '../../services/testViewSolutionService';
+import { PrimaryGradient, MathJax, QuestionTable, ContentParser } from '../../components';
 // import { FontAwesome } from '@expo/vector-icons';
 
 const Solution = () => {
   const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
   const [questionGridBottomSheet, setQuestionGridBottomSheet] = useState(false);
-  const [bookmarkAndReportbottomSheet, setbookmarkAndReportBottomSheet] =
-    useState(false);
-  const [
-    currentQuestionIndexFromSolution,
-    setCurrentQuestionIndexFromSolution,
-  ] = useState(0);
+  const [bookmarkAndReportbottomSheet, setbookmarkAndReportBottomSheet] = useState(false);
+  const [currentQuestionIndexFromSolution, setCurrentQuestionIndexFromSolution] = useState(0);
   const [sectionQustions, setSectionQuestions] = useState();
   const [sectionIndex, setSectionIndex] = useState(0);
   const [isLoading, setIsLoading] = useState(true);
   const [questionSolution, setQuestionsolution] = useState([]);
   const [questionContent, setQuestionContent] = useState([]);
   const [buttons, setButtons] = useState([
-    { id: 1, text: "All", active: true },
-    { id: 2, text: "Correct", active: false },
-    { id: 3, text: "Incorrect", active: false },
+    { id: 1, text: 'All', active: true },
+    { id: 2, text: 'Correct', active: false },
+    { id: 3, text: 'Incorrect', active: false },
   ]);
 
-  const viewReportDetails = useSelector(
-    (state) => state.viewReportData.viewReportContainer
-  );
+  const viewReportDetails = useSelector((state) => state.viewReportData.viewReportContainer);
 
-  console.log('viewReportDetails',viewReportDetails)
+  console.log('viewReportDetails', viewReportDetails);
 
   const mmlOptions = {
     styles: {
-      "#formula": {
-        color: "white",
-        fontFamily: "Poppins-SemiBold",
+      '#formula': {
+        color: 'white',
+        fontFamily: 'Poppins-SemiBold',
         fontSize: 24,
-        textAlign: "center",
+        textAlign: 'center',
       },
     },
-    jax: ["input/MathML"],
+    jax: ['input/MathML'],
   };
   const mathjaxStyles = {
     mathjaxContainer: {
-      backgroundColor: "transparent",
-      fontFamily: "Poppins-SemiBold",
+      backgroundColor: 'transparent',
+      fontFamily: 'Poppins-SemiBold',
     },
   };
 
@@ -89,17 +76,13 @@ const Solution = () => {
     if (viewReportDetails.sections[sectionIndex].questions) {
       setQuestionContent(allQuestionsContent());
     }
-  }, [
-    viewReportDetails.sections[sectionIndex].questions,
-    currentQuestionIndexFromSolution,
-  ]);
+  }, [viewReportDetails.sections[sectionIndex].questions, currentQuestionIndexFromSolution]);
 
   useEffect(() => {
     if (viewReportDetails?.sections[sectionIndex].answers) {
       setQuestionsolution(viewReportDetails?.sections[sectionIndex].answers);
     }
   }, []);
-
 
   const handleButtonPress = (id) => {
     setButtons((prevButtons) =>
@@ -115,33 +98,31 @@ const Solution = () => {
     setQuestionGridBottomSheet(false);
   };
 
-
   const allQuestionsContent = () => {
     const qcs = viewReportDetails.sections[sectionIndex].questions
-      ? viewReportDetails.sections[sectionIndex].questions[
-          currentQuestionIndexFromSolution
-        ]?.questionContents
+      ? viewReportDetails.sections[sectionIndex].questions[currentQuestionIndexFromSolution]
+        ?.questionContents
       : null;
     if (!qcs) return [];
 
     let questionparts = [];
-    let currentQc = { contentType: "TEXT", data: "" };
+    let currentQc = { contentType: 'TEXT', data: '' };
 
     for (const qc of qcs) {
-      if (qc.startPosition === "NEW_LINE") {
+      if (qc.startPosition === 'NEW_LINE') {
         if (currentQc.data) {
           questionparts.push(currentQc);
         }
-        currentQc = { contentType: "TEXT", data: "" };
+        currentQc = { contentType: 'TEXT', data: '' };
       }
-      if (qc.contentType === "TEXT" && qc.data) {
-        currentQc.contentType = "TEXT";
+      if (qc.contentType === 'TEXT' && qc.data) {
+        currentQc.contentType = 'TEXT';
         currentQc.data += ` ${qc.data}`;
-      } else if (qc.contentType === "IMAGE" && qc.data) {
-        currentQc.contentType = "IMAGE";
+      } else if (qc.contentType === 'IMAGE' && qc.data) {
+        currentQc.contentType = 'IMAGE';
         currentQc.data = qc.data;
-      } else if (qc.contentType === "TABLE" && qc.dataTableContent) {
-        currentQc.contentType = "TABLE";
+      } else if (qc.contentType === 'TABLE' && qc.dataTableContent) {
+        currentQc.contentType = 'TABLE';
         currentQc.data = qc.dataTableContent;
       }
     }
@@ -153,67 +134,61 @@ const Solution = () => {
 
   const isCorrect = (item) => {
     const correctAnswer =
-      viewReportDetails.sections[sectionIndex].answers[
-        currentQuestionIndexFromSolution
-      ].answers[0];
+      viewReportDetails.sections[sectionIndex].answers[currentQuestionIndexFromSolution].answers[0];
 
     if (
       item.id === correctAnswer &&
-      viewReportDetails.sections[sectionIndex].answers[
-        currentQuestionIndexFromSolution
-      ].correct === false
+      viewReportDetails.sections[sectionIndex].answers[currentQuestionIndexFromSolution].correct ===
+        false
     ) {
       return {
-        color: "#FF575F",
-        text: "Your Answer Is Incorrect",
-        icon: "times",
+        color: '#FF575F',
+        text: 'Your Answer Is Incorrect',
+        icon: 'times',
       };
     }
 
     if (
       item.id === correctAnswer &&
-      viewReportDetails.sections[sectionIndex].answers[
-        currentQuestionIndexFromSolution
-      ].correct === true
+      viewReportDetails.sections[sectionIndex].answers[currentQuestionIndexFromSolution].correct ===
+        true
     ) {
       return {
-        color: "#3DD598",
-        text: "Your Answer Is Correct",
-        icon: "check",
+        color: '#3DD598',
+        text: 'Your Answer Is Correct',
+        icon: 'check',
       };
     }
 
     if (item.id && item.correct) {
-      return { color: "#3DD598", icon: "check" };
+      return { color: '#3DD598', icon: 'check' };
     }
 
-    return { color: "rgba(255, 255, 255, 0.2)" };
+    return { color: 'rgba(255, 255, 255, 0.2)' };
   };
 
   const allQuestionsSolutions = () => {
-    const qcs = viewReportDetails.sections[sectionIndex].questions[
-      currentQuestionIndexFromSolution
-    ].solution
-      ? viewReportDetails.sections[sectionIndex].questions[
-          currentQuestionIndexFromSolution
-        ].solution
+    const qcs = viewReportDetails.sections[sectionIndex].questions[currentQuestionIndexFromSolution]
+      .solution
+      ? viewReportDetails.sections[sectionIndex].questions[currentQuestionIndexFromSolution]
+        .solution
       : null;
     if (!qcs) return [];
 
     let questionparts = [];
-    let currentQc = "";
+    let currentQc = '';
 
     for (const qc of qcs) {
-      if (qc.startPosition === "NEW_LINE") {
+      if (qc.startPosition === 'NEW_LINE') {
         if (currentQc.trim()) {
           questionparts.push(currentQc.trim());
         }
-        currentQc = "";
+        currentQc = '';
       }
 
-      if (qc.contentType === "TEXT") {
+      if (qc.contentType === 'TEXT') {
         currentQc += ` ${qc.data}`;
-      } else if (qc.contentType === "IMAGE") {
+      } else if (qc.contentType === 'IMAGE') {
         currentQc = qc.data;
       }
     }
@@ -225,7 +200,7 @@ const Solution = () => {
 
   const renderOption = (optionContent) => {
     const content = optionContent?.map((val) => {
-      if (val?.contentType === "IMAGE") {
+      if (val?.contentType === 'IMAGE') {
         return (
           <Image
             key={val.data}
@@ -233,16 +208,16 @@ const Solution = () => {
               uri: val.data,
             }}
             style={{
-              width: "90%",
+              width: '90%',
               height: 250,
               borderRadius: 12,
-              backgroundColor: "white",
+              backgroundColor: 'white',
               marginVertical: 10,
-              resizeMode: "contain",
+              resizeMode: 'contain',
             }}
           />
         );
-      } else if (val?.contentType === "TEXT") {
+      } else if (val?.contentType === 'TEXT') {
         return (
           <MathJax
             key={val.data}
@@ -277,10 +252,7 @@ const Solution = () => {
     <View style={[Layout.container]}>
       {isLoading ? (
         <View style={styles.loader}>
-          <ActivityIndicator
-            size="large"
-            color={Colors.buttonBackgroundColor}
-          />
+          <ActivityIndicator size="large" color={Colors.buttonBackgroundColor} />
         </View>
       ) : (
         <ScrollView overScrollMode="never">
@@ -294,13 +266,7 @@ const Solution = () => {
               ]}
             >
               <TouchableOpacity onPress={() => navigation.goBack()}>
-                <View
-                  style={[
-                    Layout.row,
-                    Layout.alignItemsCenter,
-                    { display: "flex" },
-                  ]}
-                >
+                <View style={[Layout.row, Layout.alignItemsCenter, { display: 'flex' }]}>
                   <Image
                     style={{
                       width: 7,
@@ -309,13 +275,13 @@ const Solution = () => {
                       top: -1,
                     }}
                     source={Images.header.backArrow}
-                    resizeMode={"contain"}
+                    resizeMode={'contain'}
                   />
                   <Text
                     style={[
                       Fonts.fontSizeExtraSmall,
                       Fonts.fontWeightLarge,
-                      { color: Colors.streakTextColor, marginLeft: "5%" },
+                      { color: Colors.streakTextColor, marginLeft: '5%' },
                     ]}
                   >
                     Solutions
@@ -357,42 +323,29 @@ const Solution = () => {
                 Layout.row,
                 Layout.justifyContentBetween,
                 Layout.alignItemsCenter,
-                { marginTop: "5%" },
+                { marginTop: '5%' },
               ]}
             >
-              <TouchableOpacity
-                onPress={() => setQuestionGridBottomSheet(true)}
-              >
+              <TouchableOpacity onPress={() => setQuestionGridBottomSheet(true)}>
                 <View style={[Layout.row]}>
-                  <Text
-                    style={[
-                      Fonts.fontSizeTiny,
-                      Fonts.fontWeightRegular,
-                      { color: "#27D4FA" },
-                    ]}
-                  >
-                    Section{" "}
-                    {viewReportDetails?.sections[sectionIndex].sectionId} -
-                    Question {currentQuestionIndexFromSolution + 1}/
+                  <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightRegular, { color: '#27D4FA' }]}>
+                    Section {viewReportDetails?.sections[sectionIndex].sectionId} - Question{' '}
+                    {currentQuestionIndexFromSolution + 1}/
                     {viewReportDetails?.sections[sectionIndex].questions.length}
                   </Text>
                   <FontAwesome
                     name="angle-down"
-                    color={"#27D4FA"}
+                    color={'#27D4FA'}
                     size={20}
-                    style={{ marginLeft: "3%", top: "-1%" }}
+                    style={{ marginLeft: '3%', top: '-1%' }}
                   />
                 </View>
               </TouchableOpacity>
 
               <TouchableOpacity
-                // onPress={() => setbookmarkAndReportBottomSheet(true)}
+              // onPress={() => setbookmarkAndReportBottomSheet(true)}
               >
-                <Entypo
-                  name="dots-three-vertical"
-                  color={"#FFFFFF"}
-                  size={20}
-                />
+                <Entypo name="dots-three-vertical" color={'#FFFFFF'} size={20} />
               </TouchableOpacity>
             </View>
             <View style={[Layout.row, { margin: 12, marginLeft: 0 }]}>
@@ -400,7 +353,7 @@ const Solution = () => {
                 style={[
                   Layout.alignItemsCenter,
                   {
-                    width: "22%",
+                    width: '22%',
                     height: 25,
                     backgroundColor: Colors.categoryScreenbuttonBackgroundColor,
                     borderRadius: 8,
@@ -408,13 +361,7 @@ const Solution = () => {
                   },
                 ]}
               >
-                <Text
-                  style={[
-                    Fonts.fontSizeSmall,
-                    Fonts.fontWeightSmall,
-                    { color: Colors.white },
-                  ]}
-                >
+                <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.white }]}>
                   + 5 marks
                 </Text>
               </View>
@@ -422,16 +369,16 @@ const Solution = () => {
                 style={[
                   Layout.alignItemsCenter,
                   {
-                    width: "22%",
+                    width: '22%',
                     height: 25,
                     backgroundColor: Colors.categoryScreenbuttonBackgroundColor,
                     borderRadius: 8,
                     padding: 3,
-                    marginLeft: "2%",
+                    marginLeft: '2%',
                   },
                 ]}
               >
-                <Text style={{ color: "white" }}>- 1 marks</Text>
+                <Text style={{ color: 'white' }}>- 1 marks</Text>
               </View>
             </View>
 
@@ -477,18 +424,12 @@ const Solution = () => {
                               {
                                 color: Colors.white,
                                 // flex: 1,
-                                marginLeft: "5%",
+                                marginLeft: '5%',
                                 marginRight: 3,
                               },
                             ]}
                           >
-                            {index === 0
-                              ? "A"
-                              : index === 1
-                              ? "B"
-                              : index === 2
-                              ? "C"
-                              : "D"}
+                            {index === 0 ? 'A' : index === 1 ? 'B' : index === 2 ? 'C' : 'D'}
                           </Text>
                           <View
                             style={[
@@ -497,7 +438,7 @@ const Solution = () => {
                               {
                                 color: Colors.white,
                                 flex: 1,
-                                justifyContent: "center",
+                                justifyContent: 'center',
                               },
                             ]}
                           >
@@ -505,7 +446,7 @@ const Solution = () => {
                           </View>
                           <View
                             style={{
-                              marginRight: "5%",
+                              marginRight: '5%',
                             }}
                           >
                             {isCorrect(item)?.icon && (
@@ -516,8 +457,8 @@ const Solution = () => {
                                   borderRadius: 100,
                                   width: 18,
                                   height: 18,
-                                  justifyContent: "center",
-                                  alignItems: "center",
+                                  justifyContent: 'center',
+                                  alignItems: 'center',
                                 }}
                               >
                                 <FontAwesome
@@ -531,9 +472,7 @@ const Solution = () => {
                         </View>
                       </View>
                     </View>
-                    <Text style={{ color: isCorrect(item)?.color }}>
-                      {isCorrect(item)?.text}
-                    </Text>
+                    <Text style={{ color: isCorrect(item)?.color }}>{isCorrect(item)?.text}</Text>
                   </View>
                 );
               })}
@@ -544,7 +483,7 @@ const Solution = () => {
                 Fonts.fontWeightLarge,
                 {
                   color: Colors.white,
-                  marginTop: "5%",
+                  marginTop: '5%',
                   opacity: Opacity.opacity,
                 },
               ]}
@@ -573,27 +512,26 @@ const Solution = () => {
                 {
                   backgroundColor: Colors.CardBackgroundColor,
                   borderRadius: 14,
-                  marginTop: "3%",
+                  marginTop: '3%',
                 },
               ]}
               pointerEvents="none"
             >
-              {viewReportDetails.sections[sectionIndex].questions[
-                currentQuestionIndexFromSolution
-              ].solution &&
+              {viewReportDetails.sections[sectionIndex].questions[currentQuestionIndexFromSolution]
+                .solution &&
                 questionsSolutions &&
                 questionsSolutions.map((qcon) => (
                   <View key={qcon}>
-                    {qcon.startsWith("https:") ? (
+                    {qcon.startsWith('https:') ? (
                       <Image
                         source={{ uri: qcon }}
                         style={{
-                          width: "100%",
+                          width: '100%',
                           height: 215,
                           borderRadius: 12,
-                          backgroundColor: "white",
+                          backgroundColor: 'white',
                           padding: 3,
-                          resizeMode: "contain",
+                          resizeMode: 'contain',
                         }}
                       />
                     ) : (
@@ -612,7 +550,7 @@ const Solution = () => {
                 Fonts.fontWeightLarge,
                 {
                   color: Colors.white,
-                  marginTop: "5%",
+                  marginTop: '5%',
                   opacity: Opacity.opacity,
                 },
               ]}
@@ -628,7 +566,7 @@ const Solution = () => {
                 {
                   backgroundColor: Colors.CardBackgroundColor,
                   borderRadius: 14,
-                  marginTop: "5%",
+                  marginTop: '5%',
                 },
               ]}
             >
@@ -722,14 +660,14 @@ const Solution = () => {
                   --
                 </Text>
               </View> */}
-              <Divider style={{ marginTop: "4%" }} />
+              <Divider style={{ marginTop: '4%' }} />
               <View
                 style={[
                   Layout.display,
                   Layout.row,
                   Layout.justifyContentBetween,
                   Layout.alignItemsCenter,
-                  { marginTop: "4%" },
+                  { marginTop: '4%' },
                 ]}
               >
                 <Text
@@ -750,7 +688,7 @@ const Solution = () => {
                 >
                   {viewReportDetails.sections[sectionIndex].answers[
                     currentQuestionIndexFromSolution
-                  ]?.timeSpent || "0"}{" "}
+                  ]?.timeSpent || '0'}{' '}
                   secs
                 </Text>
               </View>
@@ -763,7 +701,7 @@ const Solution = () => {
           Layout.rowHCenter,
           Layout.justifyContentBetween,
           Layout.paddingForFullScreen,
-          { width: "100%" },
+          { width: '100%' },
         ]}
       >
         <TouchableOpacity
@@ -780,12 +718,12 @@ const Solution = () => {
           disabled={currentQuestionIndexFromSolution === 0}
           onPress={handlePrev}
         >
-          <AntDesign name="arrowleft" color={"#27D4FA"} size={20} />
+          <AntDesign name="arrowleft" color={'#27D4FA'} size={20} />
           <Text
             style={[
               Fonts.fontSizeRegular,
               Fonts.fontWeightRegular,
-              { color: Colors.buttonTextColor, marginLeft: "6%" },
+              { color: Colors.buttonTextColor, marginLeft: '6%' },
             ]}
           >
             Previous
@@ -821,12 +759,7 @@ const Solution = () => {
           >
             Next
           </Text>
-          <AntDesign
-            name="arrowright"
-            color={"#27D4FA"}
-            size={20}
-            style={{ marginLeft: "6%" }}
-          />
+          <AntDesign name="arrowright" color={'#27D4FA'} size={20} style={{ marginLeft: '6%' }} />
         </TouchableOpacity>
       </View>
 
@@ -834,7 +767,7 @@ const Solution = () => {
         questionGridBottomSheet={questionGridBottomSheet}
         setQuestionGridBottomSheet={setQuestionGridBottomSheet}
         allANswersAfterSubmit={questionSolution}
-        openFrom={"solution"}
+        openFrom={'solution'}
         currentQuestionIndexFromSolution={currentQuestionIndexFromSolution}
         getCurrentQuestionIndex={getCurrentQuestionIndex}
       />
@@ -853,60 +786,60 @@ const styles = StyleSheet.create({
   button: {
     height: 42,
     borderRadius: 12,
-    backgroundColor: "#22222F",
+    backgroundColor: '#22222F',
     paddingLeft: 20,
     paddingRight: 20,
-    alignItems: "center",
-    justifyContent: "center",
+    alignItems: 'center',
+    justifyContent: 'center',
     margin: 6,
     borderWidth: 1,
-    borderColor: "#22222F",
+    borderColor: '#22222F',
   },
   activeButton: {
-    borderColor: "#27D4FA",
+    borderColor: '#27D4FA',
   },
   buttonText: {
-    color: "#94939B",
+    color: '#94939B',
   },
   activeButtonText: {
-    color: "#27D4FA",
+    color: '#27D4FA',
   },
   previousAndNextBtn: {
-    minWidth: "45%",
+    minWidth: '45%',
     height: 50,
     borderRadius: 9,
-    marginTop: "5%",
-    justifyContent: "center",
-    alignItems: "center",
+    marginTop: '5%',
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   SectionStyle: {
     borderWidth: 1,
     minHeight: 57,
-    maxHeight: "auto",
+    maxHeight: 'auto',
     flex: 1,
     borderRadius: 10,
     margin: 6,
     marginLeft: 0,
-    justifyContent: "center",
+    justifyContent: 'center',
   },
   button2: {
     height: 42,
     borderRadius: 12,
-    backgroundColor: "#22222F",
+    backgroundColor: '#22222F',
     paddingLeft: 20,
     paddingRight: 20,
-    alignItems: "center",
-    justifyContent: "center",
+    alignItems: 'center',
+    justifyContent: 'center',
     margin: 6,
     marginTop: 0,
     marginLeft: 0,
     borderWidth: 1,
-    borderColor: "white",
+    borderColor: 'white',
   },
   loader: {
-    minHeight: "100%",
-    display: "flex",
-    justifyContent: "center",
-    alignItems: "center",
+    minHeight: '100%',
+    display: 'flex',
+    justifyContent: 'center',
+    alignItems: 'center',
   },
 });

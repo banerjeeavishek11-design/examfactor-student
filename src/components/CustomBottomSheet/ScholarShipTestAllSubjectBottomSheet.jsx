@@ -1,12 +1,12 @@
-import { StyleSheet, Text, View, Modal, TouchableOpacity } from "react-native";
-import React, { useState } from "react";
-import { Colors } from "../../theme/Variables";
-import { useTheme } from "../../hooks";
-import { useSelector } from "react-redux";
-import AntDesign from "react-native-vector-icons/AntDesign";
-import PrimaryGradient from "../LinearGradient/PrimaryGradient";
-import RadioButton from "../RadioButton/RadioButton";
-import { useNavigation } from "@react-navigation/native";
+import { StyleSheet, Text, View, Modal, TouchableOpacity } from 'react-native';
+import React, { useState } from 'react';
+import { Colors } from '../../theme/Variables';
+import { useTheme } from '../../hooks';
+import { useSelector } from 'react-redux';
+import AntDesign from 'react-native-vector-icons/AntDesign';
+import PrimaryGradient from '../LinearGradient/PrimaryGradient';
+import RadioButton from '../RadioButton/RadioButton';
+import { useNavigation } from '@react-navigation/native';
 
 const ScholarShipTestAllSubjectBottomSheet = (props) => {
   const {
@@ -16,20 +16,17 @@ const ScholarShipTestAllSubjectBottomSheet = (props) => {
   const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
 
-  const [option, setOption] = useState("");
+  const [option, setOption] = useState('');
   const [specificSubjactId, setSpecificSubjactId] = useState();
   const [specificSubject, setSpecificSubject] = useState();
 
-  const selectedGoals = useSelector(
-    (state) => state.myGoalData.chooseMyGoalDataContainer
-  );
+  const selectedGoals = useSelector((state) => state.myGoalData.chooseMyGoalDataContainer);
   const examName = selectedGoals[0].exams[0].exam;
-  const capitalizedExamName =
-    examName?.charAt(0).toUpperCase() + examName?.slice(1).toLowerCase();
+  const capitalizedExamName = examName?.charAt(0).toUpperCase() + examName?.slice(1).toLowerCase();
 
   const handleSlideDown = () => {
     setOpenScholarShipTestAllSubjectBottomSheetVisible(false);
-    setOption("");
+    setOption('');
   };
 
   const handleOptionChange = (subjectId, subjectName) => {
@@ -40,8 +37,8 @@ const ScholarShipTestAllSubjectBottomSheet = (props) => {
 
   const handleApply = () => {
     setOpenScholarShipTestAllSubjectBottomSheetVisible(false);
-    setOption("");
-    navigation.navigate("ScholarShipTestInstruction", {
+    setOption('');
+    navigation.navigate('ScholarShipTestInstruction', {
       subjectId: specificSubjactId,
       subjectName: specificSubject,
     });
@@ -64,34 +61,23 @@ const ScholarShipTestAllSubjectBottomSheet = (props) => {
           >
             <TouchableOpacity
               onPress={handleSlideDown}
-              style={{ position: "absolute", top: -35, left: "98%" }}
+              style={{ position: 'absolute', top: -35, left: '98%' }}
             >
               <AntDesign name="close" size={24} color="gray" />
             </TouchableOpacity>
             <View style={styles.center}>
-              <TouchableOpacity
-                style={styles.slideIndicator}
-                onPress={handleSlideDown}
-              >
+              <TouchableOpacity style={styles.slideIndicator} onPress={handleSlideDown}>
                 <AntDesign name="minus" size={24} color="#2F2B3A" />
               </TouchableOpacity>
             </View>
-            <View style={[{ marginTop: "5%" }]}>
+            <View style={[{ marginTop: '5%' }]}>
               <Text
-                style={[
-                  Fonts.fontSizeExtraSmall,
-                  Fonts.fontWeightLarge,
-                  { color: Colors.white },
-                ]}
+                style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, { color: Colors.white }]}
               >
                 {selectedGoals[0].categoryName} {capitalizedExamName}
               </Text>
               <Text
-                style={[
-                  Fonts.fontSizeTiny,
-                  Fonts.fontWeightSmall,
-                  { color: "#E2E2E2", top: 2 },
-                ]}
+                style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: '#E2E2E2', top: 2 }]}
               >
                 Choose your subject for free test
               </Text>
@@ -104,9 +90,7 @@ const ScholarShipTestAllSubjectBottomSheet = (props) => {
                       <TouchableOpacity
                         key={sub.subjectId}
                         style={styles.radioButtonContainer}
-                        onPress={() =>
-                          handleOptionChange(sub.subjectId, sub.subject)
-                        }
+                        onPress={() => handleOptionChange(sub.subjectId, sub.subject)}
                         activeOpacity={1}
                       >
                         <View style={{ marginLeft: 10 }}>
@@ -129,12 +113,9 @@ const ScholarShipTestAllSubjectBottomSheet = (props) => {
             </View>
 
             <TouchableOpacity
-              style={[
-                styles.buttonContainer,
-                { opacity: option === "" ? 0.5 : 1 },
-              ]}
+              style={[styles.buttonContainer, { opacity: option === '' ? 0.5 : 1 }]}
               onPress={handleApply}
-              disabled={option === ""}
+              disabled={option === ''}
             >
               <PrimaryGradient styleProp={[styles.button, Layout.rowHCenter]}>
                 <Text
@@ -161,13 +142,13 @@ export default ScholarShipTestAllSubjectBottomSheet;
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    justifyContent: "center",
-    alignItems: "center",
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   modalContainer: {
     flex: 1,
-    justifyContent: "flex-end",
-    backgroundColor: "rgba(0, 0, 0, 0.9)",
+    justifyContent: 'flex-end',
+    backgroundColor: 'rgba(0, 0, 0, 0.9)',
   },
   bottomSheetContent: {
     // height: 320,
@@ -177,48 +158,48 @@ const styles = StyleSheet.create({
     borderColor: Colors.textGray,
   },
   center: {
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "center",
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   slideIndicator: {
     width: 88,
     height: 8,
-    backgroundColor: "#2F2B3A",
+    backgroundColor: '#2F2B3A',
     borderRadius: 20,
-    alignSelf: "center",
+    alignSelf: 'center',
   },
   line: {
-    position: "absolute",
-    top: "70%",
+    position: 'absolute',
+    top: '70%',
     left: 18,
     right: 18,
     borderBottomWidth: 1,
-    borderBottomColor: "white",
+    borderBottomColor: 'white',
   },
 
   buttonContainer: {
-    width: "100%",
-    justifyContent: "center",
-    alignItems: "center",
+    width: '100%',
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   button: {
     padding: 10,
     paddingTop: 11,
-    width: "100%",
+    width: '100%',
     borderRadius: 9,
-    alignItems: "center",
-    justifyContent: "center",
-    marginTop: "5%",
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginTop: '5%',
   },
   radioButtonContainer: {
-    flexDirection: "row",
-    alignItems: "center",
+    flexDirection: 'row',
+    alignItems: 'center',
     marginRight: 20,
-    backgroundColor: "#22222F",
+    backgroundColor: '#22222F',
     borderRadius: 12,
     height: 52,
     marginTop: 10,
-    width: "100%",
+    width: '100%',
   },
 });

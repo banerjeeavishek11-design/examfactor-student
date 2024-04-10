@@ -1,37 +1,22 @@
-import React, { useEffect, useState } from "react";
-import {
-  View,
-  Modal,
-  StyleSheet,
-  TouchableOpacity,
-  Text,
-  Image,
-  Clipboard,
-} from "react-native";
-import { Colors } from "../../theme/Variables";
-import { useTheme } from "../../hooks";
-import AntDesign from "react-native-vector-icons/AntDesign";
-import PrimaryGradient from "../LinearGradient/PrimaryGradient";
-import AsyncStorage from "@react-native-async-storage/async-storage";
-import { getReferralDetails } from "../../services/studentService";
-import {
-  notifyMessage,
-  notifyWarningMessage,
-} from "../../utils/error-toast-API";
-import Share from "react-native-share";
-import { useSelector } from "react-redux";
+import React, { useEffect, useState } from 'react';
+import { View, Modal, StyleSheet, TouchableOpacity, Text, Image, Clipboard } from 'react-native';
+import { Colors } from '../../theme/Variables';
+import { useTheme } from '../../hooks';
+import AntDesign from 'react-native-vector-icons/AntDesign';
+import PrimaryGradient from '../LinearGradient/PrimaryGradient';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { getReferralDetails } from '../../services/studentService';
+import { notifyMessage, notifyWarningMessage } from '../../utils/error-toast-API';
+import Share from 'react-native-share';
+import { useSelector } from 'react-redux';
 
 const ReferandearnBottomsheet = (props) => {
-  const { setreferAndEarnBottomsheetVisible, referAndEarnBottomsheetVisible } =
-    props;
+  const { setreferAndEarnBottomsheetVisible, referAndEarnBottomsheetVisible } = props;
   const { Layout, Images, Fonts } = useTheme();
   const [isCodeCopied, setIsCodeCopied] = useState(false);
   const [referralDetails, setReferralDetails] = useState();
 
-
-  const selectedGoals = useSelector(
-    (state) => state.myGoalData.chooseMyGoalDataContainer
-  );
+  const selectedGoals = useSelector((state) => state.myGoalData.chooseMyGoalDataContainer);
   const examName = selectedGoals[0].exams[0].exam;
 
   useEffect(() => {
@@ -49,36 +34,36 @@ const ReferandearnBottomsheet = (props) => {
   };
 
   const getReferralDetailsData = async () => {
-    const accessToken = await AsyncStorage.getItem("accessToken");
+    const accessToken = await AsyncStorage.getItem('accessToken');
     await getReferralDetails(accessToken)
       .then((res) => {
         setReferralDetails(res.data);
-        console.log("resFromReferral", res.data);
+        console.log('resFromReferral', res.data);
       })
       .catch((error) => {
-        console.log("errorFromFetchCoinDetails", error);
-        if (error.code === "invalid_grant") {
-          console.log("errorFromFetchCoinDetails", error);
+        console.log('errorFromFetchCoinDetails', error);
+        if (error.code === 'invalid_grant') {
+          console.log('errorFromFetchCoinDetails', error);
           navigation.reset({
             index: 0,
-            routes: [{ name: "Login" }],
+            routes: [{ name: 'Login' }],
           });
-          AsyncStorage.removeItem("accessToken");
-          notifyMessage("Login required");
+          AsyncStorage.removeItem('accessToken');
+          notifyMessage('Login required');
         } else {
-          notifyMessage("Something went wrong while fetching coupon details");
+          notifyMessage('Something went wrong while fetching coupon details');
         }
       });
   };
 
-// console.log('referralDetails',referralDetails.referralCode)
+  // console.log('referralDetails',referralDetails.referralCode)
 
   const socialShare = async () => {
     try {
       const shareOptions = {
-        title: "Examfactor",
+        title: 'Examfactor',
         message: `Let’s crack ${selectedGoals[0].categoryName} ${examName} with the most realistic Test series from ExamFactor. Sign up to get free 50 coins. Your referral code is: ${referralDetails.referralCode}`,
-        url: "https://www.examfactor.com/share/refer",
+        url: 'https://www.examfactor.com/share/refer',
       };
       await Share.open(shareOptions);
     } catch (error) {
@@ -260,11 +245,7 @@ const ReferandearnBottomsheet = (props) => {
           </View>
         </View>
       </Modal> */}
-      <Modal
-        visible={referAndEarnBottomsheetVisible}
-        animationType="slide"
-        transparent={true}
-      >
+      <Modal visible={referAndEarnBottomsheetVisible} animationType="slide" transparent={true}>
         <View style={styles.modalContainer}>
           <View
             style={[
@@ -275,7 +256,7 @@ const ReferandearnBottomsheet = (props) => {
           >
             <TouchableOpacity
               onPress={handleSlideDown}
-              style={[{ position: "absolute", top: -35, left: "92%" }]}
+              style={[{ position: 'absolute', top: -35, left: '92%' }]}
             >
               <AntDesign name="close" size={24} color="gray" />
             </TouchableOpacity>
@@ -327,11 +308,7 @@ const ReferandearnBottomsheet = (props) => {
 
             <View style={[Layout.paddingForCard]}>
               <Text
-                style={[
-                  Fonts.fontSizeExtraSmall,
-                  Fonts.fontWeightLarge,
-                  { color: Colors.white },
-                ]}
+                style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, { color: Colors.white }]}
               >
                 Learning is better with friends 🙂
               </Text>
@@ -351,7 +328,7 @@ const ReferandearnBottomsheet = (props) => {
                 style={[
                   Fonts.fontSizeRegular,
                   Fonts.fontWeightSmall,
-                  { color: Colors.streakTextColor,},
+                  { color: Colors.streakTextColor },
                 ]}
               >
                 How it works
@@ -362,9 +339,9 @@ const ReferandearnBottomsheet = (props) => {
                   Layout.paddingForCard,
                   {
                     backgroundColor: Colors.CardBackgroundColor,
-                    height: "auto",
+                    height: 'auto',
                     borderRadius: 12,
-                    marginTop: "3%",
+                    marginTop: '3%',
                   },
                 ]}
               >
@@ -373,7 +350,7 @@ const ReferandearnBottomsheet = (props) => {
                     style={{
                       width: 20,
                       height: 20,
-                      backgroundColor: "#3DD598",
+                      backgroundColor: '#3DD598',
                       borderRadius: 20,
                     }}
                   >
@@ -406,16 +383,14 @@ const ReferandearnBottomsheet = (props) => {
                     right: 26,
                   }}
                   source={Images.coin.verticalLine}
-                  resizeMode={"contain"}
+                  resizeMode={'contain'}
                 />
-                <View
-                  style={[Layout.rowHCenter, { width: "90%", bottom: "2%" }]}
-                >
+                <View style={[Layout.rowHCenter, { width: '90%', bottom: '2%' }]}>
                   <View
                     style={{
                       width: 20,
                       height: 20,
-                      backgroundColor: "#3DD598",
+                      backgroundColor: '#3DD598',
                       borderRadius: 20,
                     }}
                   >
@@ -438,8 +413,8 @@ const ReferandearnBottomsheet = (props) => {
                         { color: Colors.white, left: 10 },
                       ]}
                     >
-                      If your friend signs up using your code then both you and
-                      your friend get additional coins for free
+                      If your friend signs up using your code then both you and your friend get
+                      additional coins for free
                     </Text>
                   </View>
                 </View>
@@ -465,7 +440,7 @@ const ReferandearnBottomsheet = (props) => {
                       { color: Colors.streakTextColor },
                     ]}
                   >
-                    You get{" "}
+                    You get{' '}
                   </Text>
                   <Image
                     style={{
@@ -474,7 +449,7 @@ const ReferandearnBottomsheet = (props) => {
                       left: 2,
                     }}
                     source={Images.coin.coinShareStar}
-                    resizeMode={"contain"}
+                    resizeMode={'contain'}
                   />
                   <Text
                     style={[
@@ -488,22 +463,16 @@ const ReferandearnBottomsheet = (props) => {
                   </Text>
                 </View>
               </View>
-              <View style={{ justifyContent: "flex-end" }}>
+              <View style={{ justifyContent: 'flex-end' }}>
                 <TouchableOpacity onPress={socialShare}>
                   <PrimaryGradient
                     styleProp={[
                       styles.smallBtn,
                       Layout.justifyContentCenter,
-                      { height: 48, borderRadius: 12, marginTop: "4%" },
+                      { height: 48, borderRadius: 12, marginTop: '4%' },
                     ]}
                   >
-                    <View
-                      style={[
-                        Layout.display,
-                        Layout.row,
-                        Layout.alignItemsCenter,
-                      ]}
-                    >
+                    <View style={[Layout.display, Layout.row, Layout.alignItemsCenter]}>
                       <Text
                         style={[
                           Fonts.fontSizeRegular,
@@ -511,7 +480,7 @@ const ReferandearnBottomsheet = (props) => {
                           { color: Colors.homeScreenSmallBtnText },
                         ]}
                       >
-                       Share Link
+                        Share Link
                       </Text>
                     </View>
                   </PrimaryGradient>
@@ -528,13 +497,13 @@ const ReferandearnBottomsheet = (props) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    justifyContent: "center",
-    alignItems: "center",
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   modalContainer: {
     flex: 1,
-    justifyContent: "flex-end",
-    backgroundColor: "rgba(0, 0, 0, 0.9)",
+    justifyContent: 'flex-end',
+    backgroundColor: 'rgba(0, 0, 0, 0.9)',
   },
   bottomSheetContent: {
     minHeight: 350,
@@ -544,20 +513,20 @@ const styles = StyleSheet.create({
     borderColor: Colors.textGray,
   },
   center: {
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "center",
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   slideIndicator: {
     width: 88,
     height: 8,
-    backgroundColor: "#2F2B3A",
+    backgroundColor: '#2F2B3A',
     borderRadius: 20,
-    alignSelf: "center",
+    alignSelf: 'center',
   },
   line: {
-    position: "absolute",
-    top: "65%",
+    position: 'absolute',
+    top: '65%',
     left: 18,
     right: 18,
     borderBottomWidth: 1,
@@ -568,15 +537,15 @@ const styles = StyleSheet.create({
     padding: 10,
     paddingTop: 11,
     borderRadius: 9,
-    alignItems: "center",
+    alignItems: 'center',
   },
   smallBtn: {
     height: 32,
     borderRadius: 9,
     paddingLeft: 20,
     paddingRight: 20,
-    alignItems: "center",
-    justifyContent: "center",
+    alignItems: 'center',
+    justifyContent: 'center',
   },
 });
 

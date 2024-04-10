@@ -1,23 +1,13 @@
-import React, { useEffect, useState } from "react";
-import {
-  View,
-  Modal,
-  StyleSheet,
-  TouchableOpacity,
-  Text,
-  Image,
-  Clipboard,
-} from "react-native";
-import { Colors, Opacity } from "../../theme/Variables";
-import { useTheme } from "../../hooks";
-import AntDesign from "react-native-vector-icons/AntDesign";
-import PrimaryGradient from "../LinearGradient/PrimaryGradient";
+import React, { useEffect, useState } from 'react';
+import { View, Modal, StyleSheet, TouchableOpacity, Text, Image, Clipboard } from 'react-native';
+import { Colors, Opacity } from '../../theme/Variables';
+import { useTheme } from '../../hooks';
+import AntDesign from 'react-native-vector-icons/AntDesign';
+import PrimaryGradient from '../LinearGradient/PrimaryGradient';
 
 const ThanksForYourFeedbackBottomSheet = (props) => {
-  const {
-    thanksForYourFeedbackBottomSheetVisible,
-    setThanksForYourFeedbackBottomSheetVisible,
-  } = props;
+  const { thanksForYourFeedbackBottomSheetVisible, setThanksForYourFeedbackBottomSheetVisible } =
+    props;
   const { Layout, Images, Fonts } = useTheme();
 
   const handleSlideDown = () => {
@@ -46,35 +36,30 @@ const ThanksForYourFeedbackBottomSheet = (props) => {
             {/* For example: */}
             <TouchableOpacity
               onPress={handleSlideDown}
-              style={{ position: "absolute", top: -35, left: "98%" }}
+              style={{ position: 'absolute', top: -35, left: '98%' }}
             >
               <AntDesign name="close" size={24} color="gray" />
             </TouchableOpacity>
             <View style={styles.center}>
-              <TouchableOpacity
-                style={styles.slideIndicator}
-                onPress={handleSlideDown}
-              >
+              <TouchableOpacity style={styles.slideIndicator} onPress={handleSlideDown}>
                 <AntDesign name="minus" size={24} color="#2F2B3A" />
               </TouchableOpacity>
             </View>
-            <View style={{ marginTop: "8%" }}>
-              <View
-                style={[Layout.justifyContentCenter, Layout.alignItemsCenter]}
-              >
+            <View style={{ marginTop: '8%' }}>
+              <View style={[Layout.justifyContentCenter, Layout.alignItemsCenter]}>
                 <Image
                   style={{ width: 80, height: 80 }}
                   source={Images.assessment.finishTestTick}
-                  resizeMode={"contain"}
+                  resizeMode={'contain'}
                 />
               </View>
-              <View style={{width:'60%',alignSelf:'center'}}>
+              <View style={{ width: '60%', alignSelf: 'center' }}>
                 <Text
                   style={[
                     Fonts.fontSizeLarge,
                     Fonts.fontWeightLarge,
                     Layout.textAlignCenter,
-                    { color: Colors.white, marginTop: "5%" },
+                    { color: Colors.white, marginTop: '5%' },
                   ]}
                 >
                   Thank you for your Valuable time
@@ -83,8 +68,8 @@ const ThanksForYourFeedbackBottomSheet = (props) => {
 
               <View
                 style={{
-                  width: "100%",
-                  marginTop: "3%",
+                  width: '100%',
+                  marginTop: '3%',
                 }}
               >
                 <Text
@@ -94,8 +79,8 @@ const ThanksForYourFeedbackBottomSheet = (props) => {
                     Layout.textAlignCenter,
                     {
                       color: Colors.white,
-                      width: "75%",
-                      alignSelf: "center",
+                      width: '75%',
+                      alignSelf: 'center',
                       opacity: Opacity.opacity,
                     },
                   ]}
@@ -138,13 +123,13 @@ const ThanksForYourFeedbackBottomSheet = (props) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    justifyContent: "center",
-    alignItems: "center",
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   modalContainer: {
     flex: 1,
-    justifyContent: "flex-end",
-    backgroundColor: "rgba(0, 0, 0, 1)",
+    justifyContent: 'flex-end',
+    backgroundColor: 'rgba(0, 0, 0, 1)',
   },
   bottomSheetContent: {
     borderTopLeftRadius: 10,
@@ -153,20 +138,20 @@ const styles = StyleSheet.create({
     borderColor: Colors.textGray,
   },
   center: {
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "center",
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   slideIndicator: {
     width: 88,
     height: 8,
-    backgroundColor: "#2F2B3A",
+    backgroundColor: '#2F2B3A',
     borderRadius: 20,
-    alignSelf: "center",
+    alignSelf: 'center',
   },
   line: {
-    position: "absolute",
-    top: "70%",
+    position: 'absolute',
+    top: '70%',
     left: 18,
     right: 18,
     borderBottomWidth: 1,
@@ -177,8 +162,8 @@ const styles = StyleSheet.create({
     padding: 10,
     paddingTop: 11,
     borderRadius: 9,
-    alignItems: "center",
-    marginTop: "5%",
+    alignItems: 'center',
+    marginTop: '5%',
   },
 });
 

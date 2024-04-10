@@ -1,11 +1,4 @@
-import {
-  StyleSheet,
-  Text,
-  View,
-  Image,
-  StatusBar,
-  ActivityIndicator,
-} from 'react-native';
+import { StyleSheet, Text, View, Image, StatusBar, ActivityIndicator } from 'react-native';
 import { TouchableOpacity } from 'react-native-gesture-handler';
 import React, { useState, useEffect } from 'react';
 import { Colors, Opacity } from '../../theme/Variables';
@@ -30,11 +23,7 @@ import { host, productService } from '../../environment/Environment';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { generateUniqueFilename } from '../../utils/utility-methods';
 import RNFetchBlob from 'rn-fetch-blob';
-import {
-  AllSubjectBottomSheet,
-  HeaderCoin,
-  PrimaryGradient,
-} from '../../components';
+import { AllSubjectBottomSheet, HeaderCoin, PrimaryGradient } from '../../components';
 import Share from 'react-native-share';
 import { getMyPurchasedProducts } from '../../services/studentService';
 
@@ -56,12 +45,9 @@ const ProductInfositeAfterEnrolling = () => {
   const [productInfo, setProductInfo] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [viewDetails, setViewDetails] = useState(false);
-  const [filteredInprogressAssessments, setFilteredInprogressAssessments] =
-    useState([]);
-  const [filteredCompletedAssessments, setFilteredCompletedAssessments] =
-    useState([]);
-  const [allSubjectBottomSheetVisible, setAllSubjectBottomSheetVisible] =
-    useState(false);
+  const [filteredInprogressAssessments, setFilteredInprogressAssessments] = useState([]);
+  const [filteredCompletedAssessments, setFilteredCompletedAssessments] = useState([]);
+  const [allSubjectBottomSheetVisible, setAllSubjectBottomSheetVisible] = useState(false);
   const [selectedSubject, setSelectedSubject] = useState(null);
   const [allSubject, setAllSubject] = useState([]);
   const [tableofContentsHtml, setTableofContentsHtml] = useState('');
@@ -70,11 +56,8 @@ const ProductInfositeAfterEnrolling = () => {
   const launchDate = moment(productInfo?.launchDate).format('LL');
   const [filteredAssessmentType, setFilteredAssessmentType] = useState([]);
   const [mockDetails, setMockDetails] = useState([]);
-  const [filterUniqueAssessmentType, setFilterUniqueAssessmentType] = useState(
-    []
-  );
-  const [allSubjectLinkedAssessmentData, setAllSubjectLinkedAssessmentData] =
-    useState();
+  const [filterUniqueAssessmentType, setFilterUniqueAssessmentType] = useState([]);
+  const [allSubjectLinkedAssessmentData, setAllSubjectLinkedAssessmentData] = useState();
 
   const [tabButtons, setTabButtons] = useState([
     { id: 1, text: 'To do', active: true },
@@ -131,13 +114,9 @@ const ProductInfositeAfterEnrolling = () => {
     },
   ];
 
-  const getCoinFromRedux = useSelector(
-    (state) => state.coinStore.coinContainer
-  );
+  const getCoinFromRedux = useSelector((state) => state.coinStore.coinContainer);
 
-  const selectedGoals = useSelector(
-    (state) => state.myGoalData.chooseMyGoalDataContainer
-  );
+  const selectedGoals = useSelector((state) => state.myGoalData.chooseMyGoalDataContainer);
   // console.log('selectedGoals',selectedGoals)
   const examName = selectedGoals[0].exams[0].exam;
   useFocusEffect(
@@ -160,8 +139,7 @@ const ProductInfositeAfterEnrolling = () => {
     try {
       const res = await getMyPurchasedProducts(accessToken);
       const purchasedProductAfterFilter = res.data.filter(
-        (purchasedProduct) =>
-          purchasedProduct?.prop?.product?.keyFeature === 'ASSESSMENT'
+        (purchasedProduct) => purchasedProduct?.prop?.product?.keyFeature === 'ASSESSMENT'
       );
       console.log(purchasedProductAfterFilter);
       setMockDetails(purchasedProductAfterFilter);
@@ -186,9 +164,7 @@ const ProductInfositeAfterEnrolling = () => {
       .then((res) => {
         setProductInfo(res.data);
         console.log('product info', res.data);
-        setAllSubject(
-          res.data?.linkedAssessment?.map((ele) => ele.subjects[0])
-        );
+        setAllSubject(res.data?.linkedAssessment?.map((ele) => ele.subjects[0]));
         setIsLoading(false);
         handleInprogress(res.data);
         handleCompleted(res.data);
@@ -210,11 +186,8 @@ const ProductInfositeAfterEnrolling = () => {
   const downloadSyllabus = async () => {
     const accessToken = await AsyncStorage.getItem('accessToken');
     const { dirs } = RNFetchBlob.fs;
-    const dirToSave =
-      Platform.OS == 'ios' ? dirs.DocumentDir : dirs.DownloadDir;
-    const filename = productInfo.syllabusFileName
-      ? productInfo.syllabusFileName
-      : 'file.pdf';
+    const dirToSave = Platform.OS == 'ios' ? dirs.DocumentDir : dirs.DownloadDir;
+    const filename = productInfo.syllabusFileName ? productInfo.syllabusFileName : 'file.pdf';
     const uniqueFilename = generateUniqueFilename(filename);
     try {
       const pdfData = await RNFetchBlob.config({
@@ -332,9 +305,7 @@ const ProductInfositeAfterEnrolling = () => {
 
   useEffect(() => {
     if (filteredInprogressAssessments) {
-      const assessmentType = filteredInprogressAssessments.map(
-        (ele) => ele.assessmentType
-      );
+      const assessmentType = filteredInprogressAssessments.map((ele) => ele.assessmentType);
       setFilteredAssessmentType(assessmentType);
     }
   }, [filteredInprogressAssessments]);
@@ -375,10 +346,7 @@ const ProductInfositeAfterEnrolling = () => {
 
   useEffect(() => {
     if (productInfo?.tableofContents) {
-      const tableofContents = productInfo?.tableofContents.replace(
-        /\n|&nbsp;/g,
-        ''
-      );
+      const tableofContents = productInfo?.tableofContents.replace(/\n|&nbsp;/g, '');
       setTableofContentsHtml(tableofContents);
     }
   }, [productInfo]);
@@ -422,8 +390,7 @@ const ProductInfositeAfterEnrolling = () => {
     let toDoAssessments = [...toDoAssessmentsForSubjectWiseFilter];
     let completedAssessments = [...completedAssessmentsForSubjectWiseFilter];
     if (selectedSubject != 'All Subjects') {
-      selectedSubject =
-        selectedSubject == 'GENERAL TEST' ? 'GT' : selectedSubject;
+      selectedSubject = selectedSubject == 'GENERAL TEST' ? 'GT' : selectedSubject;
       let subjectWiseToDoFilterAssessment = toDoAssessments.filter((item) => {
         let length = item.subjects[0].split('_').length;
         let subject = item.subjects[0].split('_')[length - 1];
@@ -432,15 +399,13 @@ const ProductInfositeAfterEnrolling = () => {
         }
       });
       setFilteredInprogressAssessments(subjectWiseToDoFilterAssessment);
-      let subjectWiseCompletedFilterAssessment = completedAssessments.filter(
-        (item) => {
-          let length = item.subjects[0].split('_').length;
-          let subject = item.subjects[0].split('_')[length - 1];
-          if (subject == selectedSubject) {
-            return item;
-          }
+      let subjectWiseCompletedFilterAssessment = completedAssessments.filter((item) => {
+        let length = item.subjects[0].split('_').length;
+        let subject = item.subjects[0].split('_')[length - 1];
+        if (subject == selectedSubject) {
+          return item;
         }
-      );
+      });
       setFilteredCompletedAssessments(subjectWiseCompletedFilterAssessment);
     } else {
       setFilteredInprogressAssessments(toDoAssessmentsForSubjectWiseFilter);
@@ -464,14 +429,11 @@ const ProductInfositeAfterEnrolling = () => {
 
   return (
     <View style={styles.container}>
-      <StatusBar backgroundColor='#0D0D1B' barStyle='light-content' />
+      <StatusBar backgroundColor="#0D0D1B" barStyle="light-content" />
       <View style={[Layout.paddingForFullScreen, { paddingBottom: '15%' }]}>
         {isLoading ? (
           <View style={styles.loader}>
-            <ActivityIndicator
-              size='large'
-              color={Colors.buttonBackgroundColor}
-            />
+            <ActivityIndicator size="large" color={Colors.buttonBackgroundColor} />
           </View>
         ) : (
           <View>
@@ -484,13 +446,7 @@ const ProductInfositeAfterEnrolling = () => {
               ]}
             >
               <TouchableOpacity onPress={() => navigation.goBack()}>
-                <View
-                  style={[
-                    Layout.row,
-                    Layout.alignItemsCenter,
-                    { display: 'flex' },
-                  ]}
-                >
+                <View style={[Layout.row, Layout.alignItemsCenter, { display: 'flex' }]}>
                   <Image
                     style={{
                       width: 7,
@@ -526,13 +482,7 @@ const ProductInfositeAfterEnrolling = () => {
                 />
               ) : null}
               <View style={{ marginTop: 12 }}>
-                <Text
-                  style={[
-                    Fonts.fontSizeLarge,
-                    Fonts.fontWeightLarge,
-                    { color: Colors.white },
-                  ]}
-                >
+                <Text style={[Fonts.fontSizeLarge, Fonts.fontWeightLarge, { color: Colors.white }]}>
                   {productInfo?.productName}
                 </Text>
                 <Text
@@ -549,7 +499,7 @@ const ProductInfositeAfterEnrolling = () => {
                   {productInfo?.studentTenure} months Course • English
                 </Text>
                 <View style={[Layout.row, Layout.alignItemsCenter]}>
-                  <Star name='star' color={'#FFAB48'} size={10} />
+                  <Star name="star" color={'#FFAB48'} size={10} />
                   <Text
                     style={[
                       Fonts.fontSizeTiny,
@@ -610,20 +560,10 @@ const ProductInfositeAfterEnrolling = () => {
               </View>
 
               <TouchableOpacity
-                style={[
-                  Layout.row,
-                  Layout.alignItemsCenter,
-                  { display: 'flex', marginTop: '3%' },
-                ]}
+                style={[Layout.row, Layout.alignItemsCenter, { display: 'flex', marginTop: '3%' }]}
                 onPress={showDetails}
               >
-                <Text
-                  style={[
-                    Fonts.fontSizeTiny,
-                    Fonts.fontWeightRegular,
-                    { color: '#27D4FA' },
-                  ]}
-                >
+                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightRegular, { color: '#27D4FA' }]}>
                   View Details
                 </Text>
                 <Downarrow
@@ -656,20 +596,13 @@ const ProductInfositeAfterEnrolling = () => {
 
                   <View style={{ marginTop: '3%' }}>
                     <Text
-                      style={[
-                        Fonts.fontSizeTiny,
-                        Fonts.fontWeightLarge,
-                        { color: Colors.white },
-                      ]}
+                      style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white }]}
                     >
                       Description
                     </Text>
                     {/<[a-z][\s\S]*>/i.test(productInfo?.productDescription) ? (
                       <HTMLView
-                        value={productInfo?.productDescription.replace(
-                          /\n|&nbsp;/g,
-                          ''
-                        )}
+                        value={productInfo?.productDescription.replace(/\n|&nbsp;/g, '')}
                         stylesheet={htmlstyle}
                       />
                     ) : (
@@ -729,7 +662,7 @@ const ProductInfositeAfterEnrolling = () => {
                       onPress={socialShare}
                     >
                       <Entypo
-                        name='share'
+                        name="share"
                         color={Colors.buttonBorderColor}
                         size={22}
                         style={{ marginRight: 5 }}
@@ -755,8 +688,7 @@ const ProductInfositeAfterEnrolling = () => {
                       Layout.fullWidth,
                       Layout.autoHeight,
                       {
-                        backgroundColor:
-                          Colors.categoryScreenbuttonBackgroundColor,
+                        backgroundColor: Colors.categoryScreenbuttonBackgroundColor,
                         padding: 15,
                         borderRadius: 12,
                       },
@@ -764,10 +696,7 @@ const ProductInfositeAfterEnrolling = () => {
                   >
                     <View>
                       {/<[a-z][\s\S]*>/i.test(productInfo?.tableofContents) ? (
-                        <HTMLView
-                          value={tableofContentsHtml}
-                          stylesheet={htmlstyle}
-                        />
+                        <HTMLView value={tableofContentsHtml} stylesheet={htmlstyle} />
                       ) : (
                         <Text
                           style={[
@@ -792,11 +721,7 @@ const ProductInfositeAfterEnrolling = () => {
                 ]}
               >
                 <Text
-                  style={[
-                    Fonts.fontSizeExtraSmall,
-                    Fonts.fontWeightLarge,
-                    { color: Colors.white },
-                  ]}
+                  style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, { color: Colors.white }]}
                 >
                   Contents
                 </Text>
@@ -818,7 +743,7 @@ const ProductInfositeAfterEnrolling = () => {
                     </View>
                     <View>
                       <Downarrow
-                        name='angle-down'
+                        name="angle-down"
                         color={Colors.downArrowColor}
                         size={20}
                         style={{ top: -3 }}
@@ -830,10 +755,7 @@ const ProductInfositeAfterEnrolling = () => {
               <View style={{ marginTop: '2%' }}>
                 {productInfo?.serviceMapping?.map((ele) =>
                   ele.serviceItems?.map((item) => (
-                    <View
-                      key={item.itemCode}
-                      style={[Layout.row, { width: '92%' }]}
-                    >
+                    <View key={item.itemCode} style={[Layout.row, { width: '92%' }]}>
                       <View style={[Layout.rowCenter, { width: '92%' }]}>
                         <Text
                           style={[
@@ -873,11 +795,8 @@ const ProductInfositeAfterEnrolling = () => {
                       Layout.justifyContentCenter,
                       {
                         borderWidth: 1,
-                        borderColor: button.active
-                          ? Colors.buttonTextColor
-                          : '#22222F',
-                        backgroundColor:
-                          Colors.categoryScreenbuttonBackgroundColor,
+                        borderColor: button.active ? Colors.buttonTextColor : '#22222F',
+                        backgroundColor: Colors.categoryScreenbuttonBackgroundColor,
                       },
                     ]}
                   >
@@ -886,9 +805,7 @@ const ProductInfositeAfterEnrolling = () => {
                         Fonts.fontSizeTiny,
                         Fonts.fontWeightLarge,
                         {
-                          color: button.active
-                            ? Colors.buttonTextColor
-                            : Colors.textGray,
+                          color: button.active ? Colors.buttonTextColor : Colors.textGray,
                         },
                       ]}
                     >
@@ -989,7 +906,7 @@ const ProductInfositeAfterEnrolling = () => {
                                 time={sub.totalTime}
                                 icon={
                                   <AntDesign
-                                    name='arrowright'
+                                    name="arrowright"
                                     color={'#27D4FA'}
                                     size={25}
                                     style={{ marginTop: '2%' }}
@@ -1008,10 +925,7 @@ const ProductInfositeAfterEnrolling = () => {
                         <View>
                           {ele.productDetails.map((sub) => {
                             return (
-                              <View
-                                key={sub.assessmentName}
-                                style={{ top: -10 }}
-                              >
+                              <View key={sub.assessmentName} style={{ top: -10 }}>
                                 <CommonButton
                                   title={sub.assessmentName}
                                   subTitle={<Text>Test will be</Text>}
@@ -1050,7 +964,7 @@ const ProductInfositeAfterEnrolling = () => {
                                   }
                                   icon={
                                     <AntDesign
-                                      name='arrowright'
+                                      name="arrowright"
                                       color={'#27D4FA'}
                                       size={25}
                                       style={{ marginTop: '2%' }}
@@ -1109,11 +1023,7 @@ const ProductInfositeAfterEnrolling = () => {
                           subTitleColor={Colors.white}
                           subTitleOpacity={Opacity.opacity}
                           onPress={() =>
-                            goToReportScreen(
-                              ele?.sesessionId,
-                              ele.assessmentId,
-                              ele.totalTime
-                            )
+                            goToReportScreen(ele?.sesessionId, ele.assessmentId, ele.totalTime)
                           }
                         />
                       </View>
@@ -1136,7 +1046,7 @@ const ProductInfositeAfterEnrolling = () => {
                         <Image
                           style={{ width: 252, height: 268 }}
                           source={Images.assessment.completedMock}
-                          resizeMode='contain'
+                          resizeMode="contain"
                         />
                         <Text
                           style={[
@@ -1156,9 +1066,7 @@ const ProductInfositeAfterEnrolling = () => {
                         >
                           Nothing have been completed
                         </Text>
-                        <TouchableOpacity
-                          onPress={() => handleClick(tabButtons[0].id)}
-                        >
+                        <TouchableOpacity onPress={() => handleClick(tabButtons[0].id)}>
                           <PrimaryGradient
                             styleProp={[
                               styles.enrollBtn,
@@ -1166,12 +1074,7 @@ const ProductInfositeAfterEnrolling = () => {
                               Layout.justifyContentCenter,
                             ]}
                           >
-                            <Text
-                              style={[
-                                Fonts.fontSizeRegular,
-                                Fonts.fontWeightLarge,
-                              ]}
-                            >
+                            <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge]}>
                               Go to To do
                             </Text>
                           </PrimaryGradient>
@@ -1194,11 +1097,7 @@ const ProductInfositeAfterEnrolling = () => {
               null}
               <View style={{ marginTop: '5%' }}>
                 <Text
-                  style={[
-                    Fonts.fontSizeTiny,
-                    Fonts.fontWeightLarge,
-                    { color: Colors.textGray },
-                  ]}
+                  style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.textGray }]}
                 >
                   Frequently asked questions
                 </Text>
@@ -1210,16 +1109,13 @@ const ProductInfositeAfterEnrolling = () => {
                       style={[
                         styles.arrowView,
                         {
-                          backgroundColor:
-                            Colors.categoryScreenbuttonBackgroundColor,
+                          backgroundColor: Colors.categoryScreenbuttonBackgroundColor,
                         },
                       ]}
                       key={ele.QS}
                     >
                       <TouchableOpacity onPress={() => toggleExpanded(ele.Id)}>
-                        <View
-                          style={[Layout.row, Layout.justifyContentBetween]}
-                        >
+                        <View style={[Layout.row, Layout.justifyContentBetween]}>
                           <View style={{ width: '95%' }}>
                             <Text
                               style={[
@@ -1233,7 +1129,7 @@ const ProductInfositeAfterEnrolling = () => {
                           </View>
                           {expanded && buttonId === ele.Id ? (
                             <FontAwesome
-                              name='angle-up'
+                              name="angle-up"
                               color={'#27D4FA'}
                               size={20}
                               style={{
@@ -1244,7 +1140,7 @@ const ProductInfositeAfterEnrolling = () => {
                             />
                           ) : (
                             <FontAwesome
-                              name='angle-down'
+                              name="angle-down"
                               color={'#27D4FA'}
                               size={20}
                               style={{ color: Colors.buttonTextColor, top: -1 }}

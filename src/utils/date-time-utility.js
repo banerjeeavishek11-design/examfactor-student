@@ -1,6 +1,6 @@
 export function formatSeconds(seconds) {
   if (isNaN(seconds) || seconds < 0) {
-    return "Invalid input";
+    return 'Invalid input';
   }
 
   const hours = Math.floor(seconds / 3600);
@@ -10,21 +10,21 @@ export function formatSeconds(seconds) {
 
   const parts = [];
   if (hours > 0) {
-    parts.push(`${hours} hour${hours > 1 ? "s" : ""}`);
+    parts.push(`${hours} hour${hours > 1 ? 's' : ''}`);
   }
   if (minutes > 0) {
-    parts.push(`${minutes} min${minutes > 1 ? "s" : ""}`);
+    parts.push(`${minutes} min${minutes > 1 ? 's' : ''}`);
   }
   if (seconds > 0) {
-    parts.push(`${seconds} sec${seconds > 1 ? "s" : ""}`);
+    parts.push(`${seconds} sec${seconds > 1 ? 's' : ''}`);
   }
 
-  return parts.join(" ");
+  return parts.join(' ');
 }
 
 export function formatSecond2(seconds) {
   if (seconds < 0) {
-    return "Invalid input";
+    return 'Invalid input';
   }
 
   const hours = Math.floor(seconds / 3600);
@@ -40,7 +40,6 @@ export function formatSecond2(seconds) {
     return `${remainingSecondsAfterMinutes}s`;
   }
 }
-
 
 export function formatMinutes(minutes) {
   if (minutes < 60) {

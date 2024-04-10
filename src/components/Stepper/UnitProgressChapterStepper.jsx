@@ -47,8 +47,7 @@ const ChapterStepper = ({ list, handlePress }) => {
 
         return {
           ...ele,
-          completedStatus:
-            ele.state === 'COMPLETED' ? 2 : ele.state === 'INPROGRESS' ? 1 : 0,
+          completedStatus: ele.state === 'COMPLETED' ? 2 : ele.state === 'INPROGRESS' ? 1 : 0,
           subTopics,
         };
       })
@@ -116,7 +115,7 @@ const ChapterStepper = ({ list, handlePress }) => {
                     style={[styles.buttonImage, { width: 70, height: 70 }]}
                   />
                 ) : ele.completedStatus == 1 ? (
-                  <AntDesign name='check' color={'black'} size={18} />
+                  <AntDesign name="check" color={'black'} size={18} />
                 ) : null}
               </View>
               <View>
@@ -190,7 +189,7 @@ const ChapterStepper = ({ list, handlePress }) => {
           <View style={{ paddingRight: '4%', top: '-9%' }}>
             <TouchableOpacity onPress={() => buttonClick(ele.name, ele.id)}>
               <AntDesign
-                name='right'
+                name="right"
                 color={
                   ele.completedStatus === 1
                     ? '#3DD598'

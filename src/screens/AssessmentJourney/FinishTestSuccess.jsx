@@ -3,33 +3,26 @@ import {
   Text,
   View,
   Image,
-  Dimensions,
   useWindowDimensions,
   ActivityIndicator,
-  Alert,
-  // TouchableOpacity,
-} from "react-native";
-import React, { useState, useEffect } from "react";
-import { useTheme } from "../../hooks";
-import { Colors, Opacity } from "../../theme/Variables";
-import { useNavigation, useRoute } from "@react-navigation/native";
-import AsyncStorage from "@react-native-async-storage/async-storage";
-import { Divider } from "react-native-paper";
-import { TouchableOpacity } from "react-native-gesture-handler";
-import { PrimaryGradient } from "../../components";
-import { useSelector, useDispatch } from "react-redux";
+} from 'react-native';
+import React, { useState, useEffect } from 'react';
+import { useTheme } from '../../hooks';
+import { Colors, Opacity } from '../../theme/Variables';
+import { useNavigation, useRoute } from '@react-navigation/native';
+import { Divider } from 'react-native-paper';
+import { TouchableOpacity } from 'react-native-gesture-handler';
+import { useSelector } from 'react-redux';
 // import { getViewReportByAssessmentSubmitId } from "../../services/studentService";
 // import { showViewReport } from "../../store/viewReportData";
 // import { notifyMessage } from "../../utils/error-toast-API";
 
 const FinishTestSuccess = () => {
   const { Images, Fonts, Layout } = useTheme();
-  const { height, width } = useWindowDimensions();
+  const { width } = useWindowDimensions();
   const [isLoading, setIsLoading] = useState(true);
   const navigation = useNavigation();
-  const { totalTime, timeSpentForEachQuestion, scholarShipTestName } =
-    useRoute().params;
-  const dispatch = useDispatch();
+  const { totalTime, timeSpentForEachQuestion, scholarShipTestName } = useRoute().params;
 
   useEffect(() => {
     setTimeout(() => {
@@ -41,15 +34,14 @@ const FinishTestSuccess = () => {
     (state) => state.assessmentSubmitData.getAssessmentSubmitData
   );
 
-
-  const goToReportScreen = async () => {
+  const goToReportScreen = () => {
     if (totalTime && timeSpentForEachQuestion && !scholarShipTestName) {
-      navigation.navigate("ReportScreen", {
+      navigation.navigate('ReportScreen', {
         totalTime,
         timeSpentForEachQuestion,
       });
     } else {
-      navigation.navigate("ScholarShipTestResult", {
+      navigation.navigate('ScholarShipTestResult', {
         scholarShipTestName,
         assessmentIdFromScholarshipResult: getSubmittedData?.assessmentId,
       });
@@ -65,27 +57,19 @@ const FinishTestSuccess = () => {
     <View style={[Layout.container, { flex: 1 }]}>
       {isLoading ? (
         <View style={styles.loader}>
-          <ActivityIndicator
-            size="large"
-            color={Colors.buttonBackgroundColor}
-          />
+          <ActivityIndicator size="large" color={Colors.buttonBackgroundColor} />
         </View>
       ) : (
         <View style={[Layout.paddingForFullScreen, { flex: 1 }]}>
           <View style={[Layout.alignItemsCenter]}>
             <Image
-              style={[{ width: 80, height: 80, marginTop: "20%" }]}
+              style={[{ width: 80, height: 80, marginTop: '20%' }]}
               source={Images.assessment.finishTestTick}
-              resizeMode={"contain"}
+              resizeMode={'contain'}
             />
           </View>
           <View style={[Layout.alignItemsCenter]}>
-            <View
-              style={[
-                Layout.alignItemsCenter,
-                { width: "60%", marginTop: "5%" },
-              ]}
-            >
+            <View style={[Layout.alignItemsCenter, { width: '60%', marginTop: '5%' }]}>
               <Text
                 style={[
                   Fonts.fontSizeExtraSmall,
@@ -117,7 +101,7 @@ const FinishTestSuccess = () => {
               {
                 backgroundColor: Colors.CardBackgroundColor,
                 borderRadius: 14,
-                marginTop: "5%",
+                marginTop: '5%',
               },
             ]}
           >
@@ -138,24 +122,18 @@ const FinishTestSuccess = () => {
               >
                 Answered
               </Text>
-              <Text
-                style={[
-                  Fonts.fontSizeTiny,
-                  Fonts.fontWeightSmall,
-                  { color: Colors.white },
-                ]}
-              >
+              <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}>
                 {getSubmittedData?.answeredCount}
               </Text>
             </View>
-            <Divider style={{ marginTop: "2%" }} />
+            <Divider style={{ marginTop: '2%' }} />
             <View
               style={[
                 Layout.display,
                 Layout.row,
                 Layout.justifyContentBetween,
                 Layout.alignItemsCenter,
-                { marginTop: "2%" },
+                { marginTop: '2%' },
               ]}
             >
               <Text
@@ -167,24 +145,18 @@ const FinishTestSuccess = () => {
               >
                 Correct
               </Text>
-              <Text
-                style={[
-                  Fonts.fontSizeTiny,
-                  Fonts.fontWeightSmall,
-                  { color: Colors.white },
-                ]}
-              >
+              <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}>
                 {getSubmittedData?.correctCount}
               </Text>
             </View>
-            <Divider style={{ marginTop: "2%" }} />
+            <Divider style={{ marginTop: '2%' }} />
             <View
               style={[
                 Layout.display,
                 Layout.row,
                 Layout.justifyContentBetween,
                 Layout.alignItemsCenter,
-                { marginTop: "2%" },
+                { marginTop: '2%' },
               ]}
             >
               <Text
@@ -196,31 +168,19 @@ const FinishTestSuccess = () => {
               >
                 Incorrect
               </Text>
-              <Text
-                style={[
-                  Fonts.fontSizeTiny,
-                  Fonts.fontWeightSmall,
-                  { color: Colors.white },
-                ]}
-              >
+              <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}>
                 {getSubmittedData?.incorrectCount}
               </Text>
             </View>
           </View>
           {positiveValue > 0 && correctCount > incorrectCount && (
             <View>
-              <View style={{ alignItems: "center" }}>
-                <View
-                  style={[
-                    Layout.row,
-                    Layout.alignItemsCenter,
-                    { marginTop: "5%" },
-                  ]}
-                >
+              <View style={{ alignItems: 'center' }}>
+                <View style={[Layout.row, Layout.alignItemsCenter, { marginTop: '5%' }]}>
                   <Image
                     style={{ width: 20, height: 20, top: -1 }}
                     source={Images.header.coin}
-                    resizeMode={"contain"}
+                    resizeMode={'contain'}
                   />
 
                   <Text
@@ -229,7 +189,7 @@ const FinishTestSuccess = () => {
                       Fonts.fontWeightLarge,
                       {
                         color: Colors.progresJourneyCardBorderColor,
-                        marginLeft: "2%",
+                        marginLeft: '2%',
                       },
                     ]}
                   >
@@ -238,12 +198,7 @@ const FinishTestSuccess = () => {
                 </View>
               </View>
               <View style={[Layout.alignItemsCenter]}>
-                <View
-                  style={[
-                    Layout.alignItemsCenter,
-                    { width: "70%",},
-                  ]}
-                >
+                <View style={[Layout.alignItemsCenter, { width: '70%' }]}>
                   <Text
                     style={[
                       Fonts.fontSizeTiny,
@@ -252,18 +207,15 @@ const FinishTestSuccess = () => {
                       { color: Colors.white, opacity: Opacity.opacity },
                     ]}
                   >
-                    For demonstrating more than 50% accuracy in your test
-                    submission.{" "}
+                    For demonstrating more than 50% accuracy in your test submission.{' '}
                   </Text>
                 </View>
               </View>
             </View>
           )}
 
-          <View style={{ flex: 1, justifyContent: "flex-end" }}>
-            <View
-              style={[Layout.rowVCenter, { justifyContent: "space-between" }]}
-            >
+          <View style={{ flex: 1, justifyContent: 'flex-end' }}>
+            <View style={[Layout.rowVCenter, { justifyContent: 'space-between' }]}>
               <TouchableOpacity
                 style={[
                   styles.previousAndNextBtn,
@@ -273,7 +225,7 @@ const FinishTestSuccess = () => {
                   },
                 ]}
                 onPress={
-                  () => navigation.navigate("HomeTab")
+                  () => navigation.navigate('HomeTab')
                   // navigation.reset({
                   //   index: 0,
                   //   routes: [{ name: "HomeTab" }],
@@ -284,7 +236,7 @@ const FinishTestSuccess = () => {
                   style={[
                     Fonts.fontSizeTiny,
                     Fonts.fontWeightRegular,
-                    { color: Colors.buttonTextColor, marginLeft: "6%" },
+                    { color: Colors.buttonTextColor, marginLeft: '6%' },
                   ]}
                 >
                   Go to home
@@ -328,14 +280,14 @@ const styles = StyleSheet.create({
     // flex: 1,
     height: 50,
     borderRadius: 9,
-    justifyContent: "center",
-    alignItems: "center",
-    flexDirection: "row",
+    justifyContent: 'center',
+    alignItems: 'center',
+    flexDirection: 'row',
   },
   loader: {
-    minHeight: "100%",
-    display: "flex",
-    justifyContent: "center",
-    alignItems: "center",
+    minHeight: '100%',
+    display: 'flex',
+    justifyContent: 'center',
+    alignItems: 'center',
   },
 });

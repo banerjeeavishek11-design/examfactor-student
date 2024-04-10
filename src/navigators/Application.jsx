@@ -98,10 +98,7 @@ const ApplicationNavigator = (props) => {
         <Stack.Navigator screenOptions={{ headerShown: false }}>
           <Stack.Screen name="Startup" component={Startup} />
           {/* <Stack.Screen name="Main" component={MainNavigator} /> */}
-          <Stack.Screen
-            name="UnauthorizedStack"
-            component={UnauthorizedStack}
-          />
+          <Stack.Screen name="UnauthorizedStack" component={UnauthorizedStack} />
           {/* <Stack.Screen name='Login' component={Login} /> */}
           <Stack.Screen name="Login" component={SaptarshiLoginScreen} />
           <Stack.Screen

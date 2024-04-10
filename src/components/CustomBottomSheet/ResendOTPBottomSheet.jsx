@@ -15,10 +15,7 @@ import { useTheme } from '../../hooks';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import { TextInput } from 'react-native-gesture-handler';
 import { useNavigation } from '@react-navigation/native';
-import {
-  getOtpFromPhonenumber,
-  getOtpVerification,
-} from '../../services/loginService';
+import { getOtpFromPhonenumber, getOtpVerification } from '../../services/loginService';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { notifyInfoMessage, notifyMessage } from '../../utils/error-toast-API';
 import OTPInputView from '@twotalltotems/react-native-otp-input';
@@ -148,11 +145,7 @@ const ResendOTPBottomSheet = (props) => {
 
   return (
     <View style={styles.container}>
-      <Modal
-        visible={resendOTPBottomSheetVisible}
-        animationType='slide'
-        transparent={true}
-      >
+      <Modal visible={resendOTPBottomSheetVisible} animationType="slide" transparent={true}>
         <KeyboardAvoidingView
           behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
           enabled={true}
@@ -172,11 +165,8 @@ const ResendOTPBottomSheet = (props) => {
               <AntDesign name="close" size={24} color="white" />
             </TouchableOpacity> */}
             <View style={styles.center}>
-              <TouchableOpacity
-                style={styles.slideIndicator}
-                onPress={handleSlideDown}
-              >
-                <AntDesign name='minus' size={24} color='#2F2B3A' />
+              <TouchableOpacity style={styles.slideIndicator} onPress={handleSlideDown}>
+                <AntDesign name="minus" size={24} color="#2F2B3A" />
               </TouchableOpacity>
             </View>
 
@@ -219,10 +209,7 @@ const ResendOTPBottomSheet = (props) => {
                 pinCount={6}
                 selectionColor={Colors.buttonBackgroundColor}
                 autoFocusOnLoad={false}
-                codeInputFieldStyle={[
-                  styles.underlineStyleBase,
-                  Fonts.fontSizeRegular,
-                ]}
+                codeInputFieldStyle={[styles.underlineStyleBase, Fonts.fontSizeRegular]}
                 codeInputHighlightStyle={styles.underlineStyleHighLighted}
                 onCodeChanged={(code) => {
                   setOTPValue(code);
@@ -247,10 +234,7 @@ const ResendOTPBottomSheet = (props) => {
                 { width: '98%', marginTop: '5%' },
               ]}
             >
-              <TouchableOpacity
-                disabled={disableButton}
-                style={{ marginLeft: '4%' }}
-              >
+              <TouchableOpacity disabled={disableButton} style={{ marginLeft: '4%' }}>
                 <Text
                   style={[
                     Fonts.fontSizeRegular,
@@ -267,11 +251,7 @@ const ResendOTPBottomSheet = (props) => {
                 {count != 0 && resendOtpCount === 0 ? (
                   <View>
                     <Text
-                      style={[
-                        Fonts.fontSizeSmall,
-                        Fonts.fontWeightSmall,
-                        { color: Colors.white },
-                      ]}
+                      style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.white }]}
                     >
                       in {count} seconds
                     </Text>
@@ -280,11 +260,7 @@ const ResendOTPBottomSheet = (props) => {
                 {resendOtpCount != 0 ? (
                   <View>
                     <Text
-                      style={[
-                        Fonts.fontSizeSmall,
-                        Fonts.fontWeightSmall,
-                        { color: Colors.white },
-                      ]}
+                      style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.white }]}
                     >
                       in {resendOtpCount} seconds
                     </Text>
@@ -292,9 +268,7 @@ const ResendOTPBottomSheet = (props) => {
                 ) : null}
               </TouchableOpacity>
 
-              <TouchableOpacity
-                onPress={() => setResendOTPBottomSheetVisible(false)}
-              >
+              <TouchableOpacity onPress={() => setResendOTPBottomSheetVisible(false)}>
                 <Text
                   style={[
                     Fonts.fontSizeRegular,

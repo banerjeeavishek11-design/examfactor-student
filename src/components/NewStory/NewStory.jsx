@@ -1,12 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import {
-  View,
-  StyleSheet,
-  Image,
-  Text,
-  TouchableOpacity,
-  ActivityIndicator,
-} from 'react-native';
+import { View, StyleSheet, Image, Text, TouchableOpacity, ActivityIndicator } from 'react-native';
 import InstaStory from 'react-native-insta-story';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import { Colors } from '../../theme/Variables';
@@ -59,9 +52,7 @@ const NewStory = ({ refresh }) => {
   const [allStoriesSeen, setAllStoriesSeen] = useState(false);
   const [story, setStory] = useState([]);
   const [loader, setLoader] = useState(false);
-  const selectedGoals = useSelector(
-    (state) => state.myGoalData.chooseMyGoalDataContainer
-  );
+  const selectedGoals = useSelector((state) => state.myGoalData.chooseMyGoalDataContainer);
 
   useEffect(() => {
     loadStories();
@@ -167,20 +158,14 @@ const NewStory = ({ refresh }) => {
           storyAvatarSize={36}
           avatarImageStyle={styles.avatarImage}
           storyImageStyle={styles.storyImage}
-          unPressedBorderColor={
-            allStoriesSeen ? '' : Colors.othersProgressbarColor
-          }
+          unPressedBorderColor={allStoriesSeen ? '' : Colors.othersProgressbarColor}
           swipeText={' '}
           onStart={(item) => console.log(item)}
           onStorySeen={updateSeenStories}
           renderCloseComponent={({ item, onPress }) => (
             <View style={{ flexDirection: 'row' }}>
               <TouchableOpacity onPress={onPress}>
-                <AntDesign
-                  name='close'
-                  size={25}
-                  style={{ color: Colors.streakTextColor }}
-                />
+                <AntDesign name="close" size={25} style={{ color: Colors.streakTextColor }} />
               </TouchableOpacity>
             </View>
           )}

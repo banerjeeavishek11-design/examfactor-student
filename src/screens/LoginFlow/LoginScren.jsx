@@ -1,24 +1,16 @@
-import {
-  StyleSheet,
-  Text,
-  View,
-  Image,
-  Button,
-  Alert,
-  ActivityIndicator,
-} from 'react-native';
+/* eslint-disable @typescript-eslint/no-misused-promises */
+import { StyleSheet, Text, View, ActivityIndicator } from 'react-native';
 import React, { useState } from 'react';
 import { Colors } from '../../theme/Variables';
 import { useTheme } from '../../hooks';
-import { ScrollView, TouchableOpacity } from 'react-native-gesture-handler';
+import { TouchableOpacity } from 'react-native-gesture-handler';
 import AntDesign from 'react-native-vector-icons/AntDesign';
-import Ionicons from 'react-native-vector-icons/Ionicons';
 import { useNavigation } from '@react-navigation/native';
 import { TextInput } from 'react-native-gesture-handler';
 import { authorize } from 'react-native-app-auth';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useForm, Controller } from 'react-hook-form';
-import { Brand, PrimaryGradient,} from '../../components';
+import { Brand, PrimaryGradient } from '../../components';
 import { useSelector, useDispatch } from 'react-redux';
 // import { ReferandearnBottomsheet, ResendOTPBotomSheet } from '../../components';
 import { getStudentSelectedGoalByToken } from '../../services/studentSelectedGoalService';
@@ -35,16 +27,12 @@ const Loginscreen = () => {
   const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
   const dispatch = useDispatch();
-  const selectedGoals = useSelector(
-    (state) => state.myGoalData.chooseMyGoalDataContainer
-  );
+  const selectedGoals = useSelector((state) => state.myGoalData.chooseMyGoalDataContainer);
   const [isChecked, setIsChecked] = useState(true);
   const [loginMode, setLoginMode] = useState('UserName and Password');
   const [isLoading, setIsLoading] = useState(false);
-  const [referAndEarnBottomsheetVisible, setreferAndEarnBottomsheetVisible] =
-    React.useState(false);
-  const [resendOTPBottomSheetVisible, setResendOTPBottomSheetVisible] =
-    React.useState(false);
+  const [referAndEarnBottomsheetVisible, setreferAndEarnBottomsheetVisible] = React.useState(false);
+  const [resendOTPBottomSheetVisible, setResendOTPBottomSheetVisible] = React.useState(false);
   const [modalVisible, setModalVisible] = React.useState(false);
   const {
     control,
@@ -75,7 +63,7 @@ const Loginscreen = () => {
       //     getStudentSelectedGoal();
       //   }
       // })
-      getStudentSelectedGoal();
+      await getStudentSelectedGoal();
     } catch (error) {
       console.log('Authorization error:', error);
       notifyMessage(error.message);
@@ -86,9 +74,7 @@ const Loginscreen = () => {
   const getStudentSelectedGoal = async () => {
     try {
       const accessToken = await AsyncStorage.getItem('accessToken');
-      let selectedGoalsByStudent = await getStudentSelectedGoalByToken(
-        accessToken
-      );
+      let selectedGoalsByStudent = await getStudentSelectedGoalByToken(accessToken);
       const studentId = selectedGoalsByStudent.data.studentId;
       await AsyncStorage.setItem('studentId', studentId);
       await analytics().setUserId(studentId);
@@ -104,12 +90,9 @@ const Loginscreen = () => {
       webengage.user.setPhone(studentId);
 
       if (selectedGoalsByStudent.data.selectedGoals.length > 0) {
-        const subjects =
-          selectedGoalsByStudent.data.selectedGoals[0].exams[0].subjects;
+        const subjects = selectedGoalsByStudent.data.selectedGoals[0].exams[0].subjects;
         subjects.sort((a, b) => a.displaySequence - b.displaySequence);
-        dispatch(
-          showStudentSelectedGoalData(selectedGoalsByStudent.data.selectedGoals)
-        );
+        dispatch(showStudentSelectedGoalData(selectedGoalsByStudent.data.selectedGoals));
         await AsyncStorage.setItem(
           'selectedGoals',
           JSON.stringify(selectedGoalsByStudent.data.selectedGoals)
@@ -134,11 +117,11 @@ const Loginscreen = () => {
   };
 
   const openPrivacyPolicy = () => {
-    Linking.openURL('https://examfactor.com/privacy-policy/');
+    Linking.openURL('https://examfactor.com/privacy-policy/').catch(notifyMessage);
   };
 
   const openTermsAndCondition = () => {
-    Linking.openURL('https://examfactor.com/terms-and-conditions/');
+    Linking.openURL('https://examfactor.com/terms-and-conditions/').catch(notifyMessage);
   };
 
   return (
@@ -146,10 +129,7 @@ const Loginscreen = () => {
       {/* <ScrollView contentContainerStyle={{ flexGrow: 2, justifyContent: 'space-between',flex:1 }}> */}
       {isLoading ? (
         <View style={styles.loader}>
-          <ActivityIndicator
-            size='large'
-            color={Colors.buttonBackgroundColor}
-          />
+          <ActivityIndicator size="large" color={Colors.buttonBackgroundColor} />
         </View>
       ) : (
         <View style={[{ padding: '6%', paddingTop: '4%' }]}>
@@ -162,13 +142,9 @@ const Loginscreen = () => {
           <Brand leftAlign={true} />
           <View style={{ width: '70%' }}>
             <Text
-              style={[
-                Fonts.fontSizeExtraLarge,
-                Fonts.fontWeightLarge,
-                { color: Colors.white },
-              ]}
+              style={[Fonts.fontSizeExtraLarge, Fonts.fontWeightLarge, { color: Colors.white }]}
             >
-              Welcome to ExamFactor!
+              Welcome to EF Learner!
             </Text>
           </View>
           {loginMode === 'Mobile' ? (
@@ -248,43 +224,40 @@ const Loginscreen = () => {
                         },
                       ]}
                       // keyboardType="phone-pad"
-                      keyboardType='numeric'
-                      placeholder='Mobile Number'
-                      placeholderTextColor='#94939B'
+                      keyboardType="numeric"
+                      placeholder="Mobile Number"
+                      placeholderTextColor="#94939B"
                       onChangeText={onChange}
                       onBlur={onBlur}
                       // value={value}
                     />
                   </View>
                 )}
-                name='mobileNumber'
+                name="mobileNumber"
               />
               {/* {errors.mobileNumber && <Text style={{ color: 'red', marginTop: '2%', marginLeft: '1%' }}>This is required.</Text>} */}
-              {errors.mobileNumber &&
-                errors.mobileNumber.type === 'required' && (
-                  <Text
-                    style={{
-                      color: 'red',
-                      marginTop: '2%',
-                      marginLeft: '1%',
-                    }}
-                  >
-                    This is required.
-                  </Text>
-                )}
-              {errors.mobileNumber &&
-                errors.mobileNumber.type === 'pattern' && (
-                  <Text
-                    style={{
-                      color: 'red',
-                      marginTop: '2%',
-                      marginLeft: '1%',
-                    }}
-                  >
-                    Invalid mobile number. Please enter a 10-digit numeric
-                    mobile number.
-                  </Text>
-                )}
+              {errors.mobileNumber && errors.mobileNumber.type === 'required' && (
+                <Text
+                  style={{
+                    color: 'red',
+                    marginTop: '2%',
+                    marginLeft: '1%',
+                  }}
+                >
+                  This is required.
+                </Text>
+              )}
+              {errors.mobileNumber && errors.mobileNumber.type === 'pattern' && (
+                <Text
+                  style={{
+                    color: 'red',
+                    marginTop: '2%',
+                    marginLeft: '1%',
+                  }}
+                >
+                  Invalid mobile number. Please enter a 10-digit numeric mobile number.
+                </Text>
+              )}
               {/* Referral Code */}
               <Controller
                 control={control}
@@ -311,14 +284,14 @@ const Loginscreen = () => {
                           top: '.6%',
                         },
                       ]}
-                      placeholder='Enter referral code (optional)'
-                      placeholderTextColor='#94939B'
+                      placeholder="Enter referral code (optional)"
+                      placeholderTextColor="#94939B"
                       onChangeText={onChange}
                       onBlur={onBlur}
                     />
                   </View>
                 )}
-                name='referralCode'
+                name="referralCode"
               />
             </View>
           ) : (
@@ -581,24 +554,13 @@ const Loginscreen = () => {
               // onPress={() => setModalVisible(true)}
               onPress={openTermsAndCondition}
             >
-              <Text
-                style={[Fonts.fontSizeSmall, { color: Colors.buttonTextColor }]}
-              >
-                T&C
-              </Text>
+              <Text style={[Fonts.fontSizeSmall, { color: Colors.buttonTextColor }]}>T&C</Text>
             </TouchableOpacity>
-            <Text
-              style={[
-                Fonts.fontSizeSmall,
-                { color: Colors.white, marginRight: '2%' },
-              ]}
-            >
+            <Text style={[Fonts.fontSizeSmall, { color: Colors.white, marginRight: '2%' }]}>
               and
             </Text>
             <TouchableOpacity onPress={openPrivacyPolicy}>
-              <Text
-                style={[Fonts.fontSizeSmall, { color: Colors.buttonTextColor }]}
-              >
+              <Text style={[Fonts.fontSizeSmall, { color: Colors.buttonTextColor }]}>
                 Privacy policy
               </Text>
             </TouchableOpacity>
@@ -613,9 +575,7 @@ const Loginscreen = () => {
                   { height: 48, borderRadius: 12, marginTop: '4%' },
                 ]}
               >
-                <View
-                  style={[Layout.display, Layout.row, Layout.alignItemsCenter]}
-                >
+                <View style={[Layout.display, Layout.row, Layout.alignItemsCenter]}>
                   <Text
                     // style={[
                     //   Layout.textAlignCenter,
@@ -631,11 +591,7 @@ const Loginscreen = () => {
                   >
                     LOGIN
                   </Text>
-                  <AntDesign
-                    name='arrowright'
-                    size={20}
-                    style={{ marginLeft: '2%', top: -1 }}
-                  />
+                  <AntDesign name="arrowright" size={20} style={{ marginLeft: '2%', top: -1 }} />
                 </View>
               </PrimaryGradient>
             </TouchableOpacity>
@@ -643,7 +599,6 @@ const Loginscreen = () => {
           {/* </ScrollView> */}
         </View>
       )}
- 
     </View>
   );
 };

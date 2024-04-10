@@ -58,9 +58,7 @@ const EditProfileDetailsBottomSheet = (props) => {
 
   useEffect(() => {
     if (profile) {
-      const formattedDate = profile.dob
-        ? moment(profile.dob).format('DD-MM-YYYY')
-        : '';
+      const formattedDate = profile.dob ? moment(profile.dob).format('DD-MM-YYYY') : '';
       setSelectedDate(formattedDate);
       setFormValues({
         fullName: profile.fullName || '',
@@ -139,21 +137,12 @@ const EditProfileDetailsBottomSheet = (props) => {
               <AntDesign name="close" size={24} color="gray" />
             </TouchableOpacity>
             <View style={styles.center}>
-              <TouchableOpacity
-                style={styles.slideIndicator}
-                onPress={handleSlideDown}
-              >
+              <TouchableOpacity style={styles.slideIndicator} onPress={handleSlideDown}>
                 <AntDesign name="minus" size={24} color="#2F2B3A" />
               </TouchableOpacity>
             </View>
             <View style={{ marginTop: '5%', paddingBottom: '4%' }}>
-              <Text
-                style={[
-                  Fonts.fontSizeRegular,
-                  Fonts.fontWeightLarge,
-                  { color: Colors.white },
-                ]}
-              >
+              <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge, { color: Colors.white }]}>
                 Edit personal details
               </Text>
             </View>
@@ -212,9 +201,7 @@ const EditProfileDetailsBottomSheet = (props) => {
                             editable={false}
                           />
                         </View>
-                        <TouchableOpacity
-                          onPress={() => setShowDatePicker(true)}
-                        >
+                        <TouchableOpacity onPress={() => setShowDatePicker(true)}>
                           <AntDesign
                             name="calendar"
                             size={20}
@@ -274,14 +261,10 @@ const EditProfileDetailsBottomSheet = (props) => {
                         >
                           <Text
                             style={[
-                              values.gender === 'MALE' &&
-                                styles.selectedOptionText,
+                              values.gender === 'MALE' && styles.selectedOptionText,
                               {
                                 textAlign: 'center',
-                                color:
-                                  values.gender === 'MALE'
-                                    ? Colors.buttonTextColor
-                                    : 'white',
+                                color: values.gender === 'MALE' ? Colors.buttonTextColor : 'white',
                               },
                             ]}
                           >
@@ -302,14 +285,11 @@ const EditProfileDetailsBottomSheet = (props) => {
                         >
                           <Text
                             style={[
-                              values.gender === 'FEMALE' &&
-                                styles.selectedOptionText,
+                              values.gender === 'FEMALE' && styles.selectedOptionText,
                               {
                                 textAlign: 'center',
                                 color:
-                                  values.gender === 'FEMALE'
-                                    ? Colors.buttonTextColor
-                                    : 'white',
+                                  values.gender === 'FEMALE' ? Colors.buttonTextColor : 'white',
                               },
                             ]}
                           >
@@ -329,14 +309,10 @@ const EditProfileDetailsBottomSheet = (props) => {
                       >
                         <Text
                           style={[
-                            values.gender === 'OTHER' &&
-                              styles.selectedOptionText,
+                            values.gender === 'OTHER' && styles.selectedOptionText,
                             {
                               textAlign: 'center',
-                              color:
-                                values.gender === 'OTHERs'
-                                  ? Colors.buttonTextColor
-                                  : 'white',
+                              color: values.gender === 'OTHERs' ? Colors.buttonTextColor : 'white',
                             },
                           ]}
                         >
@@ -545,13 +521,7 @@ const EditProfileDetailsBottomSheet = (props) => {
                             },
                           ]}
                         >
-                          <View
-                            style={[
-                              Layout.display,
-                              Layout.row,
-                              Layout.alignItemsCenter,
-                            ]}
-                          >
+                          <View style={[Layout.display, Layout.row, Layout.alignItemsCenter]}>
                             <Text
                               style={[
                                 Layout.textAlignCenter,
@@ -562,11 +532,7 @@ const EditProfileDetailsBottomSheet = (props) => {
                             >
                               SAVE
                             </Text>
-                            <AntDesign
-                              name="arrowright"
-                              size={20}
-                              style={{ marginLeft: '2%' }}
-                            />
+                            <AntDesign name="arrowright" size={20} style={{ marginLeft: '2%' }} />
                           </View>
                         </PrimaryGradient>
                       </TouchableOpacity>

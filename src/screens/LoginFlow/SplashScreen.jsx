@@ -1,25 +1,16 @@
-import {
-  StyleSheet,
-  Text,
-  View,
-  Image,
-  Dimensions,
-  FlatList,
-} from "react-native";
-import React, { useState, useEffect, useRef } from "react";
-import { Colors, Opacity } from "../../theme/Variables";
-import { useTheme } from "../../hooks";
-import { useNavigation } from "@react-navigation/native";
-import { TouchableOpacity } from "react-native-gesture-handler";
+import { StyleSheet, Text, View, Image, Dimensions, FlatList } from 'react-native';
+import React, { useState, useEffect, useRef } from 'react';
+import { Colors, Opacity } from '../../theme/Variables';
+import { useTheme } from '../../hooks';
+import { useNavigation } from '@react-navigation/native';
+import { TouchableOpacity } from 'react-native-gesture-handler';
 
-const { width } = Dimensions.get("window");
+const { width } = Dimensions.get('window');
 const ITEM_LENGTH = width * 1;
 
 const CarouselCards = () => {
   const [selectedIndex, setSelectedIndex] = React.useState(0);
-  const [subjectCarouselData, setSubjecCarouselData] = useState([
-    ...carouselData,
-  ]);
+  const [subjectCarouselData, setSubjecCarouselData] = useState([...carouselData]);
   const [shouldNavigateToLogin, setShouldNavigateToLogin] = useState(false);
   const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
@@ -32,7 +23,7 @@ const CarouselCards = () => {
         // navigation.navigate("Login");
         navigation.reset({
           index: 0,
-          routes: [{ name: "Login" }],
+          routes: [{ name: 'Login' }],
         });
       }, 1000);
     }
@@ -41,7 +32,7 @@ const CarouselCards = () => {
   const goToLoginScreen = () => {
     navigation.reset({
       index: 0,
-      routes: [{ name: "Login" }],
+      routes: [{ name: 'Login' }],
     });
   };
 
@@ -74,7 +65,7 @@ const CarouselCards = () => {
           Layout.justifyContentBetween,
           Layout.alignItemsCenter,
           Layout.paddingForFullScreen,
-          { paddingBottom: "0%" },
+          { paddingBottom: '0%' },
         ]}
       >
         <TouchableOpacity onPress={goToLoginScreen}>
@@ -109,9 +100,7 @@ const CarouselCards = () => {
         keyExtractor={(item) => item.id}
         pagingEnabled
         onMomentumScrollEnd={(event) => {
-          const newIndex = Math.round(
-            event.nativeEvent.contentOffset.x / ITEM_LENGTH
-          );
+          const newIndex = Math.round(event.nativeEvent.contentOffset.x / ITEM_LENGTH);
           setSelectedIndex(newIndex);
         }}
         onEndReached={handleEndReached}
@@ -133,7 +122,7 @@ const CarouselCards = () => {
                 width: selectedIndex == index ? 20 : 8,
                 height: selectedIndex == index ? 10 : 8,
                 borderRadius: selectedIndex == index ? 5 : 4,
-                backgroundColor: selectedIndex == index ? "#FFFFFF" : "gray",
+                backgroundColor: selectedIndex == index ? '#FFFFFF' : 'gray',
                 marginLeft: 5,
                 // marginTop:'5%'
               }}
@@ -152,44 +141,40 @@ const CarouselCardItem = ({ item }) => {
   const navigation = useNavigation();
   return (
     <View>
-      <View
-        style={[
-          { justifyContent: "center", alignItems: "center", marginTop: "25%" },
-        ]}
-      >
+      <View style={[{ justifyContent: 'center', alignItems: 'center', marginTop: '25%' }]}>
         <Image
           source={item.source}
           style={{
             height: 355,
-            width: "100%",
+            width: '100%',
             borderRadius: 14,
             borderBottomLeftRadius: 0,
             borderBottomRightRadius: 0,
-            resizeMode: "contain",
+            resizeMode: 'contain',
           }}
         />
       </View>
       <View
         style={[
           {
-            width: "100%",
-            marginTop: "10%",
+            width: '100%',
+            marginTop: '10%',
           },
         ]}
       >
         <View
           style={{
-            width: "80%",
-            marginTop: "3%",
+            width: '80%',
+            marginTop: '3%',
             minHeight: 50,
-            alignSelf: "center",
+            alignSelf: 'center',
           }}
         >
           <Text
             style={[
               Fonts.fontSizeLarge,
               Fonts.fontWeightLarge,
-              { color: Colors.white, textAlign: "center" },
+              { color: Colors.white, textAlign: 'center' },
             ]}
             numberOfLines={3}
             ellipsizeMode="tail"
@@ -199,10 +184,10 @@ const CarouselCardItem = ({ item }) => {
         </View>
         <View
           style={{
-            width: "70%",
-            marginTop: "3%",
+            width: '70%',
+            marginTop: '3%',
             minHeight: 50,
-            alignSelf: "center",
+            alignSelf: 'center',
           }}
         >
           <Text
@@ -211,7 +196,7 @@ const CarouselCardItem = ({ item }) => {
               Fonts.fontWeightSmall,
               {
                 color: Colors.white,
-                textAlign: "center",
+                textAlign: 'center',
                 opacity: Opacity.opacity,
               },
             ]}
@@ -228,33 +213,33 @@ const CarouselCardItem = ({ item }) => {
 
 const styles = StyleSheet.create({
   header: {
-    color: "#222",
+    color: '#222',
     fontSize: 28,
-    fontWeight: "bold",
+    fontWeight: 'bold',
     paddingLeft: 20,
     paddingTop: 10,
   },
   body: {
-    color: "#222",
+    color: '#222',
     fontSize: 18,
     paddingLeft: 20,
     paddingLeft: 20,
     paddingRight: 20,
   },
   backgroundContainerStar: {
-    position: "absolute",
+    position: 'absolute',
     width: 104,
     height: 87,
   },
   backgroundImage: {
-    resizeMode: "cover",
+    resizeMode: 'cover',
   },
   pagination: {
-    flexDirection: "row",
-    justifyContent: "center",
-    alignItems: "center",
-    marginTop: "5%",
-    marginBottom: "10%",
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginTop: '5%',
+    marginBottom: '10%',
   },
   paginationItem: {
     width: 10,
@@ -267,36 +252,34 @@ const styles = StyleSheet.create({
 const carouselData = [
   {
     id: 1,
-    source: require("../../theme/assets/images/splashimg1.png"),
-    type: "image",
-    url: "https://www.examfactor.com/blog/Unlocking-the-Potential.html",
-    text: "CUET Mastery – Your Goal, Our Commitment!",
-    subTitle: "Comprehensive CUET preparation for assured success.",
+    source: require('../../theme/assets/images/splashimg1.png'),
+    type: 'image',
+    url: 'https://www.examfactor.com/blog/Unlocking-the-Potential.html',
+    text: 'CUET Mastery – Your Goal, Our Commitment!',
+    subTitle: 'Comprehensive CUET preparation for assured success.',
   },
   {
     id: 2,
-    source: require("../../theme/assets/images/splashimg2.png"),
-    type: "image",
-    url: "https://www.examfactor.com/blog/A-Roadmap-to-Crack-the-CUET-2024-with-ExamFactor.html",
-    text: "In-Depth Performance Insights that Inspire Success",
-    subTitle: "In-depth feedback for strategic academic improvement.",
+    source: require('../../theme/assets/images/splashimg2.png'),
+    type: 'image',
+    url: 'https://www.examfactor.com/blog/A-Roadmap-to-Crack-the-CUET-2024-with-ExamFactor.html',
+    text: 'In-Depth Performance Insights that Inspire Success',
+    subTitle: 'In-depth feedback for strategic academic improvement.',
   },
   {
     id: 3,
-    source: require("../../theme/assets/images/splashimg3.png"),
-    type: "image",
-    url: "https://www.examfactor.com/blog/Bouncing-Back-A-Guide-for-Class-12-Students-Reappearing-in-the-CUET-Examination-2024.html",
-    text: "5000+ aspirants believe in ExamFactor.",
-    subTitle:
-      "Unlock Your Potential through Self-Awareness Prepare for CUET/CBSE/ICSE",
+    source: require('../../theme/assets/images/splashimg3.png'),
+    type: 'image',
+    url: 'https://www.examfactor.com/blog/Bouncing-Back-A-Guide-for-Class-12-Students-Reappearing-in-the-CUET-Examination-2024.html',
+    text: '5000+ aspirants believe in ExamFactor.',
+    subTitle: 'Unlock Your Potential through Self-Awareness Prepare for CUET/CBSE/ICSE',
   },
   {
     id: 4,
-    source: require("../../theme/assets/images/splashimg4.png"),
-    type: "image",
-    url: "https://www.examfactor.com/blog/Bouncing-Back-A-Guide-for-Class-12-Students-Reappearing-in-the-CUET-Examination-2024.html",
-    text: "Your Personalised Learning Path, Our AI-Driven Approach",
-    subTitle:
-      "Unlock Your Potential through Self-Awareness Prepare for CUET/CBSE/ICSE",
+    source: require('../../theme/assets/images/splashimg4.png'),
+    type: 'image',
+    url: 'https://www.examfactor.com/blog/Bouncing-Back-A-Guide-for-Class-12-Students-Reappearing-in-the-CUET-Examination-2024.html',
+    text: 'Your Personalised Learning Path, Our AI-Driven Approach',
+    subTitle: 'Unlock Your Potential through Self-Awareness Prepare for CUET/CBSE/ICSE',
   },
 ];

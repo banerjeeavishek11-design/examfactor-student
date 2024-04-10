@@ -1,11 +1,4 @@
-import {
-  StyleSheet,
-  View,
-  Dimensions,
-  FlatList,
-  Image,
-  TouchableOpacity,
-} from 'react-native';
+import { StyleSheet, View, Dimensions, FlatList, Image, TouchableOpacity } from 'react-native';
 import React, { useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { useNavigation, DrawerActions } from '@react-navigation/native';
@@ -29,9 +22,7 @@ const SubjectDetailsCarousel = ({ refresh, openPayment }) => {
   const [subjectCarouselData, setSubjecCarouselData] = useState([]);
   const flatListRef = React.useRef(null);
   const { Layout, Images, Fonts } = useTheme();
-  const selectedGoals = useSelector(
-    (state) => state.myGoalData.chooseMyGoalDataContainer
-  );
+  const selectedGoals = useSelector((state) => state.myGoalData.chooseMyGoalDataContainer);
 
   useEffect(() => {
     getCarouselList();
@@ -55,9 +46,7 @@ const SubjectDetailsCarousel = ({ refresh, openPayment }) => {
   useEffect(() => {
     if (subjectCarouselData?.length > 1) {
       intervalId = setInterval(() => {
-        setSelectedIndex((prev) =>
-          prev < subjectCarouselData.length ? prev + 1 : 0
-        );
+        setSelectedIndex((prev) => (prev < subjectCarouselData.length ? prev + 1 : 0));
       }, 5000);
     }
   }, [subjectCarouselData]);
@@ -171,10 +160,7 @@ const SubjectDetailsCarousel = ({ refresh, openPayment }) => {
                       onPress={() => bannerPress(item)}
                       activeOpacity={1}
                     >
-                      <Image
-                        source={{ uri: item.imgMobile }}
-                        style={styles.itemImage}
-                      />
+                      <Image source={{ uri: item.imgMobile }} style={styles.itemImage} />
                     </TouchableOpacity>
                   ) : null}
                 </View>
@@ -185,9 +171,7 @@ const SubjectDetailsCarousel = ({ refresh, openPayment }) => {
             keyExtractor={(item) => `${item.carouselId}- ${Math.random()}`}
             pagingEnabled
             onMomentumScrollEnd={(event) => {
-              const newIndex = Math.round(
-                event.nativeEvent.contentOffset.x / ITEM_LENGTH
-              );
+              const newIndex = Math.round(event.nativeEvent.contentOffset.x / ITEM_LENGTH);
               setSelectedIndex(newIndex);
             }}
           />
@@ -208,8 +192,7 @@ const SubjectDetailsCarousel = ({ refresh, openPayment }) => {
                     width: selectedIndex == index ? 20 : 8,
                     height: selectedIndex == index ? 10 : 8,
                     borderRadius: selectedIndex == index ? 5 : 4,
-                    backgroundColor:
-                      selectedIndex == index ? '#FFFFFF' : 'gray',
+                    backgroundColor: selectedIndex == index ? '#FFFFFF' : 'gray',
                     marginLeft: 5,
                   }}
                 ></View>

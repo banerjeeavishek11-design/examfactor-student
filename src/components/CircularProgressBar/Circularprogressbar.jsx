@@ -1,17 +1,17 @@
-import React from "react";
-import { View, Text } from "react-native";
+import React from 'react';
+import { View, Text } from 'react-native';
 // import { CircularProgress } from "react-native-circular-progress";
-import Svg, { Text as SvgText } from "react-native-svg";
-import CircularProgress from "react-native-circular-progress-indicator";
+import Svg, { Text as SvgText } from 'react-native-svg';
+import CircularProgress from 'react-native-circular-progress-indicator';
 
 const ProgressBar = ({ progress, fontColor, alignment }) => {
   const getAlignment = () => {
-    if (alignment === "right") {
-      return "end";
-    } else if (alignment === "left") {
-      return "start";
+    if (alignment === 'right') {
+      return 'end';
+    } else if (alignment === 'left') {
+      return 'start';
     } else {
-      return "middle";
+      return 'middle';
     }
   };
 
@@ -48,7 +48,7 @@ const ProgressBar = ({ progress, fontColor, alignment }) => {
         value={progress}
         radius={40}
         duration={1000}
-        progressValueColor={"#3DD598"}
+        progressValueColor={'#3DD598'}
         maxValue={100}
         valueSuffix={'%'}
       />

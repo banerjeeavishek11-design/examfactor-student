@@ -12,13 +12,13 @@
 //     )
 // }
 
-import api from "./axios.config";
-import { chooseYourGoalServive, host } from "../environment/Environment";
+import api from './axios.config';
+import { chooseYourGoalServive, host } from '../environment/Environment';
 
 export const getChooseYourGoalDataByToken = async (token) => {
   return await api.get(`${chooseYourGoalServive}/v1/goals`, {
     headers: {
-      "Content-Type": "application/json",
+      'Content-Type': 'application/json',
       Authorization: `Bearer ${token}`,
       Host: host,
     },
