@@ -511,6 +511,7 @@ const ChapterWiseStepper = (data, handleCheckbox, handleReset) => {
                     name="reload"
                     color={Colors.white}
                     size={18}
+                    style={{opacity:0.5}}
                   />
                 </TouchableOpacity>
               </View>
