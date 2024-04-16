@@ -21,7 +21,7 @@ import { ForgotPasswordBottomSheet, PrimaryGradient } from '../../components';
 import { useTheme } from '../../hooks';
 import { useForm, Controller } from 'react-hook-form';
 import { useNavigation } from '@react-navigation/native';
-import { notifyMessage } from 'ef-mobile-b2b-student/src/utils/error-toast-API';
+import { notifyMessage } from '../../utils/error-toast-API';
 
 const LoginScreen = () => {
   const [textInputValues, setTextInputValues] = useState({
@@ -30,7 +30,7 @@ const LoginScreen = () => {
     referralCode: '',
     mobileNumber: '',
   });
-  const [isLoading, setIsLoading] = useState(false);
+  const [isLoading] = useState(false);
   const [showForgotPassword, setShowForgotPassword] = useState(false);
   const navigation = useNavigation();
   const { Fonts, Images, Layout } = useTheme();
@@ -41,17 +41,17 @@ const LoginScreen = () => {
     formState: { errors },
   } = useForm();
 
-  const clearTextInputs = () => {
-    setTextInputValues({
-      username: '',
-      password: '',
-      referralCode: '',
-      mobileNumber: '',
-    });
-  };
+  // const clearTextInputs = () => {
+  //   setTextInputValues({
+  //     username: '',
+  //     password: '',
+  //     referralCode: '',
+  //     mobileNumber: '',
+  //   });
+  // };
 
   //handle login submit using username and password
-  const handleUsernameLogin = (data) => {
+  const handleUsernameLogin = () => {
     navigation.reset({
       index: 0,
       routes: [{ name: 'AuthorizecStack' }],
@@ -84,13 +84,7 @@ const LoginScreen = () => {
               <Image source={Images.logo} style={styles.logo} />
             </View>
             <View style={{ width: '65%' }}>
-              <Text
-                style={[
-                  Fonts.fontSizeExtraLarge,
-                  Fonts.fontWeightLarge,
-                  styles.heading,
-                ]}
-              >
+              <Text style={[Fonts.fontSizeExtraLarge, Fonts.fontWeightLarge, styles.heading]}>
                 ExamFactor
               </Text>
             </View>
@@ -112,7 +106,7 @@ const LoginScreen = () => {
                     // rules={{
                     //   required: 'This field is required',
                     // }}
-                    render={({ field: { onChange, onBlur, value } }) => (
+                    render={({ field: { onChange, onBlur } }) => (
                       <View
                         style={[
                           Layout.display,
@@ -173,7 +167,7 @@ const LoginScreen = () => {
                     //     message: 'this feild is required',
                     //   },
                     // }}
-                    render={({ field: { onChange, onBlur, value } }) => (
+                    render={({ field: { onChange, onBlur } }) => (
                       <View
                         style={[
                           Layout.display,
