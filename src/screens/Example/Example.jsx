@@ -13,9 +13,9 @@ import { useTranslation } from 'react-i18next';
 import { Brand } from '../../components';
 import { useTheme } from '../../hooks';
 import { useLazyFetchOneQuery } from '../../services/modules/users';
-import { changeTheme, ThemeState } from '../../store/theme';
+import { changeTheme } from '../../store/theme';
 import i18next from 'i18next';
-import { notifyMessage } from 'ef-mobile-b2b-student/src/utils/error-toast-API';
+import { notifyMessage } from '../../utils/error-toast-API';
 
 const Example = () => {
   const { t } = useTranslation(['example', 'welcome']);
@@ -28,7 +28,7 @@ const Example = () => {
     if (isSuccess && data?.name) {
       Alert.alert(t('example:helloUser', { name: data.name }));
     }
-  }, [isSuccess, data]);
+  }, [isSuccess, data, t]);
 
   const onChangeTheme = ({ theme, darkMode }) => {
     dispatch(changeTheme({ theme, darkMode }));

@@ -1,10 +1,10 @@
 import { Image, StyleSheet, Text, View } from 'react-native';
-import React, { useEffect, useState } from 'react';
+import React, { useEffect } from 'react';
 import { useTheme } from '../../hooks';
 import { ScrollView, TouchableOpacity } from 'react-native-gesture-handler';
 import { Colors, Opacity } from '../../theme/Variables';
 import { useNavigation, useRoute } from '@react-navigation/native';
-import { ContentParser, MathJax } from '../../components';
+import { ContentParser } from '../../components';
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
 import { Divider } from 'react-native-paper';
 
@@ -14,63 +14,63 @@ const BookmarkedQuestionSolution = () => {
   const route = useRoute();
   const { questions } = route.params;
 
-  const mmlOptions = {
-    styles: {
-      '#formula': {
-        color: 'white',
-        fontFamily: 'Poppins-SemiBold',
-        fontSize: 24,
-        textAlign: 'center',
-      },
-    },
-    jax: ['input/MathML'],
-  };
-  const mathjaxStyles = {
-    mathjaxContainer: {
-      backgroundColor: 'transparent',
-      fontFamily: 'Poppins-SemiBold',
-    },
-  };
+  // const mmlOptions = {
+  //   styles: {
+  //     '#formula': {
+  //       color: 'white',
+  //       fontFamily: 'Poppins-SemiBold',
+  //       fontSize: 24,
+  //       textAlign: 'center',
+  //     },
+  //   },
+  //   jax: ['input/MathML'],
+  // };
+  // const mathjaxStyles = {
+  //   mathjaxContainer: {
+  //     backgroundColor: 'transparent',
+  //     fontFamily: 'Poppins-SemiBold',
+  //   },
+  // };
 
   useEffect(() => {
     if (questions) {
-      console.log('questions in solution', questions);
+      // console.log('questions in solution', questions);
     }
   }, [questions]);
 
-  const renderOption = (optionContent) => {
-    const content = optionContent?.map((val) => {
-      if (val?.contentType === 'IMAGE') {
-        return (
-          <Image
-            key={val.data}
-            source={{
-              uri: val.data,
-            }}
-            style={{
-              width: '90%',
-              height: 250,
-              borderRadius: 12,
-              backgroundColor: 'white',
-              marginVertical: 10,
-              resizeMode: 'contain',
-            }}
-          />
-        );
-      } else if (val?.contentType === 'TEXT') {
-        return (
-          <MathJax
-            key={val.data}
-            mathJaxOptions={mmlOptions}
-            html={`<div>${val.data}</div>`}
-            style={[mathjaxStyles.mathjaxContainer]}
-          />
-        );
-      } else return null;
-    });
+  // const renderOption = (optionContent) => {
+  //   const content = optionContent?.map((val) => {
+  //     if (val?.contentType === 'IMAGE') {
+  //       return (
+  //         <Image
+  //           key={val.data}
+  //           source={{
+  //             uri: val.data,
+  //           }}
+  //           style={{
+  //             width: '90%',
+  //             height: 250,
+  //             borderRadius: 12,
+  //             backgroundColor: 'white',
+  //             marginVertical: 10,
+  //             resizeMode: 'contain',
+  //           }}
+  //         />
+  //       );
+  //     } else if (val?.contentType === 'TEXT') {
+  //       return (
+  //         <MathJax
+  //           key={val.data}
+  //           mathJaxOptions={mmlOptions}
+  //           html={`<div>${val.data}</div>`}
+  //           style={[mathjaxStyles.mathjaxContainer]}
+  //         />
+  //       );
+  //     } else return null;
+  //   });
 
-    return content;
-  };
+  //   return content;
+  // };
 
   const answer = [
     { id: 'A', answer: '0.5m/s', correct: false },
@@ -81,41 +81,56 @@ const BookmarkedQuestionSolution = () => {
 
   return (
     <View style={[Layout.container]}>
-      <ScrollView>
-        <View style={[Layout.paddingForFullScreen]}>
-          <View
-            style={[
-              Layout.display,
-              Layout.row,
-              Layout.justifyContentBetween,
-              Layout.alignItemsCenter,
-            ]}
-          >
-            <TouchableOpacity onPress={() => navigation.goBack()}>
-              <View style={[Layout.row, Layout.alignItemsCenter, { display: 'flex' }]}>
-                <Image
-                  style={{
-                    width: 7,
-                    height: 11,
-                    tintColor: Colors.streakTextColor,
-                    top: -1,
-                  }}
-                  source={Images.header.backArrow}
-                  resizeMode={'contain'}
-                />
-                <Text
-                  style={[
-                    Fonts.fontSizeExtraSmall,
-                    Fonts.fontWeightLarge,
-                    { color: Colors.streakTextColor, marginLeft: '5%' },
-                  ]}
-                >
-                  back
-                </Text>
-              </View>
-            </TouchableOpacity>
-          </View>
+      {/* <ScrollView> */}
+      <View style={[Layout.paddingForFullScreen]}>
+        <View
+          style={[
+            Layout.display,
+            Layout.row,
+            Layout.justifyContentBetween,
+            Layout.alignItemsCenter,
+          ]}
+        >
+          <TouchableOpacity onPress={() => navigation.goBack()}>
+            <View style={[Layout.row, Layout.alignItemsCenter, { display: 'flex' }]}>
+              <Image
+                style={{
+                  width: 7,
+                  height: 11,
+                  tintColor: Colors.streakTextColor,
+                  top: -1,
+                }}
+                source={Images.header.backArrow}
+                resizeMode={'contain'}
+              />
+              <Text
+                style={[
+                  Fonts.fontSizeExtraSmall,
+                  Fonts.fontWeightLarge,
+                  { color: '#96A7AF', marginLeft: '11%' },
+                ]}
+              >
+                Back
+              </Text>
+            </View>
+          </TouchableOpacity>
+        </View>
 
+        <ScrollView
+          contentContainerStyle={[Layout.paddingForFullScreen, { paddingBottom: '15%' }]}
+          overScrollMode="never"
+          showsHorizontalScrollIndicator={false}
+        >
+          <View style={{ width: 94, height: 21 }}>
+            <Text
+              style={[
+                Fonts.poppins,
+                { fontSize: 16, fontWeight: 600, color: '#FFFFFF', marginBottom: '3%' },
+              ]}
+            >
+              Question 1/18
+            </Text>
+          </View>
           {questions && (
             <View pointerEvents="none">
               <ContentParser
@@ -146,13 +161,13 @@ const BookmarkedQuestionSolution = () => {
                               {
                                 color: Colors.white,
                                 marginLeft: '5%',
-                                marginRight: 3,
+                                marginRight: 10,
                               },
                             ]}
                           >
                             {index === 0 ? 'A' : index === 1 ? 'B' : index === 2 ? 'C' : 'D'}
                           </Text>
-                          <View
+                          <Text
                             style={[
                               Fonts.fontSizeTiny,
                               Fonts.fontWeightSmall,
@@ -164,7 +179,7 @@ const BookmarkedQuestionSolution = () => {
                             ]}
                           >
                             {item?.answer}
-                          </View>
+                          </Text>
                           <View
                             style={{
                               marginRight: '5%',
@@ -371,8 +386,9 @@ const BookmarkedQuestionSolution = () => {
           >
             <ContentParser content={questions.solution} />
           </View>
-        </View>
-      </ScrollView>
+        </ScrollView>
+      </View>
+      {/* </ScrollView> */}
     </View>
   );
 };

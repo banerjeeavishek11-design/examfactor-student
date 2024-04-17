@@ -236,7 +236,7 @@ import { useTheme } from '../../hooks';
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
 import { ScrollView } from 'react-native-gesture-handler';
 import { userActivity } from '../../utils/userActivity';
-import { notifyMessage } from 'ef-mobile-b2b-student/src/utils/error-toast-API';
+import { notifyMessage } from '../../utils/error-toast-API';
 
 var buttonId;
 
@@ -273,7 +273,7 @@ const buttons = {
 };
 
 const AppGuideScreen = ({ navigation }) => {
-  const { Layout, Images, Fonts, Common } = useTheme();
+  const { Layout, Images, Fonts } = useTheme();
   const [expanded, setExpanded] = useState(false);
 
   useEffect(() => {

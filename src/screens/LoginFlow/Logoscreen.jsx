@@ -1,9 +1,9 @@
-import { StyleSheet, Text, View, Image } from 'react-native';
+import { Text, View, Image } from 'react-native';
 import React, { useEffect } from 'react';
 import { Colors } from '../../theme/Variables';
 import { useTheme } from '../../hooks';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { notifyMessage } from 'ef-mobile-b2b-student/src/utils/error-toast-API';
+import { notifyMessage } from '../../utils/error-toast-API';
 
 const Logoscreen = ({ navigation }) => {
   const { Layout, Images, Fonts } = useTheme();
@@ -30,7 +30,7 @@ const Logoscreen = ({ navigation }) => {
           });
         }
       } catch (error) {
-        console.error('Error reading AsyncStorage:', error);
+        // console.error('Error reading AsyncStorage:', error);
       }
     };
     const timer = setTimeout(() => {
@@ -60,4 +60,4 @@ const Logoscreen = ({ navigation }) => {
 
 export default Logoscreen;
 
-const styles = StyleSheet.create({});
+// const styles = StyleSheet.create({});

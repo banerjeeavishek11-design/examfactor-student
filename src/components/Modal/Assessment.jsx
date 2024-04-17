@@ -59,7 +59,7 @@ const Assessment = (/* props */) => {
   const [totalTime /* , setTotalTime */] = useState(0);
   const [timeSpentForEachQuestion /* , setTimeSpentForEachQuestion */] = useState(0);
   const [rateUsBottomSheet, setRateUsBottomsheet] = useState(false);
-  const [/* questionContent, */ setQuestionContent] = useState([]);
+  const [questionContent, setQuestionContent] = useState([]);
   const [
     exitFromExamConfirmationBottomSheetVisible,
     SetExitFromExamConfirmationBottomSheetVisible,

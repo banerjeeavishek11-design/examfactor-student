@@ -1,31 +1,24 @@
-import {
-  StyleSheet,
-  Text,
-  View,
-  StatusBar,
-  Image,
-  Dimensions,
-} from "react-native";
-import React from "react";
-import { Colors, Opacity } from "../../theme/Variables";
-import { useTheme } from "../../hooks";
-import { ScrollView, TouchableOpacity } from "react-native-gesture-handler";
-import { useNavigation } from "@react-navigation/native";
+import { StyleSheet, Text, View, StatusBar, Image, Dimensions } from 'react-native';
+import React from 'react';
+import { Colors, Opacity } from '../../theme/Variables';
+import { useTheme } from '../../hooks';
+import { ScrollView, TouchableOpacity } from 'react-native-gesture-handler';
+import { useNavigation } from '@react-navigation/native';
 
-const data = [
-  { id: 1, text: 'This assessment consists of 50 questions and 5 sections.' },
-  {
-    id: 2,
-    text: 'Each of 4 section consists of total of questions reSpectively. ',
-  },
-  {
-    id: 3,
-    text: 'Your clock will be set at the server. The countdown timer at the top right corner of screen will display the remaining time available for you to complete the examination.',
-  },
-  { id: 4, text: 'No Negative marking' },
-  { id: 5, text: 'All questions are of different type' },
-  { id: 6, text: 'All answers will be autosaved' },
-];
+// const data = [
+//   { id: 1, text: 'This assessment consists of 50 questions and 5 sections.' },
+//   {
+//     id: 2,
+//     text: 'Each of 4 section consists of total of questions reSpectively. ',
+//   },
+//   {
+//     id: 3,
+//     text: 'Your clock will be set at the server. The countdown timer at the top right corner of screen will display the remaining time available for you to complete the examination.',
+//   },
+//   { id: 4, text: 'No Negative marking' },
+//   { id: 5, text: 'All questions are of different type' },
+//   { id: 6, text: 'All answers will be autosaved' },
+// ];
 
 const windowWidth = Dimensions.get('window').width;
 
@@ -128,23 +121,23 @@ const ChapterWiseJourneyInstruction = () => {
               </View>
 
             </View> */}
-            <View style={{ flexDirection: "row" }}>
+            <View style={{ flexDirection: 'row' }}>
               <View
                 style={[
                   Layout.fullWidth,
                   Layout.paddingForCard,
                   Layout.autoHeight,
                   {
-                    height: "auto",
+                    height: 'auto',
                     backgroundColor: Colors.CardBackgroundColor,
                     borderRadius: 14,
-                    height: "auto",
-                    flexDirection: "column",
+                    height: 'auto',
+                    flexDirection: 'column',
                     paddingBottom: 20,
                   },
                 ]}
               >
-                <View style={[{ display: "flex", marginTop: 10 }, Layout.col]}>
+                <View style={[{ display: 'flex', marginTop: 10 }, Layout.col]}>
                   <Text
                     style={[
                       styles.stepperText,
@@ -160,14 +153,14 @@ const ChapterWiseJourneyInstruction = () => {
                       styles.fontSizeRegular,
                       Fonts.fontSizeRegular,
                       Fonts.fontSizeRegular,
-                      { color: "#FFFFFF" },
+                      { color: '#FFFFFF' },
                     ]}
                   >
                     30-50 minutes
                   </Text>
                 </View>
 
-                <View style={[{ display: "flex", marginTop: 20 }, Layout.col]}>
+                <View style={[{ display: 'flex', marginTop: 20 }, Layout.col]}>
                   <Text
                     style={[
                       styles.stepperText,
@@ -183,14 +176,14 @@ const ChapterWiseJourneyInstruction = () => {
                       styles.fontSizeRegular,
                       Fonts.fontSizeRegular,
                       Fonts.fontSizeRegular,
-                      { color: "#FFFFFF" },
+                      { color: '#FFFFFF' },
                     ]}
                   >
                     Multiple Choice Questions
                   </Text>
                 </View>
 
-                <View style={[{ display: "flex", marginTop: 20 }, Layout.col]}>
+                <View style={[{ display: 'flex', marginTop: 20 }, Layout.col]}>
                   <Text
                     style={[
                       styles.stepperText,
@@ -206,17 +199,17 @@ const ChapterWiseJourneyInstruction = () => {
                       styles.fontSizeRegular,
                       Fonts.fontSizeRegular,
                       Fonts.fontSizeRegular,
-                      { color: "#FFFFFF" },
+                      { color: '#FFFFFF' },
                     ]}
                   >
-                    Practice your stronger and{" "}
+                    Practice your stronger and{' '}
                   </Text>
                   <Text
                     style={[
                       styles.fontSizeRegular,
                       Fonts.fontSizeRegular,
                       Fonts.fontSizeRegular,
-                      { color: "#FFFFFF" },
+                      { color: '#FFFFFF' },
                     ]}
                   >
                     weaker areas

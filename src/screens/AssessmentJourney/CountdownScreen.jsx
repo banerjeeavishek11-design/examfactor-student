@@ -22,7 +22,7 @@ const CountdownModal = ({ navigation }) => {
       setTime(1);
     }, 3000);
     setTimeout(() => {
-      navigation.replace("Assessment", {});
+      navigation.replace('Assessment', {});
       setTime(null);
     }, 3500);
   };

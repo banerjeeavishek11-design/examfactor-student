@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { View, Text, Image } from 'react-native';
+import React from 'react';
+import { View, Text } from 'react-native';
 import { Svg, Path, Circle } from 'react-native-svg';
 
 const ArcComponent = (props) => {
@@ -8,7 +8,6 @@ const ArcComponent = (props) => {
   const strokeWidth = 5;
   const radius = 100;
   const targetRadius = 5;
-  const lastCircleStrokeWidth = 8;
   const buffer = 4;
   const canvasSize = radius * 2 + strokeWidth + 28 + targetRadius + buffer;
 
@@ -89,8 +88,8 @@ const ArcComponent = (props) => {
                 scorePercentage >= 0 && scorePercentage <= 33.5
                   ? '#F26D0C'
                   : scorePercentage > 33.5 && scorePercentage <= 66.5
-                    ? "#FDD649"
-                    : "#3DD598"
+                    ? '#FDD649'
+                    : '#3DD598'
               }
               strokeWidth={
                 scorePercentage >= 0 && scorePercentage <= 33.5
@@ -111,8 +110,7 @@ const ArcComponent = (props) => {
                 marginTop: '25%',
                 fontSize: 20,
                 fontWeight: 700,
-                fontFamily: "Poppins-Bold",
-
+                fontFamily: 'Poppins-Bold',
               }}
             >
               {scorePercentage}
@@ -120,12 +118,12 @@ const ArcComponent = (props) => {
               <Text
                 style={[
                   {
-                    color: "white",
-                    textAlign: "center",
-                    fontSize: 10,
-                    fontWeight: 400,
-                    fontFamily: "Poppins-Regular",
-                    opacity: 0.5,
+                    color: 'gray',
+                    textAlign: 'center',
+                    fontSize: 12,
+                    fontWeight: 900,
+                    fontFamily: 'Poppins-Bold',
+                    opacity: 1,
                   },
                 ]}
               >
@@ -135,11 +133,11 @@ const ArcComponent = (props) => {
           ) : (
             <Text
               style={{
-                color: 'white',
+                color: 'gray',
                 textAlign: 'center',
                 marginTop: '25%',
-                fontSize: 20,
-                fontWeight: 700,
+                fontSize: 12,
+                fontWeight: 900,
                 fontFamily: 'Poppins-Bold',
               }}
             >
@@ -148,12 +146,12 @@ const ArcComponent = (props) => {
           )}
           <Text
             style={{
-              color: "white",
-              textAlign: "center",
-              marginTop: "2%",
+              color: 'white',
+              textAlign: 'center',
+              marginTop: '2%',
               fontSize: 12,
               fontWeight: 400,
-              fontFamily: "Poppins-Regular",
+              fontFamily: 'Poppins-Regular',
             }}
           >
             Achievable Score
@@ -161,12 +159,12 @@ const ArcComponent = (props) => {
           <Text
             style={[
               {
-                color: "white",
-                textAlign: "center",
-                width: "45%",
+                color: 'white',
+                textAlign: 'center',
+                width: '45%',
                 fontSize: 10,
                 fontWeight: 400,
-                fontFamily: "Poppins-Regular",
+                fontFamily: 'Poppins-Regular',
                 opacity: 0.5,
               },
             ]}

@@ -9,10 +9,10 @@ import { useRoute } from '@react-navigation/native';
 import { getProductsData } from '../../services/productService';
 import { getMyPurchasedProducts } from '../../services/studentService';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { notifyMessage } from 'ef-mobile-b2b-student/src/utils/error-toast-API';
+import { notifyMessage } from '../../utils/error-toast-API';
 
 const Assessments = () => {
-  const { Layout, Images, Fonts, Common } = useTheme();
+  const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
   const route = useRoute();
   const { item, tagName } = route.params || {};
@@ -24,16 +24,89 @@ const Assessments = () => {
   const selectedGoals = useSelector((state) => state.myGoalData.chooseMyGoalDataContainer);
 
   useEffect(() => {
+    // getData();
+
+    const getData = async () => {
+      try {
+        setIsLoading(true);
+        const accessToken = await AsyncStorage.getItem('accessToken');
+        const params = {
+          active: true,
+          catagoryCode: selectedGoals[0].categoryName,
+          examId: selectedGoals[0].exams[0].examId,
+          keyFeature: 'ASSESSMENT',
+          state: 'PUBLISHED',
+          size: 30,
+        };
+        const [purchasedProductsResponse, allProductsResponse] = await Promise.all([
+          getMyPurchasedProducts(accessToken),
+          getProductsData(accessToken, params),
+        ]);
+        const purchasedProductsBeforeFilter = purchasedProductsResponse.data;
+        const allProductsBeforeFilter = allProductsResponse.data?.content;
+        const purchasedProductAfterFilter = purchasedProductsBeforeFilter.filter(
+          (purchasedProduct) => purchasedProduct?.prop?.product?.keyFeature === 'ASSESSMENT'
+        );
+        const allProductsAfterFilter = allProductsBeforeFilter.filter(
+          (product) =>
+            (product?.productType === 'BASE' || product?.productType === 'HYBRID') &&
+            product?.keyFeature === 'ASSESSMENT'
+        );
+
+        allProductsAfterFilter.sort(
+          (a, b) => a.productTagDisplaySequence - b.productTagDisplaySequence
+        );
+        const notPurchasedProducts = allProductsAfterFilter.filter((product) => {
+          return !purchasedProductAfterFilter.some(
+            (purchasedProduct) => purchasedProduct.prop.product?.id === product.id
+          );
+        });
+
+        const categorizedProducts = notPurchasedProducts
+          .reduce((acc, product) => {
+            const tag = product.productTag;
+            const existingEntry = acc.find((entry) => entry.tag === tag);
+            if (existingEntry) {
+              existingEntry.products.push(product);
+            } else {
+              acc.push({
+                tag: tag,
+                products: [product],
+              });
+            }
+            return acc;
+          }, [])
+          .find((val) => val.tag === tagName);
+        if (categorizedProducts) {
+          setFilteredRecommendedProducts(categorizedProducts);
+        } else {
+          setFilteredRecommendedProducts({ tag: 'Back', products: [] });
+        }
+        setIsLoading(false);
+      } catch (error) {
+        if (error?.response?.status === 401 || error.code === 'invalid_grant') {
+          navigation.reset({
+            index: 0,
+            routes: [{ name: 'Login' }],
+          });
+          await AsyncStorage.removeItem('accessToken');
+          notifyMessage('Login required');
+        } else {
+          notifyMessage('Something went wrong while showing product');
+        }
+        // console.error('Error fetching while purchased product:', error);
+      }
+    };
     if (tagName) {
       getData().catch(notifyMessage);
     } else {
       setFilteredRecommendedProducts({ ...item });
     }
-  }, [tagName]);
+  }, [tagName, item, getData, navigation, selectedGoals]);
 
   useEffect(() => {
     createFilterList();
-  }, [selectedGoals]);
+  }, [selectedGoals, createFilterList]);
 
   const getData = async () => {
     try {
@@ -103,7 +176,7 @@ const Assessments = () => {
       } else {
         notifyMessage('Something went wrong while showing product');
       }
-      console.error('Error fetching while purchased product:', error);
+      // console.error('Error fetching while purchased product:', error);
     }
   };
 

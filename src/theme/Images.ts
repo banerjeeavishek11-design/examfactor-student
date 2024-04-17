@@ -86,6 +86,7 @@ export default function () {
       completedIcon: require('../theme/assets/images/completed_icon.png'),
       startLine: require('../theme/assets/images/start_line.png'),
       finishFlag: require('../theme/assets/images/finish_flag.png'),
+      generalInstruction: require('../theme/assets/images/generalinstruction.png'),
     },
     homeScreen: {
       group: require('./assets/images/socialgroup.png'),
@@ -112,6 +113,7 @@ export default function () {
       checkIcon: require('./assets/images/check.png'),
       testimonialBg: require('./assets/images/testimonialbg.png'),
       testimonial1: require('./assets/images/testimonial1.png'),
+      questionFilterIcon: require('./assets/images/questionfiltericon.png'),
     },
     reportTab: {
       landingReport: require('./assets/images/reporttab.png'),

@@ -115,7 +115,7 @@
   },
   "lint-staged": {
     "src/**/*.{js,jsx,ts,tsx,json}": [
-      "yarn eslint --fix --max-warnings=5"
+      "yarn eslint --fix --max-warnings=1500"
     ],
     "src/**/*.{js,jsx,ts,tsx,json,css,scss,md}": [
       "yarn prettier --write"

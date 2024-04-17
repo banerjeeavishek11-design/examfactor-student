@@ -1,18 +1,18 @@
 import { StyleSheet, Text, View, Image, StatusBar, Linking } from 'react-native';
 import { TouchableOpacity } from 'react-native-gesture-handler';
 import React, { useState, useEffect } from 'react';
-import { Colors, Opacity } from '../../theme/Variables';
+import { Colors } from '../../theme/Variables';
 import { useTheme } from '../../hooks';
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import { ScrollView } from 'react-native-gesture-handler';
 import { userActivity } from '../../utils/userActivity';
-import { notifyMessage } from 'ef-mobile-b2b-student/src/utils/error-toast-API';
+import { notifyMessage } from '../../utils/error-toast-API';
 
-var buttonId = 1;
+// var buttonId = 1;
 
 const SupportScreen = ({ navigation }) => {
-  const { Layout, Images, Fonts, Common } = useTheme();
+  const { Layout, Images, Fonts } = useTheme();
   const [allAccordian, setAllAccordian] = useState({
     name: 'FREQUENTLY ASKED QUESTIONS',
     buttonDetails: [
@@ -56,11 +56,11 @@ const SupportScreen = ({ navigation }) => {
   const handleCallPress = () => {
     const phoneNumberWithPrefix = `tel:${phoneNumber}`;
     Linking.openURL(phoneNumberWithPrefix)
-      .then((result) => {
-        console.log('Opened phone dialer successfully:', result);
+      .then(() => {
+        // console.log('Opened phone dialer successfully:', result);
       })
-      .catch((error) => {
-        console.log('Error opening phone dialer:', error);
+      .catch(() => {
+        // console.log('Error opening phone dialer:', error);
       });
   };
 

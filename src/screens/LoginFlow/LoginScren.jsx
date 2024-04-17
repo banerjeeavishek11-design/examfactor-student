@@ -2,6 +2,7 @@
 import { StyleSheet, Text, View, ActivityIndicator } from 'react-native';
 import React, { useState } from 'react';
 import { Colors } from '../../theme/Variables';
+
 import { useTheme } from '../../hooks';
 import { TouchableOpacity } from 'react-native-gesture-handler';
 import AntDesign from 'react-native-vector-icons/AntDesign';
@@ -11,7 +12,7 @@ import { authorize } from 'react-native-app-auth';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useForm, Controller } from 'react-hook-form';
 import { Brand, PrimaryGradient } from '../../components';
-import { useSelector, useDispatch } from 'react-redux';
+import { useDispatch } from 'react-redux';
 // import { ReferandearnBottomsheet, ResendOTPBotomSheet } from '../../components';
 import { getStudentSelectedGoalByToken } from '../../services/studentSelectedGoalService';
 import { showStudentSelectedGoalData } from '../../store/studentSelectedGoalData';
@@ -24,26 +25,26 @@ import { notifyMessage } from '../../utils/error-toast-API';
 var webengage = new WebEngage();
 
 const Loginscreen = () => {
-  const { Layout, Images, Fonts } = useTheme();
+  const { Layout, Fonts } = useTheme();
   const navigation = useNavigation();
   const dispatch = useDispatch();
-  const selectedGoals = useSelector((state) => state.myGoalData.chooseMyGoalDataContainer);
-  const [isChecked, setIsChecked] = useState(true);
-  const [loginMode, setLoginMode] = useState('UserName and Password');
+  // const selectedGoals = useSelector((state) => state.myGoalData.chooseMyGoalDataContainer);
+  // const [isChecked, setIsChecked] = useState(true);
+  const [loginMode] = useState('UserName and Password');
   const [isLoading, setIsLoading] = useState(false);
-  const [referAndEarnBottomsheetVisible, setreferAndEarnBottomsheetVisible] = React.useState(false);
-  const [resendOTPBottomSheetVisible, setResendOTPBottomSheetVisible] = React.useState(false);
-  const [modalVisible, setModalVisible] = React.useState(false);
+  // const [referAndEarnBottomsheetVisible, setreferAndEarnBottomsheetVisible] = React.useState(false);
+  // const [resendOTPBottomSheetVisible, setResendOTPBottomSheetVisible] = React.useState(false);
+  // const [modalVisible, setModalVisible] = React.useState(false);
   const {
     control,
     handleSubmit,
-    reset,
+    // reset,
     formState: { errors },
   } = useForm({});
 
-  const handleToggle = () => {
-    setIsChecked(isChecked);
-  };
+  // const handleToggle = () => {
+  //   setIsChecked(isChecked);
+  // };
 
   const loginSubmit = async () => {
     setIsLoading(true);
@@ -65,7 +66,7 @@ const Loginscreen = () => {
       // })
       await getStudentSelectedGoal();
     } catch (error) {
-      console.log('Authorization error:', error);
+      // console.log('Authorization error:', error);
       notifyMessage(error.message);
       setIsLoading(false);
     }
@@ -110,7 +111,7 @@ const Loginscreen = () => {
       }
       setIsLoading(false);
     } catch (error) {
-      console.log('consolefromCategoryforselectedgoal', error);
+      // console.log('consolefromCategoryforselectedgoal', error);
       notifyMessage(error.message);
       setIsLoading(false);
     }
@@ -181,7 +182,7 @@ const Loginscreen = () => {
                   required: true,
                   pattern: /^[0-9]{10}$/, // Regular expression pattern for 10-digit numeric mobile number
                 }}
-                render={({ field: { onChange, onBlur, value } }) => (
+                render={({ field: { onChange, onBlur } }) => (
                   <View
                     style={[
                       Layout.display,
@@ -261,7 +262,7 @@ const Loginscreen = () => {
               {/* Referral Code */}
               <Controller
                 control={control}
-                render={({ field: { onChange, onBlur, value } }) => (
+                render={({ field: { onChange, onBlur } }) => (
                   <View
                     style={[
                       Layout.display,
