@@ -1,23 +1,21 @@
-import { StyleSheet, View, Image, Text } from 'react-native';
+import { Text } from 'react-native';
 import React, { useEffect, useState } from 'react';
-import MathJax from '../mathJax/MathJax';
-import QuestionTable from '../Table/QuestionTable';
 import { Colors } from '../../theme/Variables';
 
-const mmlOptions = {
-  styles: {
-    '#formula': {
-      color: 'white',
-      'font-family': 'Poppins-SemiBold',
-    },
-  },
-  jax: ['input/MathML'],
-};
-const mathjaxStyles = {
-  mathjaxContainer: {
-    backgroundColor: 'transparent',
-  },
-};
+// const mmlOptions = {
+//   styles: {
+//     '#formula': {
+//       color: 'white',
+//       'font-family': 'Poppins-SemiBold',
+//     },
+//   },
+//   jax: ['input/MathML'],
+// };
+// const mathjaxStyles = {
+//   mathjaxContainer: {
+//     backgroundColor: 'transparent',
+//   },
+// };
 
 const ContentParser = ({ content }) => {
   const [parsed, setParsed] = useState([]);
@@ -31,7 +29,7 @@ const ContentParser = ({ content }) => {
       // console.log("content", content);
       structureData();
     }
-  }, [content]);
+  }, [content, structureData]);
 
   const structureData = () => {
     const temp = [];
@@ -81,36 +79,36 @@ const ContentParser = ({ content }) => {
     setParsed(temp);
   };
 
-  const getParsedType = (type, data) => {
-    switch (type) {
-      case 'TEXT':
-        return (
-          <MathJax
-            mathJaxOptions={mmlOptions}
-            html={data}
-            style={[mathjaxStyles.mathjaxContainer]}
-          />
-        );
-      case 'IMAGE':
-        return (
-          <Image
-            source={{ uri: data }}
-            style={{
-              width: '100%',
-              height: 200,
-              borderRadius: 12,
-              backgroundColor: 'white',
-              padding: 3,
-              resizeMode: 'contain',
-            }}
-          />
-        );
-      case 'TABLE':
-        return <QuestionTable content={data} />;
-      default:
-        return <></>;
-    }
-  };
+  // const getParsedType = (type, data) => {
+  //   switch (type) {
+  //     case 'TEXT':
+  //       return (
+  //         <MathJax
+  //           mathJaxOptions={mmlOptions}
+  //           html={data}
+  //           style={[mathjaxStyles.mathjaxContainer]}
+  //         />
+  //       );
+  //     case 'IMAGE':
+  //       return (
+  //         <Image
+  //           source={{ uri: data }}
+  //           style={{
+  //             width: '100%',
+  //             height: 200,
+  //             borderRadius: 12,
+  //             backgroundColor: 'white',
+  //             padding: 3,
+  //             resizeMode: 'contain',
+  //           }}
+  //         />
+  //       );
+  //     case 'TABLE':
+  //       return <QuestionTable content={data} />;
+  //     default:
+  //       return <></>;
+  //   }
+  // };
 
   return (
     <>
@@ -126,7 +124,7 @@ const ContentParser = ({ content }) => {
     </View> */}
       <Text
         style={{
-          fontSize: 14,
+          fontSize: 16,
           color: Colors.white,
         }}
       >
@@ -140,4 +138,4 @@ const ContentParser = ({ content }) => {
 
 export default ContentParser;
 
-const styles = StyleSheet.create({});
+// const styles = StyleSheet.create({});

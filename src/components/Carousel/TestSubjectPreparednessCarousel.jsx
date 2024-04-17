@@ -1,45 +1,31 @@
-import {
-  View,
-  Dimensions,
-  ActivityIndicator,
-  StyleSheet,
-  FlatList,
-} from 'react-native';
+import { View, Dimensions, StyleSheet, FlatList } from 'react-native';
 import React from 'react';
-import TestSubjectPreparednessCard from '../Card/TestSubjectPreparednessCard';
-import Carousel, { Pagination } from 'react-native-snap-carousel';
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import { getTestMockSummaryReport } from '../../services/subjectPreparednessService';
 import { useSelector } from 'react-redux';
 import { useTheme } from '../../hooks';
-import { useIsFocused } from '@react-navigation/native';
-import { notifyMessage } from '../../utils/error-toast-API';
 
 // const SLIDER_WIDTH = Dimensions.get("window").width;
 // const ITEM_WIDTH = Math.round(SLIDER_WIDTH);
 const { width } = Dimensions.get('window');
 const ITEM_LENGTH = width * 0.92;
 
-const TestSubjectPreparednessCarousel = ({ refresh, setSelectedSubjectCode }) => {
+const TestSubjectPreparednessCarousel = ({ refresh }) => {
   // const isFocused = useIsFocused();
   // const [subjectData, setSubjectData] = React.useState([]);
   const subjectData = [
     {
-      id: 1
+      id: 1,
     },
     {
-      id: 2
+      id: 2,
     },
     {
-      id: 3
+      id: 3,
     },
-  ]
+  ];
   const [loader, setLoader] = React.useState(true);
   const [selectedIndex, setSelectedIndex] = React.useState(0);
   const isCarousel = React.useRef(null);
-  const selectedGoals = useSelector(
-    (state) => state.myGoalData.chooseMyGoalDataContainer
-  );
+  const selectedGoals = useSelector((state) => state.myGoalData.chooseMyGoalDataContainer);
 
   const { Layout } = useTheme();
 
@@ -51,32 +37,31 @@ const TestSubjectPreparednessCarousel = ({ refresh, setSelectedSubjectCode }) =>
     if (refresh) getSubjectPreparednessList();
   }, [refresh]);
 
-  React.useEffect(() => {
-  }, [selectedIndex]);
+  React.useEffect(() => {}, [selectedIndex]);
 
   const getSubjectPreparednessList = async () => {
     setLoader(true);
-    const accessToken = await AsyncStorage.getItem('accessToken');
-    try {
-      const res = await getTestMockSummaryReport(accessToken);
-      const modData = addDisplaySeq(res.data);
-      modData.sort((a, b) => a.displaySequence - b.displaySequence);
-      setSubjectData(modData);
-      setLoader(false);
-    } catch (error) {
-      console.log('Subject prepare list error', error);
-      if (error?.response?.status === 401 || error.code === 'invalid_grant') {
-        navigation.reset({
-          index: 0,
-          routes: [{ name: 'Login' }],
-        });
-        AsyncStorage.removeItem('accessToken');
-        setLoader(false);
-        notifyMessage('Login required');
-      } else {
-        notifyMessage('Something went wrong while fetching subject progress');
-      }
-    }
+    // const accessToken = await AsyncStorage.getItem('accessToken');
+    // try {
+    //   const res = await getTestMockSummaryReport(accessToken);
+    //   const modData = addDisplaySeq(res.data);
+    //   modData.sort((a, b) => a.displaySequence - b.displaySequence);
+    //   setSubjectData(modData);
+    //   setLoader(false);
+    // } catch (error) {
+    //   console.log('Subject prepare list error', error);
+    //   if (error?.response?.status === 401 || error.code === 'invalid_grant') {
+    //     navigation.reset({
+    //       index: 0,
+    //       routes: [{ name: 'Login' }],
+    //     });
+    //     AsyncStorage.removeItem('accessToken');
+    //     setLoader(false);
+    //     notifyMessage('Login required');
+    //   } else {
+    //     notifyMessage('Something went wrong while fetching subject progress');
+    //   }
+    // }
   };
 
   const addDisplaySeq = (data) => {
@@ -91,7 +76,6 @@ const TestSubjectPreparednessCarousel = ({ refresh, setSelectedSubjectCode }) =>
     }
     return temp;
   };
-
 
   return (
     <View>
@@ -129,9 +113,7 @@ const TestSubjectPreparednessCarousel = ({ refresh, setSelectedSubjectCode }) =>
           keyExtractor={(item, i) => `${i}-${Math.random()}`}
           pagingEnabled
           onMomentumScrollEnd={(event) => {
-            const newIndex = Math.round(
-              event.nativeEvent.contentOffset.x / ITEM_LENGTH
-            );
+            const newIndex = Math.round(event.nativeEvent.contentOffset.x / ITEM_LENGTH);
             setSelectedIndex(newIndex);
           }}
         />
@@ -152,8 +134,7 @@ const TestSubjectPreparednessCarousel = ({ refresh, setSelectedSubjectCode }) =>
                   width: selectedIndex == index ? 20 : 8,
                   height: selectedIndex == index ? 10 : 8,
                   borderRadius: selectedIndex == index ? 5 : 4,
-                  backgroundColor:
-                    selectedIndex == index ? '#FFFFFF' : 'gray',
+                  backgroundColor: selectedIndex == index ? '#FFFFFF' : 'gray',
                   marginLeft: 5,
                 }}
               ></View>

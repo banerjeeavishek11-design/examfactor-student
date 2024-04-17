@@ -9,7 +9,7 @@ import React, { useState, useEffect } from 'react';
 import { Colors } from '../../theme/Variables';
 import { useTheme } from '../../hooks';
 import { useRoute, useNavigation } from '@react-navigation/native';
-import FontAwesome from 'react-native-vector-icons/FontAwesome';
+// import FontAwesome from 'react-native-vector-icons/FontAwesome';
 import Tripledot from 'react-native-vector-icons/Entypo';
 import { ScrollView, TouchableOpacity } from 'react-native-gesture-handler';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -96,7 +96,7 @@ const BookmarkedQuestions = () => {
     const tabPath = '/post-login/HomeTab/SubjectInsights/BookmarkedQuestionsc';
     userActivity(tabPath).catch(notifyMessage);
     const delay = setTimeout(() => {
-      setIsLoading(false);
+      // setIsLoading(false);
     }, 2000);
     return () => clearTimeout(delay);
   }, []);
@@ -105,7 +105,7 @@ const BookmarkedQuestions = () => {
     if (selectedSubject) {
       getBookmarkQuestions().catch(notifyMessage);
     }
-  }, [selectedSubject]);
+  }, [getBookmarkQuestions, selectedSubject]);
 
   // useEffect(() => {
   //   setIsFirstQuestion(currentQuestionIndex === 0);
@@ -143,7 +143,7 @@ const BookmarkedQuestions = () => {
       .catch(async (error) => {
         setIsLoading(false);
         if (error.code === 'invalid_grant') {
-          console.log('Bookmark Questions Error', error, error.code);
+          // console.log('Bookmark Questions Error', error, error.code);
           navigation.reset({
             index: 0,
             routes: [{ name: 'Login' }],
@@ -153,7 +153,7 @@ const BookmarkedQuestions = () => {
         } else {
           notifyMessage('Something went wrong while fetching Bookmark Questions');
         }
-        console.log('errorFromFetchDetails', error);
+        // console.log('errorFromFetchDetails', error);
       });
   };
 
@@ -192,13 +192,13 @@ const BookmarkedQuestions = () => {
   };
 
   const getBookmarkQuestionsAfterFilter = async () => {
-    setIsLoading(true);
+    // setIsLoading(true);
     const accessToken = await AsyncStorage.getItem('accessToken');
     let queryParams = {
       page: 0,
       size: 5,
       active: true,
-      subjectCode: selectedSubject.subjectId,
+      // subjectCode: selectedSubject.subjectId,
       chapterKey: chapTopicList
         .map((chapter, index) => (index === 0 ? chapter : `chapterKey=${chapter}`))
         .join('&'),
@@ -211,9 +211,9 @@ const BookmarkedQuestions = () => {
         setIsLoading(false);
       })
       .catch(async (error) => {
-        setIsLoading(false);
+        // setIsLoading(false);
         if (error.code === 'invalid_grant') {
-          console.log('Bookmark Questions Error', error, error.code);
+          // console.log('Bookmark Questions Error', error, error.code);
           navigation.reset({
             index: 0,
             routes: [{ name: 'Login' }],
@@ -223,7 +223,7 @@ const BookmarkedQuestions = () => {
         } else {
           notifyMessage('Something went wrong while fetching Bookmark Questions');
         }
-        console.log('errorFromFetchDetailsfefdfdfd', error);
+        // console.log('errorFromFetchDetailsfefdfdfd', error);
       });
   };
 
@@ -356,7 +356,16 @@ const BookmarkedQuestions = () => {
           </TouchableOpacity>
           {/* {allBookmarkedQuestionsDetails?.length === 0 ? null : ( */}
           <TouchableOpacity onPress={goToFilterScreen}>
-            <FontAwesome name="sliders" color={'#fff'} size={20} />
+            <Image
+              style={{
+                width: 30,
+                height: 28,
+                // color: '#FFFFF',
+                padding: 6,
+              }}
+              source={Images.homeScreen.questionFilterIcon}
+              resizeMode={'contain'}
+            />
           </TouchableOpacity>
           {/* )} */}
         </View>

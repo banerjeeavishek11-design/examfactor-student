@@ -5,20 +5,18 @@ import {
   // TouchableOpacity,
   Image,
 } from 'react-native';
-import React, { useState } from 'react';
+import React from 'react';
 import { TouchableOpacity } from 'react-native-gesture-handler';
-import { Colors, Opacity } from '../../theme/Variables';
+import { Colors } from '../../theme/Variables';
 import { useTheme } from '../../hooks';
 import { useNavigation } from '@react-navigation/native';
-import { useRoute } from '@react-navigation/native';
-import { useSelector } from 'react-redux';
-import { ScrollView } from 'react-native-gesture-handler';
-import { HeaderCoin } from '../../components';
+// import { useRoute } from '@react-navigation/native';
+// import { useSelector } from 'react-redux';
 
 const ScholarShipTestInstructionScreen = () => {
   const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
-  const route = useRoute();
+  // const route = useRoute();
   // const {
   //   topic,
   //   minCountDiagnostic,
@@ -28,7 +26,7 @@ const ScholarShipTestInstructionScreen = () => {
   //   unitId,
   //   resumeId,
   // } = route.params;
-  const coinCount = useSelector((state) => state.coinStore.coinContainer);
+  // const coinCount = useSelector((state) => state.coinStore.coinContainer);
 
   // const handleStart = () => {
   //   navigation.replace("DiagnosTicsAssessment", {
@@ -41,7 +39,7 @@ const ScholarShipTestInstructionScreen = () => {
   // };
 
   const handleStart = () => {
-    navigation.navigate("Practice")
+    navigation.navigate('Practice');
   };
 
   return (
@@ -109,170 +107,161 @@ const ScholarShipTestInstructionScreen = () => {
             </View>
           </TouchableOpacity>
         </View>
-        <ScrollView
-          contentContainerStyle={styles.scrollViewContent}
-          showsVerticalScrollIndicator={false}
+
+        <Image
+          style={{
+            width: '100%',
+            height: 300,
+            top: '3%',
+          }}
+          source={Images.practiceJourney.generalInstruction}
+          resizeMode={'contain'}
+        />
+
+        <Text
+          style={[
+            Fonts.fontSizeTiny,
+            Fonts.fontWeightSmall,
+            {
+              color: '#FFFFFF',
+              marginTop: '5%',
+              marginBottom: '1%',
+              opacity: 1,
+            },
+          ]}
         >
-          <View>
-            <Image
-              style={{
-                width: '100%',
-                height: 300,
-                top: '3%',
-              }}
-              source={Images.scholarShipTest.scholarshipInstruction}
-              resizeMode={'contain'}
-            />
-          </View>
-          <View style={{ marginTop: "5%" }}>
-            <Text
+          Ch 1: Electric Flux
+        </Text>
+        {/* <View
               style={[
-                Fonts.fontSizeRegular,
-                Fonts.fontWeightLarge,
-                { color: Colors.white },
-              ]}
-            >
-              Topic: Electric Flux
-              {/* {topic} */}
-              <Text style={{ color: Colors.buttonBackgroundColor }}>
-                {/* {subjectName} */}
-              </Text>
-            </Text>
-            <Text
-              style={[
-                Fonts.fontSizeTiny,
-                Fonts.fontWeightLarge,
+                Layout.fullWidth,
+                Layout.autoHeight,
                 {
-                  color: Colors.white,
-                  opacity: Opacity.opacity,
+                  backgroundColor: Colors.CardBackgroundColor,
+                  padding: 20,
+                  paddingTop: 10,
+                  borderRadius: 16,
+                  marginTop: 10,
                 },
               ]}
             >
-              GENERAL INSTRUCTIONS
-            </Text>
-          </View>
+              <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightLarge, { color: Colors.white }]}>
+                Read the instruction carefully before attempting the questions
+              </Text>
+              
+              <View style={{ marginLeft: "2%" }}>
+                {data.map((ele, index) => (
+                  <View key={index}>
+                    <View style={{ flexDirection: 'row', alignItems: 'flex-start' }}>
+                      <Text
+                        style={[
+                          Fonts.fontSizeSmall,
+                          Fonts.fontWeightSmall,
+                          { color: Colors.white, marginRight: '2%' },
+                        ]}
+                      >
+                        {index + 1}.
+                      </Text>
+                      <Text
+                        style={[
+                          Fonts.fontSizeSmall,
+                          Fonts.fontWeightSmall,
+                          { color: Colors.white },
+                        ]}
+                      >
+                        {ele.text}
+                      </Text>
+                    </View>
+                  </View>
+                ))}
+              </View>
 
+            </View> */}
+        <View style={{ flexDirection: 'row' }}>
           <View
             style={[
+              Layout.fullWidth,
               Layout.paddingForCard,
+              Layout.autoHeight,
               {
+                height: 'auto',
                 backgroundColor: Colors.CardBackgroundColor,
                 borderRadius: 14,
-                top: "1%",
-                height: "auto",
-                paddingBottom:'4%'
+                flexDirection: 'column',
+                paddingBottom: 20,
               },
             ]}
           >
-            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}>
-              Read the instruction carefully before attempting the questions.
-            </Text>
-            <View style={[Layout.rowHCenter, { marginTop: '2%' }]}>
-              <Image
-                style={{
-                  width: 48,
-                  height: 48,
-                }}
-                source={Images.scholarShipTest.estimitedTime}
-                resizeMode={'contain'}
-              />
-              <View style={{ left: '30%' }}>
-                <Text
-                  style={[
-                    Fonts.fontSizeTiny,
-                    Fonts.fontWeightSmall,
-                    { color: Colors.white, opacity: Opacity.opacity },
-                  ]}
-                >
-                  Estimated Time
-                </Text>
-                {/* <Text
-                  style={[
-                    Fonts.fontSizeRegular,
-                    Fonts.fontWeightSmall,
-                    { color: Colors.white },
-                  ]}
-                >
-                  {minCountDiagnostic}-{maxCountDiagnostic} minutes
-                </Text> */}
-                {/* {minCountDiagnostic === maxCountDiagnostic ||
-                minCountDiagnostic === 0 ? (
-                  <Text
-                    style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.textGray }]}
-                  >
-                    {maxCountDiagnostic} mins per chapter{' '}
-                  </Text>
-                ) : (
-                  <Text
-                    style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.textGray }]}
-                  >
-                    {minCountDiagnostic}-{maxCountDiagnostic} mins per chapter{' '}
-                  </Text>
-                )} */}
-
-              </View>
+            <View style={[{ display: 'flex', marginTop: 10 }, Layout.col]}>
+              <Text
+                style={[
+                  styles.stepperText,
+                  Fonts.fontSizeTiny,
+                  Fonts.fontWeightTiny,
+                  { color: Colors.streakTextColor },
+                ]}
+              >
+                Estimated Time
+              </Text>
+              <Text
+                style={[
+                  // styles.fontSizeRegular,
+                  Fonts.fontSizeExtraSmall,
+                  Fonts.fontWeightSmall,
+                  { color: '#FFFFFF', opacity: 1 },
+                ]}
+              >
+                10-15 minutes per chapter
+              </Text>
             </View>
 
-            <View style={[Layout.rowHCenter, { marginTop: '5%' }]}>
-              <Image
-                style={{
-                  width: 48,
-                  height: 48,
-                }}
-                source={Images.scholarShipTest.type}
-                resizeMode={'contain'}
-              />
-              <View style={{ left: '30%' }}>
-                <Text
-                  style={[
-                    Fonts.fontSizeTiny,
-                    Fonts.fontWeightSmall,
-                    { color: Colors.white, opacity: Opacity.opacity },
-                  ]}
-                >
-                  Type
-                </Text>
-                <Text
-                  style={[Fonts.fontSizeRegular, Fonts.fontWeightSmall, { color: Colors.white }]}
-                >
-                  {/* {scholarShipInstructionsDetails?.totalNoOfQuestions}{" "} */}
-                  Multiple Choice Questions
-                </Text>
-              </View>
+            <View style={[{ display: 'flex', marginTop: 20 }, Layout.col]}>
+              <Text
+                style={[
+                  styles.stepperText,
+                  Fonts.fontSizeTiny,
+                  Fonts.fontWeightSmall,
+                  { color: Colors.streakTextColor },
+                ]}
+              >
+                Type
+              </Text>
+              <Text
+                style={[
+                  // styles.fontSizeRegular,
+                  Fonts.fontSizeExtraSmall,
+                  Fonts.fontWeightSmall,
+                  { color: '#FFFFFF', opacity: 1 },
+                ]}
+              >
+                Multiple Choice Questions
+              </Text>
             </View>
 
-            <View style={[Layout.rowHCenter, { marginTop: '5%' }]}>
-              <Image
-                style={{
-                  width: 48,
-                  height: 48,
-                  // bottom: "4%",
-                }}
-                source={Images.scholarShipTest.description}
-                resizeMode={'contain'}
-              />
-              <View style={{ left: '20%' }}>
-                <Text
-                  style={[
-                    Fonts.fontSizeTiny,
-                    Fonts.fontWeightSmall,
-                    { color: Colors.white, opacity: Opacity.opacity },
-                  ]}
-                >
-                  Description
-                </Text>
-                <View style={{ width: '90%', marginTop: '2%' }}>
-                  <Text
-                    style={[Fonts.fontSizeRegular, Fonts.fontWeightSmall, { color: Colors.white }]}
-                  >
-                    Practice your stronger and weaker areas
-                  </Text>
-                </View>
-              </View>
+            <View style={[{ display: 'flex', marginTop: 20 }, Layout.col]}>
+              <Text
+                style={[
+                  styles.stepperText,
+                  Fonts.fontSizeTiny,
+                  Fonts.fontWeightSmall,
+                  { color: Colors.streakTextColor },
+                ]}
+              >
+                Outcomes
+              </Text>
+              <Text
+                style={[
+                  // styles.fontSizeRegular,
+                  Fonts.fontSizeExtraSmall,
+                  Fonts.fontWeightSmall,
+                  { color: '#FFFFFF', opacity: 1 },
+                ]}
+              >
+                Strength & weak areas
+              </Text>
             </View>
-
           </View>
-        </ScrollView>
+        </View>
       </View>
 
       <View style={[styles.footerContainer, Layout.paddingForFullScreen]}>
@@ -328,6 +317,5 @@ const styles = StyleSheet.create({
     bottom: 0,
     width: '100%',
     backgroundColor: Colors.screenBackgroundColor,
-    // paddingBottom: 3,
   },
 });

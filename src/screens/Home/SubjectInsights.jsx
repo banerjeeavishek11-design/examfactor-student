@@ -11,11 +11,9 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { subjectInsightDetails } from '../../services/subjectPreparednessService';
 import { bookMarkedQuestionsList } from '../../services/bookmarkService';
 import {
-  mySubjectInsightDetails,
-  mySumaryMockDetails,
+  mySumaryMockDetails
 } from '../../services/mySubjectInsightsService';
 import Feather from 'react-native-vector-icons/Feather';
-import { formatSecond2 } from '../../utils/date-time-utility';
 import { useSelector } from 'react-redux';
 import { userActivity } from '../../utils/userActivity';
 import { notifyMessage } from '../../utils/error-toast-API';
@@ -36,15 +34,14 @@ const SubjectInsights = () => {
     },
     {
       id: 2,
-      sub: 'Chemistry'
+      sub: 'Chemistry',
     },
     {
       id: 3,
-      sub: 'Mathematics'
+      sub: 'Mathematics',
     },
   ]);
   const [getSubjectDetailsAfterClick, setGetSubjectDetailsAfterClick] = useState();
-  const [selectedSubject, setSelectedSubject] = useState();
   // subjectData.find((sub) => sub.subjectId === subjectId)
   const [selectSubjectInsightDetails, setSelectSubjectInsightDetails] = useState();
   const [allBookmarkedQuestionsDetails, setAllBookmarkedQuestionsDetails] = useState();
@@ -56,6 +53,7 @@ const SubjectInsights = () => {
   const [thisWeek, setThisWeek] = useState(564);
   const [lastWeek, setLastWeek] = useState(675);
   const [peers, setPeers] = useState(1000);
+  const [selectedSubject, setSelectedSubject] = useState(subjectData[0]);
 
   useFocusEffect(
     React.useCallback(() => {
@@ -120,32 +118,33 @@ const SubjectInsights = () => {
 
   const formattedAccuracy = selectSubjectInsightDetails?.accuracyPercentage.toFixed(2);
 
-  const goToAssessmentInsightsScreen = async () => {
-    setIsLoading(true);
-    const accessToken = await AsyncStorage.getItem('accessToken');
-    await mySubjectInsightDetails(accessToken, selectedSubject?.subjectId)
-      .then((res) => {
-        setMySubjectInsight(res.data);
-        setIsLoading(false);
-        navigation.navigate('TestInsights', {
-          mySubjectInsight: res.data,
-        });
-      })
-      .catch(async (error) => {
-        setIsLoading(false);
-        if (error.code === 'invalid_grant') {
-          console.log('Test Error', error, error.code);
-          navigation.reset({
-            index: 0,
-            routes: [{ name: 'Login' }],
-          });
-          await AsyncStorage.removeItem('accessToken');
-          notifyMessage('Login required');
-        } else {
-          notifyMessage('Something went wrong while fetching Test Insight Details');
-        }
-        console.log('errorFromFetchDetails', error);
-      });
+  const goToAssessmentInsightsScreen = () => {
+    navigation.navigate('NEOInsights');
+    // setIsLoading(true);
+    // const accessToken = await AsyncStorage.getItem('accessToken');
+    // await mySubjectInsightDetails(accessToken, selectedSubject?.subjectId)
+    //   .then((res) => {
+    //     setMySubjectInsight(res.data);
+    //     setIsLoading(false);
+    //     navigation.navigate('TestInsights', {
+    //       mySubjectInsight: res.data,
+    //     });
+    //   })
+    //   .catch(async (error) => {
+    //     setIsLoading(false);
+    //     if (error.code === 'invalid_grant') {
+    //       console.log('Test Error', error, error.code);
+    //       navigation.reset({
+    //         index: 0,
+    //         routes: [{ name: 'Login' }],
+    //       });
+    //       await AsyncStorage.removeItem('accessToken');
+    //       notifyMessage('Login required');
+    //     } else {
+    //       notifyMessage('Something went wrong while fetching Test Insight Details');
+    //     }
+    //     console.log('errorFromFetchDetails', error);
+    //   });
   };
 
   const getBookmarkQuestions = async (subjectCode) => {
@@ -248,30 +247,27 @@ const SubjectInsights = () => {
       <View style={[Layout.paddingForFullScreen, { paddingBottom: '0%', paddingTop: '2%' }]}>
         <ScrollView ref={scrollViewRef} horizontal={true} showsHorizontalScrollIndicator={false}>
           <View style={[Layout.row]}>
-            {
-              subjectData.map((subject, i) => {
-                // const isSelected =
-                //   subject.subjectId === selectedSubject.subjectId;
-                return (
-                  <TouchableOpacity
-                    // key={subject.subjectId}
-                    key={subject.id}
-
-                    style={[
-                      styles.button,
-                      {
-                        borderColor: Colors.buttonBorderColor,
-
-                      },
-                    ]}
-                  // onPress={() => {
-                  //   handleButtonPress(subject, i);
-                  // }}
+            {subjectData.map((subject) => {
+              const isSelected = selectedSubject && subject.id === selectedSubject.id;
+              return (
+                <TouchableOpacity
+                  key={subject.id}
+                  style={[
+                    styles.button,
+                    {
+                      borderColor: isSelected ? Colors.buttonBorderColor : null,
+                    },
+                  ]}
+                  onPress={() => {
+                    setSelectedSubject(subject);
+                  }}
                 >
                   <Text
                     style={[
                       styles.buttonText,
-                      // isSelected && { color: Colors.buttonBorderColor },
+                      Fonts.fontSizeTiny,
+                      Fonts.fontWeightLarge,
+                      isSelected && { color: Colors.buttonBorderColor },
                     ]}
                   >
                     {subject.sub}
@@ -446,7 +442,7 @@ const SubjectInsights = () => {
             </Text>
             <TouchableOpacity
               onPress={() => {
-                goToAssessmentInsightsScreen().catch(notifyMessage);
+                goToAssessmentInsightsScreen();
               }}
             >
               <Text
@@ -600,7 +596,7 @@ const SubjectInsights = () => {
                   ]}
                 >
                   {/* {formatSecond2(thisWeek)}  */}
-                  teststtt
+                  1h 05m
                 </Text>
               </View>
             </View>
@@ -634,7 +630,7 @@ const SubjectInsights = () => {
                   ]}
                 >
                   {/* {formatSecond2(lastWeek)} */}
-                  tezttt
+                  1h 50m
                 </Text>
               </View>
             </View>
@@ -670,7 +666,8 @@ const SubjectInsights = () => {
                     },
                   ]}
                 >
-                  {formatSecond2(peers)}
+                  2h 15m
+                  {/* {formatSecond2(peers)} */}
                 </Text>
               </View>
             </View>

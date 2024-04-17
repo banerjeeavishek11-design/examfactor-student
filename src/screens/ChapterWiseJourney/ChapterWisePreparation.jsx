@@ -1,39 +1,33 @@
-import {
-  StyleSheet,
-  Text,
-  View,
-  Image,
-  Pressable,
-} from "react-native";
-import { TouchableOpacity } from "react-native-gesture-handler";
-import React, { useState, useEffect, useRef } from "react";
-import { Colors, Opacity } from "../../theme/Variables";
-import { useTheme } from "../../hooks";
-import { useNavigation, useRoute } from "@react-navigation/native";
-import { Searchbar } from "react-native-paper";
-import { ScrollView } from "react-native-gesture-handler";
-import { MakepaymentBottomSheet } from "../../components";
-import { useSelector } from "react-redux";
-import Toast from "react-native-toast-message";
-import Cross from "react-native-vector-icons/AntDesign";
-import WebEngage from "react-native-webengage";
+import { StyleSheet, Text, View, Image, Pressable } from 'react-native';
+import { TouchableOpacity } from 'react-native-gesture-handler';
+import React, { useState, useEffect, useRef } from 'react';
+import { Colors, Opacity } from '../../theme/Variables';
+import { useTheme } from '../../hooks';
+import { useNavigation, useRoute } from '@react-navigation/native';
+import { Searchbar } from 'react-native-paper';
+import { ScrollView } from 'react-native-gesture-handler';
+import { MakepaymentBottomSheet } from '../../components';
+import { useSelector } from 'react-redux';
+import Toast from 'react-native-toast-message';
+import Cross from 'react-native-vector-icons/AntDesign';
+import WebEngage from 'react-native-webengage';
 
-import subjectList from "../../data/subjectList";
-import todo from "../../data/todo";
-import { createMaterialTopTabNavigator } from "@react-navigation/material-top-tabs";
-import ToDoTab from "../../navigators/TabNavigator/ToDoTab";
-import CompletedTab from "../../navigators/TabNavigator/CompletedTab";
+import subjectList from '../../data/subjectList';
+import todo from '../../data/todo';
+import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs';
+import ToDoTab from '../../navigators/TabNavigator/ToDoTab';
+import CompletedTab from '../../navigators/TabNavigator/CompletedTab';
 
 var webengage = new WebEngage();
 
 const Tab = createMaterialTopTabNavigator();
 const S = StyleSheet.create({
   container: {
-    flexDirection: "row",
-    backgroundColor: "black",
-    alignItems: "center",
-    marginTop: "5%",
-    width: "100%",
+    flexDirection: 'row',
+    backgroundColor: 'black',
+    alignItems: 'center',
+    marginTop: '5%',
+    width: '100%',
   },
 });
 
@@ -50,15 +44,11 @@ const ChapterWisePreparation = (props) => {
   const [searchText, setSearchText] = useState('');
   const routeParams = useRoute().params;
 
-  const selectedGoals = useSelector(
-    (state) => state.myGoalData.chooseMyGoalDataContainer
-  );
-  const getCoinFromRedux = useSelector(
-    (state) => state.coinStore.coinContainer
-  );
-  const [selectedSubject, setSelectedSubject] = useState();
+  const selectedGoals = useSelector((state) => state.myGoalData.chooseMyGoalDataContainer);
+  const getCoinFromRedux = useSelector((state) => state.coinStore.coinContainer);
   const scrollViewRef = useRef(null);
   let lockedIndex = 1;
+  const [selectedSubject, setSelectedSubject] = useState(subjectList[0]);
 
   // console.log('mainChapListtt',mainChapList);
   // console.log('chapterListttt',chapterList);
@@ -75,7 +65,8 @@ const ChapterWisePreparation = (props) => {
       setMainChapList([]);
       setMainLockedChapList([]);
       setLockedChapList([]);
-      getChapterList().catch(notifyMessage);
+      // eslint-disable-next-line no-undef
+      void getChapterList().catch();
     }
   }, [selectedSubject]);
 
@@ -209,8 +200,6 @@ const ChapterWisePreparation = (props) => {
   //   setLockedChapList(searchItemLocked);
   // };
 
- 
-
   // const handleChapterSelect = (chapter, chapterName) => {
   //   navigation.navigate("CurrentChapters", {
   //     subjectId: chapter.subjectId,
@@ -270,8 +259,7 @@ const ChapterWisePreparation = (props) => {
         {/* <TouchableOpacity onPress={openToast}>
           <Text style={{ color: "white" }}>Open Payment</Text>
         </TouchableOpacity> */}
-        <ScrollView ref={scrollViewRef} horizontal={true} showsHorizontalScrollIndicator={false}>
-          {/* {!searchText && ( */}
+       <ScrollView horizontal={true} showsHorizontalScrollIndicator={false}>
           <View
             style={{
               paddingBottom: '2%',
@@ -280,58 +268,31 @@ const ChapterWisePreparation = (props) => {
               flexDirection: 'row',
             }}
           >
-            {subjectList.map((ele, i) => (
+            {subjectList.map((subject) => (
               <TouchableOpacity
-                key={ele.subjectId}
+                key={subject.subjectId}
                 style={[
                   styles.button,
                   {
-                    borderColor: Colors.buttonBorderColor,
-                    borderWidth: i === 0 ? 1 : 0,
+                    borderColor: selectedSubject === subject ? Colors.buttonBorderColor : null,
+                    borderWidth: selectedSubject === subject ? 1 : 0,
                   },
                 ]}
-                // onPress={() => {
-                //   handleButtonPress(ele, i);
-                // }}
+                onPress={() => setSelectedSubject(subject)}
               >
                 <Text
-                  style={[i === 0 ? styles.activeButton : styles.buttonText, Fonts.fontWeightLarge]}
+                  style={[
+                    selectedSubject === subject
+                      ? { color: Colors.buttonBorderColor }
+                      : styles.buttonText,
+                    Fonts.fontWeightLarge,
+                  ]}
                 >
-                  {ele.subject}
+                  {subject.subject}
                 </Text>
               </TouchableOpacity>
             ))}
-
-            {/* {selectedSubject?.subjectId &&
-              selectedGoals[0].exams[0].subjects.map((ele, i) => (
-                <TouchableOpacity
-                  key={ele.subject}
-                  style={[
-                    styles.button,
-                    {
-                      borderColor: Colors.buttonBorderColor,
-                      borderWidth:
-                        ele.subjectId === selectedSubject.subjectId ? 1 : 0,
-                    },
-                  ]}
-                  onPress={() => {
-                    handleButtonPress(ele, i);
-                  }}
-                >
-                  <Text
-                    style={[
-                      ele.subjectId === selectedSubject.subjectId
-                        ? styles.activeButton
-                        : styles.buttonText,
-                      Fonts.fontWeightLarge,
-                    ]}
-                  >
-                    {ele.subject}
-                  </Text>
-                </TouchableOpacity>
-              ))} */}
           </View>
-          {/* // )} */}
         </ScrollView>
         <View
           style={{
@@ -360,7 +321,7 @@ const ChapterWisePreparation = (props) => {
           {/* TopTabNavigatorCode */}
           <View
             style={{
-              alignItems: "center",
+              alignItems: 'center',
             }}
           >
             <View style={[S.container]}>
@@ -368,14 +329,14 @@ const ChapterWisePreparation = (props) => {
                 style={[
                   Layout.justifyContentCenter,
                   Layout.alignItemsCenter,
-                  { width: "50%" },
+                  { width: '50%' },
                   props.state.index !== 0 && {
                     borderBottomWidth: 4,
                     borderBottomColor: Colors.CardBackgroundColor,
                   },
                 ]}
                 onPress={() => {
-                  props.navigation.jumpTo("TodoTab");
+                  props.navigation.jumpTo('TodoTab');
                 }}
               >
                 <Text
@@ -383,15 +344,12 @@ const ChapterWisePreparation = (props) => {
                     Fonts.fontSizeTiny,
                     Fonts.textCenter,
                     {
-                      fontWeight: props.state.index === 0 ? "700" : "500",
-                      color:
-                        props.state.index === 0
-                          ? Colors.buttonBorderColor
-                          : Colors.white,
+                      fontWeight: props.state.index === 0 ? '700' : '500',
+                      color: props.state.index === 0 ? Colors.buttonBorderColor : Colors.white,
                       lineHeight: 18,
                       borderBottomWidth: props.state.index === 0 ? 2 : 0,
                       borderBottomColor: Colors.buttonBorderColor,
-                      width: "100%",
+                      width: '100%',
                       paddingBottom: 5,
                     },
                   ]}
@@ -403,14 +361,14 @@ const ChapterWisePreparation = (props) => {
                 style={[
                   Layout.justifyContentCenter,
                   Layout.alignItemsCenter,
-                  { width: "50%" },
+                  { width: '50%' },
                   props.state.index !== 1 && {
                     borderBottomWidth: 4,
                     borderBottomColor: Colors.CardBackgroundColor,
                   },
                 ]}
                 onPress={() => {
-                  props.navigation.jumpTo("CompletedTab");
+                  props.navigation.jumpTo('CompletedTab');
                 }}
               >
                 <Text
@@ -418,15 +376,12 @@ const ChapterWisePreparation = (props) => {
                     Fonts.fontSizeTiny,
                     Fonts.textCenter,
                     {
-                      fontWeight: props.state.index === 1 ? "700" : "500",
-                      color:
-                        props.state.index === 1
-                          ? Colors.buttonBorderColor
-                          : Colors.white,
+                      fontWeight: props.state.index === 1 ? '700' : '500',
+                      color: props.state.index === 1 ? Colors.buttonBorderColor : Colors.white,
                       lineHeight: 18,
                       borderBottomWidth: props.state.index === 1 ? 2 : 0,
                       borderBottomColor: Colors.buttonBorderColor,
-                      width: "100%",
+                      width: '100%',
                       paddingBottom: 5,
                     },
                   ]}

@@ -1,42 +1,52 @@
-import React, { useEffect, useState } from 'react';
-import { View, Button, Modal, StyleSheet, TouchableOpacity, Text, Image } from 'react-native';
+import React from 'react';
+import { View, Modal, StyleSheet, TouchableOpacity, Text } from 'react-native';
 import { Colors } from '../../theme/Variables';
 import { useTheme } from '../../hooks';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import { ScrollView } from 'react-native-gesture-handler';
 import Ionicons from 'react-native-vector-icons/Ionicons';
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import { getbookMarkedQuestionsListAfterSearch } from '../../services/filterChapterService';
-import { notifyMessage } from '../../utils/error-toast-API';
 import chapters from '../../data/NewChapterData';
 
 const BookmarkQuestionsFilterBottomsheet = (props) => {
   const {
     setBookmarkQuestionsFilterBottomsheetVisible,
     bookmarkQuestionsFilterBottomsheetVisible,
-    allChapterWithTopics,
+    // allChapterWithTopics,
     getBookmarkQuestionsAfterFilter,
     setChapTopicList,
     setSelectedItem,
     selectedItem,
   } = props;
-  const { Layout, Images, Fonts } = useTheme();
+  const { Layout, Fonts } = useTheme();
 
   const handleSlideDown = () => {
     setBookmarkQuestionsFilterBottomsheetVisible(false);
   };
 
+  // const handleToggle = (chapterCode, topicCode) => {
+  //   if (selectedItem.includes(topicCode)) {
+  //     setSelectedItem((prev) => prev.filter((e) => e !== topicCode));
+  //     setChapTopicList((prev) => prev.filter((e) => e !== `${chapterCode}:${topicCode}`));
+  //   } else {
+  //     setSelectedItem((prev) => [...prev, topicCode]);
+  //     setChapTopicList((prev) => [...prev, `${chapterCode}:${topicCode}`]);
+  //   }
+  // };
+
   const handleToggle = (chapterCode, topicCode) => {
-    if (selectedItem.includes(topicCode)) {
-      setSelectedItem((prev) => prev.filter((e) => e !== topicCode));
+    const newSelectedItem = [...selectedItem];
+    const index = newSelectedItem.indexOf(topicCode);
+    if (index !== -1) {
+      newSelectedItem.splice(index, 1);
       setChapTopicList((prev) => prev.filter((e) => e !== `${chapterCode}:${topicCode}`));
     } else {
-      setSelectedItem((prev) => [...prev, topicCode]);
+      newSelectedItem.push(topicCode);
       setChapTopicList((prev) => [...prev, `${chapterCode}:${topicCode}`]);
     }
+    setSelectedItem(newSelectedItem);
   };
 
-  const handleSearch = async () => {
+  const handleSearch = () => {
     getBookmarkQuestionsAfterFilter();
   };
 
@@ -211,7 +221,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     borderWidth: 1,
-    borderColor: Colors.white,
+    borderColor: '#96A7AF',
     marginTop: 10,
   },
   buttonContainer: {

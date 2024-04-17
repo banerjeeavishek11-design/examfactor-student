@@ -1,48 +1,29 @@
-import {
-  StyleSheet,
-  Text,
-  View,
-  StatusBar,
-  Image,
-  Dimensions,
-  ActivityIndicator,
-} from "react-native";
-import React, { useEffect, useState } from "react";
-import { Colors, Opacity } from "../../theme/Variables";
-import { useTheme } from "../../hooks";
-import { useNavigation, useRoute } from "@react-navigation/native";
-import { ScrollView, TouchableOpacity } from "react-native-gesture-handler";
-import AsyncStorage from "@react-native-async-storage/async-storage";
-import HTMLView from "react-native-htmlview";
-import {
-  getAssessmentsByAssessmentId,
-  getAssessmentsByAssessmentIdAndProductId,
-} from "../../services/assessmentService";
-import {
-  notifyMessage,
-  notifyWarningMessage,
-} from "../../utils/error-toast-API";
-import { userActivity } from "../../utils/userActivity";
-
+import { StyleSheet, Text, View, StatusBar, Image, Dimensions } from 'react-native';
+import React, { useState } from 'react';
+import { Colors, Opacity } from '../../theme/Variables';
+import { useTheme } from '../../hooks';
+import { useNavigation } from '@react-navigation/native';
+import { ScrollView, TouchableOpacity } from 'react-native-gesture-handler';
+import HTMLView from 'react-native-htmlview';
 
 const customStyles = {
   p: {
     // Add your custom styles for the span tag here
     fontSize: 14,
-    fontWeight: "400",
-    color: "white",
-    marginTop: "2%",
-    textAlign: "left",
+    fontWeight: '400',
+    color: 'white',
+    marginTop: '2%',
+    textAlign: 'left',
     // marginTop: 0,
   },
   li: {
-    color: "white",
+    color: 'white',
   },
   ul: {
-    color: "white",
+    color: 'white',
   },
   ol: {
-    color: "white",
+    color: 'white',
   },
   'img[src="https://lh4.googleusercontent.com/OqmT1i0fdOvt0sBMdhW3N6FpI_FRY-4RZSaEycgInNgw-ASoArpxpdHdStkXmHFFOuyEBCJyqd6JqVMaBpmDFO7-CHxvCO24o43HLV8mEH0kujUDnJu4X06MLK056WgWtunCJmPM9EAuPPtNmiTXMKY"]':
     {
@@ -51,17 +32,17 @@ const customStyles = {
     },
 };
 
-const windowWidth = Dimensions.get("window").width;
+const windowWidth = Dimensions.get('window').width;
 
 const Instructions = () => {
   const { Layout, Images, Fonts } = useTheme();
-  const route = useRoute();
+  // const route = useRoute();
   const navigation = useNavigation();
   // const { assessmentId, assessmentName, productId } = route.params;
-  const [isLoading, setIsLoading] = useState(true);
+  // const [isLoading] = useState(true);
 
-  const [assessmentInstruction, setAssessmentInstruction] = useState(
-    " <p>This assessment consists of 50 questions and 5 sections.Each of 4 section consists of total of questions reSpectively.Your clock will be set at the server. The countdown timer at the top right corner of screen will display the remaining time available for you to complete the examination.No negative markingAll questions are of different type.All answers will be autosaved. </p>"
+  const [assessmentInstruction] = useState(
+    ' <p>This assessment consists of 50 questions and 5 sections.Each of 4 section consists of total of questions reSpectively.Your clock will be set at the server. The countdown timer at the top right corner of screen will display the remaining time available for you to complete the examination.No negative markingAll questions are of different type.All answers will be autosaved. </p>'
   );
 
   // useEffect(() => {
@@ -128,7 +109,7 @@ const Instructions = () => {
   return (
     <View style={styles.container}>
       <StatusBar backgroundColor="#0D0D1B" barStyle="light-content" />
-      <View style={[{ display: "flex", flex: 1,}]}>
+      <View style={[{ display: 'flex', flex: 1 }]}>
         {/* {isLoading ? (
           <View style={styles.loader}>
             <ActivityIndicator size="large" color={Colors.buttonBackgroundColor} />
@@ -144,13 +125,7 @@ const Instructions = () => {
             ]}
           >
             <TouchableOpacity onPress={() => navigation.goBack()}>
-              <View
-                style={[
-                  Layout.row,
-                  Layout.alignItemsCenter,
-                  { display: "flex" },
-                ]}
-              >
+              <View style={[Layout.row, Layout.alignItemsCenter, { display: 'flex' }]}>
                 <Image
                   style={{
                     width: 7,
@@ -159,13 +134,13 @@ const Instructions = () => {
                     tintColor: Colors.streakTextColor,
                   }}
                   source={Images.header.backArrow}
-                  resizeMode={"contain"}
+                  resizeMode={'contain'}
                 />
                 <Text
                   style={[
                     Fonts.fontSizeExtraSmall,
                     Fonts.fontWeightLarge,
-                    { color: Colors.streakTextColor, marginLeft: "7%" },
+                    { color: Colors.streakTextColor, marginLeft: '7%' },
                   ]}
                 >
                   Back
@@ -178,7 +153,7 @@ const Instructions = () => {
             style={[
               Fonts.fontSizeExtraSmall,
               Fonts.fontWeightLarge,
-              { color: Colors.white,marginTop:25 },
+              { color: Colors.white, marginTop: 25 },
             ]}
           >
             2.1 Science - Thermodynamics
@@ -190,7 +165,7 @@ const Instructions = () => {
               Fonts.fontWeightLarge,
               {
                 color: Colors.white,
-                marginTop: "5%",
+                marginTop: '5%',
                 opacity: Opacity.opacity,
               },
             ]}
@@ -204,36 +179,27 @@ const Instructions = () => {
               {
                 backgroundColor: Colors.CardBackgroundColor,
                 borderRadius: 12,
-                maxHeight: "80%",
-                height: "auto",
-                marginTop: "3%",
+                maxHeight: '80%',
+                height: 'auto',
+                marginTop: '3%',
               },
             ]}
           >
             <ScrollView
               showsVerticalScrollIndicator={false}
-              contentContainerStyle={{ paddingBottom: "10%" }}
+              contentContainerStyle={{ paddingBottom: '10%' }}
             >
-              <View style={{ marginLeft: "2%" }}>
-                <Text
-                  style={[
-                    Fonts.fontSizeSmall,
-                    Fonts.fontWeightLarge,
-                    { color: Colors.white },
-                  ]}
-                >
+              <View style={{ marginLeft: '2%' }}>
+                <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightLarge, { color: Colors.white }]}>
                   Read the instruction carefully before attempting the questions
                 </Text>
-                <HTMLView
-                  value={assessmentInstruction}
-                  stylesheet={customStyles}
-                />
+                <HTMLView value={assessmentInstruction} stylesheet={customStyles} />
 
                 <View
                   style={[
                     Layout.rowHCenter,
                     Layout.justifyContentBetween,
-                    { width: "96%", marginTop: "5%" },
+                    { width: '96%', marginTop: '5%' },
                   ]}
                 >
                   <View>
@@ -360,7 +326,7 @@ const Instructions = () => {
               { backgroundColor: Colors.buttonBackgroundColor },
               { width: windowWidth - 32 },
             ]}
-            onPress={()=>navigation.navigate('CountdownScreen')}
+            onPress={() => navigation.navigate('CountdownScreen')}
           >
             {/* <PrimaryGradient styleProp={[styles.enrollBtn, Layout.alignItemsCenter, Layout.justifyContentCenter,]}> */}
             <Text
@@ -389,10 +355,10 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.screenBackgroundColor,
   },
   loader: {
-    minHeight: "100%",
-    display: "flex",
-    justifyContent: "center",
-    alignItems: "center",
+    minHeight: '100%',
+    display: 'flex',
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   enrollBtn: {
     // width: '100%',
@@ -400,23 +366,23 @@ const styles = StyleSheet.create({
     borderRadius: 10,
   },
   footerContainer: {
-    position: "absolute",
+    position: 'absolute',
     bottom: 0,
     left: 0,
     right: 0,
-    alignItems: "center",
-    justifyContent: "center",
-    paddingLeft: "4%",
-    paddingRight: "4%",
-    paddingBottom: "3%",
-    paddingTop: "3%",
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingLeft: '4%',
+    paddingRight: '4%',
+    paddingBottom: '3%',
+    paddingTop: '3%',
     backgroundColor: Colors.screenBackgroundColor,
   },
   gradientBackground: {
     flex: 1,
-    justifyContent: "center",
-    alignItems: "center",
+    justifyContent: 'center',
+    alignItems: 'center',
     borderRadius: 10,
-    overflow: "hidden",
+    overflow: 'hidden',
   },
 });

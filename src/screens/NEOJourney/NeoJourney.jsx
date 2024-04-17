@@ -14,24 +14,14 @@ import { useNavigation, useFocusEffect } from '@react-navigation/native';
 import {
   Circularprogressbar,
   UnitProgressChapterStepper,
-  MakepaymentBottomSheet,
-  PrimaryGradient,
-  HeaderCoin,
-  ProgressGamify,
+  MakepaymentBottomSheet, ProgressGamify
 } from '../../components';
 import { Colors, Opacity } from '../../theme/Variables';
 import AntDesign from 'react-native-vector-icons/AntDesign';
-import { useSelector } from 'react-redux';
-import { neoChaptersList } from '../../services/practiceService';
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import { notifyMessage } from '../../utils/error-toast-API';
-import {
-  getDiagnosticsAttemptCount,
-  getDiagnosticsDetails,
-  getMyPurchasedProducts,
-} from '../../services/studentService';
-import { getProductsData } from '../../services/productService';
-import Toast from 'react-native-toast-message';
+// import { useSelector } from 'react-redux';
+// import { neoChaptersList } from '../../services/practiceService';
+// import AsyncStorage from '@react-native-async-storage/async-storage';
+// import { notifyMessage } from '../../utils/error-toast-API';
 import { subjectList, roadData, stepperData } from '../../data';
 
 const NeoJourney = () => {
@@ -40,26 +30,26 @@ const NeoJourney = () => {
   const scrollViewRef = useRef(null);
   const [activeButton, setActiveButton] = useState('button1');
   const [makePaymentBottomSheetVisible, setmakePaymentBottomSheetVisible] = useState(false);
-  const [isLoading, setIsLoading] = useState(false);
-  const [chapLoading, setChapLoading] = useState(false);
-  const [payLoading, setPayLoading] = useState(false);
-  const [topicList, setTopicList] = useState(stepperData);
-  const [roadChapList, setRoadChapList] = useState(roadData);
+  const [isLoading] = useState(false);
+  const [chapLoading] = useState(false);
+  const [payLoading] = useState(false);
+  const [topicList] = useState(stepperData);
+  const [roadChapList] = useState(roadData);
   const [selectedTopic, setSelectedTopic] = useState();
-  const [chapListIndex, setChapListIndex] = useState(0);
+  const [chapListIndex] = useState(0);
   const [chapList, setChapList] = useState([]);
-  const [planOptions, setPlansOptions] = useState([]);
-  const [isSubscribe, setIsSubscribe] = useState(false);
-  const [attemptCount, setAttemptCount] = useState(0);
-  const [isProgress, setIsProgress] = useState(false);
+  // const [ setPlansOptions] = useState([]);
+  const [isSubscribe] = useState(false);
+  // const [ setAttemptCount] = useState(0);
+  // const [setIsProgress] = useState(false);
 
-  const coinCount = useSelector((state) => state.coinStore.coinContainer);
-  const selectedGoals = useSelector((state) => state.myGoalData.chooseMyGoalDataContainer);
+  // const coinCount = useSelector((state) => state.coinStore.coinContainer);
+  // const selectedGoals = useSelector((state) => state.myGoalData.chooseMyGoalDataContainer);
 
   // const [selectedSubject, setSelectedSubject] = useState(
   //   selectedGoals[0]?.exams[0]?.subjects[0]
   // );
-  const [selectedSubject, setSelectedSubject] = useState({
+  const [selectedSubject] = useState({
     subjectId: 1,
     subject: 'Physics',
   });
@@ -71,35 +61,35 @@ const NeoJourney = () => {
     }, [])
   );
 
-  const handleButtonPress = (subject, index) => {
-    setSelectedSubject(subject);
-    const buttonWidth = 100; // Adjust this value as needed for your button width
-    const scrollX = index * buttonWidth; // Calculate the position to scroll to
-    if (scrollViewRef.current) {
-      scrollViewRef.current.scrollTo({ x: scrollX, y: 0, animated: true });
-    }
-  };
+  // const handleButtonPress = (subject, index) => {
+  //   setSelectedSubject(subject);
+  //   const buttonWidth = 100; // Adjust this value as needed for your button width
+  //   const scrollX = index * buttonWidth; // Calculate the position to scroll to
+  //   if (scrollViewRef.current) {
+  //     scrollViewRef.current.scrollTo({ x: scrollX, y: 0, animated: true });
+  //   }
+  // };
 
   const handleButtonClick = (buttonName) => {
     setActiveButton(buttonName);
   };
 
-  const handleChapterChangePress = (type) => {
-    const index = chapListIndex;
-    if (type === 'right') {
-      if (index + 1 >= chapList.length) {
-        setChapListIndex(0);
-      } else {
-        setChapListIndex((prev) => prev + 1);
-      }
-    } else {
-      if (index - 1 < 0) {
-        setChapListIndex(chapList.length - 1);
-      } else {
-        setChapListIndex((prev) => prev - 1);
-      }
-    }
-  };
+  // const handleChapterChangePress = (type) => {
+  //   const index = chapListIndex;
+  //   if (type === 'right') {
+  //     if (index + 1 >= chapList.length) {
+  //       setChapListIndex(0);
+  //     } else {
+  //       setChapListIndex((prev) => prev + 1);
+  //     }
+  //   } else {
+  //     if (index - 1 < 0) {
+  //       setChapListIndex(chapList.length - 1);
+  //     } else {
+  //       setChapListIndex((prev) => prev - 1);
+  //     }
+  //   }
+  // };
 
   // const handleStartNeoJourney = () => {
   //   if (attemptCount === 3 && !isSubscribe) {
@@ -138,7 +128,8 @@ const NeoJourney = () => {
 
 
   const handleStartNeoJourney = () => {
-    navigation.navigate("NEOJourneyInstructions")
+    navigation.navigate('NEOJourneyInstructions')
+    // navigation.navigate('ScholarShipTestInstructionScreen');
   };
 
   useEffect(() => {
@@ -178,184 +169,184 @@ const NeoJourney = () => {
     // }
   }, [chapList, chapListIndex]);
 
-  const getProductsList = async () => {
-    let isProductPurchased = false;
-    setPayLoading(true);
-    const accessToken = await AsyncStorage.getItem('accessToken');
-    try {
-      const res = await getMyPurchasedProducts(accessToken);
-      console.log('res from purchasedproduct', res.data);
-      res?.data?.forEach((ele) => {
-        if (ele.prop)
-          ele.prop.product.serviceMapping.forEach((val) => {
-            if (val.type === 'PRACTICE') {
-              isProductPurchased = true;
-              setIsSubscribe(true);
-            }
-          });
-      });
-      if (!isProductPurchased) {
-        const plansRes = await getProductsData(accessToken, {
-          active: true,
-          catagoryCode: selectedGoals[0].categoryName,
-          examId: selectedGoals[0].exams[0].examId,
-          keyFeature: 'PRACTICE',
-          state: 'PUBLISHED',
-          sort: 'rowCreatedDate dsc',
-        });
-        const attemptRes = await getDiagnosticsAttemptCount(accessToken);
-        const plan = plansRes.data.content
-          .map((val) => {
-            return {
-              price: val.totalPriceAfterDiscount,
-              productVisibility: val.productVisibility,
-              months: val.studentTenure,
-            };
-          })
-          .filter((ele) => ele.productVisibility === 'YES');
+  // const getProductsList = async () => {
+  //   let isProductPurchased = false;
+  //   setPayLoading(true);
+  //   const accessToken = await AsyncStorage.getItem('accessToken');
+  //   try {
+  //     const res = await getMyPurchasedProducts(accessToken);
+  //     console.log('res from purchasedproduct', res.data);
+  //     res?.data?.forEach((ele) => {
+  //       if (ele.prop)
+  //         ele.prop.product.serviceMapping.forEach((val) => {
+  //           if (val.type === 'PRACTICE') {
+  //             isProductPurchased = true;
+  //             setIsSubscribe(true);
+  //           }
+  //         });
+  //     });
+  //     if (!isProductPurchased) {
+  //       const plansRes = await getProductsData(accessToken, {
+  //         active: true,
+  //         catagoryCode: selectedGoals[0].categoryName,
+  //         examId: selectedGoals[0].exams[0].examId,
+  //         keyFeature: 'PRACTICE',
+  //         state: 'PUBLISHED',
+  //         sort: 'rowCreatedDate dsc',
+  //       });
+  //       const attemptRes = await getDiagnosticsAttemptCount(accessToken);
+  //       const plan = plansRes.data.content
+  //         .map((val) => {
+  //           return {
+  //             price: val.totalPriceAfterDiscount,
+  //             productVisibility: val.productVisibility,
+  //             months: val.studentTenure,
+  //           };
+  //         })
+  //         .filter((ele) => ele.productVisibility === 'YES');
 
-        setPlansOptions(plan);
-        setAttemptCount(attemptRes.data.count);
-        // setAttemptCount(1);
-      }
-      setPayLoading(false);
-    } catch (error) {
-      console.log('product list error', error);
-      if (error?.response?.status === 401 || error.code === 'invalid_grant') {
-        navigation.reset({
-          index: 0,
-          routes: [{ name: 'Login' }],
-        });
-        await AsyncStorage.removeItem('accessToken');
-        setPayLoading(false);
-        notifyMessage('Login required');
-      } else {
-        notifyMessage('Something went wrong while fetching chapters');
-        navigation.goBack();
-      }
-    }
-  };
+  //       setPlansOptions(plan);
+  //       setAttemptCount(attemptRes.data.count);
+  //       // setAttemptCount(1);
+  //     }
+  //     setPayLoading(false);
+  //   } catch (error) {
+  //     console.log('product list error', error);
+  //     if (error?.response?.status === 401 || error.code === 'invalid_grant') {
+  //       navigation.reset({
+  //         index: 0,
+  //         routes: [{ name: 'Login' }],
+  //       });
+  //       await AsyncStorage.removeItem('accessToken');
+  //       setPayLoading(false);
+  //       notifyMessage('Login required');
+  //     } else {
+  //       notifyMessage('Something went wrong while fetching chapters');
+  //       navigation.goBack();
+  //     }
+  //   }
+  // };
 
-  const getChapterList = async () => {
-    setIsLoading(true);
-    const accessToken = await AsyncStorage.getItem('accessToken');
+  // const getChapterList = async () => {
+  //   setIsLoading(true);
+  //   const accessToken = await AsyncStorage.getItem('accessToken');
 
-    try {
-      const res = await neoChaptersList(accessToken, selectedSubject.subjectId);
-      console.log('res from neochapter', res.data);
-      res.data.units.sort((a, b) => a.displaySeq - b.displaySeq);
-      setChapList(res.data.units);
-      setIsLoading(false);
-    } catch (error) {
-      console.log('chapter list error', error);
-      if (error?.response?.status === 401 || error.code === 'invalid_grant') {
-        navigation.reset({
-          index: 0,
-          routes: [{ name: 'Login' }],
-        });
-        await AsyncStorage.removeItem('accessToken');
-        setIsLoading(false);
-        notifyMessage('Login required');
-      } else {
-        notifyMessage('Something went wrong while fetching chapters');
-        navigation.goBack();
-      }
-    }
-  };
+  //   try {
+  //     const res = await neoChaptersList(accessToken, selectedSubject.subjectId);
+  //     console.log('res from neochapter', res.data);
+  //     res.data.units.sort((a, b) => a.displaySeq - b.displaySeq);
+  //     setChapList(res.data.units);
+  //     setIsLoading(false);
+  //   } catch (error) {
+  //     console.log('chapter list error', error);
+  //     if (error?.response?.status === 401 || error.code === 'invalid_grant') {
+  //       navigation.reset({
+  //         index: 0,
+  //         routes: [{ name: 'Login' }],
+  //       });
+  //       await AsyncStorage.removeItem('accessToken');
+  //       setIsLoading(false);
+  //       notifyMessage('Login required');
+  //     } else {
+  //       notifyMessage('Something went wrong while fetching chapters');
+  //       navigation.goBack();
+  //     }
+  //   }
+  // };
 
-  const getDiagnosticsDetailsByUnitId = async (tpList) => {
-    setChapLoading(true);
-    const accessToken = await AsyncStorage.getItem('accessToken');
-    let queryParams = {
-      sort: [],
-      subjectId: selectedSubject.subjectId,
-      unitId: chapList[chapListIndex]?.unitId,
-    };
-    getDiagnosticsDetails(accessToken, queryParams)
-      .then((res) => {
-        // console.log('diagnostic data', res.data);
-        if (res.data?.length) {
-          const progressChap = res.data.find(
-            (val) => val.unitId === chapList[chapListIndex].unitId
-          );
-          if (progressChap) {
-            modifyChapList(progressChap, tpList);
-          }
-        }
-        setChapLoading(false);
-      })
-      .catch(async (error) => {
-        console.log('error From Diagnostics', error);
-        if (error?.response?.status === 401 || error.code === 'invalid_grant') {
-          navigation.reset({
-            index: 0,
-            routes: [{ name: 'Login' }],
-          });
-          await AsyncStorage.removeItem('accessToken');
-          setChapLoading(false);
-          notifyMessage('Login required');
-        } else {
-          notifyMessage('Something went wrong while fetching diagnostics details');
-        }
-      });
-  };
+  // const getDiagnosticsDetailsByUnitId = async (tpList) => {
+  //   setChapLoading(true);
+  //   const accessToken = await AsyncStorage.getItem('accessToken');
+  //   let queryParams = {
+  //     sort: [],
+  //     subjectId: selectedSubject.subjectId,
+  //     unitId: chapList[chapListIndex]?.unitId,
+  //   };
+  //   getDiagnosticsDetails(accessToken, queryParams)
+  //     .then((res) => {
+  //       // console.log('diagnostic data', res.data);
+  //       if (res.data?.length) {
+  //         const progressChap = res.data.find(
+  //           (val) => val.unitId === chapList[chapListIndex].unitId
+  //         );
+  //         if (progressChap) {
+  //           modifyChapList(progressChap, tpList);
+  //         }
+  //       }
+  //       setChapLoading(false);
+  //     })
+  //     .catch(async (error) => {
+  //       console.log('error From Diagnostics', error);
+  //       if (error?.response?.status === 401 || error.code === 'invalid_grant') {
+  //         navigation.reset({
+  //           index: 0,
+  //           routes: [{ name: 'Login' }],
+  //         });
+  //         await AsyncStorage.removeItem('accessToken');
+  //         setChapLoading(false);
+  //         notifyMessage('Login required');
+  //       } else {
+  //         notifyMessage('Something went wrong while fetching diagnostics details');
+  //       }
+  //     });
+  // };
 
-  const modifyChapList = (progressChap, tpList) => {
-    console.log('progressChap', progressChap);
-    if (progressChap.currentChapterStatus === 'INPROGRESS') {
-      setIsProgress(true);
-    } else {
-      setIsProgress(false);
-    }
-    if (tpList?.length) {
-      const tempList = tpList?.map((val) => {
-        const progress = progressChap?.chapterDetailsDtos?.find(
-          (ele) => ele.chapterId === val.chapterId
-        );
-        if (progress) {
-          const topics = val?.topics?.map((topic) => {
-            const topicStatus = progress?.topics?.find((pt) => pt.topicId === topic.topicId);
-            if (topicStatus?.state) {
-              return {
-                ...topic,
-                state: topicStatus.state,
-              };
-            }
-            return {
-              ...topic,
-            };
-          });
-          return {
-            ...val,
-            topics,
-            resumeId: progress.status === 'COMPLETED' ? '' : progressChap.id,
-            status: progress.status,
-            completionPercentage: progress.completionPercentage,
-          };
-        }
-        return {
-          ...val,
-        };
-      });
-      console.log('tempList', tempList);
-      setTopicList(tempList);
-      const selected = tempList?.find((val) => val.status === 'INPROGRESS');
-      if (selected) {
-        setSelectedTopic({ ...selected });
-      } else {
-        setSelectedTopic({ ...tempList[0] });
-      }
+  // const modifyChapList = (progressChap, tpList) => {
+  //   console.log('progressChap', progressChap);
+  //   if (progressChap.currentChapterStatus === 'INPROGRESS') {
+  //     setIsProgress(true);
+  //   } else {
+  //     setIsProgress(false);
+  //   }
+  //   if (tpList?.length) {
+  //     const tempList = tpList?.map((val) => {
+  //       const progress = progressChap?.chapterDetailsDtos?.find(
+  //         (ele) => ele.chapterId === val.chapterId
+  //       );
+  //       if (progress) {
+  //         const topics = val?.topics?.map((topic) => {
+  //           const topicStatus = progress?.topics?.find((pt) => pt.topicId === topic.topicId);
+  //           if (topicStatus?.state) {
+  //             return {
+  //               ...topic,
+  //               state: topicStatus.state,
+  //             };
+  //           }
+  //           return {
+  //             ...topic,
+  //           };
+  //         });
+  //         return {
+  //           ...val,
+  //           topics,
+  //           resumeId: progress.status === 'COMPLETED' ? '' : progressChap.id,
+  //           status: progress.status,
+  //           completionPercentage: progress.completionPercentage,
+  //         };
+  //       }
+  //       return {
+  //         ...val,
+  //       };
+  //     });
+  //     console.log('tempList', tempList);
+  //     setTopicList(tempList);
+  //     const selected = tempList?.find((val) => val.status === 'INPROGRESS');
+  //     if (selected) {
+  //       setSelectedTopic({ ...selected });
+  //     } else {
+  //       setSelectedTopic({ ...tempList[0] });
+  //     }
 
-      const road = tempList.map((val) => ({
-        id: val.chapterId,
-        name: val.displayNames[0].name,
-        completed: val.status === 'COMPLETED',
-        isStarted: val.status === 'INPROGRESS',
-      }));
+  //     const road = tempList.map((val) => ({
+  //       id: val.chapterId,
+  //       name: val.displayNames[0].name,
+  //       completed: val.status === 'COMPLETED',
+  //       isStarted: val.status === 'INPROGRESS',
+  //     }));
 
-      setRoadChapList(road);
-    }
-  };
+  //     setRoadChapList(road);
+  //   }
+  // };
 
   const showSelectedTopic = (chapterId) => {
     const temp = topicList.find((ele) => ele.chapterId === chapterId);
@@ -396,7 +387,7 @@ const NeoJourney = () => {
           </View>
           <ScrollView ref={scrollViewRef} horizontal={true} showsHorizontalScrollIndicator={false}>
             <View style={[Layout.row, { marginTop: '2%', marginBottom: '2%' }]}>
-              {subjectList.map((ele, i) => (
+              {subjectList.map((ele) => (
                 <TouchableOpacity
                   key={ele.subject}
                   style={[
@@ -625,14 +616,14 @@ const NeoJourney = () => {
                   {selectedTopic?.minCountDiagnostic ===
                     selectedTopic?.maxCountDiagnostic ||
                     selectedTopic?.minCountDiagnostic === 0 ? (
-                    <Text
-                      style={[
-                        Fonts.fontSizeSmall,
-                        Fonts.fontWeightSmall,
-                        { color: Colors.textGray },
-                      ]}
-                    >
-                      {/* {selectedTopic?.maxCountDiagnostic} mins per chapter{' '} */}
+                      <Text
+                        style={[
+                          Fonts.fontSizeSmall,
+                          Fonts.fontWeightSmall,
+                          { color: Colors.textGray },
+                        ]}
+                      >
+                        {/* {selectedTopic?.maxCountDiagnostic} mins per chapter{' '} */}
                       10-30 mins per chapter
                       </Text>
                     ) : (
@@ -1027,95 +1018,95 @@ const styles = StyleSheet.create({
   },
 });
 
-const chaptersList1 = [
-  {
-    id: 1,
-    name: 'Electric flux',
-    completed: false,
-    isStarted: false,
-  },
-  {
-    id: 2,
-    name: 'Electric field',
-    completed: false,
-    isStarted: false,
-  },
-  {
-    id: 3,
-    name: 'Electric charges and their conservation',
-    completed: false,
-    isStarted: false,
-  },
-  {
-    id: 4,
-    name: 'Electric potential',
-    completed: false,
-    isStarted: false,
-  },
-];
-const chaptersList2 = [
-  {
-    id: 1,
-    name: 'Electric flux',
-    completed: true,
-    isStarted: false,
-  },
-  {
-    id: 2,
-    name: 'Electric field',
-    completed: true,
-    isStarted: false,
-  },
-  {
-    id: 3,
-    name: 'Electric charges and their conservation',
-    completed: false,
-    isStarted: true,
-  },
-  {
-    id: 4,
-    name: 'Electric potential',
-    completed: false,
-    isStarted: false,
-  },
-];
-const chaptersList3 = [
-  {
-    id: 1,
-    name: 'Electric flux',
-    completed: true,
-    isStarted: false,
-  },
-  {
-    id: 2,
-    name: 'Electric field',
-    completed: true,
-    isStarted: false,
-  },
-  {
-    id: 3,
-    name: 'Electric charges and their conservation',
-    completed: true,
-    isStarted: false,
-  },
-  {
-    id: 4,
-    name: 'Electric potential',
-    completed: true,
-    isStarted: false,
-  },
-];
-const chaptersList4 = [
-  {
-    id: 1,
-    name: 'Electric flux',
-    completed: true,
-    isStarted: false,
-  },
-  {
-    id: 2,
-    name: 'Electric field',
-    completed: true,
-    isStarted: false,
-  },
-];
+// const chaptersList1 = [
+//   {
+//     id: 1,
+//     name: 'Electric flux',
+//     completed: false,
+//     isStarted: false,
+//   },
+//   {
+//     id: 2,
+//     name: 'Electric field',
+//     completed: false,
+//     isStarted: false,
+//   },
+//   {
+//     id: 3,
+//     name: 'Electric charges and their conservation',
+//     completed: false,
+//     isStarted: false,
+//   },
+//   {
+//     id: 4,
+//     name: 'Electric potential',
+//     completed: false,
+//     isStarted: false,
+//   },
+// ];
+// const chaptersList2 = [
+//   {
+//     id: 1,
+//     name: 'Electric flux',
+//     completed: true,
+//     isStarted: false,
+//   },
+//   {
+//     id: 2,
+//     name: 'Electric field',
+//     completed: true,
+//     isStarted: false,
+//   },
+//   {
+//     id: 3,
+//     name: 'Electric charges and their conservation',
+//     completed: false,
+//     isStarted: true,
+//   },
+//   {
+//     id: 4,
+//     name: 'Electric potential',
+//     completed: false,
+//     isStarted: false,
+//   },
+// ];
+// const chaptersList3 = [
+//   {
+//     id: 1,
+//     name: 'Electric flux',
+//     completed: true,
+//     isStarted: false,
+//   },
+//   {
+//     id: 2,
+//     name: 'Electric field',
+//     completed: true,
+//     isStarted: false,
+//   },
+//   {
+//     id: 3,
+//     name: 'Electric charges and their conservation',
+//     completed: true,
+//     isStarted: false,
+//   },
+//   {
+//     id: 4,
+//     name: 'Electric potential',
+//     completed: true,
+//     isStarted: false,
+//   },
+// ];
+// const chaptersList4 = [
+//   {
+//     id: 1,
+//     name: 'Electric flux',
+//     completed: true,
+//     isStarted: false,
+//   },
+//   {
+//     id: 2,
+//     name: 'Electric field',
+//     completed: true,
+//     isStarted: false,
+//   },
+// ];
