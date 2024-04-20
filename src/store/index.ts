@@ -29,6 +29,8 @@ import allSubscriptionPlan from './allSubscriptionPlan';
 import profileDetails from './profileDetails';
 import coinHistoryStore from './coinHistoryStore';
 import scholarshipSubject from './scholarshipSubject';
+import StudentDetailsSlice from './studentDetails/StudentDetailsSlice';
+
 const reducers = combineReducers({
   theme,
   assessmentData,
@@ -45,6 +47,7 @@ const reducers = combineReducers({
   profileDetails,
   coinHistoryStore,
   scholarshipSubject,
+  StudentDetailsSlice,
   [api.reducerPath]: api.reducer,
 });
 

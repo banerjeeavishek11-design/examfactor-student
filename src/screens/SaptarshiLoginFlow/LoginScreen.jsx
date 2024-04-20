@@ -25,6 +25,10 @@ import { useNavigation } from '@react-navigation/native';
 import { notifyMessage } from '../../utils/error-toast-API';
 import { loginByUsername } from '../../services/loginService';
 import { MMKV } from 'react-native-mmkv';
+import { jwtDecode } from 'jwt-decode';
+import { getStudentDetailsById } from '../../services/getStudentDetailsService';
+import { useDispatch } from 'react-redux';
+import setSubjectName from '../../store/studentDetails/StudentDetailsSlice';
 
 const storage = new MMKV();
 const LoginScreen = () => {
@@ -38,6 +42,7 @@ const LoginScreen = () => {
   const [showForgotPassword, setShowForgotPassword] = useState(false);
   const navigation = useNavigation();
   const { Fonts, Images, Layout } = useTheme();
+  const dispatch = useDispatch();
 
   const {
     control,
@@ -63,6 +68,9 @@ const LoginScreen = () => {
           index: 0,
           routes: [{ name: 'AuthorizecStack' }],
         });
+        const decodedPayload = jwtDecode(res.data.access_token);
+        // console.log('decodedPayload', decodedPayload?.preferred_username);
+        getStudentDetails(decodedPayload.preferred_username);
         // if (res.data?.temporary) {
         //   setOpensetNewPasswordBottomSheet(true);
         // } else {
@@ -82,6 +90,25 @@ const LoginScreen = () => {
           notifyMessage('Invalid UserName Or Passowrd');
           setIsLoading(false);
         }
+      });
+  };
+
+  const getStudentDetails = (userName) => {
+    const accessToken = storage.getString('access_token');
+    getStudentDetailsById(accessToken, userName)
+      .then((res) => {
+        console.log('getStudentDetailsById res', res.data.selectedSubjects);
+        storage.set('studentDetails', JSON.stringify(res.data.selectedSubjects));
+        dispatch(setSubjectName(res.data.selectedSubjects));
+        // dispatch(showSelectedClasses(res.data));
+        // navigation.reset({
+        //   index: 0,
+        //   routes: [{ name: 'AuthorizedStack' }],
+        // });
+      })
+      .catch((error) => {
+        console.log('error', error);
+        notifyMessage('Something Went Wrong', error);
       });
   };
 

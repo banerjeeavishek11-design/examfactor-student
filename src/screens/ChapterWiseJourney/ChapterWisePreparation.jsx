@@ -1,3 +1,5 @@
+/* eslint-disable prettier/prettier */
+/* eslint-disable @typescript-eslint/no-unused-vars */
 import { StyleSheet, Text, View, Image, Pressable } from 'react-native';
 import { TouchableOpacity } from 'react-native-gesture-handler';
 import React, { useState, useEffect, useRef } from 'react';
@@ -17,7 +19,9 @@ import todo from '../../data/todo';
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs';
 import ToDoTab from '../../navigators/TabNavigator/ToDoTab';
 import CompletedTab from '../../navigators/TabNavigator/CompletedTab';
+import { MMKV } from 'react-native-mmkv';
 
+const storage = new MMKV();
 var webengage = new WebEngage();
 
 const Tab = createMaterialTopTabNavigator();
@@ -49,6 +53,10 @@ const ChapterWisePreparation = (props) => {
   const scrollViewRef = useRef(null);
   let lockedIndex = 1;
   const [selectedSubject, setSelectedSubject] = useState(subjectList[0]);
+
+  const showDetails = storage.getString('studentDetails');
+  const teacherDetails = showDetails ? JSON.parse(showDetails) : null;
+  console.log('teacherDetails', teacherDetails);
 
   // console.log('mainChapListtt',mainChapList);
   // console.log('chapterListttt',chapterList);
@@ -259,7 +267,7 @@ const ChapterWisePreparation = (props) => {
         {/* <TouchableOpacity onPress={openToast}>
           <Text style={{ color: "white" }}>Open Payment</Text>
         </TouchableOpacity> */}
-       <ScrollView horizontal={true} showsHorizontalScrollIndicator={false}>
+        <ScrollView horizontal={true} showsHorizontalScrollIndicator={false}>
           <View
             style={{
               paddingBottom: '2%',
