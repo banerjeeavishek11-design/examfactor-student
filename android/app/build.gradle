@@ -94,9 +94,9 @@ android {
 
     compileSdkVersion rootProject.ext.compileSdkVersion
 
-    namespace "com.examfactor.learner"
+    namespace "com.examfactor"
     defaultConfig {
-        applicationId "com.examfactor.learner"
+        applicationId "com.examfactor"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode versionMajor * 10000 + versionMinor * 100 + versionPatch
@@ -104,7 +104,7 @@ android {
 
         println "#### | Version code: $versionCode"
         println "#### | Version name: $versionName"
-        manifestPlaceholders = [appAuthRedirectScheme: 'com.examfactor.learner']
+        manifestPlaceholders = [appAuthRedirectScheme: 'com.examfactor']
     }
 
     splits {

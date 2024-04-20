@@ -1,4 +1,4 @@
-package com.examfactor.learner;
+package com.examfactor;
 import android.content.Intent;
 import android.os.Bundle;
 import androidx.appcompat.app.AppCompatActivity;

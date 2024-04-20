@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 import { StyleSheet, Text, View, Image, ActivityIndicator, Alert } from 'react-native';
 import { TouchableOpacity } from 'react-native-gesture-handler';
 import React, { useState, useEffect, useRef } from 'react';
@@ -261,7 +262,7 @@ const CurrentChapters = () => {
   };
 
   const handleStartPractice = () => {
-    navigation.navigate("ChapterWiseJourneyInstructions");
+    navigation.navigate('ChapterWiseJourneyInstructions');
     // const practiceId =
     //   progress.id && progress.state === 'INPROGRESS' ? progress.id : 0;
     // const selectedTopics = topicData
@@ -420,7 +421,7 @@ const CurrentChapters = () => {
               contentContainerStyle={[
                 Layout.paddingForFullScreen,
                 {
-                  paddingTop: '0%',
+                  paddingTop: '%',
                   height: topicData?.length ? 'auto' : '100%',
                 },
               ]}

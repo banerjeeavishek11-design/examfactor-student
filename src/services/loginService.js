@@ -1,8 +1,9 @@
+/* eslint-disable prettier/prettier */
+/* eslint-disable no-irregular-whitespace */
 import axios from 'axios';
 import { host, loginService } from '../environment/Environment';
 
 export const loginByUsername = async (requiredBody) => {
-  console.log('requiredBody',requiredBody);
   return axios.post(`${loginService}/v1/auth/login`, requiredBody, {
     headers: {
       'Content-Type': 'application/json',

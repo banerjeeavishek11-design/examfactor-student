@@ -1,4 +1,4 @@
-package com.examfactor.learner;
+package com.examfactor;
 
 import android.app.Application;
 import com.facebook.react.PackageList;
