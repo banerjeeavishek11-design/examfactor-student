@@ -1,4 +1,6 @@
-import React from 'react';
+/* eslint-disable prettier/prettier */
+/* eslint-disable @typescript-eslint/no-unused-vars */
+import React, { useState } from 'react';
 import { View, Modal, StyleSheet, TouchableOpacity, Text } from 'react-native';
 import { Colors } from '../../theme/Variables';
 import { useTheme } from '../../hooks';
@@ -33,21 +35,31 @@ const BookmarkQuestionsFilterBottomsheet = (props) => {
   //   }
   // };
 
-  const handleToggle = (chapterCode, topicCode) => {
-    const newSelectedItem = [...selectedItem];
-    const index = newSelectedItem.indexOf(topicCode);
-    if (index !== -1) {
-      newSelectedItem.splice(index, 1);
-      setChapTopicList((prev) => prev.filter((e) => e !== `${chapterCode}:${topicCode}`));
-    } else {
-      newSelectedItem.push(topicCode);
-      setChapTopicList((prev) => [...prev, `${chapterCode}:${topicCode}`]);
-    }
-    setSelectedItem(newSelectedItem);
-  };
+  // const handleToggle = (chapterCode, topicCode) => {
+  //   const newSelectedItem = [...selectedItem];
+  //   const index = newSelectedItem.indexOf(topicCode);
+  //   if (index !== -1) {
+  //     newSelectedItem.splice(index, 1);
+  //     setChapTopicList((prev) => prev.filter((e) => e !== `${chapterCode}:${topicCode}`));
+  //   } else {
+  //     newSelectedItem.push(topicCode);
+  //     setChapTopicList((prev) => [...prev, `${chapterCode}:${topicCode}`]);
+  //   }
+  //   setSelectedItem(newSelectedItem);
+  // };
 
   const handleSearch = () => {
     getBookmarkQuestionsAfterFilter();
+  };
+  const [selectedSubtopics, setSelectedSubtopics] = useState([]);
+
+  const handleToggleNew = (chapterId, subtopicId) => {
+    const isSelected = selectedSubtopics.includes(`${chapterId}-${subtopicId}`);
+    if (isSelected) {
+      setSelectedSubtopics(selectedSubtopics.filter((id) => id !== `${chapterId}-${subtopicId}`));
+    } else {
+      setSelectedSubtopics([...selectedSubtopics, `${chapterId}-${subtopicId}`]);
+    }
   };
 
   return (
@@ -129,16 +141,18 @@ const BookmarkQuestionsFilterBottomsheet = (props) => {
                           </View>
 
                           <TouchableOpacity
-                            onPress={() => handleToggle(item.chapterCode, topic.topicCode)}
+                            // onPress={() => handleToggle(item.chapterCode, topic.topicCode)}
+                            onPress={() => handleToggleNew(item.id, topic.id)}
                             activeOpacity={0.8}
                           >
                             <View
                               style={[
                                 styles.checkbox,
-                                selectedItem.includes(topic.topicCode) && styles.checked,
+                                selectedSubtopics.includes(`${item.id}-${topic.id}`) &&
+                                  styles.checked,
                               ]}
                             >
-                              {selectedItem.includes(topic.topicCode) && (
+                              {selectedSubtopics.includes(`${item.id}-${topic.id}`) && (
                                 <Ionicons name="checkmark-outline" size={18} color="white" />
                               )}
                             </View>

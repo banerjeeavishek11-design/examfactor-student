@@ -1,3 +1,7 @@
+/* eslint-disable indent */
+/* eslint-disable quotes */
+/* eslint-disable prettier/prettier */
+/* eslint-disable @typescript-eslint/no-unused-vars */
 // import { StyleSheet, Text, View } from 'react-native';
 // import React, { useState } from 'react';
 // import SimpleLineIcons from 'react-native-vector-icons/SimpleLineIcons';
@@ -201,15 +205,15 @@
 //   },
 // });
 
-import { StyleSheet, Text, View } from "react-native";
-import React, { useState } from "react";
-import SimpleLineIcons from "react-native-vector-icons/SimpleLineIcons";
-import AntDesign from "react-native-vector-icons/AntDesign";
-import FontAwesome from "react-native-vector-icons/FontAwesome";
-import { useTheme } from "../../hooks";
-import { TouchableOpacity } from "react-native-gesture-handler";
-import { Colors } from "../../theme/Variables";
-import { color } from "react-native-elements/dist/helpers";
+import { StyleSheet, Text, View } from 'react-native';
+import React, { useState } from 'react';
+import SimpleLineIcons from 'react-native-vector-icons/SimpleLineIcons';
+import AntDesign from 'react-native-vector-icons/AntDesign';
+import FontAwesome from 'react-native-vector-icons/FontAwesome';
+import { useTheme } from '../../hooks';
+import { TouchableOpacity } from 'react-native-gesture-handler';
+import { Colors } from '../../theme/Variables';
+import { color } from 'react-native-elements/dist/helpers';
 
 const ChapterWiseStepper = (data, handleCheckbox, handleReset) => {
   const { Layout, Fonts } = useTheme();
@@ -297,6 +301,9 @@ const ChapterWiseStepper = (data, handleCheckbox, handleReset) => {
             //   arr.filter((ele) => ele.completedStatus).length - 1 != index
             //   ? '#3DD598'
             //   : '#4E4E58',
+            backgroundColor: '#3DD598',
+            right: 6,
+            bottom: 5,
           },
         ]}
       ></View>
@@ -309,8 +316,8 @@ const ChapterWiseStepper = (data, handleCheckbox, handleReset) => {
         style={[
           styles.stepperBoxround,
           {
-            borderColor: "#4E4E58",
-            backgroundColor: "green",
+            borderColor: '#4E4E58',
+            backgroundColor: '#3DD598',
           },
         ]}
       ></View>
@@ -440,7 +447,7 @@ const ChapterWiseStepper = (data, handleCheckbox, handleReset) => {
     //   </View>
     // </View>
 
-    <View style={{ flexDirection: "row" }}>
+    <View style={{ flexDirection: 'row' }}>
       <View
         style={[
           Layout.fullWidth,
@@ -449,22 +456,16 @@ const ChapterWiseStepper = (data, handleCheckbox, handleReset) => {
           {
             backgroundColor: Colors.CardBackgroundColor,
             borderRadius: 14,
-            height: "auto",
-            flexDirection: "row",
-            alignItems: "center",
+            height: 'auto',
+            flexDirection: 'row',
+            alignItems: 'center',
           },
         ]}
       >
-        <View style={[{ display: "flex", marginTop: 10 }, Layout.col]}>
-          <View
-            style={[
-              { display: "flex" },
-              Layout.row,
-              Layout.justifyContentBetween,
-            ]}
-          >
-            <View style={[{ display: "flex", width: "95%" }, Layout.row]}>
-              <View style={{ alignItems: "center" }}>
+        <View style={[{ display: 'flex', marginTop: 10 }, Layout.col]}>
+          <View style={[{ display: 'flex' }, Layout.row, Layout.justifyContentBetween]}>
+            <View style={[{ display: 'flex', width: '95%' }, Layout.row]}>
+              <View style={{ alignItems: 'center' }}>
                 <TouchableOpacity
                   // onPress={() => handleCheckbox(ele.id)}
                   style={[
@@ -473,23 +474,18 @@ const ChapterWiseStepper = (data, handleCheckbox, handleReset) => {
                     // : styles.uncheckBox,
                   ]}
                 >
-                  <AntDesign name="check" color={"black"} size={15} />
+                  <AntDesign name="check" color={'black'} size={15} />
                 </TouchableOpacity>
               </View>
-              <View
-                style={[
-                  Layout.row,
-                  Layout.justifyContentBetween,
-                  { width: "100%" },
-                ]}
-              >
+
+              <View style={[Layout.row, Layout.justifyContentBetween, { width: '100%' }]}>
                 <TouchableOpacity
                   activeOpacity={1}
                   style={{
-                    marginLeft: "5%",
-                    top: -3,
-                    flexDirection: "row",
+                    marginLeft: '5%',
+                    flexDirection: 'row',
                     gap: 5,
+                    alignSelf: 'center',
                   }}
                   // onPress={toggleOpen}
                 >
@@ -498,19 +494,19 @@ const ChapterWiseStepper = (data, handleCheckbox, handleReset) => {
                       styles.stepperText,
                       Fonts.fontSizeTiny,
                       Fonts.fontWeightSmall,
-                      { color: "#FFFFFF" },
+                      { color: '#FFFFFF' },
                     ]}
                   >
-                    {topicDetails.topicname}
+                    T{topicDetails.topicid}: {topicDetails.topicname}
                   </Text>
                 </TouchableOpacity>
 
-                <TouchableOpacity style={{ top: -3 }}>
+                <TouchableOpacity style={{}}>
                   <SimpleLineIcons
                     name="reload"
-                    color={Colors.white}
+                    color={Colors.textGray}
                     size={18}
-                    style={{opacity:0.5}}
+                    style={{ opacity: 1 }}
                   />
                 </TouchableOpacity>
               </View>
@@ -520,20 +516,47 @@ const ChapterWiseStepper = (data, handleCheckbox, handleReset) => {
           {topicDetails &&
             topicDetails.topicchildren &&
             topicDetails.topicchildren.map((ele, index) => (
-              <View key={index} style={[Layout.row, { alignItems: "center" }]}>
-                {renderSphere()}
-                {index !== 0 && renderLine()}
-                <Text
-                  style={[
-                    styles.stepperText,
-                    Fonts.fontSizeSmall,
-                    Fonts.fontWeightSmall,
-                    { color: "#3DD598" },
-                  ]}
+              <>
+                <View
+                  key={index}
+                  style={[Layout.row, { alignItems: 'center', paddingHorizontal: 3 }]}
                 >
-                  {ele.subtopicname}
-                </Text>
-              </View>
+                  {renderSphere()}
+                  {renderLine()}
+                  <Text
+                    style={[
+                      styles.stepperText,
+                      Fonts.fontSizeSmall,
+                      Fonts.fontWeightSmall,
+                      { color: '#3DD598', marginLeft: 15 },
+                    ]}
+                  >
+                    {ele.subtopicname}
+                  </Text>
+                </View>
+
+                <View
+                  style={{
+                    paddingHorizontal: 6,
+                    backgroundColor: '#3DD598',
+                    borderRadius: 3,
+                    justifyContent: 'center',
+                    position: 'absolute',
+                    top: -32,
+                  }}
+                >
+                  <Text
+                    style={{
+                      fontSize: 10,
+                      Colors: Colors.black,
+                      fontWeight: '700',
+                      textAlign: 'center',
+                    }}
+                  >
+                    Recently Activated
+                  </Text>
+                </View>
+              </>
             ))}
         </View>
       </View>
@@ -587,17 +610,17 @@ const styles = StyleSheet.create({
     height: 16,
     borderRadius: 16,
     borderWidth: 1,
-    justifyContent: "center",
-    alignItems: "center",
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   stepperBoxround: {
-    width: 15,
-    height: 15,
-    backgroundColor: "green",
+    width: 10,
+    height: 10,
+    backgroundColor: 'green',
     borderRadius: 16,
     borderWidth: 1,
-    justifyContent: "center",
-    alignItems: "center",
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   stepperBoxVerticalLine: {
     width: 1.5,
@@ -610,10 +633,10 @@ const styles = StyleSheet.create({
     height: 16,
     borderRadius: 4,
     borderWidth: 1,
-    borderColor: "#7AF4FC",
-    backgroundColor: "#7AF4FC",
-    justifyContent: "center",
-    alignItems: "center",
+    borderColor: '#7AF4FC',
+    backgroundColor: '#7AF4FC',
+    justifyContent: 'center',
+    alignItems: 'center',
   },
 
   uncheckBox: {
@@ -621,8 +644,8 @@ const styles = StyleSheet.create({
     height: 16,
     borderRadius: 4,
     borderWidth: 1,
-    borderColor: "#4E4E58",
-    justifyContent: "center",
-    alignItems: "center",
+    borderColor: '#4E4E58',
+    justifyContent: 'center',
+    alignItems: 'center',
   },
 });

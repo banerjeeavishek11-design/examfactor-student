@@ -1,4 +1,4 @@
-package com.examfactor.learner;
+package com.examfactor;
 
 import com.facebook.react.ReactActivity;
 import com.facebook.react.ReactActivityDelegate;
