@@ -101,11 +101,11 @@ const BookmarkedQuestions = () => {
     return () => clearTimeout(delay);
   }, []);
 
-  useEffect(() => {
-    if (selectedSubject) {
-      getBookmarkQuestions().catch(notifyMessage);
-    }
-  }, [getBookmarkQuestions, selectedSubject]);
+  // useEffect(() => {
+  //   if (selectedSubject) {
+  //     getBookmarkQuestions().catch(notifyMessage);
+  //   }
+  // }, [getBookmarkQuestions, selectedSubject]);
 
   // useEffect(() => {
   //   setIsFirstQuestion(currentQuestionIndex === 0);

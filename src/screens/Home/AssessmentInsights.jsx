@@ -302,7 +302,7 @@ const AssessmentInsights = () => {
                         color: Colors.white,
                         marginTop: '2%',
                         fontFamily: 'Poppins-Italic',
-                        opacity: Opacity.opacity,
+                        opacity: 0.7,
                       },
                     ]}
                   >
@@ -322,14 +322,14 @@ const AssessmentInsights = () => {
                         style={[
                           Fonts.fontSizeTiny,
                           Fonts.fontWeightTiny,
-                          { color: Colors.white, opacity: Opacity.opacity },
+                          { color: '#FFFFFF', opacity: 0.7},
                         ]}
                       >
                         {/* {item?.content || "Accuracy Percentage"} */}
                         Accuracy Percentage
                       </Text>
                       <Text
-                        style={[Fonts.fontSizeTiny, Fonts.fontWeightTiny, { color: Colors.white }]}
+                        style={[Fonts.fontSizeTiny, Fonts.fontWeightTiny, {opacity: 1, color: Colors.white }]}
                       >
                         {/* {Math.round(item?.percentage * 100) / 100 || "0.00"} */}
                         82 %
@@ -418,11 +418,12 @@ const styles = StyleSheet.create({
     width: '100%',
     height: 100,
     borderWidth: 1,
-    borderColor: 'white',
+    borderColor: 'rgba(255, 255, 255, 0.3)',
     borderRadius: 10,
     position: 'relative',
     marginTop: '5%',
   },
+  
   line: {
     position: 'absolute',
     top: '50%',
@@ -431,5 +432,6 @@ const styles = StyleSheet.create({
     borderBottomWidth: 1,
     borderBottomColor: 'white',
     marginHorizontal: -1,
+    opacity: 0.3
   },
 });

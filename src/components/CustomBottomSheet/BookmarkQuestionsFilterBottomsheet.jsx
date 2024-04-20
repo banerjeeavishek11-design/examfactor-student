@@ -28,10 +28,10 @@ const BookmarkQuestionsFilterBottomsheet = (props) => {
   // const handleToggle = (chapterCode, topicCode) => {
   //   if (selectedItem.includes(topicCode)) {
   //     setSelectedItem((prev) => prev.filter((e) => e !== topicCode));
-  //     setChapTopicList((prev) => prev.filter((e) => e !== `${chapterCode}:${topicCode}`));
+  //     setChapTopicList((prev) => prev.filter((e) => e !== ${chapterCode}:${topicCode}));
   //   } else {
   //     setSelectedItem((prev) => [...prev, topicCode]);
-  //     setChapTopicList((prev) => [...prev, `${chapterCode}:${topicCode}`]);
+  //     setChapTopicList((prev) => [...prev, ${chapterCode}:${topicCode}]);
   //   }
   // };
 

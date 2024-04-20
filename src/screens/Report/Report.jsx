@@ -251,6 +251,7 @@ const Report = () => {
                   Layout.alignItemsCenter,
                   Layout.justifyContentBetween,
                 ]}
+              // onPress={()=> navigation.navigate('SolutionScreen')}
               >
                 <Text
                   style={[
@@ -410,7 +411,7 @@ const Report = () => {
                 Layout.display,
                 Layout.row,
                 Layout.justifyContentBetween,
-                { marginTop: '5%' },
+                { marginTop: '5%', },
               ]}
             >
               <Text
@@ -423,6 +424,25 @@ const Report = () => {
               >
                 LEADERBOARD
               </Text>
+              <TouchableOpacity
+                onPress={() => navigation.navigate('LeaderboardScreen')}
+                style={{ flexDirection: 'row'}}
+              >
+                <Text
+                  style={[
+                    Fonts.fontSizeTiny,
+                    Fonts.fontWeightLarge,
+                    { color: Colors.buttonTextColor,top:1.5, },
+                  ]}
+                >
+                  SEE ALL
+                </Text>
+                <Image
+                  style={{ width: 10, height: 10, alignSelf: 'center' }}
+                  source={Images.assessment.seeAllArrow}
+                  resizeMode={'contain'}
+                />
+              </TouchableOpacity>
             </View>
             <View style={styles.content}>
               <View>
@@ -470,8 +490,8 @@ const Report = () => {
             <View>
               <Text
                 style={[
-                  Fonts.fontSizeExtraSmall,
-                  Fonts.fontWeightLarge,
+                  Fonts.fontSizeTiny,
+                  Fonts.fontWeightSmall,
                   {
                     color: Colors.white,
                     marginTop: '8%',

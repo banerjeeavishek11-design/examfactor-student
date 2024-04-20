@@ -225,6 +225,8 @@ const ChapterWiseStepper = (data, handleCheckbox, handleReset) => {
   const [topicDetails, setTopicDetails] = useState(data.data);
   let i = 0;
 
+  console.log('topicDetails', topicDetails);
+
   // const renderName = (ele) => {
   //   if (open) {
   //     return (
@@ -290,7 +292,7 @@ const ChapterWiseStepper = (data, handleCheckbox, handleReset) => {
   //   } else return null;
   // };
 
-  const renderLine = (ele, arr, index) => {
+  const renderLine = () => {
     return (
       <View
         style={[
@@ -591,7 +593,7 @@ const ChapterWiseStepper = (data, handleCheckbox, handleReset) => {
   //             },
   //           ]}
 
-  //         >{`T${topicDetails.topicid}: ${topicDetails.topicname}`}</Text>
+  //         >{T${topicDetails.topicid}: ${topicDetails.topicname}}</Text>
 
   //       </View>
 

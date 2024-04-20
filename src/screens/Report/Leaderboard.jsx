@@ -6,11 +6,31 @@ import { useTheme } from '../../hooks';
 import { useNavigation } from '@react-navigation/native';
 import { useRoute } from '@react-navigation/native';
 import { ScrollView } from 'react-native-gesture-handler';
+// import leaderboardData from '../../data/leaderboardData'
+
+const leaderboardData = [
+  { name: 'John Doe', rank: 2 },
+  { name: 'Jane Smith', rank: 3 },
+  { name: 'Alice Johnson', rank: 4 },
+  { name: 'Bob Brown', rank: 5 },
+  { name: 'Eve White', rank: 7 },
+  { name: 'Eve John', rank: 8 },
+  { name: 'John White', rank: 9 },
+  { name: 'Eve White', rank: 10 },
+  { name: 'John White', rank:11 },
+  { name: 'Eve John', rank: 12 },
+  { name: 'John White', rank: 13},
+  { name: 'Eve John', rank: 14},
+
+];
+
 const Leaderboard = () => {
   const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
   const route = useRoute();
-  const leaderboardData = route.params?.leaderboardData || [];
+  // const leaderboardData = route.params?.leaderboardData || [];
+
+  // console.log('leaderboardDataaaaaaaaaa',leaderboardData)
 
   const backToReportScreen = () => {
     navigation.goBack();
@@ -45,13 +65,7 @@ const Leaderboard = () => {
               </Text>
             </View>
           </TouchableOpacity>
-          <TouchableOpacity onPress={goToCoinScreen}>
-            <Image
-              style={{ width: 28, height: 28 }}
-              source={Images.header.coin}
-              resizeMode={'contain'}
-            />
-          </TouchableOpacity>
+        
         </View>
       </View>
       <ScrollView>
@@ -62,7 +76,7 @@ const Leaderboard = () => {
                 Avishek
               </Text>
               <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white }]}>
-                (your rank) 1
+               {'(your rank) 1'}
               </Text>
             </View>
             {leaderboardData.map((item, index) => (
@@ -74,10 +88,10 @@ const Leaderboard = () => {
                   index === leaderboardData.length - 1 && styles.lastRow,
                 ]}
               >
-                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}>
+                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, {opacity: 0.7, color: Colors.white }]}>
                   {item.name}
                 </Text>
-                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}>
+                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, {opacity: 0.7, color: Colors.white }]}>
                   {item.rank}
                 </Text>
               </View>

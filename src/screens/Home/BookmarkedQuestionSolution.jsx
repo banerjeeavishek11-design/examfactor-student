@@ -6,6 +6,7 @@ import { Colors, Opacity } from '../../theme/Variables';
 import { useNavigation, useRoute } from '@react-navigation/native';
 import { ContentParser } from '../../components';
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
+import AntDesign from 'react-native-vector-icons/AntDesign';
 import { Divider } from 'react-native-paper';
 
 const BookmarkedQuestionSolution = () => {
@@ -81,14 +82,15 @@ const BookmarkedQuestionSolution = () => {
 
   return (
     <View style={[Layout.container]}>
-      {/* <ScrollView> */}
       <View style={[Layout.paddingForFullScreen]}>
+
         <View
           style={[
             Layout.display,
             Layout.row,
             Layout.justifyContentBetween,
             Layout.alignItemsCenter,
+            { marginBottom: '2%' }
           ]}
         >
           <TouchableOpacity onPress={() => navigation.goBack()}>
@@ -117,15 +119,16 @@ const BookmarkedQuestionSolution = () => {
         </View>
 
         <ScrollView
-          contentContainerStyle={[Layout.paddingForFullScreen, { paddingBottom: '15%' }]}
+          // contentContainerStyle={[Layout.paddingForFullScreen]}
           overScrollMode="never"
           showsHorizontalScrollIndicator={false}
+          style={{ marginBottom: '25%' }}
         >
           <View style={{ width: 94, height: 21 }}>
             <Text
               style={[
                 Fonts.poppins,
-                { fontSize: 16, fontWeight: 600, color: '#FFFFFF', marginBottom: '3%' },
+                { fontSize: 16, fontWeight: 600, color: '#FFFFFF', marginBottom: '4%' },
               ]}
             >
               Question 1/18
@@ -387,8 +390,85 @@ const BookmarkedQuestionSolution = () => {
             <ContentParser content={questions.solution} />
           </View>
         </ScrollView>
+
+        <View style={{ alignSelf: 'center', width: '100%', backgroundColor: 'red', }}>
+          <View
+            style={[
+              Layout.rowHCenter,
+              Layout.justifyContentBetween,
+              // Layout.paddingForFullScreen,
+              { width: '100%', position: 'absolute', bottom:22 },
+            ]}
+          >
+            <TouchableOpacity
+              style={[
+                styles.previousAndNextBtn,
+                Layout.alignItemsCenter,
+                Layout.row,
+                Layout.justifyContentCenter,
+                {
+                  backgroundColor: Colors.categoryScreenbuttonBackgroundColor,
+                  opacity: 0.5
+                }
+                // {
+                //   backgroundColor: Colors.categoryScreenbuttonBackgroundColor,
+                //   opacity: currentQuestionIndexFromSolution === 0 ? 0.5 : 1,
+                // },
+              ]}
+            // disabled={currentQuestionIndexFromSolution === 0}
+            // onPress={handlePrev}
+            >
+              <AntDesign name="arrowleft" color={'#27D4FA'} size={20} style={{ opacity: 0.5 }} />
+              <Text
+                style={[
+                  Fonts.fontSizeRegular,
+                  Fonts.fontWeightRegular,
+                  { opacity: 0.5, color: Colors.buttonTextColor, marginLeft: '6%' },
+                ]}
+              >
+                Previous
+              </Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={[
+                styles.previousAndNextBtn,
+                Layout.alignItemsCenter,
+                Layout.row,
+                Layout.justifyContentCenter,
+                {
+                  backgroundColor: Colors.categoryScreenbuttonBackgroundColor,
+                  opacity: 1
+                }
+                // {
+                //   backgroundColor: Colors.categoryScreenbuttonBackgroundColor,
+                //   opacity:
+                //     currentQuestionIndexFromSolution >=
+                //       viewReportDetails?.sections[sectionIndex].questions.length - 1
+                //       ? 0.5
+                //       : 1,
+                // },
+              ]}
+            // disabled={
+            //   currentQuestionIndexFromSolution >=
+            //   viewReportDetails?.sections[sectionIndex].questions.length - 1
+            // }
+            // onPress={handleNext}
+            >
+              <Text
+                style={[
+                  Fonts.fontSizeRegular,
+                  Fonts.fontWeightRegular,
+                  { color: Colors.buttonTextColor },
+                ]}
+              >
+                Next
+              </Text>
+              <AntDesign name="arrowright" color={'#27D4FA'} size={20} style={{ marginLeft: '6%' }} />
+            </TouchableOpacity>
+          </View>
+        </View>
+
       </View>
-      {/* </ScrollView> */}
     </View>
   );
 };
@@ -405,5 +485,13 @@ const styles = StyleSheet.create({
     margin: 6,
     marginLeft: 0,
     justifyContent: 'center',
+  },
+  previousAndNextBtn: {
+    minWidth: '49%',
+    height: 50,
+    borderRadius: 9,
+    marginTop: '5%',
+    justifyContent: 'center',
+    alignItems: 'center',
   },
 });

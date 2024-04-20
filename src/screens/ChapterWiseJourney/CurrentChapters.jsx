@@ -69,7 +69,7 @@ const CurrentChapters = () => {
 
   // useEffect(() => {
   //   getTopicsList();
-  //   const tabPath = `/post-login/PracticeTab/ChapterWisePreparation/CurrentChapters`;
+  //   const tabPath = /post-login/PracticeTab/ChapterWisePreparation/CurrentChapters;
   //   userActivity(tabPath);
   // }, []);
 

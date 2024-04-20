@@ -36,6 +36,42 @@ const DiagonisticTopicAndSubtopicBottomSheet = (props) => {
     setDiagonisticTopicAndSubTopicBottomSheetVisible(false);
   };
 
+  const renderSphere = () => {
+    return (
+      <View
+        style={[
+          styles.stepperBoxround,
+          {
+            borderColor: "#4E4E58",
+            backgroundColor: "#3DD598",
+            right: 24
+          },
+        ]}
+      ></View>
+    );
+  };
+
+  const renderLine = () => {
+    return (
+      <View
+        style={[
+          styles.stepperBoxVerticalLine,
+          {
+            // backgroundColor:'#4E4E58'
+            // ele.completedStatus &&
+            //   arr.filter((ele) => ele.completedStatus).length - 1 != index
+            //   ? '#3DD598'
+            //   : '#4E4E58',
+            backgroundColor: '#3DD598',
+            right: 6,
+            bottom: 5,
+          },
+        ]}
+      >
+      </View>
+    );
+  };
+
   return (
     <View style={styles.container}>
       <Modal
@@ -112,17 +148,21 @@ const DiagonisticTopicAndSubtopicBottomSheet = (props) => {
                   {selectedChapter?.map((ele, i) => (
                     <View
                       key={ele.topicId}
-                      style={[Layout.row, { marginLeft: '2%', width: '90%' }]}
+                      style={[Layout.row, { marginLeft: '2%', width: '90%', }]}
                     >
+                      
                       <View
                         style={{
-                          width: 2,
+                          width: 1,
                           height: '100%',
                           marginLeft: 11,
                           backgroundColor: ele.completedStatus === 2 ? '#3DD598' : '#4E4E58',
                           borderRadius: 10,
+                          backgroundColor: '#3DD598'
                         }}
                       ></View>
+                      
+                     
 
                       <View style={{ marginBottom: 0 }}>
                         <View
@@ -144,6 +184,7 @@ const DiagonisticTopicAndSubtopicBottomSheet = (props) => {
                                   ele.completedStatus === 2
                                     ? '#3DD598'
                                     : Colors.CardBackgroundColor,
+                                   
                               },
                             ]}
                           >
@@ -178,6 +219,7 @@ const DiagonisticTopicAndSubtopicBottomSheet = (props) => {
                                 right: 4.5,
                                 marginTop: '6%',
                                 marginBottom: i === ele?.subTopics?.length - 1 ? '10%' : 0,
+                                
                               },
                             ]}
                           >
@@ -193,6 +235,7 @@ const DiagonisticTopicAndSubtopicBottomSheet = (props) => {
                             ) : null}
 
                             <View style={[Layout.rowHCenter, { marginLeft: '8%' }]}>
+                            {renderSphere()}
                               <Text
                                 style={[
                                   Fonts.fontSizeSmall,
@@ -203,6 +246,7 @@ const DiagonisticTopicAndSubtopicBottomSheet = (props) => {
                                         ? '#3DD598'
                                         : Colors.streakTextColor,
                                     marginTop: '2%',
+                                    right: 8
                                   },
                                 ]}
                               >
@@ -261,10 +305,10 @@ const styles = StyleSheet.create({
   },
 
   stepperBox: {
-    width: 25,
-    height: 25,
+    width: 23,
+    height: 23,
     borderRadius: 15,
-    borderWidth: 2,
+    borderWidth: 1,
     justifyContent: 'center',
     alignItems: 'center',
     // marginBottom:12
@@ -276,6 +320,15 @@ const styles = StyleSheet.create({
   },
   stepperText: {
     textAlign: 'justify',
+  },
+  stepperBoxround: {
+    width: 10,
+    height: 10,
+    backgroundColor: "green",
+    borderRadius: 16,
+    borderWidth: 1,
+    justifyContent: "center",
+    alignItems: "center",
   },
 });
 
