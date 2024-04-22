@@ -5,6 +5,7 @@ import Svg, { Text as SvgText } from 'react-native-svg';
 import CircularProgress from 'react-native-circular-progress-indicator';
 
 const ProgressBar = ({ progress, fontColor, alignment }) => {
+  console.log('progress',progress)
   const getAlignment = () => {
     if (alignment === 'right') {
       return 'end';

@@ -32,7 +32,9 @@ import { formatSeconds } from '../../utils/date-time-utility';
 import { notifyMessage } from '../../utils/error-toast-API';
 import RadioOptions from '../ChapterWiseJourney/RadioOptions';
 import CheckBoxOptions from '../ChapterWiseJourney/CheckBoxOptions';
+import { MMKV } from 'react-native-mmkv';
 
+const storage = new MMKV();
 let interval;
 
 const DiagnosTicsAssessment = () => {
@@ -61,6 +63,11 @@ const DiagnosTicsAssessment = () => {
   const [diagnosticChapterCompleteBottomSheet, setDiagnosticChapterCompleteBottomSheet] =
     useState(false);
 
+  const studentloginAlldetails = storage.getString('studentlogindetails');
+  const studentAllDetails = studentloginAlldetails ? JSON.parse(studentloginAlldetails) : null;
+
+  console.log('gradeCodeeeeeee', studentAllDetails.gradeId);
+
   useEffect(() => {
     getQuestionsList().catch(notifyMessage);
   }, []);
@@ -83,16 +90,22 @@ const DiagnosTicsAssessment = () => {
   const getQuestionsList = async () => {
     setLoading(true);
     const accessToken = await AsyncStorage.getItem('accessToken');
+    console.log('accessToken', accessToken);
     const requiredBody = {
       subjectCode: subjectId,
       unitCode: unitId,
       chapterCode: chapterId,
+      examCode: 'CBSE',
+      gradeCode: studentAllDetails.gradeId,
     };
+
     try {
       let quizData;
       if (resumeId) {
+        console.log(resumeId);
         quizData = await resumeNeoJourney(accessToken, resumeId, 'resume');
       } else {
+        console.log('requiredBody', requiredBody);
         quizData = await neoQuestionList(accessToken, requiredBody);
       }
       if (quizData?.data) {

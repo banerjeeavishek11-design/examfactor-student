@@ -30,6 +30,7 @@ import profileDetails from './profileDetails';
 import coinHistoryStore from './coinHistoryStore';
 import scholarshipSubject from './scholarshipSubject';
 import StudentDetailsSlice from './studentDetails/StudentDetailsSlice';
+import loginAllDetailsSlice from './loginAllDetails';
 
 const reducers = combineReducers({
   theme,
@@ -48,6 +49,7 @@ const reducers = combineReducers({
   coinHistoryStore,
   scholarshipSubject,
   StudentDetailsSlice,
+  loginAllDetailsSlice,
   [api.reducerPath]: api.reducer,
 });
 

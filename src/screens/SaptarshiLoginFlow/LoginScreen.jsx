@@ -29,6 +29,8 @@ import { jwtDecode } from 'jwt-decode';
 import { getStudentDetailsById } from '../../services/getStudentDetailsService';
 import { useDispatch } from 'react-redux';
 import setSubjectName from '../../store/studentDetails/StudentDetailsSlice';
+import { loginalldetails, setloginalldetails } from '../../store/loginAllDetails'
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const storage = new MMKV();
 const LoginScreen = () => {
@@ -56,7 +58,7 @@ const LoginScreen = () => {
     data['mode'] = 'USERNAME_PASSWORD';
     loginByUsername(data)
       .then((res) => {
-        console.log('res', res);
+        // console.log('ressssss',res)
         // navigation.reset({
         //   index: 0,
         //   routes: [{ name: 'AuthorizedStack' }],
@@ -64,6 +66,7 @@ const LoginScreen = () => {
         // navigation.navigate('AuthorizecStack');
         storage.set('username', data.userName);
         storage.set('access_token', res.data.access_token);
+        // AsyncStorage.setItem('accessToken',res.data.access_token)
         navigation.reset({
           index: 0,
           routes: [{ name: 'AuthorizecStack' }],
@@ -97,9 +100,18 @@ const LoginScreen = () => {
     const accessToken = storage.getString('access_token');
     getStudentDetailsById(accessToken, userName)
       .then((res) => {
-        console.log('getStudentDetailsById res', res.data.selectedSubjects);
+        // console.log("getStudentDetailsById ressssss ", res.data)
+        // console.log('getStudentDetailsById res ', res.data.selectedSubjects);
         storage.set('studentDetails', JSON.stringify(res.data.selectedSubjects));
-        dispatch(setSubjectName(res.data.selectedSubjects));
+        storage.set('studentlogindetails', JSON.stringify(res.data));
+
+
+        // dispatch(setSubjectName(res.data.selectedSubjects));
+
+        // dispatch(setloginalldetails(res.data));
+
+        // dispatch(setLoginDetails(res.data.categoryId , res.data.gradeId, res.data.gradeLevel ,res.data.orgId ,res.data.sectionTag, res.data.selectedSubjects ));
+
         // dispatch(showSelectedClasses(res.data));
         // navigation.reset({
         //   index: 0,

@@ -7,6 +7,7 @@ import DiagonisticTopicAndSubtopicBottomSheet from '../CustomBottomSheet/Diagoni
 import { Colors, Opacity } from '../../theme/Variables';
 
 const ChapterStepper = ({ list, handlePress }) => {
+  console.log('List', list)
   const { Layout, Images, Fonts } = useTheme();
   const [
     diagonisticTopicAndSubTopicBottomSheetVisible,
@@ -27,6 +28,7 @@ const ChapterStepper = ({ list, handlePress }) => {
     }
   }, [list]);
 
+  // console.log('list', list)
   const buttonClick = (name, id) => {
     const sortedSelectedChapter = list.find((ele) => ele.id === id);
     const topicList = sortedSelectedChapter.topics

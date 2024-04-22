@@ -14,6 +14,7 @@ import appVersion from '../../../package.json';
 // import { current } from '../../../env.current.json';
 
 // const appEnv = current === 'prod' ? '' : `-${current}`;
+import { MMKV } from 'react-native-mmkv';
 
 import {
   ReferandearnBottomsheet,
@@ -41,6 +42,8 @@ var webengage = new WebEngage();
 const SidebarUnAuthed = (props) => {
   const { Fonts, Layout, Images } = useTheme();
   const navigation = useNavigation();
+  const storage = new MMKV();
+  const userName = storage.getString('username');
   const [referAndEarnBottomsheetVisible, setreferAndEarnBottomsheetVisible] = React.useState(false);
   const [coinRedemptionBottomSheetVisible, setCoinRedemptionBottomSheetVisible] = useState(false);
   const [rateUsBottomSheet, setRateUsBottomsheet] = useState(false);
@@ -241,38 +244,46 @@ const SidebarUnAuthed = (props) => {
     Linking.openURL('https://www.examfactor.com/privacy-policy/').catch(notifyMessage);
   };
 
-  const logOut = async () => {
-    try {
-      const refreshToken = await AsyncStorage.getItem('refreshToken');
-      const accessToken = await AsyncStorage.getItem('accessToken');
-      const result = await userLogOut(accessToken, refreshToken);
-      // const result = await logOut(config, {
-      //   idToken: idToken,
-      //   postLogoutRedirectUrl: "examfactor://home",
-      // });
-      webengage.user.logout();
-      await AsyncStorage.removeItem('accessToken');
-      await AsyncStorage.removeItem('refreshToken');
-      await AsyncStorage.removeItem('selectedGoals');
-      navigation.reset({
-        index: 0,
-        routes: [{ name: 'Login' }],
-      });
-    } catch (error) {
-      console.log('logout error', error);
-      if (error?.response?.status === 401 || error.code === 'invalid_grant') {
-        navigation.reset({
-          index: 0,
-          routes: [{ name: 'Login' }],
-        });
-        await AsyncStorage.removeItem('accessToken');
-        setLoading(false);
-        // notifyMessage('Login required');
-      } else {
-        // notifyMessage('Something went wrong while logging out');
-        navigation.goBack();
-      }
-    }
+  // const logOut = async () => {
+  //   try {
+  //     const refreshToken = await AsyncStorage.getItem('refreshToken');
+  //     const accessToken = await AsyncStorage.getItem('accessToken');
+  //     const result = await userLogOut(accessToken, refreshToken);
+  //     // const result = await logOut(config, {
+  //     //   idToken: idToken,
+  //     //   postLogoutRedirectUrl: "examfactor://home",
+  //     // });
+  //     webengage.user.logout();
+  //     await AsyncStorage.removeItem('accessToken');
+  //     await AsyncStorage.removeItem('refreshToken');
+  //     await AsyncStorage.removeItem('selectedGoals');
+  //     navigation.reset({
+  //       index: 0,
+  //       routes: [{ name: 'Login' }],
+  //     });
+  //   } catch (error) {
+  //     console.log('logout error', error);
+  //     if (error?.response?.status === 401 || error.code === 'invalid_grant') {
+  //       navigation.reset({
+  //         index: 0,
+  //         routes: [{ name: 'Login' }],
+  //       });
+  //       await AsyncStorage.removeItem('accessToken');
+  //       setLoading(false);
+  //       // notifyMessage('Login required');
+  //     } else {
+  //       // notifyMessage('Something went wrong while logging out');
+  //       navigation.goBack();
+  //     }
+  //   }
+  // };
+
+  const logOut = () => {
+    storage.clearAll('username');
+    navigation.reset({
+      index: 0,
+      routes: [{ name: 'Login' }],
+    });
   };
 
   return (
@@ -387,7 +398,7 @@ const SidebarUnAuthed = (props) => {
                     <Text
                       style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white }]}
                     >
-                      Viney Dua
+                    {userName}
                     </Text>
 
                     <Text
@@ -1086,9 +1097,7 @@ const SidebarUnAuthed = (props) => {
           <View>
             <TouchableOpacity
               style={{ marginVertical: 40 }}
-              onPress={() => {
-                logOut().catch(notifyMessage);
-              }}
+              onPress={() => logOut()}
             >
               <Text
                 style={[

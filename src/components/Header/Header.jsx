@@ -6,24 +6,37 @@ import {
   TouchableOpacity,
   RefreshControl,
   Alert,
-} from "react-native";
-import React, { useState, useEffect } from "react";
-import { Colors } from "../../theme/Variables";
-import { useTheme } from "../../hooks";
-import { useNavigation, DrawerActions } from "@react-navigation/native";
-import { useSelector } from "react-redux";
-import AsyncStorage from "@react-native-async-storage/async-storage";
-import { getCoin } from "../../services/coinService";
-import { storeAllCoin } from "../../store/coinStore";
-import { useDispatch } from "react-redux";
-import { notifyMessage } from "../../utils/error-toast-API";
+} from 'react-native';
+import React, { useState, useEffect } from 'react';
+import { Colors } from '../../theme/Variables';
+import { useTheme } from '../../hooks';
+import { useNavigation, DrawerActions } from '@react-navigation/native';
+import { useSelector } from 'react-redux';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { getCoin } from '../../services/coinService';
+import { storeAllCoin } from '../../store/coinStore';
+import { useDispatch } from 'react-redux';
+import { notifyMessage } from '../../utils/error-toast-API';
+import {showloginAllDetails} from '../../store/loginAllDetails'
+import { MMKV } from 'react-native-mmkv';
 
+const storage = new MMKV();
 const Header = ({ goToCoinScreen, openCategoryBottomSheet, refresh }) => {
   const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
   const dispatch = useDispatch();
   const selectedGoals = useSelector((state) => state.myGoalData.chooseMyGoalDataContainer);
   const coinVal = useSelector((state) => state.coinStore.coinContainer);
+
+  const studentloginAlldetails = storage.getString('studentlogindetails');
+  const studentAllDetails = studentloginAlldetails ? JSON.parse(studentloginAlldetails) : null;
+
+  // const loginDetailss = useSelector((state) => state.loginAllDetails.loginalldetails);
+  const loginDetailss = useSelector((state) => state);
+
+
+  // console.log('studentAllDetailssssssssssssssssssssssss',studentAllDetails);
+
 
   useEffect(() => {
     // getAllCoin();
@@ -40,24 +53,24 @@ const Header = ({ goToCoinScreen, openCategoryBottomSheet, refresh }) => {
   //   examName?.charAt(0).toUpperCase() + examName?.slice(1).toLowerCase();
 
   const getAllCoin = async () => {
-    const accessToken = await AsyncStorage.getItem("accessToken");
+    const accessToken = await AsyncStorage.getItem('accessToken');
     await getCoin(accessToken)
       .then((res) => {
         const currentBalance = res.data.currentBalance;
-        console.log("coin balance", currentBalance);
+        console.log('coin balance', currentBalance);
         dispatch(storeAllCoin(currentBalance));
       })
       .catch(async (error) => {
-        console.log("errorfromCoin", error);
-        if (error?.response?.status === 401 || error.code === "invalid_grant") {
+        console.log('errorfromCoin', error);
+        if (error?.response?.status === 401 || error.code === 'invalid_grant') {
           navigation.reset({
             index: 0,
-            routes: [{ name: "Login" }],
+            routes: [{ name: 'Login' }],
           });
-          await AsyncStorage.removeItem("accessToken");
-          notifyMessage("Login required");
+          await AsyncStorage.removeItem('accessToken');
+          notifyMessage('Login required');
         } else {
-          notifyMessage("Something went wrong while fetching prices");
+          notifyMessage('Something went wrong while fetching prices');
         }
       });
   };
@@ -67,18 +80,13 @@ const Header = ({ goToCoinScreen, openCategoryBottomSheet, refresh }) => {
   };
 
   const goToNotificationScreen = () => {
-    navigation.navigate("Notification");
+    navigation.navigate('Notification');
   };
 
   return (
     <View style={[Layout.paddingForFullScreen]}>
       <View
-        style={[
-          Layout.rowHCenter,
-          Layout.justifyContentBetween,
-          Layout.display,
-          { width: "100%" },
-        ]}
+        style={[Layout.rowHCenter, Layout.justifyContentBetween, Layout.display, { width: '100%' }]}
       >
         <View>
           <Text
@@ -94,12 +102,13 @@ const Header = ({ goToCoinScreen, openCategoryBottomSheet, refresh }) => {
             numberOfLines={1}
             ellipsizeMode="tail"
           >
-            CBSE Class IX
+            {/* CBSE Class IX */}
+            {studentAllDetails.gradeId}
           </Text>
         </View>
         <View style={[Layout.rowHCenter, Layout.justifyContentBetween, Layout.display]}>
           <TouchableOpacity
-            style={{ borderColor: "transparent", borderWidth: 1,bottom:3 }}
+            style={{ borderColor: 'transparent', borderWidth: 1, bottom: 3 }}
             onPress={goToNotificationScreen}
             // onPress={()=> Alert("Go to notifications")}
           >
@@ -115,11 +124,10 @@ const Header = ({ goToCoinScreen, openCategoryBottomSheet, refresh }) => {
             <Image
               style={{ width: 22, height: 23 }}
               source={Images.header.user}
-              resizeMode={"contain"}
+              resizeMode={'contain'}
             />
           </TouchableOpacity>
         </View>
-
       </View>
     </View>
   );
@@ -131,49 +139,49 @@ const styles = StyleSheet.create({
   button: {
     height: 42,
     borderRadius: 12,
-    backgroundColor: "#22222F",
+    backgroundColor: '#22222F',
     paddingLeft: 20,
     paddingRight: 20,
-    alignItems: "center",
-    justifyContent: "center",
+    alignItems: 'center',
+    justifyContent: 'center',
     margin: 6,
     borderWidth: 1,
-    borderColor: "#22222F",
+    borderColor: '#22222F',
   },
   activeButton: {
-    borderColor: "#27D4FA",
+    borderColor: '#27D4FA',
   },
   buttonText: {
-    color: "#94939B",
+    color: '#94939B',
   },
   activeButtonText: {
-    color: "#27D4FA",
+    color: '#27D4FA',
   },
   container: {
-    flexDirection: "column",
-    alignItems: "center",
+    flexDirection: 'column',
+    alignItems: 'center',
   },
   icon: {
     width: 22,
     height: 23,
-    
-    marginRight: "4%",
+
+    marginRight: '4%',
   },
   badge: {
-    backgroundColor:"#F63434",
+    backgroundColor: '#F63434',
     width: 8,
     height: 8,
     borderRadius: 100,
-    justifyContent: "center",
-    alignItems: "center",
+    justifyContent: 'center',
+    alignItems: 'center',
     top: 10,
     left: 6,
     zIndex: 5,
-    position: "relative",
+    position: 'relative',
   },
   badgeText: {
     fontSize: 5,
-    fontWeight: "600",
-    color: "white",
+    fontWeight: '600',
+    color: 'white',
   },
 });

@@ -10,81 +10,62 @@ import { TouchableOpacity } from 'react-native-gesture-handler';
 import { Colors } from '../../theme/Variables';
 import { useTheme } from '../../hooks';
 import { useNavigation } from '@react-navigation/native';
-// import { useRoute } from '@react-navigation/native';
+import { useRoute } from '@react-navigation/native';
 // import { useSelector } from 'react-redux';
 
 const ScholarShipTestInstructionScreen = () => {
   const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
-  // const route = useRoute();
-  // const {
-  //   topic,
-  //   minCountDiagnostic,
-  //   maxCountDiagnostic,
-  //   subjectId,
-  //   chapterId,
-  //   unitId,
-  //   resumeId,
-  // } = route.params;
+  const route = useRoute();
+  const {
+    topic,
+    minCountDiagnostic,
+    maxCountDiagnostic,
+    subjectId,
+    chapterId,
+    unitId,
+    resumeId,
+  } = route.params;
+
+  const parts = chapterId.split("-");
+  const lastElement = parts[parts.length - 1];
+
+  // console.log('subjectId', subjectId);
+
   // const coinCount = useSelector((state) => state.coinStore.coinContainer);
 
-  // const handleStart = () => {
-  //   navigation.replace("DiagnosTicsAssessment", {
-  //     subjectId: subjectId,
-  //     chapterId: chapterId,
-  //     unitId: unitId,
-  //     resumeId,
-  //     chapterName: topic,
-  //   });
-  // };
-
   const handleStart = () => {
-    navigation.navigate('Practice');
+    navigation.replace("DiagnosTicsAssessment", {
+      subjectId: subjectId,
+      chapterId: chapterId,
+      unitId: unitId,
+      resumeId,
+      chapterName: topic,
+    });
   };
+
+  // const handleStart = () => {
+  //   navigation.navigate('Practice');
+  // };
 
   return (
     <View style={styles.container}>
       <View style={[Layout.paddingForFullScreen]}>
-        {/* <View
-            style={[
-              Layout.rowHCenter,
-              Layout.justifyContentBetween,
-              Layout.display,
-            ]}
-          >
-            <TouchableOpacity onPress={() => navigation.goBack()}>
-              <View
-                style={[
-                  Layout.row,
-                  Layout.alignItemsCenter,
-                  { display: 'flex' },
-                ]}
-              >
-                <Image
-                  style={{
-                    width: 7,
-                    height: 11,
-                    top: -1,
-                    tintColor: Colors.streakTextColor,
-                  }}
-                  source={Images.header.backArrow}
-                  resizeMode={'contain'}
-                />
-                <Text
-                  style={[
-                    Fonts.fontSizeExtraSmall,
-                    Fonts.fontWeightLarge,
-                    { color: Colors.streakTextColor, marginLeft: '7%' },
-                  ]}
-                >
-                  Back
-                </Text>
-              </View>
-            </TouchableOpacity>
-          </View> */}
-        <View style={[Layout.rowHCenter, Layout.justifyContentBetween, Layout.display]}>
+        <View
+          style={[
+            Layout.rowHCenter,
+            Layout.justifyContentBetween,
+            Layout.display,
+          ]}
+        >
           <TouchableOpacity onPress={() => navigation.goBack()}>
-            <View style={[Layout.row, Layout.alignItemsCenter, { display: 'flex' }]}>
+            <View
+              style={[
+                Layout.row,
+                Layout.alignItemsCenter,
+                { display: 'flex' },
+              ]}
+            >
               <Image
                 style={{
                   width: 7,
@@ -99,7 +80,7 @@ const ScholarShipTestInstructionScreen = () => {
                 style={[
                   Fonts.fontSizeExtraSmall,
                   Fonts.fontWeightLarge,
-                  { color: Colors.streakTextColor, marginLeft: '6%' },
+                  { color: Colors.streakTextColor, marginLeft: '7%' },
                 ]}
               >
                 Back
@@ -107,6 +88,7 @@ const ScholarShipTestInstructionScreen = () => {
             </View>
           </TouchableOpacity>
         </View>
+
 
         <Image
           style={{
@@ -130,7 +112,12 @@ const ScholarShipTestInstructionScreen = () => {
             },
           ]}
         >
-          Ch 1: Electric Flux
+          {/* Ch 1: Electric Flux */}
+
+          {/* {topic} */}
+          <Text>
+            Ch {lastElement}: {topic}
+          </Text>
         </Text>
         {/* <View
               style={[
@@ -211,7 +198,7 @@ const ScholarShipTestInstructionScreen = () => {
                   { color: '#FFFFFF', opacity: 1 },
                 ]}
               >
-                10-15 minutes per chapter
+                {minCountDiagnostic}-{maxCountDiagnostic} minutes per chapter
               </Text>
             </View>
 

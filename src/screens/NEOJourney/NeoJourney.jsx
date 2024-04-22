@@ -19,154 +19,176 @@ import {
 import { Colors, Opacity } from '../../theme/Variables';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 // import { useSelector } from 'react-redux';
-// import { neoChaptersList } from '../../services/practiceService';
+import { neoChaptersList, getDiagnosticsDetails } from '../../services/practiceService';
 // import AsyncStorage from '@react-native-async-storage/async-storage';
-// import { notifyMessage } from '../../utils/error-toast-API';
+import { notifyMessage } from '../../utils/error-toast-API';
 import { subjectList, roadData, stepperData } from '../../data';
+// import {selectedSubName} from '../../store/studentDetails'
+import { MMKV } from 'react-native-mmkv';
 
+const storage = new MMKV();
 const NeoJourney = () => {
   const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
   const scrollViewRef = useRef(null);
   const [activeButton, setActiveButton] = useState('button1');
   const [makePaymentBottomSheetVisible, setmakePaymentBottomSheetVisible] = useState(false);
-  const [isLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
   const [chapLoading] = useState(false);
   const [payLoading] = useState(false);
-  const [topicList] = useState(stepperData);
-  const [roadChapList] = useState(roadData);
+  const [topicList,setTopicList] = useState([]);
+  const [roadChapList, setRoadChapList] = useState([]);
   const [selectedTopic, setSelectedTopic] = useState();
-  const [chapListIndex] = useState(0);
+  const [chapListIndex,setChapListIndex] = useState(0);
   const [chapList, setChapList] = useState([]);
   // const [ setPlansOptions] = useState([]);
   const [isSubscribe] = useState(false);
   // const [ setAttemptCount] = useState(0);
   // const [setIsProgress] = useState(false);
 
+  const showDetails = storage.getString('studentDetails');
+  const subjectDetails = showDetails ? JSON.parse(showDetails) : null;
+
+  // console.log('roadChapList', roadChapList);
+  // console.log('chapList', chapList);
+  // console.log('chapListIndex', chapListIndex);
+
+
   // const coinCount = useSelector((state) => state.coinStore.coinContainer);
+
   // const selectedGoals = useSelector((state) => state.myGoalData.chooseMyGoalDataContainer);
 
-  // const [selectedSubject, setSelectedSubject] = useState(
-  //   selectedGoals[0]?.exams[0]?.subjects[0]
-  // );
-  const [selectedSubject] = useState({
-    subjectId: 1,
-    subject: 'Physics',
-  });
+  // const [selectedSubject, setSelectedSubject] = useState([
+  // selectedGoals[0]?.exams[0]?.subjects[0]
+  // ])
+
+  const [selectedSubject, setSelectedSubject] = React.useState(subjectDetails[0]);
+
+  // // const selectedSubName = useSelector((state) => state.selectedSubName);
+
+
+
+  // const [selectedSubject] = useState({
+  //   subjectId: 1,
+  //   subject: 'Physics',
+  // });
 
   useFocusEffect(
     React.useCallback(() => {
       // getProductsList();
-      // getChapterList();
+      getChapterList();
     }, [])
   );
 
-  // const handleButtonPress = (subject, index) => {
-  //   setSelectedSubject(subject);
-  //   const buttonWidth = 100; // Adjust this value as needed for your button width
-  //   const scrollX = index * buttonWidth; // Calculate the position to scroll to
-  //   if (scrollViewRef.current) {
-  //     scrollViewRef.current.scrollTo({ x: scrollX, y: 0, animated: true });
-  //   }
-  // };
+  useEffect(() => {
+    if (selectedSubject) {
+      setChapList([]);
+      getChapterList();
+      // getProductsList();
+    }
+  }, [selectedSubject]);
+
+  const handleButtonPress = (subject, index) => {
+    setSelectedSubject(subject);
+    const buttonWidth = 100; // Adjust this value as needed for your button width
+    const scrollX = index * buttonWidth; // Calculate the position to scroll to
+    if (scrollViewRef.current) {
+      scrollViewRef.current.scrollTo({ x: scrollX, y: 0, animated: true });
+    }
+  };
+
+
 
   const handleButtonClick = (buttonName) => {
     setActiveButton(buttonName);
   };
 
-  // const handleChapterChangePress = (type) => {
-  //   const index = chapListIndex;
-  //   if (type === 'right') {
-  //     if (index + 1 >= chapList.length) {
-  //       setChapListIndex(0);
-  //     } else {
-  //       setChapListIndex((prev) => prev + 1);
-  //     }
-  //   } else {
-  //     if (index - 1 < 0) {
-  //       setChapListIndex(chapList.length - 1);
-  //     } else {
-  //       setChapListIndex((prev) => prev - 1);
-  //     }
-  //   }
-  // };
-
-  // const handleStartNeoJourney = () => {
-  //   if (attemptCount === 3 && !isSubscribe) {
-  //     setmakePaymentBottomSheetVisible(true);
-  //   } else {
-  //     if (selectedTopic.status != 'INPROGRESS' && isProgress) {
-  //       Toast.show({
-  //         type: 'info',
-  //         text1: '',
-  //         text2: 'Please complete the started chapter',
-  //         position: 'bottom',
-  //       });
-  //       return;
-  //     }
-  //     if (selectedTopic?.resumeId) {
-  //       navigation.navigate('DiagnosTicsAssessment', {
-  //         subjectId: selectedSubject.subjectId,
-  //         chapterId: selectedTopic.chapterId,
-  //         unitId: chapList[chapListIndex].unitId,
-  //         resumeId: selectedTopic.resumeId ?? '',
-  //         chapterName: selectedTopic?.displayNames[0]?.name,
-  //       });
-  //     } else {
-  //       navigation.navigate('NEOJourneyInstructions', {
-  //         topic: selectedTopic?.displayNames[0]?.name,
-  //         minCountDiagnostic: selectedTopic?.minCountDiagnostic,
-  //         maxCountDiagnostic: selectedTopic?.maxCountDiagnostic,
-  //         subjectId: selectedSubject.subjectId,
-  //         chapterId: selectedTopic.chapterId,
-  //         unitId: chapList[chapListIndex].unitId,
-  //         resumeId: selectedTopic.resumeId ?? '',
-  //       });
-  //     }
-  //   }
-  // };
-
-
-  const handleStartNeoJourney = () => {
-    navigation.navigate('NEOJourneyInstructions')
-    // navigation.navigate('ScholarShipTestInstructionScreen');
+  const handleChapterChangePress = (type) => {
+    const index = chapListIndex;
+    if (type === 'right') {
+      if (index + 1 >= chapList.length) {
+        setChapListIndex(0);
+      } else {
+        setChapListIndex((prev) => prev + 1);
+      }
+    } else {
+      if (index - 1 < 0) {
+        setChapListIndex(chapList.length - 1);
+      } else {
+        setChapListIndex((prev) => prev - 1);
+      }
+    }
   };
 
-  useEffect(() => {
-    if (selectedSubject?.subjectId) {
-      setChapList([]);
-      // getChapterList();
-      // getProductsList();
+  const handleStartNeoJourney = () => {
+    // if (attemptCount === 3 && !isSubscribe) {
+    //   setmakePaymentBottomSheetVisible(true);
+    // } else {
+    // if (selectedTopic.status != 'INPROGRESS' && isProgress) {
+    //   Toast.show({
+    //     type: 'info',
+    //     text1: '',
+    //     text2: 'Please complete the started chapter',
+    //     position: 'bottom',
+    //   });
+    //   return;
+    // }
+    if (selectedTopic?.resumeId) {
+      navigation.navigate('DiagnosTicsAssessment', {
+        // subjectId: selectedSubject.subjectId,
+        subjectId: selectedSubject,
+        chapterId: selectedTopic.chapterId,
+        unitId: chapList[chapListIndex].unitId,
+        resumeId: selectedTopic.resumeId ?? '',
+        chapterName: selectedTopic?.displayNames[0]?.name,
+      });
+    } else {
+      navigation.navigate('NEOJourneyInstructions', {
+        topic: selectedTopic?.displayNames[0]?.name,
+        minCountDiagnostic: selectedTopic?.minCountDiagnostic,
+        maxCountDiagnostic: selectedTopic?.maxCountDiagnostic,
+        // subjectId: selectedSubject.subjectId,
+        subjectId: selectedSubject,
+        chapterId: selectedTopic.chapterId,
+        unitId: chapList[chapListIndex].unitId,
+        resumeId: selectedTopic.resumeId ?? '',
+      });
     }
-  }, [selectedSubject]);
+    // }
+  };
+
+
+
+
+
 
   useEffect(() => {
-    // if (chapList[chapListIndex]?.unitId) {
-    //   chapList[chapListIndex].chapters.sort(
-    //     (a, b) => a.displaySeq - b.displaySeq
-    //   );
-    //   const tpList = chapList[chapListIndex]?.chapters.map((val) => {
-    //     return {
-    //       ...val,
-    //       status: '',
-    //       resumeId: '',
-    //     };
-    //   });
-    //   setTopicList(tpList);
-    //   setSelectedTopic({
-    //     ...chapList[chapListIndex].chapters[0],
-    //     status: '',
-    //     resumeId: '',
-    //   });
-    //   const roadData = tpList.map((val, index) => ({
-    //     id: val.chapterId,
-    //     name: val.displayNames[0].name,
-    //     completed: false,
-    //     isStarted: index === 0 ? true : false,
-    //   }));
-    //   setRoadChapList(roadData);
-    //   getDiagnosticsDetailsByUnitId(tpList);
-    // }
+    if (chapList[chapListIndex]?.unitId) {
+      chapList[chapListIndex].chapters.sort(
+        (a, b) => a.displaySeq - b.displaySeq
+      );
+      const tpList = chapList[chapListIndex]?.chapters.map((val) => {
+        return {
+          ...val,
+          status: '',
+          resumeId: '',
+        };
+      });
+      setTopicList(tpList);
+      setSelectedTopic({
+        ...chapList[chapListIndex].chapters[0],
+        status: '',
+        resumeId: '',
+      });
+      const roadData = tpList.map((val, index) => ({
+        id: val.chapterId,
+        name: val.displayNames[0].name,
+        completed: false,
+        isStarted: index === 0 ? true : false,
+      }));
+      setRoadChapList(roadData);
+      getDiagnosticsDetailsByUnitId(tpList);
+    }
   }, [chapList, chapListIndex]);
 
   // const getProductsList = async () => {
@@ -227,126 +249,133 @@ const NeoJourney = () => {
   //   }
   // };
 
-  // const getChapterList = async () => {
-  //   setIsLoading(true);
-  //   const accessToken = await AsyncStorage.getItem('accessToken');
+  const getChapterList = () => {
+    setIsLoading(true);
+    const accessToken = storage.getString('access_token');
+    neoChaptersList(accessToken, selectedSubject).then((res) => {
+      // console.log('neoChaptersList', res.data)
 
-  //   try {
-  //     const res = await neoChaptersList(accessToken, selectedSubject.subjectId);
-  //     console.log('res from neochapter', res.data);
-  //     res.data.units.sort((a, b) => a.displaySeq - b.displaySeq);
-  //     setChapList(res.data.units);
-  //     setIsLoading(false);
-  //   } catch (error) {
-  //     console.log('chapter list error', error);
-  //     if (error?.response?.status === 401 || error.code === 'invalid_grant') {
-  //       navigation.reset({
-  //         index: 0,
-  //         routes: [{ name: 'Login' }],
-  //       });
-  //       await AsyncStorage.removeItem('accessToken');
-  //       setIsLoading(false);
-  //       notifyMessage('Login required');
-  //     } else {
-  //       notifyMessage('Something went wrong while fetching chapters');
-  //       navigation.goBack();
-  //     }
-  //   }
-  // };
+      res.data.units.sort((a, b) => a.displaySeq - b.displaySeq);
+      setChapList(res.data.units);
+      setIsLoading(false);
+    }).catch((error) => {
+      if (error?.response?.status === 401 || error.code === 'invalid_grant') {
+        navigation.reset({
+          index: 0,
+          routes: [{ name: 'Login' }],
+        });
+        AsyncStorage.removeItem('accessToken');
+        setIsLoading(false);
+        notifyMessage('Login required');
+      } else {
+        notifyMessage('Something went wrong while fetching chapters');
+        navigation.goBack();
+      }
+    })
+  };
+  // console.log('chapList', chapList);
 
-  // const getDiagnosticsDetailsByUnitId = async (tpList) => {
-  //   setChapLoading(true);
-  //   const accessToken = await AsyncStorage.getItem('accessToken');
-  //   let queryParams = {
-  //     sort: [],
-  //     subjectId: selectedSubject.subjectId,
-  //     unitId: chapList[chapListIndex]?.unitId,
-  //   };
-  //   getDiagnosticsDetails(accessToken, queryParams)
-  //     .then((res) => {
-  //       // console.log('diagnostic data', res.data);
-  //       if (res.data?.length) {
-  //         const progressChap = res.data.find(
-  //           (val) => val.unitId === chapList[chapListIndex].unitId
-  //         );
-  //         if (progressChap) {
-  //           modifyChapList(progressChap, tpList);
-  //         }
-  //       }
-  //       setChapLoading(false);
-  //     })
-  //     .catch(async (error) => {
-  //       console.log('error From Diagnostics', error);
-  //       if (error?.response?.status === 401 || error.code === 'invalid_grant') {
-  //         navigation.reset({
-  //           index: 0,
-  //           routes: [{ name: 'Login' }],
-  //         });
-  //         await AsyncStorage.removeItem('accessToken');
-  //         setChapLoading(false);
-  //         notifyMessage('Login required');
-  //       } else {
-  //         notifyMessage('Something went wrong while fetching diagnostics details');
-  //       }
-  //     });
-  // };
 
-  // const modifyChapList = (progressChap, tpList) => {
-  //   console.log('progressChap', progressChap);
-  //   if (progressChap.currentChapterStatus === 'INPROGRESS') {
-  //     setIsProgress(true);
-  //   } else {
-  //     setIsProgress(false);
-  //   }
-  //   if (tpList?.length) {
-  //     const tempList = tpList?.map((val) => {
-  //       const progress = progressChap?.chapterDetailsDtos?.find(
-  //         (ele) => ele.chapterId === val.chapterId
-  //       );
-  //       if (progress) {
-  //         const topics = val?.topics?.map((topic) => {
-  //           const topicStatus = progress?.topics?.find((pt) => pt.topicId === topic.topicId);
-  //           if (topicStatus?.state) {
-  //             return {
-  //               ...topic,
-  //               state: topicStatus.state,
-  //             };
-  //           }
-  //           return {
-  //             ...topic,
-  //           };
-  //         });
-  //         return {
-  //           ...val,
-  //           topics,
-  //           resumeId: progress.status === 'COMPLETED' ? '' : progressChap.id,
-  //           status: progress.status,
-  //           completionPercentage: progress.completionPercentage,
-  //         };
-  //       }
-  //       return {
-  //         ...val,
-  //       };
-  //     });
-  //     console.log('tempList', tempList);
-  //     setTopicList(tempList);
-  //     const selected = tempList?.find((val) => val.status === 'INPROGRESS');
-  //     if (selected) {
-  //       setSelectedTopic({ ...selected });
-  //     } else {
-  //       setSelectedTopic({ ...tempList[0] });
-  //     }
+  const getDiagnosticsDetailsByUnitId = async (tpList) => {
+    // setChapLoading(true);
+    // const accessToken = await AsyncStorage.getItem('accessToken');
+    const accessToken = storage.getString('access_token');
 
-  //     const road = tempList.map((val) => ({
-  //       id: val.chapterId,
-  //       name: val.displayNames[0].name,
-  //       completed: val.status === 'COMPLETED',
-  //       isStarted: val.status === 'INPROGRESS',
-  //     }));
+    let queryParams = {
+      sort: [],
+      subjectId: selectedSubject,
+      unitId: chapList[chapListIndex]?.unitId,
+    };
+    // console.log('accessToken', accessToken);
+    // console.log('queryParams', queryParams);
 
-  //     setRoadChapList(road);
-  //   }
-  // };
+    
+    // getDiagnosticsDetails(accessToken, queryParams)
+    //   .then((res) => {
+    //     console.log('getDiagnosticsDetails', res.data);
+    //     if (res.data?.length) {
+    //       const progressChap = res.data.find(
+    //         (val) => val.unitId === chapList[chapListIndex].unitId
+    //       );
+    //       if (progressChap) {
+    //         modifyChapList(progressChap, tpList);
+    //       }
+    //     }
+    //     // setChapLoading(false);
+    //   })
+    //   .catch(async (error) => {
+    //     console.log('error From Diagnostics', error);
+    //     if (error?.response?.status === 401 || error.code === 'invalid_grant') {
+    //       navigation.reset({
+    //         index: 0,
+    //         routes: [{ name: 'Login' }],
+    //       });
+    //       await AsyncStorage.removeItem('accessToken');
+    //       // setChapLoading(false);
+    //       notifyMessage('Login required');
+    //     } else {
+    //       notifyMessage('Something went wrong while fetching diagnostics details');
+    //     }
+    //   });
+  };
+
+
+  const modifyChapList = (progressChap, tpList) => {
+    // console.log('progressChap', progressChap);
+    if (progressChap.currentChapterStatus === 'INPROGRESS') {
+      setIsProgress(true);
+    } else {
+      setIsProgress(false);
+    }
+    if (tpList?.length) {
+      const tempList = tpList?.map((val) => {
+        const progress = progressChap?.chapterDetailsDtos?.find(
+          (ele) => ele.chapterId === val.chapterId
+        );
+        if (progress) {
+          const topics = val?.topics?.map((topic) => {
+            const topicStatus = progress?.topics?.find((pt) => pt.topicId === topic.topicId);
+            if (topicStatus?.state) {
+              return {
+                ...topic,
+                state: topicStatus.state,
+              };
+            }
+            return {
+              ...topic,
+            };
+          });
+          return {
+            ...val,
+            topics,
+            resumeId: progress.status === 'COMPLETED' ? '' : progressChap.id,
+            status: progress.status,
+            completionPercentage: progress.completionPercentage,
+          };
+        }
+        return {
+          ...val,
+        };
+      });
+      // console.log('tempList', tempList);
+      setTopicList(tempList);
+      const selected = tempList?.find((val) => val.status === 'INPROGRESS');
+      if (selected) {
+        setSelectedTopic({ ...selected });
+      } else {
+        setSelectedTopic({ ...tempList[0] });
+      }
+
+      const road = tempList.map((val) => ({
+        id: val.chapterId,
+        name: val.displayNames[0].name,
+        completed: val.status === 'COMPLETED',
+        isStarted: val.status === 'INPROGRESS',
+      }));
+
+      setRoadChapList(road);
+    }
+  };
 
   const showSelectedTopic = (chapterId) => {
     const temp = topicList.find((ele) => ele.chapterId === chapterId);
@@ -387,40 +416,37 @@ const NeoJourney = () => {
           </View>
           <ScrollView ref={scrollViewRef} horizontal={true} showsHorizontalScrollIndicator={false}>
             <View style={[Layout.row, { marginTop: '2%', marginBottom: '2%' }]}>
-              {subjectList.map((ele) => (
+              {subjectDetails && subjectDetails.map((subject, index) => (
                 <TouchableOpacity
-                  key={ele.subject}
+                  key={subject}
                   style={[
                     styles.button,
                     {
-                      borderColor: Colors.buttonBorderColor,
-                      borderWidth: ele.subjectId === selectedSubject.subjectId ? 1 : 0,
+                      borderColor: subject === selectedSubject ? Colors.buttonTextColor : Colors.buttonBorderColor,
+                      borderWidth: subject === selectedSubject ? 1 : 0,
                     },
                   ]}
-                // onPress={() => {
-                //   handleButtonPress(ele, i);
-                // }}
+                  onPress={() => handleButtonPress(subject, index)}
                 >
                   <Text
                     style={[
-                      ele.subjectId === selectedSubject.subjectId
-                        ? styles.activeButton
-                        : styles.buttonText,
+                      subject === selectedSubject ? styles.activeButton : styles.buttonText,
                       Fonts.fontWeightLarge,
                     ]}
                   >
-                    {ele.subject}
+                    {subject}
                   </Text>
                 </TouchableOpacity>
               ))}
             </View>
+
           </ScrollView>
           {isLoading || payLoading ? null : (
             <View style={[Layout.rowHCenter, Layout.justifyContentBetween]}>
               <TouchableOpacity
-              // onPress={() => handleChapterChangePress('left')}
-              // disabled={chapListIndex === 0}
-              // style={{ opacity: chapListIndex === 0 ? 0.5 : 1 }}
+                onPress={() => handleChapterChangePress('left')}
+                disabled={chapListIndex === 0}
+                style={{ opacity: chapListIndex === 0 ? 0.5 : 1 }}
               >
                 <AntDesign name="arrowleft" color={'#27D4FA'} size={20} />
               </TouchableOpacity>
@@ -432,16 +458,16 @@ const NeoJourney = () => {
                   { color: Colors.white, width: '80%' },
                 ]}
               >
-                {/* Unit {chapListIndex + 1}:{' '}
-                {chapList[chapListIndex]?.displayNames[0].name} */}
-                Unit 1: Motion, Force and Work
+                 Unit {chapListIndex + 1}:{' '}
+                {chapList[chapListIndex]?.displayNames[0].name}
+             
               </Text>
               <TouchableOpacity
-              // onPress={() => handleChapterChangePress('right')}
-              // style={{
-              //   opacity: chapListIndex === chapList.length - 1 ? 0.5 : 1,
-              // }}
-              // disabled={chapListIndex === chapList.length - 1}
+                onPress={() => handleChapterChangePress('right')}
+                style={{
+                  opacity: chapListIndex === chapList.length - 1 ? 0.5 : 1,
+                }}
+                disabled={chapListIndex === chapList.length - 1}
               >
                 <AntDesign name="arrowright" color={'#27D4FA'} size={20} />
               </TouchableOpacity>
@@ -481,11 +507,10 @@ const NeoJourney = () => {
                 <View style={{ width: '65%' }}>
                   <Text
                     numberOfLines={1}
-                    style={[Fonts.fontSizeTiny, Fonts.fontWeightLargec, { color: Colors.white }]}
+                    style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white }]}
                   >
-                    {/* Ch {selectedTopic?.displaySeq}:{' '}
-                    {selectedTopic?.displayNames[0]?.name} */}
-                    Ch 3: Gravitation
+                     Ch {selectedTopic?.displaySeq}:{' '}
+                    {selectedTopic?.displayNames[0]?.name} 
                   </Text>
                   <Text
                     numberOfLines={2}
@@ -499,16 +524,14 @@ const NeoJourney = () => {
                       },
                     ]}
                   >
-                    {/* {selectedTopic?.chapterDesc} */}
-                    Laws of Planetary Revolution
+                    {selectedTopic?.chapterDesc} 
                   </Text>
                 </View>
                 <View>
                   <Circularprogressbar
-                    // progress={Math.round(
-                    //   selectedTopic?.completionPercentage ?? 0
-                    // )}
-                    progress={25}
+                    progress={Math.round(
+                      selectedTopic?.completionPercentage ?? 0  
+                    )}
                   />
                 </View>
               </View>
@@ -623,8 +646,8 @@ const NeoJourney = () => {
                           { color: Colors.textGray },
                         ]}
                       >
-                        {/* {selectedTopic?.maxCountDiagnostic} mins per chapter{' '} */}
-                      10-30 mins per chapter
+                        {selectedTopic?.maxCountDiagnostic} mins per chapter{' '} 
+                      
                       </Text>
                     ) : (
                       <Text
@@ -650,7 +673,7 @@ const NeoJourney = () => {
                         styles.buttonImage,
                         { width: 25, height: 25 },
                         activeButton === 'button1' && { tintColor: '#27D4FA' },
-                        activeButton === 'button2' && {tintColor:'white'}
+                        activeButton === 'button2' && { tintColor: 'white' }
                       ]}
                     />
                   </TouchableOpacity>
@@ -682,17 +705,16 @@ const NeoJourney = () => {
                 {activeButton === 'button2' && (
                   <View>
                     <UnitProgressChapterStepper
-                      // list={topicList?.map((ele) => {
-                      //   return {
-                      //     id: ele.chapterId,
-                      //     name: ele.displayNames[0].name,
-                      //     description: ele.chapterDesc,
-                      //     completedStatus: ele.status === 'COMPLETED' ? 1 : 0,
-                      //     topics: ele.topics,
-                      //     status: ele.status,
-                      //   };
-                      // })}
-                      list={topicList}
+                      list={topicList?.map((ele) => {
+                        return {
+                          id: ele.chapterId,
+                          name: ele.displayNames[0].name,
+                          description: ele.chapterDesc,
+                          completedStatus: ele.status === 'COMPLETED' ? 1 : 0,
+                          topics: ele.topics,
+                          status: ele.status,
+                        };
+                      })}
                       handlePress={showSelectedTopic}
                     />
                   </View>
