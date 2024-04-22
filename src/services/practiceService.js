@@ -1,5 +1,10 @@
 import api from './axios.config';
-import { chooseYourGoalServive, host, studentService, masterDataService } from '../environment/Environment';
+import {
+  chooseYourGoalServive,
+  host,
+  studentService,
+  masterDataService,
+} from '../environment/Environment';
 
 export const chaptersList = async (token, subjectId) => {
   return await api.get(`${chooseYourGoalServive}/v1/subjects/${subjectId}/chapters`, {
@@ -24,19 +29,19 @@ export const neoChaptersList = async (token, subjectId) => {
   });
 };
 
-
-export const getDiagnosticsDetails = async (token, query) => {
-    return await api.get(`${studentService}/v1/my-diagnostics/${query}`, {
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${token}`,
-        Host: host,
-      },
-      params: {
-        query: 'mapped_diagnostic_subtopic',
-      },
-    });
-  };
+export const getDiagnosticsDetails = async (token, _query) => {
+  return await api.get(`${studentService}/v1/my-diagnostics`, {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${token}`,
+      Host: host,
+    },
+    params: {
+      query: 'mapped_diagnostic_subtopic',
+      ..._query,
+    },
+  });
+};
 
 export const topicsList = async (token, subjectId, unitId, chapterId) => {
   return await api.get(

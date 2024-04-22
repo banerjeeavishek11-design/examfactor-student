@@ -17,7 +17,7 @@ import { getCoin } from '../../services/coinService';
 import { storeAllCoin } from '../../store/coinStore';
 import { useDispatch } from 'react-redux';
 import { notifyMessage } from '../../utils/error-toast-API';
-import {showloginAllDetails} from '../../store/loginAllDetails'
+// import {showloginAllDetails} from '../../store/loginAllDetails'
 import { MMKV } from 'react-native-mmkv';
 
 const storage = new MMKV();
@@ -32,11 +32,9 @@ const Header = ({ goToCoinScreen, openCategoryBottomSheet, refresh }) => {
   const studentAllDetails = studentloginAlldetails ? JSON.parse(studentloginAlldetails) : null;
 
   // const loginDetailss = useSelector((state) => state.loginAllDetails.loginalldetails);
-  const loginDetailss = useSelector((state) => state);
-
+  // const loginDetailss = useSelector((state) => state);
 
   // console.log('studentAllDetailssssssssssssssssssssssss',studentAllDetails);
-
 
   useEffect(() => {
     // getAllCoin();
@@ -103,7 +101,8 @@ const Header = ({ goToCoinScreen, openCategoryBottomSheet, refresh }) => {
             ellipsizeMode="tail"
           >
             {/* CBSE Class IX */}
-            {studentAllDetails.gradeId}
+            {studentAllDetails?.gradeId}
+            {/* {studentAllDetails.sectionTag} */}
           </Text>
         </View>
         <View style={[Layout.rowHCenter, Layout.justifyContentBetween, Layout.display]}>

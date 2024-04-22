@@ -68,11 +68,11 @@ const ReferandearnBottomsheet = (props) => {
     const accessToken = await AsyncStorage.getItem('accessToken');
     try {
       const res = await practiceById(accessToken, practiceId);
-      console.log('finish data', res.data);
+      // console.log('finish data', res.data);
       setStats(res.data);
       setLoader(false);
     } catch (error) {
-      console.log('finish answer error', error);
+      // console.log('finish answer error', error);
       if (error?.response?.status === 401 || error.code === 'invalid_grant') {
         navigation.reset({
           index: 0,
@@ -95,13 +95,13 @@ const ReferandearnBottomsheet = (props) => {
       const res = await verifyAnswer(accessToken, practiceId, 'finish', {
         duration: 0,
       });
-      console.log('finished ', res.data);
+      // console.log('finished ', res.data);
       // navigation.navigate("ChapterWiseFinish", { subjectId });
       setfinishNEOJourneyBottomSheetVisible(false);
       setRateUsBottomsheet(true);
       setBtnLoader(false);
     } catch (error) {
-      console.log('finished', error);
+      // console.log('finished', error);
       if (error?.response?.status === 401 || error.code === 'invalid_grant') {
         navigation.reset({
           index: 0,

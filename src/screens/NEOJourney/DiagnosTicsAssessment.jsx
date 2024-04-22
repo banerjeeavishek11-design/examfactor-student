@@ -64,9 +64,9 @@ const DiagnosTicsAssessment = () => {
     useState(false);
 
   const studentloginAlldetails = storage.getString('studentlogindetails');
-  const studentAllDetails = studentloginAlldetails ? JSON.parse(studentloginAlldetails) : null;
-
-  console.log('gradeCodeeeeeee', studentAllDetails.gradeId);
+  const studentAllDetails = studentloginAlldetails ? JSON.parse(studentloginAlldetails) : {};
+  
+  // console.log('resumeId', resumeId);
 
   useEffect(() => {
     getQuestionsList().catch(notifyMessage);
@@ -89,13 +89,14 @@ const DiagnosTicsAssessment = () => {
 
   const getQuestionsList = async () => {
     setLoading(true);
-    const accessToken = await AsyncStorage.getItem('accessToken');
+    // const accessToken = await AsyncStorage.getItem('accessToken');
+    const accessToken = storage.getString('access_token');
     console.log('accessToken', accessToken);
     const requiredBody = {
       subjectCode: subjectId,
       unitCode: unitId,
       chapterCode: chapterId,
-      examCode: 'CBSE',
+      // examCode: 'CBSE',
       gradeCode: studentAllDetails.gradeId,
     };
 
@@ -137,7 +138,9 @@ const DiagnosTicsAssessment = () => {
     setBtnLoader(true);
     setPauseTime(true);
     stopTimer();
-    const accessToken = await AsyncStorage.getItem('accessToken');
+    // const accessToken = await AsyncStorage.getItem('accessToken');
+    const accessToken = storage.getString('access_token');
+
     const ansIds = options.filter((option) => option.isSelected).map((option) => option.ansId);
     try {
       const res = await submitNeoJourney(accessToken, pracId, {
@@ -181,12 +184,14 @@ const DiagnosTicsAssessment = () => {
     }
   };
 
-  console.log('ansStatsdfdfdf', ansStats);
+  // console.log('ansStatsdfdfdf', ansStats);
 
   const handleReattempt = async () => {
     setLoading(true);
     handleClearResponse();
-    const accessToken = await AsyncStorage.getItem('accessToken');
+    // const accessToken = await AsyncStorage.getItem('accessToken');
+    const accessToken = storage.getString('access_token');
+
     try {
       // const res = await verifyAnswer(accessToken, pracId, 'reattempt', {
       //   duration: 0,

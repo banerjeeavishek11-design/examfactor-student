@@ -17,17 +17,10 @@ const ScholarShipTestInstructionScreen = () => {
   const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
   const route = useRoute();
-  const {
-    topic,
-    minCountDiagnostic,
-    maxCountDiagnostic,
-    subjectId,
-    chapterId,
-    unitId,
-    resumeId,
-  } = route.params;
+  const { topic, minCountDiagnostic, maxCountDiagnostic, subjectId, chapterId, unitId, resumeId } =
+    route.params;
 
-  const parts = chapterId.split("-");
+  const parts = chapterId.split('-');
   const lastElement = parts[parts.length - 1];
 
   // console.log('subjectId', subjectId);
@@ -35,7 +28,7 @@ const ScholarShipTestInstructionScreen = () => {
   // const coinCount = useSelector((state) => state.coinStore.coinContainer);
 
   const handleStart = () => {
-    navigation.replace("DiagnosTicsAssessment", {
+    navigation.replace('DiagnosTicsAssessment', {
       subjectId: subjectId,
       chapterId: chapterId,
       unitId: unitId,
@@ -51,21 +44,9 @@ const ScholarShipTestInstructionScreen = () => {
   return (
     <View style={styles.container}>
       <View style={[Layout.paddingForFullScreen]}>
-        <View
-          style={[
-            Layout.rowHCenter,
-            Layout.justifyContentBetween,
-            Layout.display,
-          ]}
-        >
+        <View style={[Layout.rowHCenter, Layout.justifyContentBetween, Layout.display]}>
           <TouchableOpacity onPress={() => navigation.goBack()}>
-            <View
-              style={[
-                Layout.row,
-                Layout.alignItemsCenter,
-                { display: 'flex' },
-              ]}
-            >
+            <View style={[Layout.row, Layout.alignItemsCenter, { display: 'flex' }]}>
               <Image
                 style={{
                   width: 7,
@@ -88,7 +69,6 @@ const ScholarShipTestInstructionScreen = () => {
             </View>
           </TouchableOpacity>
         </View>
-
 
         <Image
           style={{

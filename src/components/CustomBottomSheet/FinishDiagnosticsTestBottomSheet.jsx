@@ -19,7 +19,9 @@ import { practiceById, verifyAnswer } from '../../services/practiceService';
 import { notifyMessage } from '../../utils/error-toast-API';
 import ExperienceBottomSheet from './ExperienceBottomSheet';
 import { getDiagnosticsResult } from '../../services/neoJourneyService';
+import { MMKV } from 'react-native-mmkv';
 
+const storage = new MMKV();
 const FinishDiagnosticsTestBottomSheet = (props) => {
   const {
     setFinishDiagnosticsTestBottomSheet,
@@ -41,9 +43,10 @@ const FinishDiagnosticsTestBottomSheet = (props) => {
   });
   const [rateUsBottomSheet, setRateUsBottomsheet] = useState(false);
   const [showDiagnosticsResult, setShowDiagnosticsResult] = useState();
-  // const handleSlideDown = () => {
-  //   setfinishNEOJourneyBottomSheetVisible(false);
-  // };
+
+  const handleSlideDown = () => {
+    setfinishNEOJourneyBottomSheetVisible(false);
+  };
 
   //   useEffect(() => {
   //     if (finishNEOJourneyBottomSheetVisible && status !== 'COMPLETED')
@@ -54,18 +57,18 @@ const FinishDiagnosticsTestBottomSheet = (props) => {
   //     if (status === 'COMPLETED' && ansStats?.answered) setStats({ ...ansStats });
   //   }, [status, ansStats]);
 
-  // const handleFinish = () => {
-  //   navigation.navigate("ChapterWisePreparation");
+  // const finishPractice = () => {
+  //   // navigation.navigate('ChapterWisePreparation');
   //   setfinishNEOJourneyBottomSheetVisible(false);
   // };
 
-  //   const handleReAttempt = () => {
-  //     setfinishNEOJourneyBottomSheetVisible(false);
-  //     reAttempt();
-  //   };
+  const handleReAttempt = () => {
+    setfinishNEOJourneyBottomSheetVisible(false);
+    reAttempt();
+  };
   //   console.log('diagnosticsId',diagnosticsId)
   useEffect(() => {
-    console.log('chapterId', chapterId);
+    // console.log('chapterId', chapterId);
     if (diagnosticsId && finishDiagnosticsTestBottomSheet) {
       getDiagnosticsResultById();
     }
@@ -75,30 +78,31 @@ const FinishDiagnosticsTestBottomSheet = (props) => {
     setFinishDiagnosticsTestBottomSheet(false);
   };
 
-  //   const finishStats = async () => {
-  //     setLoader(true);
-  //     const accessToken = await AsyncStorage.getItem('accessToken');
-  //     try {
-  //       const res = await practiceById(accessToken, practiceId);
-  //       console.log('finish data', res.data);
-  //       setStats(res.data);
-  //       setLoader(false);
-  //     } catch (error) {
-  //       console.log('finish answer error', error);
-  //       if (error?.response?.status === 401 || error.code === 'invalid_grant') {
-  //         navigation.reset({
-  //           index: 0,
-  //           routes: [{ name: 'Login' }],
-  //         });
-  //         AsyncStorage.removeItem('accessToken');
-  //         setLoader(false);
-  //         notifyMessage('Login required');
-  //       } else {
-  //         notifyMessage(error.response.data.message);
-  //         navigation.goBack();
-  //       }
-  //     }
-  //   };
+  const finishStats = async () => {
+    setLoader(true);
+    // const accessToken = await AsyncStorage.getItem('accessToken');
+    const accessToken = storage.getString('access_token');
+    try {
+      const res = await practiceById(accessToken, practiceId);
+      // console.log('finish data', res.data);
+      setStats(res.data);
+      setLoader(false);
+    } catch (error) {
+      // console.log('finish answer error', error);
+      if (error?.response?.status === 401 || error.code === 'invalid_grant') {
+        navigation.reset({
+          index: 0,
+          routes: [{ name: 'Login' }],
+        });
+        AsyncStorage.removeItem('accessToken');
+        setLoader(false);
+        notifyMessage('Login required');
+      } else {
+        notifyMessage(error.response.data.message);
+        navigation.goBack();
+      }
+    }
+  };
 
   const finishPractice = async () => {
     navigation.navigate('NEOJourney');
@@ -107,7 +111,8 @@ const FinishDiagnosticsTestBottomSheet = (props) => {
 
   const getDiagnosticsResultById = async () => {
     setLoader(true);
-    const accessToken = await AsyncStorage.getItem('accessToken');
+    // const accessToken = await AsyncStorage.getItem('accessToken');
+    const accessToken = storage.getString('access_token');
     try {
       let diagnosticsResult = await getDiagnosticsResult(accessToken, diagnosticsId);
       setShowDiagnosticsResult(
@@ -119,7 +124,7 @@ const FinishDiagnosticsTestBottomSheet = (props) => {
       );
       setBtnLoader(false);
     } catch (error) {
-      console.log('finished', error);
+      // console.log('finished', error);
       if (error?.response?.status === 401 || error.code === 'invalid_grant') {
         navigation.reset({
           index: 0,
@@ -305,13 +310,14 @@ const FinishDiagnosticsTestBottomSheet = (props) => {
                   </Text>
                 </View>
               </View>
+
               <View
                 style={[
                   Layout.row,
                   Layout.alignItemsCenter,
                   Layout.justifyContentBetween,
                   Layout.fullWidth,
-                  { marginVertical: '10%', flex: 1, width: '50%' },
+                  { marginVertical: '10%', flex: 1, width: 335, backgroundColor: 'red' },
                 ]}
               >
                 {/* {stats.reattemptedAllowed && (
@@ -339,7 +345,7 @@ const FinishDiagnosticsTestBottomSheet = (props) => {
                 <TouchableOpacity
                   style={[
                     styles.previousAndNextBtn,
-                    { backgroundColor: Colors.CardBackgroundColor },
+                    { backgroundColor: Colors.CardBackgroundColor, width: 166 },
                   ]}
                   onPress={handleResume}
                 >
@@ -369,7 +375,8 @@ const FinishDiagnosticsTestBottomSheet = (props) => {
                     styles.previousAndNextBtn,
                     {
                       backgroundColor: Colors.buttonBackgroundColor,
-                      marginLeft: 10,
+                      marginLeft: 27,
+                      width: 166,
                     },
                   ]}
                   onPress={finishPractice}

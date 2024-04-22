@@ -25,6 +25,7 @@ import { notifyMessage } from '../../utils/error-toast-API';
 import { subjectList, roadData, stepperData } from '../../data';
 // import {selectedSubName} from '../../store/studentDetails'
 import { MMKV } from 'react-native-mmkv';
+import Toast from 'react-native-toast-message';
 
 const storage = new MMKV();
 const NeoJourney = () => {
@@ -43,14 +44,14 @@ const NeoJourney = () => {
   const [chapList, setChapList] = useState([]);
   // const [ setPlansOptions] = useState([]);
   const [isSubscribe] = useState(false);
-  // const [ setAttemptCount] = useState(0);
-  // const [setIsProgress] = useState(false);
-
+  const [attemptCount, setAttemptCount] = useState(0);
+  const [isProgress, setIsProgress] = useState(false);
   const showDetails = storage.getString('studentDetails');
   const subjectDetails = showDetails ? JSON.parse(showDetails) : null;
+  const accessToken = storage.getString('access_token');
 
   // console.log('roadChapList', roadChapList);
-  // console.log('chapList', chapList);
+  // console.log('accessToken', accessToken);
   // console.log('chapListIndex', chapListIndex);
 
 
@@ -121,10 +122,7 @@ const NeoJourney = () => {
   };
 
   const handleStartNeoJourney = () => {
-    // if (attemptCount === 3 && !isSubscribe) {
-    //   setmakePaymentBottomSheetVisible(true);
-    // } else {
-    // if (selectedTopic.status != 'INPROGRESS' && isProgress) {
+    // if (selectedTopic.state!= 'INPROGRESS' && isProgress) {
     //   Toast.show({
     //     type: 'info',
     //     text1: '',
@@ -133,6 +131,7 @@ const NeoJourney = () => {
     //   });
     //   return;
     // }
+    selectedTopic.resumeId = selectedTopic.id
     if (selectedTopic?.resumeId) {
       navigation.navigate('DiagnosTicsAssessment', {
         // subjectId: selectedSubject.subjectId,
@@ -282,41 +281,41 @@ const NeoJourney = () => {
     const accessToken = storage.getString('access_token');
 
     let queryParams = {
-      sort: [],
+      // sort: [],
       subjectId: selectedSubject,
       unitId: chapList[chapListIndex]?.unitId,
     };
-    // console.log('accessToken', accessToken);
-    // console.log('queryParams', queryParams);
+    console.log('queryParams', queryParams);
+    // console.log('unitId', unitId);
 
     
-    // getDiagnosticsDetails(accessToken, queryParams)
-    //   .then((res) => {
-    //     console.log('getDiagnosticsDetails', res.data);
-    //     if (res.data?.length) {
-    //       const progressChap = res.data.find(
-    //         (val) => val.unitId === chapList[chapListIndex].unitId
-    //       );
-    //       if (progressChap) {
-    //         modifyChapList(progressChap, tpList);
-    //       }
-    //     }
-    //     // setChapLoading(false);
-    //   })
-    //   .catch(async (error) => {
-    //     console.log('error From Diagnostics', error);
-    //     if (error?.response?.status === 401 || error.code === 'invalid_grant') {
-    //       navigation.reset({
-    //         index: 0,
-    //         routes: [{ name: 'Login' }],
-    //       });
-    //       await AsyncStorage.removeItem('accessToken');
-    //       // setChapLoading(false);
-    //       notifyMessage('Login required');
-    //     } else {
-    //       notifyMessage('Something went wrong while fetching diagnostics details');
-    //     }
-    //   });
+    getDiagnosticsDetails(accessToken, queryParams)
+      .then((res) => {
+        console.log('getDiagnosticsDetails', res.data);
+        if (res.data?.length) {
+          const progressChap = res.data.find(
+            (val) => val.unitId === chapList[chapListIndex].unitId
+          );
+          if (progressChap) {
+            modifyChapList(progressChap, tpList);
+          }
+        }
+        // setChapLoading(false);
+      })
+      .catch(async (error) => {
+        console.log('error From Diagnostics', error);
+        if (error?.response?.status === 401 || error.code === 'invalid_grant') {
+          navigation.reset({
+            index: 0,
+            routes: [{ name: 'Login' }],
+          });
+          await AsyncStorage.removeItem('accessToken');
+          // setChapLoading(false);
+          notifyMessage('Login required');
+        } else {
+          notifyMessage('Something went wrong while fetching diagnostics details');
+        }
+      });
   };
 
 
