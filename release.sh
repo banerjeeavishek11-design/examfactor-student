@@ -1,3 +1,4 @@
+#!/bin/bash
 # USAGE bash ./release.sh <new.version.number>
 
 
@@ -8,6 +9,8 @@ echo "Current version: $version"
 echo "---\n"
 
 
+
+
 if [ $# -lt 1 ]
 then
    echo "Usage:"
@@ -16,7 +19,7 @@ then
 fi
 
 echo "Updating package version.. to $1"
-yarn version --new-version $1 --no-git-tag-version
+npm version --new-version $1 --no-git-tag-version
 if [ $? != 0 ]
 then
     echo "Updating package version.. to $1. Failed."
@@ -29,6 +32,7 @@ echo "Updating package version.. to $1. Done"
 CAN_BUILD_ANDROID=0
 
 if [[ "$OSTYPE" == "linux-gnu"* ]]; then
+        CAN_BUILD_ANDROID=1
         echo "CURRENT OS: Linux gnu"
 elif [[ "$OSTYPE" == "darwin"* ]]; then
         CAN_BUILD_ANDROID=1
@@ -53,46 +57,46 @@ fi
 
 # ANDROID RELEASE BUILD
 
-#if [ $CAN_BUILD_ANDROID != 0 ]
-#then
-#    read -p "You are using Mac OS. Do you want a ANDROID build? [Y/N] " -n 1 -r
-#    echo    # (optional) move to a new line
-#    if [[ $REPLY =~ ^[Yy]$ ]]
-#    then
-#        cd android
-#        ./gradlew clean
-#        if [ $? != 0 ]
-#        then
-#            exit
-#        fi
-#        ./gradlew assembleRelease
-#        if [ $? != 0 ]
-#        then
-#            exit
-#        fi
-#        mkdir -p ~/Desktop/release-$1
-#        cp app/build/outputs/apk/release/*.apk ~/Desktop/release-$1/
-#        cd ..
-#        PLATFORM=' ANDROID '
-#    fi
-#else
-#    echo "Versioning is done. Please run android build manually."    
-#fi
+if [ $CAN_BUILD_ANDROID != 0 ]
+then
+    read -p "You are using Mac / Linux OS. Do you want a ANDROID build? [Y/N] " -n 1 -r
+    echo    # (optional) move to a new line
+    if [[ $REPLY =~ ^[Yy]$ ]]
+    then
+        cd android
+ #       ./gradlew clean
+ #       if [ $? != 0 ]
+ #       then
+ #           exit
+ #       fi
+        ./gradlew assembleRelease
+        if [ $? != 0 ]
+        then
+            exit
+        fi
+        mkdir -p ~/Desktop/ef-learner-release-$1
+        cp app/build/outputs/apk/release/app-release.apk ~/Desktop/release-$1/EF-Learner-$1.apk
+        cd ..
+        PLATFORM=' ANDROID '
+    fi
+else
+    echo "Versioning is done. Please run android build manually."    
+fi
 
-# IOS VERSION INCREASE
-# read -p "Do you want a IOS verson? [Y/N] " -n 1 -r
-# echo    # (optional) move to a new line
-# if [[ $REPLY =~ ^[Yy]$ ]]
-# then
-#     sh ./version-ios.sh
-#     if [ $? == 0 ]
-#     then
-#         echo "IOS versioning.. Done."
-#     else
-#         echo "IOS versioning.. Failed."
-#     fi
-#     PLATFORM="$PLATFORM IOS"
-# fi    
+#IOS VERSION INCREASE
+read -p "Do you want a IOS verson? [Y/N] " -n 1 -r
+echo    # (optional) move to a new line
+if [[ $REPLY =~ ^[Yy]$ ]]
+then
+    sh ./version-ios.sh
+    if [ $? == 0 ]
+    then
+        echo "IOS versioning.. Done."
+    else
+        echo "IOS versioning.. Failed."
+    fi
+    PLATFORM="$PLATFORM IOS"
+fi    
 
 echo "Tagging in git ..."
 git tag $1 -m "changelog:$2 | $PLATFORM"

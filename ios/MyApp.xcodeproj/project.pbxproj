@@ -589,7 +589,7 @@
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 8
+				CURRENT_PROJECT_VERSION = 9
 				DEVELOPMENT_TEAM = 2FZKK9GF27;
 				ENABLE_BITCODE = NO;
 				HEADER_SEARCH_PATHS = (
@@ -670,13 +670,13 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 0.0.3
+				MARKETING_VERSION = 0.0.8
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					"-ObjC",
 					"-lc++",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.examfactor;
+				PRODUCT_BUNDLE_IDENTIFIER = com.examfactor.learner;
 				PRODUCT_NAME = Examfactor;
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -695,7 +695,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
-				CURRENT_PROJECT_VERSION = 8
+				CURRENT_PROJECT_VERSION = 9
 				DEVELOPMENT_TEAM = 2FZKK9GF27;
 				HEADER_SEARCH_PATHS = (
 					"$(inherited)",
@@ -775,13 +775,13 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 0.0.3
+				MARKETING_VERSION = 0.0.8
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					"-ObjC",
 					"-lc++",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.examfactor;
+				PRODUCT_BUNDLE_IDENTIFIER = com.examfactor.learner;
 				PRODUCT_NAME = Examfactor;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SUPPORTS_MACCATALYST = NO;
