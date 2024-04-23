@@ -74,8 +74,8 @@ then
         then
             exit
         fi
-        mkdir -p ~/Desktop/ef-learner-release-$1
-        cp app/build/outputs/apk/release/app-release.apk ~/Desktop/release-$1/EF-Learner-$1.apk
+        mkdir -p ~/Desktop/apk-release
+        cp app/build/outputs/apk/release/app-release.apk ~/Desktop/apk-release/ExamFactor-Learner-$1.apk
         cd ..
         PLATFORM=' ANDROID '
     fi
