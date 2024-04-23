@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 import React, { useState, useEffect } from 'react';
 import {
   View,
@@ -46,7 +47,7 @@ const ReferandearnBottomsheet = (props) => {
   // ] = useState(false);
 
   useEffect(() => {
-    getChooseYourGoal();
+    getChooseYourGoal().catch(notifyMessage);
     return () => {
       setSelectedGoalAfterConfirmation(null);
     };
@@ -59,7 +60,12 @@ const ReferandearnBottomsheet = (props) => {
           text: 'No',
           onPress: () => setGetIndex(previousIndex),
         },
-        { text: 'Yes', onPress: () => changeGoalAfterConfirmation(true) },
+        {
+          text: 'Yes',
+          onPress: () => {
+            changeGoalAfterConfirmation(true).catch(notifyMessage);
+          },
+        },
       ]);
     }
   }, [selectedGoalAfterConfirmation]);
@@ -75,15 +81,15 @@ const ReferandearnBottomsheet = (props) => {
         const sortedCategory = res.data.sort((a, b) => a.displaySequence - b.displaySequence);
         setCategory(sortedCategory);
       })
-      .catch((error) => {
+      .catch(async (error) => {
         console.log('consolefromCategoryforallgoal', error);
-        Alert.alert('Network Error', error.message);
+        // Alert.alert('Network Error', error.message);
         if (error?.response?.status === 401 || error.code === 'invalid_grant') {
           navigation.reset({
             index: 0,
             routes: [{ name: 'Login' }],
           });
-          AsyncStorage.removeItem('accessToken');
+          await AsyncStorage.removeItem('accessToken');
           notifyMessage('Login required');
         } else {
           notifyMessage('Something went wrong while fetching goals');
@@ -103,6 +109,7 @@ const ReferandearnBottomsheet = (props) => {
     return setGoal;
   };
 
+  // eslint-disable-next-line @typescript-eslint/require-await
   const setChangesGoal = async (chooseGoal, i) => {
     setPreviousIndex(getIndex);
     setGetIndex(i);
@@ -112,11 +119,11 @@ const ReferandearnBottomsheet = (props) => {
   const getStudentSelectedGoal = async () => {
     const accessToken = await AsyncStorage.getItem('accessToken');
     await getStudentSelectedGoalByToken(accessToken)
-      .then((response) => {
+      .then(async (response) => {
         const subjects = response.data.selectedGoals[0].exams[0].subjects;
         subjects.sort((a, b) => a.displaySequence - b.displaySequence);
         dispatch(showStudentSelectedGoalData(response.data.selectedGoals));
-        AsyncStorage.setItem('selectedGoals', JSON.stringify(response.data.selectedGoals));
+        await AsyncStorage.setItem('selectedGoals', JSON.stringify(response.data.selectedGoals));
       })
       .catch((error) => {
         console.log('finalselectedgoalbystudent', error);
@@ -145,7 +152,7 @@ const ReferandearnBottomsheet = (props) => {
             index: 0,
             routes: [{ name: 'Login' }],
           });
-          AsyncStorage.removeItem('accessToken');
+          await AsyncStorage.removeItem('accessToken');
           notifyMessage('Login required');
         } else {
           notifyMessage('Something went wrong while saving your goal');

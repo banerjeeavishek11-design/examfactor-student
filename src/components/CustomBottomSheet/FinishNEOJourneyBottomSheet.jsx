@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 import React, { useEffect, useState } from 'react';
 import { View, Modal, StyleSheet, Text, ActivityIndicator, TouchableOpacity } from 'react-native';
 import {
@@ -13,6 +14,9 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { practiceById, verifyAnswer } from '../../services/practiceService';
 import { notifyMessage } from '../../utils/error-toast-API';
 import ExperienceBottomSheet from './ExperienceBottomSheet';
+import { MMKV } from 'react-native-mmkv';
+
+const storage = new MMKV();
 
 const ReferandearnBottomsheet = (props) => {
   const {
@@ -42,7 +46,8 @@ const ReferandearnBottomsheet = (props) => {
   // };
 
   useEffect(() => {
-    if (finishNEOJourneyBottomSheetVisible && status !== 'COMPLETED') finishStats();
+    if (finishNEOJourneyBottomSheetVisible && status !== 'COMPLETED')
+      finishStats().catch(notifyMessage);
   }, [finishNEOJourneyBottomSheetVisible, status]);
 
   useEffect(() => {
@@ -65,7 +70,8 @@ const ReferandearnBottomsheet = (props) => {
 
   const finishStats = async () => {
     setLoader(true);
-    const accessToken = await AsyncStorage.getItem('accessToken');
+    const accessToken = storage.getString('access_token');
+    // const accessToken = await AsyncStorage.getItem('accessToken');
     try {
       const res = await practiceById(accessToken, practiceId);
       // console.log('finish data', res.data);
@@ -78,7 +84,7 @@ const ReferandearnBottomsheet = (props) => {
           index: 0,
           routes: [{ name: 'Login' }],
         });
-        AsyncStorage.removeItem('accessToken');
+        await AsyncStorage.removeItem('accessToken');
         setLoader(false);
         notifyMessage('Login required');
       } else {
@@ -90,7 +96,8 @@ const ReferandearnBottomsheet = (props) => {
 
   const finishPractice = async () => {
     setBtnLoader(true);
-    const accessToken = await AsyncStorage.getItem('accessToken');
+    const accessToken = storage.getString('access_token');
+    // const accessToken = await AsyncStorage.getItem('accessToken');
     try {
       const res = await verifyAnswer(accessToken, practiceId, 'finish', {
         duration: 0,
@@ -107,7 +114,7 @@ const ReferandearnBottomsheet = (props) => {
           index: 0,
           routes: [{ name: 'Login' }],
         });
-        AsyncStorage.removeItem('accessToken');
+        await AsyncStorage.removeItem('accessToken');
         setBtnLoader(false);
         notifyMessage('Login required');
       } else {
@@ -303,7 +310,7 @@ const ReferandearnBottomsheet = (props) => {
                     },
                   ]}
                 >
-                  {/* {stats.reattemptedAllowed && (
+                  {stats.reattemptedAllowed && (
                     <TouchableOpacity
                       style={[
                         styles.previousAndNextBtn,
@@ -316,7 +323,7 @@ const ReferandearnBottomsheet = (props) => {
                           Fonts.fontSizeTiny,
                           Fonts.fontWeightRegular,
                           {
-                            marginLeft: "6%",
+                            marginLeft: '6%',
                             color: Colors.buttonBackgroundColor,
                           },
                         ]}
@@ -324,7 +331,7 @@ const ReferandearnBottomsheet = (props) => {
                         Reattempt
                       </Text>
                     </TouchableOpacity>
-                  )} */}
+                  )}
                   <TouchableOpacity
                     style={[
                       styles.previousAndNextBtn,
@@ -359,7 +366,9 @@ const ReferandearnBottomsheet = (props) => {
                         backgroundColor: Colors.buttonBackgroundColor,
                       },
                     ]}
-                    onPress={finishPractice}
+                    onPress={() => {
+                      finishPractice().catch(notifyMessage);
+                    }}
                     disabled={btnLoader}
                   >
                     {btnLoader ? (

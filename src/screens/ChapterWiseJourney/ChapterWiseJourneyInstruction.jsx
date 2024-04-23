@@ -3,7 +3,7 @@ import React from 'react';
 import { Colors, Opacity } from '../../theme/Variables';
 import { useTheme } from '../../hooks';
 import { ScrollView, TouchableOpacity } from 'react-native-gesture-handler';
-import { useNavigation } from '@react-navigation/native';
+import { useNavigation, useRoute } from '@react-navigation/native';
 
 // const data = [
 //   { id: 1, text: 'This assessment consists of 50 questions and 5 sections.' },
@@ -25,6 +25,7 @@ const windowWidth = Dimensions.get('window').width;
 const ChapterWiseJourneyInstruction = () => {
   const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
+  const { subjectId, unitId, chapterId } = useRoute().params;
 
   return (
     <View style={styles.container}>
@@ -131,7 +132,6 @@ const ChapterWiseJourneyInstruction = () => {
                     height: 'auto',
                     backgroundColor: Colors.CardBackgroundColor,
                     borderRadius: 14,
-                    height: 'auto',
                     flexDirection: 'column',
                     paddingBottom: 20,
                   },
@@ -222,7 +222,13 @@ const ChapterWiseJourneyInstruction = () => {
 
         <View style={[styles.footerContainer]}>
           <TouchableOpacity
-            onPress={() => navigation.navigate('Practice')}
+            onPress={() =>
+              navigation.navigate('Practice', {
+                subjectId: subjectId,
+                unitId: unitId,
+                chapterId: chapterId,
+              })
+            }
             style={[
               styles.enrollBtn,
               Layout.alignItemsCenter,

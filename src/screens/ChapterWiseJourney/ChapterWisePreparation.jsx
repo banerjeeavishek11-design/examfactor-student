@@ -9,17 +9,21 @@ import { useNavigation, useRoute } from '@react-navigation/native';
 import { Searchbar } from 'react-native-paper';
 import { ScrollView } from 'react-native-gesture-handler';
 import { MakepaymentBottomSheet } from '../../components';
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import Toast from 'react-native-toast-message';
 import Cross from 'react-native-vector-icons/AntDesign';
 import WebEngage from 'react-native-webengage';
 
-import subjectList from '../../data/subjectList';
+// import subjectList from '../../data/subjectList';
 import todo from '../../data/todo';
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs';
 import ToDoTab from '../../navigators/TabNavigator/ToDoTab';
 import CompletedTab from '../../navigators/TabNavigator/CompletedTab';
 import { MMKV } from 'react-native-mmkv';
+import { getChapterDetails } from '../../services/getChapterService';
+import { notifyMessage } from '../../utils/error-toast-API';
+import { setChapterDetails } from '../../store/chapterDetails';
+import { getHomeWork } from '../../services/homeWorkService';
 
 const storage = new MMKV();
 var webengage = new WebEngage();
@@ -52,11 +56,21 @@ const ChapterWisePreparation = (props) => {
   const getCoinFromRedux = useSelector((state) => state.coinStore.coinContainer);
   const scrollViewRef = useRef(null);
   let lockedIndex = 1;
-  const [selectedSubject, setSelectedSubject] = useState(subjectList[0]);
+  const [selectedSubject, setSelectedSubject] = useState();
+  const [subjectList, setSubjectList] = useState([]);
 
-  const showDetails = storage.getString('studentDetails');
-  const teacherDetails = showDetails ? JSON.parse(showDetails) : null;
-  console.log('teacherDetails', teacherDetails);
+  const dispatch = useDispatch();
+
+  useEffect(() => {
+    const showDetails = storage.getString('studentDetails');
+    const subjectDetails = showDetails ? JSON.parse(showDetails) : null;
+    setSubjectList(subjectDetails);
+    const showSubjectList = storage.getString('studentSubList');
+    const subjectListDetails = showSubjectList ? JSON.parse(showSubjectList) : null;
+    // console.log('subjectListDetails', subjectListDetails);
+    setSelectedSubject(subjectDetails[0]);
+    getChapter(subjectDetails[0]);
+  }, []);
 
   // console.log('mainChapListtt',mainChapList);
   // console.log('chapterListttt',chapterList);
@@ -78,8 +92,45 @@ const ChapterWisePreparation = (props) => {
     }
   }, [selectedSubject]);
 
+  //get chapter by subject
+  const getChapter = (subjectId) => {
+    const accessToken = storage.getString('access_token');
+    getChapterDetails(accessToken, subjectId)
+      .then((res) => {
+        console.log('res chapter', res.data.chapters);
+        dispatch(setChapterDetails(res.data.chapters));
+        // storage.set('chapterDetails', JSON.stringify(res.data.chapters));
+        // getHomeWorkDetails(subjectId);
+      })
+      .catch((error) => {
+        // console.log('error', error);
+        notifyMessage('Something Went Wrong', error);
+      });
+  };
+
+  //get homeWork
+  const getHomeWorkDetails = (subjectId) => {
+    const params = {
+      subjectId: subjectId,
+      // status: status,
+      // chapterId: chapterId,
+      // topicId: topicId,
+    };
+    const accessToken = storage.getString('access_token');
+    getHomeWork(accessToken, params)
+      .then((res) => {
+        console.log('get homework res', res);
+        dispatch(setChapterDetails(res.data.chapters));
+        // storage.set('chapterDetails', JSON.stringify(res.data.chapters));
+      })
+      .catch((error) => {
+        console.log(' get homework error', error);
+        notifyMessage('Something Went Wrong', error);
+      });
+  };
+
   useEffect(() => {
-    console.log('chap list', chapterList);
+    // console.log('chap list', chapterList);
   }, [chapterList]);
   useEffect(() => {
     console.log('locked chap list', lockedChapList);
@@ -286,7 +337,10 @@ const ChapterWisePreparation = (props) => {
                     borderWidth: selectedSubject === subject ? 1 : 0,
                   },
                 ]}
-                onPress={() => setSelectedSubject(subject)}
+                onPress={() => {
+                  getChapter(subject);
+                  setSelectedSubject(subject);
+                }}
               >
                 <Text
                   style={[
@@ -296,7 +350,7 @@ const ChapterWisePreparation = (props) => {
                     Fonts.fontWeightLarge,
                   ]}
                 >
-                  {subject.subject}
+                  {subject}
                 </Text>
               </TouchableOpacity>
             ))}

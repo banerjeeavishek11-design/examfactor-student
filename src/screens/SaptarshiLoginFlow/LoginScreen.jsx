@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 /* eslint-disable prettier/prettier */
 /* eslint-disable @typescript-eslint/no-misused-promises */
 import {
@@ -58,15 +59,16 @@ const LoginScreen = () => {
     data['mode'] = 'USERNAME_PASSWORD';
     loginByUsername(data)
       .then((res) => {
-        // console.log('ressssss',res)
+        // console.log('res', res);
         // navigation.reset({
         //   index: 0,
         //   routes: [{ name: 'AuthorizedStack' }],
         // });
         // navigation.navigate('AuthorizecStack');
+        console.log('res.data.access_token', res.data.access_token);
         storage.set('username', data.userName);
         storage.set('access_token', res.data.access_token);
-        // AsyncStorage.setItem('accessToken',res.data.access_token)
+        // AsyncStorage.setItem('accessToken', res.data.access_token).catch(notifyMessage);
         navigation.reset({
           index: 0,
           routes: [{ name: 'AuthorizecStack' }],

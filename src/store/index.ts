@@ -30,6 +30,7 @@ import profileDetails from './profileDetails';
 import coinHistoryStore from './coinHistoryStore';
 import scholarshipSubject from './scholarshipSubject';
 import StudentDetailsSlice from './studentDetails/StudentDetailsSlice';
+import chapterDetailsSlice from './chapterDetails';
 import loginAllDetailsSlice from './loginAllDetails';
 
 const reducers = combineReducers({
@@ -49,10 +50,12 @@ const reducers = combineReducers({
   coinHistoryStore,
   scholarshipSubject,
   StudentDetailsSlice,
+  chapterDetailsSlice,
   loginAllDetailsSlice,
   [api.reducerPath]: api.reducer,
 });
 
+console.log('reducers', reducers);
 const storage = new MMKV();
 export const reduxStorage: Storage = {
   setItem: (key, value) => {

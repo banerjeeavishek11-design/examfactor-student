@@ -18,6 +18,8 @@ import { notifyMessage } from '../../utils/error-toast-API';
 import WebEngage from 'react-native-webengage';
 import { subjectInsightDetails } from '../../services/subjectPreparednessService';
 import { userActivity } from '../../utils/userActivity';
+import { MMKV } from 'react-native-mmkv';
+import { getHomeWork } from '../../services/homeWorkService';
 
 // import chapterData from '../../data/chapterData';
 
@@ -28,8 +30,11 @@ const FILTER = {
   STRONG: 'strong',
 };
 
+const storage = new MMKV();
+
 const CurrentChapters = () => {
   const { chaperDetails, chapterName, subjectId, unitId, chapterId } = useRoute().params;
+  console.log(subjectId, unitId, chapterId, '007');
   const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
   const scrollViewRef = useRef(null);
@@ -63,6 +68,10 @@ const CurrentChapters = () => {
 
   const selectedGoals = useSelector((state) => state.myGoalData.chooseMyGoalDataContainer);
 
+  useEffect(() => {
+    getHomeWorkDetails(subjectId);
+  }, [subjectId]);
+
   // console.log("chaperDetails",chaperDetails);
   // console.log("chapterName",chapterName);
   // console.log("topicdata", topicData);
@@ -83,6 +92,25 @@ const CurrentChapters = () => {
   //     updateBtnText();
   //   }
   // }, [progress]);
+
+  //home work api
+  const getHomeWorkDetails = (subjectId) => {
+    const params = {
+      subjectId: subjectId,
+      // status: status,
+      // chapterId: chapterId,
+      // topicId: topicId,
+    };
+    const accessToken = storage.getString('access_token');
+    getHomeWork(accessToken, params)
+      .then((res) => {
+        console.log('get homework res', res);
+      })
+      .catch((error) => {
+        console.log(' get homework error', error);
+        notifyMessage('Something Went Wrong', error);
+      });
+  };
 
   const goToCoinScreen = () => {
     navigation.navigate('Coins');
@@ -262,7 +290,11 @@ const CurrentChapters = () => {
   };
 
   const handleStartPractice = () => {
-    navigation.navigate('ChapterWiseJourneyInstructions');
+    navigation.navigate('ChapterWiseJourneyInstructions', {
+      subjectId: subjectId,
+      unitId: unitId,
+      chapterId: chapterId,
+    });
     // const practiceId =
     //   progress.id && progress.state === 'INPROGRESS' ? progress.id : 0;
     // const selectedTopics = topicData
@@ -379,7 +411,8 @@ const CurrentChapters = () => {
                       { color: Colors.streakTextColor, marginLeft: '3%' },
                     ]}
                   >
-                    {chapterName}
+                    {/* {chapterName} */}
+                    Chapter Name
                   </Text>
                 </View>
               </TouchableOpacity>

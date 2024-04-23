@@ -1,8 +1,10 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
+/* eslint-disable @typescript-eslint/no-floating-promises */
 import { StyleSheet, Text, View, Image, ActivityIndicator, TouchableOpacity } from 'react-native';
 import React, { useEffect, useRef, useState } from 'react';
 import { Colors, Opacity } from '../../theme/Variables';
 import { useTheme } from '../../hooks';
-import { useNavigation } from '@react-navigation/native';
+import { useNavigation, useRoute } from '@react-navigation/native';
 import {
   BookmarkAndReportBottomSheet,
   PrimaryGradient,
@@ -12,35 +14,39 @@ import {
 import { ScrollView } from 'react-native-gesture-handler';
 import { FinishNEOJourneyBottomSheet } from '../../components';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { verifyAnswer } from '../../services/practiceService';
+import { resumeQuestion, verifyAnswer } from '../../services/practiceService';
 // import MathJax from "react-native-mathjax";
-// import { formatSeconds } from '../../utils/date-time-utility';
+import { formatSeconds } from '../../utils/date-time-utility';
 import { notifyMessage } from '../../utils/error-toast-API';
 import RadioOptions from './RadioOptions';
 import CheckBoxOptions from './CheckBoxOptions';
 import { practiceOptions } from '../../data';
 import Tripledot from 'react-native-vector-icons/Entypo';
+import { MMKV } from 'react-native-mmkv';
 
-// let interval;
+let interval;
 
+const storage = new MMKV();
 const Practice = () => {
   const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
 
+  // const { subjectId, unitId, chapterId } = useRoute().params;
+
   const sView = useRef();
   const [checkEdAnswer, setCheckedAnswer] = useState(false);
   const [question, setQuestion] = useState();
-  const [options, setOptions] = useState(practiceOptions);
+  const [options, setOptions] = useState();
   const [loading, setLoading] = useState(false);
-  const [pauseTime] = useState(false);
-  const [setTimeSpent] = useState(0);
-  const [btnLoader] = useState(false);
-  const [nextQuestion] = useState();
-  const [solution] = useState('');
-  const [status] = useState('');
-  const [pracId] = useState(0);
-  const [insight] = useState([]);
-  const [ansStats] = useState();
+  const [pauseTime, setPauseTime] = useState(false);
+  const [timeSpent, setTimeSpent] = useState(0);
+  const [btnLoader, setBtnLoader] = useState(false);
+  const [nextQuestion, setNextQuestion] = useState();
+  const [solution, setSolution] = useState('');
+  const [status, setStatus] = useState('');
+  const [pracId, setPracId] = useState(0);
+  const [insight, setInsight] = useState([]);
+  const [ansStats, setAnsStatus] = useState();
   const [bookmarkAndReportbottomSheet, setbookmarkAndReportBottomSheet] = useState(false);
   const [finishNEOJourneyBottomSheetVisible, setfinishNEOJourneyBottomSheetVisible] =
     useState(false);
@@ -72,307 +78,24 @@ const Practice = () => {
   //   },
   // };
 
-  useEffect(() => {
-    setQuestion({
-      id: '1150876823889227776',
-      languageCode: 'en',
-      answerRenderType: 'RDOBTN',
-      questionContents: [
-        {
-          contentType: 'TEXT',
-          data: 'The area of the',
-          order: 0,
-          isBold: false,
-          isItalic: false,
-          startPosition: 'NEW_LINE',
-          verticalAlignment: 'baseline',
-          horizontalAlignment: 'LEFT',
-          isUnderlined: false,
-          underlineColor: 'auto',
-        },
-        {
-          contentType: 'TEXT',
-          data: ' ',
-          order: 0,
-          isBold: false,
-          isItalic: false,
-          startPosition: 'INLINE',
-          verticalAlignment: 'baseline',
-          horizontalAlignment: 'LEFT',
-          isUnderlined: false,
-          underlineColor: 'auto',
-        },
-        {
-          contentType: 'TEXT',
-          data: 'region bounded by the curves ',
-          order: 0,
-          isBold: false,
-          isItalic: false,
-          startPosition: 'INLINE',
-          verticalAlignment: 'baseline',
-          horizontalAlignment: 'LEFT',
-          isUnderlined: false,
-          underlineColor: 'auto',
-        },
-        {
-          contentType: 'TEXT',
-          data: '<math  xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi><mo>=</mo><msup><mrow><mi>e</mi></mrow><mrow><mo>-</mo><mi>y</mi></mrow></msup></math>',
-          order: 0,
-          startPosition: 'INLINE',
-          horizontalAlignment: 'LEFT',
-        },
-        {
-          contentType: 'TEXT',
-          data: ', ',
-          order: 0,
-          isBold: false,
-          isItalic: false,
-          startPosition: 'INLINE',
-          verticalAlignment: 'baseline',
-          horizontalAlignment: 'LEFT',
-          isUnderlined: false,
-          underlineColor: 'auto',
-        },
-        {
-          contentType: 'TEXT',
-          data: '<math  xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi><mo>=</mo><msup><mrow><mi>e</mi></mrow><mrow><mn>2</mn><mi>y</mi></mrow></msup></math>',
-          order: 0,
-          startPosition: 'INLINE',
-          horizontalAlignment: 'LEFT',
-        },
-        {
-          contentType: 'TEXT',
-          data: ' and the line ',
-          order: 0,
-          isBold: false,
-          isItalic: false,
-          startPosition: 'INLINE',
-          verticalAlignment: 'baseline',
-          horizontalAlignment: 'LEFT',
-          isUnderlined: false,
-          underlineColor: 'auto',
-        },
-        {
-          contentType: 'TEXT',
-          data: '<math  xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi><mo>=</mo><mn>3</mn></math>',
-          order: 0,
-          startPosition: 'INLINE',
-          horizontalAlignment: 'LEFT',
-        },
-        {
-          contentType: 'TEXT',
-          data: ' ',
-          order: 0,
-          isBold: false,
-          isItalic: false,
-          startPosition: 'INLINE',
-          verticalAlignment: 'baseline',
-          horizontalAlignment: 'LEFT',
-          isUnderlined: false,
-          underlineColor: 'auto',
-        },
-        {
-          contentType: 'TEXT',
-          data: 'is:',
-          order: 0,
-          isBold: false,
-          isItalic: false,
-          startPosition: 'INLINE',
-          verticalAlignment: 'baseline',
-          horizontalAlignment: 'LEFT',
-          isUnderlined: false,
-          underlineColor: 'auto',
-        },
-      ],
-      questionType: 'Single correct answer',
-      instructions: [
-        {
-          contentType: 'TEXT',
-          data: 'Choose the correct option.',
-          order: 0,
-          color: '000000',
-          isBold: true,
-          isItalic: false,
-          startPosition: 'NEW_LINE',
-          verticalAlignment: 'baseline',
-          horizontalAlignment: 'LEFT',
-          isUnderlined: false,
-          underlineColor: 'auto',
-        },
-      ],
-      totalAttemptCount: 11,
-      correctCount: 7,
-      inCorrectCount: 4,
-      publishIndicator: 'Active',
-      optionChoices: [
-        {
-          id: 'A',
-          correct: false,
-          answerChoiceContents: [
-            {
-              contentType: 'TEXT',
-              data: '<math  xmlns="http://www.w3.org/1998/Math/MathML"><mn>3</mn><mo>-</mo><mfrac><mrow><mn>9</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mi mathvariant="normal">l</mi><mi mathvariant="normal">n</mi><mn>3</mn></math>',
-              order: 0,
-              startPosition: 'NEW_LINE',
-              horizontalAlignment: 'LEFT',
-            },
-            {
-              contentType: 'TEXT',
-              data: ' ',
-              order: 0,
-              isBold: false,
-              isItalic: false,
-              startPosition: 'INLINE',
-              verticalAlignment: 'baseline',
-              horizontalAlignment: 'LEFT',
-              isUnderlined: false,
-              underlineColor: 'auto',
-            },
-            {
-              contentType: 'TEXT',
-              data: '<math  xmlns="http://www.w3.org/1998/Math/MathML"><mtext>sq. unit</mtext></math>',
-              order: 0,
-              startPosition: 'INLINE',
-              horizontalAlignment: 'LEFT',
-            },
-            {
-              contentType: 'TEXT',
-              data: 's',
-              order: 0,
-              isBold: false,
-              isItalic: false,
-              startPosition: 'INLINE',
-              verticalAlignment: 'baseline',
-              horizontalAlignment: 'LEFT',
-              isUnderlined: false,
-              underlineColor: 'auto',
-            },
-          ],
-        },
-        {
-          id: 'B',
-          correct: true,
-          answerChoiceContents: [
-            {
-              contentType: 'TEXT',
-              data: '<math  xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mrow><mn>9</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mi mathvariant="normal">l</mi><mi mathvariant="normal">n</mi><mn>3</mn><mo>-</mo><mn>3</mn><mi> </mi><mtext>sq. unit</mtext></math>',
-              order: 0,
-              startPosition: 'NEW_LINE',
-              horizontalAlignment: 'LEFT',
-            },
-            {
-              contentType: 'TEXT',
-              data: 's',
-              order: 0,
-              isBold: false,
-              isItalic: false,
-              startPosition: 'INLINE',
-              verticalAlignment: 'baseline',
-              horizontalAlignment: 'LEFT',
-              isUnderlined: false,
-              underlineColor: 'auto',
-            },
-          ],
-        },
-        {
-          id: 'C',
-          correct: false,
-          answerChoiceContents: [
-            {
-              contentType: 'TEXT',
-              data: '<math  xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mrow><mn>3</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mi mathvariant="normal">l</mi><mi mathvariant="normal">n</mi><mn>3</mn><mo>+</mo><mn>1</mn></math>',
-              order: 0,
-              startPosition: 'NEW_LINE',
-              horizontalAlignment: 'LEFT',
-            },
-            {
-              contentType: 'TEXT',
-              data: ' ',
-              order: 0,
-              isBold: false,
-              isItalic: false,
-              startPosition: 'INLINE',
-              verticalAlignment: 'baseline',
-              horizontalAlignment: 'LEFT',
-              isUnderlined: false,
-              underlineColor: 'auto',
-            },
-            {
-              contentType: 'TEXT',
-              data: '<math  xmlns="http://www.w3.org/1998/Math/MathML"><mtext>sq. unit</mtext></math>',
-              order: 0,
-              startPosition: 'INLINE',
-              horizontalAlignment: 'LEFT',
-            },
-            {
-              contentType: 'TEXT',
-              data: 's',
-              order: 0,
-              isBold: false,
-              isItalic: false,
-              startPosition: 'INLINE',
-              verticalAlignment: 'baseline',
-              horizontalAlignment: 'LEFT',
-              isUnderlined: false,
-              underlineColor: 'auto',
-            },
-          ],
-        },
-        {
-          id: 'D',
-          correct: false,
-          answerChoiceContents: [
-            {
-              contentType: 'TEXT',
-              data: '<math  xmlns="http://www.w3.org/1998/Math/MathML"><mn>3</mn><mo>+</mo><mfrac><mrow><mn>9</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mi mathvariant="normal">l</mi><mi mathvariant="normal">n</mi><mn>3</mn></math>',
-              order: 0,
-              startPosition: 'NEW_LINE',
-              horizontalAlignment: 'LEFT',
-            },
-            {
-              contentType: 'TEXT',
-              data: ' ',
-              order: 0,
-              isBold: false,
-              isItalic: false,
-              startPosition: 'INLINE',
-              verticalAlignment: 'baseline',
-              horizontalAlignment: 'LEFT',
-              isUnderlined: false,
-              underlineColor: 'auto',
-            },
-            {
-              contentType: 'TEXT',
-              data: '<math  xmlns="http://www.w3.org/1998/Math/MathML"><mtext>sq. unit</mtext></math>',
-              order: 0,
-              startPosition: 'INLINE',
-              horizontalAlignment: 'LEFT',
-            },
-            {
-              contentType: 'TEXT',
-              data: 's',
-              order: 0,
-              isBold: false,
-              isItalic: false,
-              startPosition: 'INLINE',
-              verticalAlignment: 'baseline',
-              horizontalAlignment: 'LEFT',
-              isUnderlined: false,
-              underlineColor: 'auto',
-            },
-          ],
-        },
-      ],
-      isDiagnostic: false,
-    });
-  }, []);
-
   // useEffect(() => {
   //   if (question) {
   //     createOptionStructure(question);
   //   }
   //   console.log('question list from function',question[0]?.optionChoices)
   // }, [question]);
+
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        await getQuestionsList();
+      } catch (error) {
+        console.error('Error fetching data:', error);
+      }
+    };
+
+    void fetchData();
+  }, []);
 
   // useEffect(() => {
   //   getQuestionsList();
@@ -387,98 +110,95 @@ const Practice = () => {
   //   }
   // }, [viewSolution]);
 
-  // const getQuestionsList = async () => {
-  //   setLoading(true);
-  //   const accessToken = await AsyncStorage.getItem("accessToken");
-  //   try {
-  //     let quizData;
-  //     console.log("practiceId:", practiceId);
-  //     if (practiceId) {
-  //       quizData = await resumeQuestion(
-  //         accessToken,
-  //         practiceId,
-  //         selectedTopics,
-  //         "resume"
-  //       );
-  //     } else {
-  //       quizData = await questionList(
-  //         accessToken,
-  //         categoryId,
-  //         examId,
-  //         subjectId,
-  //         unitId,
-  //         chapterId,
-  //         selectedTopics
-  //       );
-  //     }
-  //     console.log("quiz data", quizData);
-  //     if (quizData?.data) {
-  //       console.log("quiz data:", quizData.data);
-  //       setQuestion(quizData.data.question);
-  //       createOptionStructure(quizData.data.question);
-  //       setPracId(practiceId ? practiceId : quizData.data.practiceId);
-  //       setLoading(false);
-  //       startTimer();
-  //     }
-  //   } catch (error) {
-  //     console.log("question list error", error);
-  //     if (error?.response?.status === 401 || error.code === "invalid_grant") {
-  //       navigation.reset({
-  //         index: 0,
-  //         routes: [{ name: "Login" }],
-  //       });
-  //       AsyncStorage.removeItem("accessToken");
-  //       setLoading(false);
-  //       notifyMessage("Login required");
-  //     } else {
-  //       notifyMessage(error.response.data.message);
-  //       navigation.goBack();
-  //     }
-  //   }
-  // };
+  const getQuestionsList = async () => {
+    setLoading(true);
+    // const accessToken = await AsyncStorage.getItem('accessToken');
+    const accessToken = storage.getString('access_token');
+    try {
+      let quizData;
+      // console.log('practiceId:', practiceId);
+      // if (practiceId) {
+      //   quizData = await resumeQuestion(accessToken, practiceId, selectedTopics, 'resume');
+      // } else {
+      //   quizData = await questionList(accessToken, 'CUET', '', subjectId, unitId, chapterId, ['']);
+      // }
+      quizData = await resumeQuestion(
+        accessToken,
+        '1231944490103717888',
+        ['topic-id-1-1-1-2', 'topic-id-1-1-1-1'],
+        'resume'
+      );
+      // quizData = await questionList(accessToken, 'CUET', '', subjectId, unitId, chapterId, ['']);
+      // console.log('quiz data', quizData);
+      if (quizData?.data) {
+        // console.log('quiz data:', quizData.data);
+        setQuestion(quizData.data.question);
+        console.log('question ::::::::: ', question);
+        createOptionStructure(quizData.data.question);
+        setPracId('1231944490103717888');
+        setLoading(false);
+        startTimer();
+      }
+    } catch (error) {
+      console.log('question list error', error);
+      setLoading(false);
+      if (error?.response?.status === 401 || error.code === 'invalid_grant') {
+        navigation.reset({
+          index: 0,
+          routes: [{ name: 'Login' }],
+        });
+        AsyncStorage.removeItem('accessToken');
+        setLoading(false);
+        notifyMessage('Login required');
+      } else {
+        notifyMessage(error.response.data.message);
+        navigation.goBack();
+      }
+    }
+  };
 
-  // const handleCheckAnswer = async (ansId) => {
-  //   setBtnLoader(true);
-  //   setPauseTime(true);
-  //   stopTimer();
-  //   const accessToken = await AsyncStorage.getItem('accessToken');
-  //   const ansIds = options.filter((option) => option.isSelected).map((option) => option.ansId);
-  //   try {
-  //     const res = await verifyAnswer(accessToken, pracId, '', {
-  //       answers: [...ansIds],
-  //       duration: timeSpent,
-  //     });
-  //     console.log('verify answer', res.data);
-  //     setNextQuestion(res.data.question);
-  //     setSolution(res.data.lastQuestion.solution);
-  //     setStatus(res.data.status);
-  //     setBtnLoader(false);
-  //     setPauseTime(false);
-  //     setCheckedAnswer(true);
-  //     setInsight(getInsights());
-  //     setAnsStatus({
-  //       answered: res.data.answered,
-  //       correctCount: res.data.correctCount,
-  //       incorrectCount: res.data.incorrectCount,
-  //       reattemptedAllowed: res.data.reattemptedAllowed,
-  //       skippedCount: res.data.skippedCount,
-  //     });
-  //   } catch (error) {
-  //     console.log('check answer error', error);
-  //     if (error?.response?.status === 401 || error.code === 'invalid_grant') {
-  //       navigation.reset({
-  //         index: 0,
-  //         routes: [{ name: 'Login' }],
-  //       });
-  //       await AsyncStorage.removeItem('accessToken');
-  //       setBtnLoader(false);
-  //       notifyMessage('Login required');
-  //     } else {
-  //       notifyMessage(error.response.data.message);
-  //       navigation.goBack();
-  //     }
-  //   }
-  // };
+  const handleCheckAnswer = async (ansId) => {
+    setBtnLoader(true);
+    setPauseTime(true);
+    stopTimer();
+    const accessToken = storage.getString('access_token');
+    const ansIds = options.filter((option) => option.isSelected).map((option) => option.ansId);
+    try {
+      const res = await verifyAnswer(accessToken, pracId, '', {
+        answers: [...ansIds],
+        duration: timeSpent,
+      });
+      console.log('verify answer', res.data);
+      setNextQuestion(res.data.question);
+      setSolution(res.data.lastQuestion.solution);
+      setStatus(res.data.status);
+      setBtnLoader(false);
+      setPauseTime(false);
+      setCheckedAnswer(true);
+      setInsight(getInsights());
+      setAnsStatus({
+        answered: res.data.answered,
+        correctCount: res.data.correctCount,
+        incorrectCount: res.data.incorrectCount,
+        reattemptedAllowed: res.data.reattemptedAllowed,
+        skippedCount: res.data.skippedCount,
+      });
+    } catch (error) {
+      console.log('check answer error', error);
+      if (error?.response?.status === 401 || error.code === 'invalid_grant') {
+        navigation.reset({
+          index: 0,
+          routes: [{ name: 'Login' }],
+        });
+        await AsyncStorage.removeItem('accessToken');
+        setBtnLoader(false);
+        notifyMessage('Login required');
+      } else {
+        notifyMessage(error.response.data.message);
+        navigation.goBack();
+      }
+    }
+  };
 
   const handleReattempt = async () => {
     setLoading(true);
@@ -509,7 +229,7 @@ const Practice = () => {
   };
 
   const createOptionStructure = (question) => {
-    console.log('first', question);
+    // console.log('first', question);
     const id = question?.id;
     const answerChoices = question?.answerChoices;
     const modified = answerChoices?.map((ans) => {
@@ -525,20 +245,20 @@ const Practice = () => {
     });
     setOptions(modified);
   };
-  console.log('options', options);
+  // console.log('options', options);
 
   // to start the timer
   const startTimer = () => {
-    // interval = setInterval(() => {
-    //   setTimeSpent((prev) => prev + 1);
-    // }, 1000);
+    interval = setInterval(() => {
+      setTimeSpent((prev) => prev + 1);
+    }, 1000);
   };
 
   // to stop the timer
-  // const stopTimer = () => {
-  //   setTimeSpent(0);
-  //   clearInterval(interval);
-  // };
+  const stopTimer = () => {
+    setTimeSpent(0);
+    clearInterval(interval);
+  };
 
   const handleClearResponse = () => {
     const temp = [...options];
@@ -577,31 +297,31 @@ const Practice = () => {
     setViewSolution(true);
   };
 
-  // const getInsights = () => {
-  //   return [
-  //     {
-  //       id: 1,
-  //       title: 'Difficulty Level',
-  //       value: question?.difficultyLevel ? question.difficultyLevel : 'Easy',
-  //     },
-  //     {
-  //       id: 2,
-  //       title: 'Total user attempts',
-  //       value: 45,
-  //     },
-  //     { id: 3, title: 'Got it right', value: '67%' },
-  //     { id: 4, title: 'Time spent', value: formatSeconds(timeSpent) },
-  //   ];
-  // };
+  const getInsights = () => {
+    return [
+      {
+        id: 1,
+        title: 'Difficulty Level',
+        value: question?.difficultyLevel ? question.difficultyLevel : 'Easy',
+      },
+      {
+        id: 2,
+        title: 'Total user attempts',
+        value: 45,
+      },
+      { id: 3, title: 'Got it right', value: '67%' },
+      { id: 4, title: 'Time spent', value: formatSeconds(timeSpent) },
+    ];
+  };
 
-  // const getCompleteText = (contentArr) => {
-  //   if (contentArr?.length) {
-  //     const data = contentArr.map((ques) => ques.data).join(' ');
-  //     // console.log(data);
-  //     return data;
-  //   }
-  //   return '';
-  // };
+  const getCompleteText = (contentArr) => {
+    if (contentArr?.length) {
+      const data = contentArr.map((ques) => ques.data).join(' ');
+      // console.log(data);
+      return data;
+    }
+    return '';
+  };
 
   return (
     <View style={[Layout.container]}>
@@ -651,9 +371,7 @@ const Practice = () => {
               >
                 <TimeSpentTimer pauseTime={pauseTime} />
                 <View>
-                  <TouchableOpacity
-                  // onPress={() => setfinishNEOJourneyBottomSheetVisible(true)}
-                  >
+                  <TouchableOpacity onPress={() => setfinishNEOJourneyBottomSheetVisible(true)}>
                     <PrimaryGradient styleProp={[styles.button]}>
                       <Text
                         style={[
@@ -676,7 +394,8 @@ const Practice = () => {
                 { color: Colors.white, marginTop: '6%' },
               ]}
             >
-              {/* {chapterName} */} Ch 1: Electric Charges and Fields
+              {/* {chapterName} */}
+              Chapter Name
             </Text>
             <View
               style={[
@@ -691,7 +410,7 @@ const Practice = () => {
                   <Text
                     style={[Fonts.fontSizeTiny, Fonts.fontWeightRegular, { color: Colors.white }]}
                   >
-                    {/* Question {question.questionSerialNo} */} Question 1
+                    Question {question.questionSerialNo}
                   </Text>
                 </View>
               )}
@@ -917,7 +636,9 @@ const Practice = () => {
                     },
                   ]}
                   disabled={!isCheckAnswerEnabled() || btnLoader}
-                  // onPress={() => handleCheckAnswer()}
+                  onPress={() => {
+                    handleCheckAnswer().catch(notifyMessage);
+                  }}
                 >
                   {btnLoader ? (
                     <ActivityIndicator />

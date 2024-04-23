@@ -124,20 +124,26 @@ export const questionList = async (
 };
 
 export const resumeQuestion = async (token, practiceId, ids, action) => {
-  return await api.patch(`${studentService}/v1/practices/${practiceId}`, ids, {
-    headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${token}`,
-      Host: host,
-    },
-    params: {
-      action,
-      active: true,
-    },
-  });
+  /* console.log(token, practiceId, ids, action, 'sending api calling'); */
+  return await api.patch(
+    `${studentService}/v1/practices/${practiceId}`,
+    { selectedTopicIds: ids },
+    {
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${token}`,
+        Host: host,
+      },
+      params: {
+        action,
+        // active: true,
+      },
+    }
+  );
 };
 
 export const verifyAnswer = async (token, practiceId, action, update) => {
+  console.log(token, practiceId, action, update, 'sending api calling');
   return await api.patch(
     `${studentService}/v1/practices/${practiceId}`,
     { ...update },
