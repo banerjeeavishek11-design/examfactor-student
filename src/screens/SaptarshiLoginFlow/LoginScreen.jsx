@@ -59,7 +59,7 @@ const LoginScreen = () => {
     data['mode'] = 'USERNAME_PASSWORD';
     loginByUsername(data)
       .then((res) => {
-        // console.log('res', res);
+        console.log('res', res);
         // navigation.reset({
         //   index: 0,
         //   routes: [{ name: 'AuthorizedStack' }],

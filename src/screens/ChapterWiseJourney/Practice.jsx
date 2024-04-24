@@ -135,7 +135,7 @@ const Practice = () => {
         setQuestion(quizData.data.question);
         console.log('question ::::::::: ', question);
         createOptionStructure(quizData.data.question);
-        setPracId('1231944490103717888');
+        setPracId(practiceId ? practiceId : '');
         setLoading(false);
         startTimer();
       }
