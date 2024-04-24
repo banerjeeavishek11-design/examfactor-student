@@ -171,25 +171,25 @@ const FinishNEOTestSuccess = () => {
                 Go To Home
               </Text>
             </TouchableOpacity>
-            <TouchableOpacity onPress={() => navigation.navigate('ChapterWisePreparation')}>
-              <PrimaryGradient
+            <TouchableOpacity
+              style={[
+                styles.previousAndNextBtn,
+                Layout.alignItemsCenter,
+                Layout.row,
+                Layout.justifyContentCenter,
+                { backgroundColor:  Colors.buttonBackgroundColor  },
+              ]}
+              onPress={() => navigation.navigate('ChapterWisePreparation')}
+            >
+              <Text
                 style={[
-                  styles.previousAndNextBtn,
-                  Layout.alignItemsCenter,
-                  Layout.row,
-                  Layout.justifyContentCenter,
+                  Fonts.fontSizeTiny,
+                  Fonts.fontWeightRegular,
+                  { marginLeft: '6%', color: '#31313F' },
                 ]}
               >
-                <Text
-                  style={[
-                    Fonts.fontSizeTiny,
-                    Fonts.fontWeightRegular,
-                    { marginLeft: '6%', color: Colors.black },
-                  ]}
-                >
-                  See Chapter-Wise
-                </Text>
-              </PrimaryGradient>
+                See Chapter-Wise
+              </Text>
             </TouchableOpacity>
           </View>
         </View>
