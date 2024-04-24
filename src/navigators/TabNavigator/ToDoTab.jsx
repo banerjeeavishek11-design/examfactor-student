@@ -12,23 +12,31 @@ const ToDoTab = () => {
 
   const { Layout, Fonts } = useTheme();
   const [chapterList, setChapterList] = useState([]);
+  const [filterHomeWorkList, setFilterHomeWorkList] = useState([]);
 
   // const chapterDetails = storage.getString('chapterDetails');
   // const showchapterDetails = chapterDetails ? JSON.parse(chapterDetails) : null;
 
   const chapterDataShow = useSelector((state) => {
-    console.log('useselector state', state?.chapterDetailsSlice?.chapterDetails);
+    console.log('main filter data', state?.chapterDetailsSlice?.chapterDetails);
     return state?.chapterDetailsSlice?.chapterDetails;
   });
-  // console.log('chapterDataShow', chapterDataShow);
+
+  const filterHomeWorkDataShow = useSelector((state) => {
+    console.log('remain filter data', state?.filterHomeWorkSlice?.filterHomeWorkDetails);
+    return state?.filterHomeWorkSlice?.filterHomeWorkDetails;
+  });
 
   useEffect(() => {
-    // console.log('showchapterDetails', showchapterDetails);
-
+    console.log('chapterDataShow', chapterDataShow);
     setChapterList(chapterDataShow);
-
     // console.log('showchapterDetails', showchapterDetails);
   }, [chapterDataShow]);
+
+  useEffect(() => {
+    setFilterHomeWorkList(filterHomeWorkDataShow);
+    console.log('filterHomeWorkListassignmentTag', filterHomeWorkList[0]?.assignmentTag);
+  }, [filterHomeWorkDataShow]);
 
   // const handleChapterSelect = (chaperDetails, chapterName) => {
   //   // navigation.navigate("CurrentChapters");
@@ -46,12 +54,14 @@ const ToDoTab = () => {
   //   //   });
   // };
 
-  const handleChapterSelect = (subjectId, unitId, chapterId) => {
+  const handleChapterSelect = (chaperDetails, subjectId, unitId, chapterId, chapterName) => {
     navigation.navigate('CurrentChapters', {
       // chapterId: chapter.chapterid,
+      chaperDetails,
       subjectId,
       unitId,
       chapterId,
+      chapterName,
       // Add any other data you want to pass
     });
   };
@@ -63,7 +73,7 @@ const ToDoTab = () => {
         contentContainerStyle={{ paddingBottom: '10%' }}
       >
         <View>
-          {chapterList.map((ele) => (
+          {chapterList.map((ele, index) => (
             <View
               key={ele.chapterId}
               style={[
@@ -108,7 +118,13 @@ const ToDoTab = () => {
                   //   handleChapterSelect(ele.chapterchildren, `C${i + 1}: ${ele.chapter}`)
                   // }
                   onPress={() => {
-                    handleChapterSelect(ele?.subjectId, ele?.unitId, ele?.chapterId);
+                    handleChapterSelect(
+                      ele,
+                      ele?.subjectId,
+                      ele?.unitId,
+                      ele?.chapterId,
+                      ele.chapterDesc
+                    );
                   }}
                 >
                   <AntDesign name="arrowright" color={'#27D4FA'} size={20} />
@@ -134,6 +150,26 @@ const ToDoTab = () => {
                   //   default:
                   //     topicBackgroundColor = '#09070E';
                   // }
+
+                  let topicBackgroundColor;
+                  let topicColor;
+
+                  switch (filterHomeWorkList[index]?.assignmentTag) {
+                    case 'RECENTLY ACTIVATED':
+                      topicBackgroundColor = '#3DD598';
+                      topicColor = '#09070E';
+                      break;
+                    case 'REMINDED':
+                      topicBackgroundColor = '#D6872A';
+                      topicColor = '#FFFFFF';
+                      break;
+                    case 'PENDING':
+                      topicBackgroundColor = '#EB5E21';
+                      topicColor = '#FFFFFF';
+                      break;
+                    default:
+                      topicBackgroundColor = '#09070E';
+                  }
 
                   return (
                     <View
@@ -174,8 +210,8 @@ const ToDoTab = () => {
                             marginBottom: 4,
                             paddingHorizontal: 5,
                             borderRadius: 4,
-                            backgroundColor: '#3DD598',
-                            color: 'black',
+                            backgroundColor: topicBackgroundColor,
+                            color: topicColor,
                             position: 'absolute',
                             top: -10,
                             left: 10,
@@ -183,7 +219,7 @@ const ToDoTab = () => {
                         ]}
                       >
                         {/* {el.status} */}
-                        status
+                        {filterHomeWorkList[index]?.assignmentTag}
                       </Text>
                     </View>
                   );

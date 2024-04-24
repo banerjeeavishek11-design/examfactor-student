@@ -24,6 +24,7 @@ import { getChapterDetails } from '../../services/getChapterService';
 import { notifyMessage } from '../../utils/error-toast-API';
 import { setChapterDetails } from '../../store/chapterDetails';
 import { getHomeWork } from '../../services/homeWorkService';
+import { setFilterHomeWork } from '../../store/filterHomeWork';
 
 const storage = new MMKV();
 var webengage = new WebEngage();
@@ -59,18 +60,53 @@ const ChapterWisePreparation = (props) => {
   const [selectedSubject, setSelectedSubject] = useState();
   const [subjectList, setSubjectList] = useState([]);
 
+  const [storeInitialChapterData, setStoreInitialChapterData] = useState([]);
+  const [homeWorkFilteredData, setFilteredData] = useState([]);
+  const [actualFilterData, setActualFilterData] = useState([]);
+  const [showFilter, setShowFilter] = useState();
+
   const dispatch = useDispatch();
 
   useEffect(() => {
     const showDetails = storage.getString('studentDetails');
     const subjectDetails = showDetails ? JSON.parse(showDetails) : null;
-    setSubjectList(subjectDetails);
+    // setSubjectList(subjectDetails);
     const showSubjectList = storage.getString('studentSubList');
     const subjectListDetails = showSubjectList ? JSON.parse(showSubjectList) : null;
-    // console.log('subjectListDetails', subjectListDetails);
-    setSelectedSubject(subjectDetails[0]);
-    getChapter(subjectDetails[0]);
+    console.log('subjectListDetails', subjectListDetails);
+    setSubjectList(subjectListDetails);
+    setSelectedSubject(subjectListDetails[0]?.name);
+    getChapter(subjectListDetails[0]?.subjectId);
   }, []);
+
+  //filtering the data by subject Id
+  useEffect(() => {
+    console.log('storeInitialChapterData', storeInitialChapterData);
+    // console.log('filteredData', filteredData);
+    // const actualFilterData = [];
+    const storeChapterIdFilterData = [];
+    storeInitialChapterData.forEach((masterItem) => {
+      // console.log('filterItem', filterItem);
+      const newTopicList = [];
+      homeWorkFilteredData.forEach((hwItem) => {
+        if (masterItem.chapterId === hwItem.chapterId) {
+          // console.log("item.topics", item.topics, item.chapterId)
+          // console.log("filterItem", filterItem)
+          const newTopic = masterItem.topics.find((topic) => topic.topicId === hwItem.topicId);
+          newTopicList.push(newTopic);
+        }
+      });
+      if (newTopicList.length > 0) {
+        const newItemChap = { ...masterItem };
+        newItemChap.topics = newTopicList;
+        storeChapterIdFilterData.push(newItemChap);
+      }
+    });
+    dispatch(setChapterDetails(storeChapterIdFilterData));
+    dispatch(setFilterHomeWork(homeWorkFilteredData));
+    // console.log('storeChapterIdFilterData', storeChapterIdFilterData);
+    setActualFilterData(storeChapterIdFilterData);
+  }, [homeWorkFilteredData]);
 
   // console.log('mainChapListtt',mainChapList);
   // console.log('chapterListttt',chapterList);
@@ -95,10 +131,14 @@ const ChapterWisePreparation = (props) => {
   //get chapter by subject
   const getChapter = (subjectId) => {
     const accessToken = storage.getString('access_token');
+    setLoading(true);
     getChapterDetails(accessToken, subjectId)
       .then((res) => {
         console.log('res chapter', res.data.chapters);
-        dispatch(setChapterDetails(res.data.chapters));
+        setStoreInitialChapterData(res.data.chapters);
+        // dispatch(setChapterDetails(res.data.chapters));
+        getHomeWorkDetails(subjectId);
+        setLoading(false);
         // storage.set('chapterDetails', JSON.stringify(res.data.chapters));
         // getHomeWorkDetails(subjectId);
       })
@@ -119,8 +159,9 @@ const ChapterWisePreparation = (props) => {
     const accessToken = storage.getString('access_token');
     getHomeWork(accessToken, params)
       .then((res) => {
-        console.log('get homework res', res);
-        dispatch(setChapterDetails(res.data.chapters));
+        console.log('get homework res', res.data);
+        setFilteredData(res.data);
+        // dispatch(setChapterDetails(res.data.chapters));
         // storage.set('chapterDetails', JSON.stringify(res.data.chapters));
       })
       .catch((error) => {
@@ -333,24 +374,25 @@ const ChapterWisePreparation = (props) => {
                 style={[
                   styles.button,
                   {
-                    borderColor: selectedSubject === subject ? Colors.buttonBorderColor : null,
-                    borderWidth: selectedSubject === subject ? 1 : 0,
+                    borderColor:
+                      selectedSubject === subject?.name ? Colors.buttonBorderColor : null,
+                    borderWidth: selectedSubject === subject?.name ? 1 : 0,
                   },
                 ]}
                 onPress={() => {
-                  getChapter(subject);
-                  setSelectedSubject(subject);
+                  getChapter(subject?.subjectId);
+                  setSelectedSubject(subject?.name);
                 }}
               >
                 <Text
                   style={[
-                    selectedSubject === subject
+                    selectedSubject === subject?.name
                       ? { color: Colors.buttonBorderColor }
                       : styles.buttonText,
                     Fonts.fontWeightLarge,
                   ]}
                 >
-                  {subject}
+                  {subject?.name}
                 </Text>
               </TouchableOpacity>
             ))}

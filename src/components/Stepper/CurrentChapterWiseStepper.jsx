@@ -206,7 +206,7 @@
 // });
 
 import { StyleSheet, Text, View } from 'react-native';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import SimpleLineIcons from 'react-native-vector-icons/SimpleLineIcons';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
@@ -218,12 +218,18 @@ import { color } from 'react-native-elements/dist/helpers';
 const ChapterWiseStepper = (data, handleCheckbox, handleReset) => {
   const { Layout, Fonts } = useTheme();
   // const { data, handleCheckbox, handleReset } = props;
+  // console.log('9999', data);
 
   const [open, setOpen] = useState(false);
   // const {chapterid, chaptername, completedStatus, topics } = data;
 
   const [topicDetails, setTopicDetails] = useState(data.data);
   let i = 0;
+
+  useEffect(() => {
+    setTopicDetails(data.data);
+    console.log('topicDetails', topicDetails);
+  }, [data]);
 
   console.log('topicDetails', topicDetails);
 
@@ -499,7 +505,7 @@ const ChapterWiseStepper = (data, handleCheckbox, handleReset) => {
                       { color: '#FFFFFF' },
                     ]}
                   >
-                    T{topicDetails.topicid}: {topicDetails.topicname}
+                    T{data.index || ''}: {topicDetails.topicDesc}
                   </Text>
                 </TouchableOpacity>
 
@@ -516,8 +522,8 @@ const ChapterWiseStepper = (data, handleCheckbox, handleReset) => {
           </View>
 
           {topicDetails &&
-            topicDetails.topicchildren &&
-            topicDetails.topicchildren.map((ele, index) => (
+            topicDetails.subTopics &&
+            topicDetails.subTopics.map((ele, index) => (
               <>
                 <View
                   key={index}
@@ -533,7 +539,8 @@ const ChapterWiseStepper = (data, handleCheckbox, handleReset) => {
                       { color: '#3DD598', marginLeft: 15 },
                     ]}
                   >
-                    {ele.subtopicname}
+                    {/* {ele.subtopicname} */}
+                    {ele?.subTopicDesc}
                   </Text>
                 </View>
 

@@ -30,7 +30,7 @@ import { jwtDecode } from 'jwt-decode';
 import { getStudentDetailsById } from '../../services/getStudentDetailsService';
 import { useDispatch } from 'react-redux';
 import setSubjectName from '../../store/studentDetails/StudentDetailsSlice';
-import { loginalldetails, setloginalldetails } from '../../store/loginAllDetails'
+import { loginalldetails, setloginalldetails } from '../../store/loginAllDetails';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const storage = new MMKV();
@@ -102,12 +102,10 @@ const LoginScreen = () => {
     const accessToken = storage.getString('access_token');
     getStudentDetailsById(accessToken, userName)
       .then((res) => {
-        // console.log("getStudentDetailsById ressssss ", res.data)
+        console.log('getStudentDetailsById ressssss ', res.data);
         // console.log('getStudentDetailsById res ', res.data.selectedSubjects);
         storage.set('studentDetails', JSON.stringify(res.data.selectedSubjects));
         storage.set('studentlogindetails', JSON.stringify(res.data));
-
-
         // dispatch(setSubjectName(res.data.selectedSubjects));
 
         // dispatch(setloginalldetails(res.data));

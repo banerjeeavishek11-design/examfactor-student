@@ -34,12 +34,15 @@ const storage = new MMKV();
 
 const CurrentChapters = () => {
   const { chaperDetails, chapterName, subjectId, unitId, chapterId } = useRoute().params;
-  console.log(subjectId, unitId, chapterId, '007');
+  console.log(chaperDetails, '007');
+  const [practiceId, setPracticeId] = useState();
+  const selectedTopics = [''];
+
   const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
   const scrollViewRef = useRef(null);
   const [coinCount, setCoinCount] = useState();
-  const [topicData, setTopicData] = useState(chaperDetails);
+  const [topicData, setTopicData] = useState([chaperDetails]);
   const [topicOriginal, setTopicOriginal] = useState([]);
   const [progress, setProgress] = useState([]);
   const [btnText, setBtnText] = useState('START PRACTICE');
@@ -66,6 +69,15 @@ const CurrentChapters = () => {
     useState(false);
   const [getTopicId, setGetTopicId] = useState();
 
+  const chapterDataShow = useSelector((state) => {
+    console.log('222', state?.chapterDetailsSlice?.chapterDetails);
+    return state?.chapterDetailsSlice?.chapterDetails;
+  });
+
+  /*  useEffect(() => {
+     setTopicData(chapterDataShow);
+   }, [chapterDataShow]);
+  */
   const selectedGoals = useSelector((state) => state.myGoalData.chooseMyGoalDataContainer);
 
   useEffect(() => {
@@ -116,50 +128,64 @@ const CurrentChapters = () => {
     navigation.navigate('Coins');
   };
 
+  useEffect(() => {
+    // getTopicsList().catch(notifyMessage);
+    const accessToken = storage.getString('access_token');
+    /* chapterProgress(
+      accessToken,
+      'CUET',
+      'CUET_MATH',
+      'unit-id-1-1',
+      'chpater-id-1-1-1',
+      'CBSE_CLASS_12'
+    )
+      .then(th => {
+        console.log("chap progress", th)
+      })
+      .catch(notifyMessage); */
+    getTopicsList().catch(notifyMessage);
+  }, []);
+
   const getTopicsList = async () => {
     // setLoading(true);
     // const accessToken = await AsyncStorage.getItem('accessToken');
-    // try {
-    //   const topicsData = await topicsList(
-    //     accessToken,
-    //     subjectId,
-    //     unitId,
-    //     chapterId
-    //   );
-    //   const progressData = await chapterProgress(
-    //     accessToken,
-    //     selectedGoals[0].categoryId,
-    //     selectedGoals[0].exams[0].examId,
-    //     subjectId,
-    //     unitId,
-    //     chapterId
-    //   );
-    //   const insightData = await subjectInsightDetails(accessToken, subjectId);
-    //   loadTopicsList(
-    //     topicsData.data,
-    //     insightData.data.summary.subjectWiseSubTopicInfos
-    //   );
-    //   console.log('progress: ', progressData.data);
-    //   if (progressData.data.content[0]) {
-    //     console.log('progress data: ', progressData.data.content[0]);
-    //     setProgress(progressData.data.content[0]);
-    //   }
-    //   setLoading(false);
-    // } catch (error) {
-    //   console.log('topic list error', error);
-    //   if (error?.response?.status === 401 || error.code === 'invalid_grant') {
-    //     navigation.reset({
-    //       index: 0,
-    //       routes: [{ name: 'Login' }],
-    //     });
-    //     AsyncStorage.removeItem('accessToken');
-    //     setLoading(false);
-    //     notifyMessage('Login required');
-    //   } else {
-    //     notifyMessage('Something went wrong while fetching chapters details');
-    //     navigation.goBack();
-    //   }
-    // }
+    const accessToken = storage.getString('access_token');
+    try {
+      /* const topicsData = await topicsList(accessToken, subjectId, unitId, chapterId);
+      console.log('topicsData', topicsData); */
+
+      const progressData = await chapterProgress(
+        accessToken,
+        'CUET',
+        subjectId,
+        unitId,
+        chapterId,
+        'CBSE_CLASS_12'
+      );
+      // const insightData = await subjectInsightDetails(accessToken, subjectId);
+      // loadTopicsList(topicsData.data, insightData.data.summary.subjectWiseSubTopicInfos);
+      console.log('progress:', progressData.data);
+      if (progressData.data.content[0]) {
+        // console.log('progress data: ', progressData.data?.content[0]);
+        setProgress(progressData.data.content[0]);
+        setPracticeId(progressData.data.content[0]?.id);
+      }
+      setLoading(false);
+    } catch (error) {
+      console.log('topic list error', error);
+      if (error?.response?.status === 401 || error.code === 'invalid_grant') {
+        // navigation.reset({
+        //   index: 0,
+        //   routes: [{ name: 'Login' }],
+        // });
+        // AsyncStorage.removeItem('accessToken');
+        setLoading(false);
+        notifyMessage('Login required');
+      } else {
+        notifyMessage('Something went wrong while fetching chapters details');
+        navigation.goBack();
+      }
+    }
   };
 
   const resetTopic = async (topicId) => {
@@ -294,6 +320,8 @@ const CurrentChapters = () => {
       subjectId: subjectId,
       unitId: unitId,
       chapterId: chapterId,
+      practiceId,
+      selectedTopics,
     });
     // const practiceId =
     //   progress.id && progress.state === 'INPROGRESS' ? progress.id : 0;
@@ -411,8 +439,7 @@ const CurrentChapters = () => {
                       { color: Colors.streakTextColor, marginLeft: '3%' },
                     ]}
                   >
-                    {/* {chapterName} */}
-                    Chapter Name
+                    {chapterName}
                   </Text>
                 </View>
               </TouchableOpacity>
@@ -460,13 +487,17 @@ const CurrentChapters = () => {
               ]}
             >
               {topicData && topicData.length ? (
-                topicData.map((topic) => (
-                  <View key={topic.topicid} style={{ marginBottom: 10 }}>
-                    <CurrentChapterWiseStepper
-                      data={topic}
-                      handleCheckbox={handleCheckbox}
-                      handleReset={handleReset}
-                    />
+                topicData.map((chap) => (
+                  <View key={chap.chapterId} style={{ marginBottom: 10 }}>
+                    {chap.topics.map((topic, idx) => (
+                      <CurrentChapterWiseStepper
+                        index={idx + 1}
+                        key={topic.topicId}
+                        data={topic}
+                        handleCheckbox={handleCheckbox}
+                        handleReset={handleReset}
+                      />
+                    ))}
                   </View>
                 ))
               ) : (
