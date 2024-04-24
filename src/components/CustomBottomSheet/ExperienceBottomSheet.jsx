@@ -1,7 +1,6 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   View,
-  Button,
   Modal,
   StyleSheet,
   TouchableOpacity,
@@ -15,11 +14,12 @@ import {
 } from 'react-native';
 import { Colors } from '../../theme/Variables';
 import { useTheme } from '../../hooks';
-import AntDesign from 'react-native-vector-icons/AntDesign';
+// import AntDesign from 'react-native-vector-icons/AntDesign';
 import PrimaryGradient from '../LinearGradient/PrimaryGradient';
-import AsyncStorage from '@react-native-async-storage/async-storage';
+// import AsyncStorage from '@react-native-async-storage/async-storage';
 import { ratingApp } from '../../services/ratingService';
 import { useNavigation } from '@react-navigation/native';
+import { MMKV } from 'react-native-mmkv';
 
 const starRatings = [
   { id: 1, selected: false },
@@ -44,9 +44,11 @@ const moreThanThreeStarOptions = [
   { id: 4, name: 'Navigation', isChecked: false },
 ];
 
+const storage = new MMKV();
+
 const ExperienceBottomSheet = (props) => {
   const navigation = useNavigation();
-  const commentInputRef = useRef(null);
+  // const commentInputRef = useRef(null);
   const {
     setRateUsBottomsheet,
     rateUsBottomSheet,
@@ -60,6 +62,7 @@ const ExperienceBottomSheet = (props) => {
   const { Layout, Images, Fonts } = useTheme();
   const [selectedRating, setSelectedRating] = useState(0);
   const [submittedRating, setSubmittedRating] = useState(0);
+  console.log(submittedRating);
   const [lessThanThreeOptions, setLessThanThreeOptions] = useState(lessThanThreeStarOptions);
   // const [moreThanThreeOptions, setMoreThanThreeOptions] = useState(moreThanThreeStarOptions)
   const [comment, setComment] = useState('');
@@ -97,7 +100,8 @@ const ExperienceBottomSheet = (props) => {
   };
 
   const submitRating = async (rating) => {
-    const accessToken = await AsyncStorage.getItem('accessToken');
+    // const accessToken = await AsyncStorage.getItem('accessToken');
+    const accessToken = storage.getString('access_token');
     await ratingApp(accessToken, rating)
       .then((res) => {
         setSubmittedRating(res.data);
@@ -277,15 +281,13 @@ const ExperienceBottomSheet = (props) => {
 
                     <TouchableOpacity
                       style={styles.buttonContainer}
-                      onPress={() =>
-                        submitRating({
-                          rating: selectedRating,
-                          comment: comment,
-                          feedbacks: selectedIssues,
-                          functionPoint: type,
-                          functionPointId: assessmentId,
-                        })
-                      }
+                      onPress={submitRating({
+                        rating: selectedRating,
+                        comment: comment,
+                        feedbacks: selectedIssues,
+                        functionPoint: type,
+                        functionPointId: assessmentId,
+                      })}
                     >
                       <PrimaryGradient styleProp={[styles.button]}>
                         <Text
