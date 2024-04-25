@@ -64,11 +64,11 @@ then
     if [[ $REPLY =~ ^[Yy]$ ]]
     then
         cd android
- #       ./gradlew clean
- #       if [ $? != 0 ]
- #       then
- #           exit
- #       fi
+        ./gradlew clean
+        if [ $? != 0 ]
+        then
+            exit
+        fi
         ./gradlew assembleRelease
         if [ $? != 0 ]
         then
