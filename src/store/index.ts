@@ -33,6 +33,7 @@ import StudentDetailsSlice from './studentDetails/StudentDetailsSlice';
 import chapterDetailsSlice from './chapterDetails';
 import loginAllDetailsSlice from './loginAllDetails';
 import filterHomeWorkSlice from './filterHomeWork';
+import chapterDetailsCompletedSlice from './chapterDetailsComplete';
 
 const reducers = combineReducers({
   theme,
@@ -54,6 +55,7 @@ const reducers = combineReducers({
   chapterDetailsSlice,
   loginAllDetailsSlice,
   filterHomeWorkSlice,
+  chapterDetailsCompletedSlice,
   [api.reducerPath]: api.reducer,
 });
 

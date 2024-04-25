@@ -25,6 +25,7 @@ import { notifyMessage } from '../../utils/error-toast-API';
 import { setChapterDetails } from '../../store/chapterDetails';
 import { getHomeWork } from '../../services/homeWorkService';
 import { setFilterHomeWork } from '../../store/filterHomeWork';
+import { setChapterCompletedDetails } from '../../store/chapterDetailsComplete';
 
 const storage = new MMKV();
 var webengage = new WebEngage();
@@ -82,30 +83,44 @@ const ChapterWisePreparation = (props) => {
   //filtering the data by subject Id
   useEffect(() => {
     console.log('storeInitialChapterData', storeInitialChapterData);
-    // console.log('filteredData', filteredData);
+    console.log('filteredData', homeWorkFilteredData);
     // const actualFilterData = [];
-    const storeChapterIdFilterData = [];
+    const storeChapterIdFilterDataToDo = [];
+    const storeChapterIdFilterDataCompleted = [];
     storeInitialChapterData.forEach((masterItem) => {
       // console.log('filterItem', filterItem);
-      const newTopicList = [];
+      const newTopicListForTodo = [];
+      const newTopicListForCompleted = [];
       homeWorkFilteredData.forEach((hwItem) => {
         if (masterItem.chapterId === hwItem.chapterId) {
           // console.log("item.topics", item.topics, item.chapterId)
           // console.log("filterItem", filterItem)
           const newTopic = masterItem.topics.find((topic) => topic.topicId === hwItem.topicId);
-          newTopicList.push(newTopic);
+          if (hwItem?.progressStatus === 'COMPLETED') {
+            newTopicListForCompleted.push(newTopic);
+          } else {
+            newTopicListForTodo.push(newTopic);
+          }
         }
       });
-      if (newTopicList.length > 0) {
+      if (newTopicListForTodo.length > 0) {
         const newItemChap = { ...masterItem };
-        newItemChap.topics = newTopicList;
-        storeChapterIdFilterData.push(newItemChap);
+        newItemChap.topics = newTopicListForTodo;
+        storeChapterIdFilterDataToDo.push(newItemChap);
+      }
+
+      if (newTopicListForCompleted.length > 0) {
+        const newItemChap = { ...masterItem };
+        newItemChap.topics = newTopicListForCompleted;
+        storeChapterIdFilterDataCompleted.push(newItemChap);
       }
     });
-    dispatch(setChapterDetails(storeChapterIdFilterData));
+
+    dispatch(setChapterDetails(storeChapterIdFilterDataToDo));
+    dispatch(setChapterCompletedDetails(storeChapterIdFilterDataCompleted));
     dispatch(setFilterHomeWork(homeWorkFilteredData));
-    console.log('storeChapterIdFilterData', storeChapterIdFilterData);
-    setActualFilterData(storeChapterIdFilterData);
+    console.log('storeChapterIdFilterData', storeChapterIdFilterDataCompleted);
+    setActualFilterData(storeChapterIdFilterDataToDo);
   }, [homeWorkFilteredData]);
 
   // console.log('mainChapListtt',mainChapList);

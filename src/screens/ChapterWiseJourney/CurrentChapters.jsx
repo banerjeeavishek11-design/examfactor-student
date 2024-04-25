@@ -82,7 +82,7 @@ const CurrentChapters = () => {
   const [getTopicId, setGetTopicId] = useState();
 
   const chapterDataShow = useSelector((state) => {
-    console.log('222', state?.chapterDetailsSlice?.chapterDetails);
+    // console.log('222', state?.chapterDetailsSlice?.chapterDetails);
     return state?.chapterDetailsSlice?.chapterDetails;
   });
 
@@ -128,7 +128,7 @@ const CurrentChapters = () => {
     const accessToken = storage.getString('access_token');
     getHomeWork(accessToken, params)
       .then((res) => {
-        // console.log('get homework res', res);
+        console.log('get homework res', res);
       })
       .catch((error) => {
         // console.log(' get homework error', error);
