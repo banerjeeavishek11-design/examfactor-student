@@ -12,23 +12,31 @@ const ToDoTab = () => {
 
   const { Layout, Fonts } = useTheme();
   const [chapterList, setChapterList] = useState([]);
+  const [filterHomeWorkList, setFilterHomeWorkList] = useState([]);
 
   // const chapterDetails = storage.getString('chapterDetails');
   // const showchapterDetails = chapterDetails ? JSON.parse(chapterDetails) : null;
 
   const chapterDataShow = useSelector((state) => {
-    console.log('useselector state', state?.chapterDetailsSlice?.chapterDetails);
+    console.log('main filter data', state?.chapterDetailsSlice?.chapterDetails);
     return state?.chapterDetailsSlice?.chapterDetails;
   });
-  // console.log('chapterDataShow', chapterDataShow);
+
+  const filterHomeWorkDataShow = useSelector((state) => {
+    console.log('remain filter data', state?.filterHomeWorkSlice?.filterHomeWorkDetails);
+    return state?.filterHomeWorkSlice?.filterHomeWorkDetails;
+  });
 
   useEffect(() => {
-    // console.log('showchapterDetails', showchapterDetails);
-
+    console.log('chapterDataShow', chapterDataShow);
     setChapterList(chapterDataShow);
-
     // console.log('showchapterDetails', showchapterDetails);
   }, [chapterDataShow]);
+
+  useEffect(() => {
+    setFilterHomeWorkList(filterHomeWorkDataShow);
+    console.log('filterHomeWorkListassignmentTag', filterHomeWorkList[0]?.assignmentTag);
+  }, [filterHomeWorkDataShow]);
 
   // const handleChapterSelect = (chaperDetails, chapterName) => {
   //   // navigation.navigate("CurrentChapters");
@@ -46,12 +54,14 @@ const ToDoTab = () => {
   //   //   });
   // };
 
-  const handleChapterSelect = (subjectId, unitId, chapterId) => {
+  const handleChapterSelect = (chaperDetails, subjectId, unitId, chapterId, chapterName) => {
     navigation.navigate('CurrentChapters', {
       // chapterId: chapter.chapterid,
+      chaperDetails,
       subjectId,
       unitId,
       chapterId,
+      chapterName,
       // Add any other data you want to pass
     });
   };
@@ -63,133 +73,179 @@ const ToDoTab = () => {
         contentContainerStyle={{ paddingBottom: '10%' }}
       >
         <View>
-          {chapterList.map((ele) => (
-            <View
-              key={ele.chapterId}
-              style={[
-                Layout.fullWidth,
-                Layout.paddingForCard,
-                {
-                  height: 'auto',
-                  borderRadius: 4,
-                  backgroundColor: Colors.CardBackgroundColor,
-                  marginTop: '2%',
-                  paddingBottom: '4%',
-                  marginBottom: '1%',
-                  // backgroundColor:'red'
-                },
-              ]}
-            >
-              <View style={[Layout.rowHCenter, Layout.justifyContentBetween, { width: '100%' }]}>
-                <View style={{ width: '80%' }}>
-                  <Text
-                    style={[
-                      Fonts.fontSizeRegular,
-                      Fonts.fontWeightRegular,
-                      { color: Colors.white },
-                    ]}
-                  >
-                    {`C${ele?.displaySeq}:`} {ele.chapterDesc}
-                  </Text>
-                  <Text
-                    style={[
-                      Fonts.fontSizeSmall,
-                      Fonts.fontWeightSmall,
-                      { color: Colors.streakTextColor },
-                    ]}
-                  >
-                    {/* {`Estimate time:${ele.time}`} */}
-                    {`Estimate time: ${ele.estimatedDuration} hours`}
-                  </Text>
-                </View>
-
-                <TouchableOpacity
-                  // onPress={() =>
-                  //   handleChapterSelect(ele.chapterchildren, `C${i + 1}: ${ele.chapter}`)
-                  // }
-                  onPress={() => {
-                    handleChapterSelect(ele?.subjectId, ele?.unitId, ele?.chapterId);
-                  }}
-                >
-                  <AntDesign name="arrowright" color={'#27D4FA'} size={20} />
-                </TouchableOpacity>
-              </View>
-
-              {ele.topics &&
-                ele.topics.map((el) => {
-                  // let topicBackgroundColor;
-                  // switch (el.status) {
-                  //   case 'Recently Activated':
-                  //     topicBackgroundColor = '#3DD598';
-                  //     topicColor = '#09070E';
-                  //     break;
-                  //   case 'Reminded':
-                  //     topicBackgroundColor = '#D6872A';
-                  //     topicColor = '#FFFFFF';
-                  //     break;
-                  //   case 'Pending':
-                  //     topicBackgroundColor = '#EB5E21';
-                  //     topicColor = '#FFFFFF';
-                  //     break;
-                  //   default:
-                  //     topicBackgroundColor = '#09070E';
-                  // }
-
-                  return (
-                    <View
-                      key={el.topicid}
+          {chapterList && chapterList.length ? (
+            chapterList.map((ele, index) => (
+              <View
+                key={ele.chapterId}
+                style={[
+                  Layout.fullWidth,
+                  Layout.paddingForCard,
+                  {
+                    height: 'auto',
+                    borderRadius: 4,
+                    backgroundColor: Colors.CardBackgroundColor,
+                    marginTop: '2%',
+                    paddingBottom: '4%',
+                    marginBottom: '1%',
+                    // backgroundColor:'red'
+                  },
+                ]}
+              >
+                <View style={[Layout.rowHCenter, Layout.justifyContentBetween, { width: '100%' }]}>
+                  <View style={{ width: '80%' }}>
+                    <Text
                       style={[
-                        Layout.fullWidth,
-                        Layout.paddingForCard,
-                        {
-                          marginTop: '4%',
-                          marginBottom: 8,
-                          height: 'auto',
-                          borderRadius: 4,
-                          backgroundColor: '#09070E',
-                          position: 'relative',
-                        },
+                        Fonts.fontSizeRegular,
+                        Fonts.fontWeightRegular,
+                        { color: Colors.white },
                       ]}
                     >
-                      <Text
-                        style={[Fonts.fontSizeTiny, Fonts.fontWeightTiny, { color: Colors.white }]}
-                      >
-                        Topic: {el?.topicDesc}
-                      </Text>
-                      <Text
+                      {`C${ele?.displaySeq}:`} {ele.chapterDesc}
+                    </Text>
+                    <Text
+                      style={[
+                        Fonts.fontSizeSmall,
+                        Fonts.fontWeightSmall,
+                        { color: Colors.streakTextColor },
+                      ]}
+                    >
+                      {/* {`Estimate time:${ele.time}`} */}
+                      {`Estimate time: ${ele.estimatedDuration} hours`}
+                    </Text>
+                  </View>
+
+                  <TouchableOpacity
+                    // onPress={() =>
+                    //   handleChapterSelect(ele.chapterchildren, `C${i + 1}: ${ele.chapter}`)
+                    // }
+                    onPress={() => {
+                      handleChapterSelect(
+                        ele,
+                        ele?.subjectId,
+                        ele?.unitId,
+                        ele?.chapterId,
+                        ele.chapterDesc
+                      );
+                    }}
+                  >
+                    <AntDesign name="arrowright" color={'#27D4FA'} size={20} />
+                  </TouchableOpacity>
+                </View>
+
+                {ele.topics &&
+                  ele.topics.map((el) => {
+                    // let topicBackgroundColor;
+                    // switch (el.status) {
+                    //   case 'Recently Activated':
+                    //     topicBackgroundColor = '#3DD598';
+                    //     topicColor = '#09070E';
+                    //     break;
+                    //   case 'Reminded':
+                    //     topicBackgroundColor = '#D6872A';
+                    //     topicColor = '#FFFFFF';
+                    //     break;
+                    //   case 'Pending':
+                    //     topicBackgroundColor = '#EB5E21';
+                    //     topicColor = '#FFFFFF';
+                    //     break;
+                    //   default:
+                    //     topicBackgroundColor = '#09070E';
+                    // }
+
+                    let topicBackgroundColor;
+                    let topicColor;
+
+                    switch (filterHomeWorkList[index]?.assignmentTag) {
+                      case 'RECENTLY ACTIVATED':
+                        topicBackgroundColor = '#3DD598';
+                        topicColor = '#09070E';
+                        break;
+                      case 'REMINDED':
+                        topicBackgroundColor = '#D6872A';
+                        topicColor = '#FFFFFF';
+                        break;
+                      case 'PENDING':
+                        topicBackgroundColor = '#EB5E21';
+                        topicColor = '#FFFFFF';
+                        break;
+                      default:
+                        topicBackgroundColor = '#09070E';
+                    }
+
+                    return (
+                      <View
+                        key={el.topicid}
                         style={[
-                          Fonts.fontSizeSmall,
-                          Fonts.fontWeightSmall,
-                          { color: Colors.streakTextColor },
-                        ]}
-                      >
-                        {/* {el.timestatus} */}
-                        {`${el?.topicDuration} hours`}
-                      </Text>
-                      <Text
-                        style={[
-                          Fonts.fontSizeSmall,
-                          Fonts.fontWeightRegular,
+                          Layout.fullWidth,
+                          Layout.paddingForCard,
                           {
-                            marginBottom: 4,
-                            paddingHorizontal: 5,
+                            marginTop: '4%',
+                            marginBottom: 8,
+                            height: 'auto',
                             borderRadius: 4,
-                            backgroundColor: '#3DD598',
-                            color: 'black',
-                            position: 'absolute',
-                            top: -10,
-                            left: 10,
+                            backgroundColor: '#09070E',
+                            position: 'relative',
                           },
                         ]}
                       >
-                        {/* {el.status} */}
-                        status
-                      </Text>
-                    </View>
-                  );
-                })}
-            </View>
-          ))}
+                        <Text
+                          style={[
+                            Fonts.fontSizeTiny,
+                            Fonts.fontWeightTiny,
+                            { color: Colors.white },
+                          ]}
+                        >
+                          Topic: {el?.topicDesc}
+                        </Text>
+                        <Text
+                          style={[
+                            Fonts.fontSizeSmall,
+                            Fonts.fontWeightSmall,
+                            { color: Colors.streakTextColor },
+                          ]}
+                        >
+                          {/* {el.timestatus} */}
+                          {`${el?.topicDuration} hours`}
+                        </Text>
+                        <Text
+                          style={[
+                            Fonts.fontSizeSmall,
+                            Fonts.fontWeightRegular,
+                            {
+                              marginBottom: 4,
+                              paddingHorizontal: 5,
+                              borderRadius: 4,
+                              backgroundColor: topicBackgroundColor,
+                              color: topicColor,
+                              position: 'absolute',
+                              top: -10,
+                              left: 10,
+                            },
+                          ]}
+                        >
+                          {/* {el.status} */}
+                          {filterHomeWorkList[index]?.assignmentTag}
+                        </Text>
+                      </View>
+                    );
+                  })}
+              </View>
+            ))
+          ) : (
+            <Text
+              style={[
+                {
+                  color: 'white',
+                  marginTop: '60%',
+                  textAlign: 'center',
+                },
+                Fonts.fontSizeTiny,
+                Fonts.fontWeightLarge,
+              ]}
+            >
+              No data available
+            </Text>
+          )}
         </View>
       </ScrollView>
     </View>

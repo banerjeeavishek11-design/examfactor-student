@@ -62,10 +62,11 @@ export const topicsList = async (token, subjectId, unitId, chapterId) => {
 export const chapterProgress = async (
   token,
   categoryCode,
-  examCode,
   subjectCode,
   unitCode,
-  chapterCode
+  chapterCode,
+  gradeCode,
+  examCode
 ) => {
   return await api.get(`${studentService}/v1/practices`, {
     headers: {
@@ -75,8 +76,7 @@ export const chapterProgress = async (
     },
     params: {
       categoryCode,
-      examCode,
-      gradeCode: 'CBSE_CLASS_12',
+      gradeCode,
       subjectCode,
       unitCode,
       chapterCode,
@@ -85,6 +85,7 @@ export const chapterProgress = async (
       size: 1,
       page: 0,
       sort: 'rowCreatedDate dsc',
+      examCode,
     },
   });
 };
@@ -92,11 +93,11 @@ export const chapterProgress = async (
 export const questionList = async (
   token,
   categoryCode,
-  examCode,
   subjectCode,
   unitCode,
   chapterCode,
-  selectedTopicCodes
+  selectedTopicCodes,
+  examCode
 ) => {
   return await api.post(
     `${studentService}/v1/practices`,

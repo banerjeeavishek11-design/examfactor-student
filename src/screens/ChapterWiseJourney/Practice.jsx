@@ -14,7 +14,7 @@ import {
 import { ScrollView } from 'react-native-gesture-handler';
 import { FinishNEOJourneyBottomSheet } from '../../components';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { resumeQuestion, verifyAnswer } from '../../services/practiceService';
+import { questionList, resumeQuestion, verifyAnswer } from '../../services/practiceService';
 // import MathJax from "react-native-mathjax";
 import { formatSeconds } from '../../utils/date-time-utility';
 import { notifyMessage } from '../../utils/error-toast-API';
@@ -32,6 +32,7 @@ const Practice = () => {
   const navigation = useNavigation();
 
   // const { subjectId, unitId, chapterId } = useRoute().params;
+  // console.log(subjectId, unitId, chapterId, '0000');
 
   const sView = useRef();
   const [checkEdAnswer, setCheckedAnswer] = useState(false);
@@ -51,17 +52,18 @@ const Practice = () => {
   const [finishNEOJourneyBottomSheetVisible, setfinishNEOJourneyBottomSheetVisible] =
     useState(false);
   const [viewSolution, setViewSolution] = useState(false);
+  const [chapterNameShow, setChapterName] = useState('');
 
-  // const {
-  //   categoryId,
-  //   examId,
-  //   subjectId,
-  //   unitId,
-  //   chapterId,
-  //   chapterName,
-  //   practiceId,
-  //   selectedTopics,
-  // } = useRoute().params;
+  const {
+    categoryId,
+    examId,
+    subjectId,
+    unitId,
+    chapterId,
+    chapterName,
+    practiceId,
+    selectedTopics,
+  } = useRoute().params;
 
   // const mmlOptions = {
   //   styles: {
@@ -116,26 +118,24 @@ const Practice = () => {
     const accessToken = storage.getString('access_token');
     try {
       let quizData;
-      // console.log('practiceId:', practiceId);
-      // if (practiceId) {
-      //   quizData = await resumeQuestion(accessToken, practiceId, selectedTopics, 'resume');
-      // } else {
-      //   quizData = await questionList(accessToken, 'CUET', '', subjectId, unitId, chapterId, ['']);
-      // }
-      quizData = await resumeQuestion(
-        accessToken,
-        '1231944490103717888',
-        ['topic-id-1-1-1-2', 'topic-id-1-1-1-1'],
-        'resume'
-      );
+      console.log('practiceId:', practiceId);
+      if (practiceId) {
+        quizData = await resumeQuestion(accessToken, practiceId, ['topic-id-1-1-1-1'], 'resume');
+      } else {
+        quizData = await questionList(accessToken, 'CUET', subjectId, unitId, chapterId, [
+          'topic-id-1-1-1-1',
+        ]);
+      }
+
       // quizData = await questionList(accessToken, 'CUET', '', subjectId, unitId, chapterId, ['']);
-      // console.log('quiz data', quizData);
+      console.log('Practics API Success Data', quizData.data.question);
       if (quizData?.data) {
         // console.log('quiz data:', quizData.data);
+        setChapterName(quizData?.data?.question?.topic);
         setQuestion(quizData.data.question);
         console.log('question ::::::::: ', question);
         createOptionStructure(quizData.data.question);
-        setPracId('1231944490103717888');
+        setPracId(practiceId ? practiceId : '');
         setLoading(false);
         startTimer();
       }
@@ -395,7 +395,7 @@ const Practice = () => {
               ]}
             >
               {/* {chapterName} */}
-              Chapter Name
+              {chapterNameShow}
             </Text>
             <View
               style={[
@@ -512,6 +512,7 @@ const Practice = () => {
                 </Text>
               </TouchableOpacity>
             </View>
+
             {viewSolution && (
               <View style={{ marginTop: 31 }}>
                 <View>
@@ -662,6 +663,7 @@ const Practice = () => {
           </View>
         </View>
       )}
+
       <BookmarkAndReportBottomSheet
         bookmarkAndReportbottomSheet={bookmarkAndReportbottomSheet}
         setbookmarkAndReportBottomSheet={setbookmarkAndReportBottomSheet}

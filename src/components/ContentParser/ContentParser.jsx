@@ -1,32 +1,30 @@
-import { Text } from 'react-native';
 import React, { useEffect, useState } from 'react';
-import { Colors } from '../../theme/Variables';
+import { Image, View } from 'react-native';
+import MathJax from '../mathJax/MathJax';
+import QuestionTable from '../Table/QuestionTable';
 
-// const mmlOptions = {
-//   styles: {
-//     '#formula': {
-//       color: 'white',
-//       'font-family': 'Poppins-SemiBold',
-//     },
-//   },
-//   jax: ['input/MathML'],
-// };
-// const mathjaxStyles = {
-//   mathjaxContainer: {
-//     backgroundColor: 'transparent',
-//   },
-// };
+const mmlOptions = {
+  styles: {
+    '#formula': {
+      color: 'white',
+      'font-family': 'Poppins-SemiBold',
+    },
+  },
+  jax: ['input/MathML'],
+};
+const mathjaxStyles = {
+  mathjaxContainer: {
+    backgroundColor: 'transparent',
+  },
+};
 
 const ContentParser = ({ content }) => {
   const [parsed, setParsed] = useState([]);
 
-  useEffect(() => {
-    // console.log('parsed', parsed);
-  }, [parsed]);
+  useEffect(() => {}, [parsed]);
 
   useEffect(() => {
     if (content?.length) {
-      // console.log("content", content);
       structureData();
     }
   }, [content, structureData]);
@@ -76,62 +74,53 @@ const ContentParser = ({ content }) => {
         });
       }
     });
+
+    console.log('temp', temp);
     setParsed(temp);
   };
 
-  // const getParsedType = (type, data) => {
-  //   switch (type) {
-  //     case 'TEXT':
-  //       return (
-  //         <MathJax
-  //           mathJaxOptions={mmlOptions}
-  //           html={data}
-  //           style={[mathjaxStyles.mathjaxContainer]}
-  //         />
-  //       );
-  //     case 'IMAGE':
-  //       return (
-  //         <Image
-  //           source={{ uri: data }}
-  //           style={{
-  //             width: '100%',
-  //             height: 200,
-  //             borderRadius: 12,
-  //             backgroundColor: 'white',
-  //             padding: 3,
-  //             resizeMode: 'contain',
-  //           }}
-  //         />
-  //       );
-  //     case 'TABLE':
-  //       return <QuestionTable content={data} />;
-  //     default:
-  //       return <></>;
-  //   }
-  // };
+  const getParsedType = (type, data) => {
+    switch (type) {
+      case 'TEXT':
+        return (
+          <MathJax
+            mathJaxOptions={mmlOptions}
+            html={data}
+            style={[mathjaxStyles.mathjaxContainer]}
+          />
+        );
+      case 'IMAGE':
+        return (
+          <Image
+            source={{ uri: data }}
+            style={{
+              width: '100%',
+              height: 200,
+              borderRadius: 12,
+              backgroundColor: 'white',
+              padding: 3,
+              resizeMode: 'contain',
+            }}
+          />
+        );
+      case 'TABLE':
+        return <QuestionTable content={data} />;
+      default:
+        return <></>;
+    }
+  };
 
   return (
     <>
-      {/* <View>
-      {parsed.map((val, index) => {
-        return (
-          <View key={val.data + index} pointerEvents='none'>
-            {getParsedType(val.contentType, val.data)}
-          </View>
-        );
-      })
-      }
-    </View> */}
-      <Text
-        style={{
-          fontSize: 16,
-          color: Colors.white,
-        }}
-      >
-        A block of mass 2 kg is moving with a speed of 5 m/s on a frictionless surface. It collides
-        with a stationary block of mass 3 kg. After the collision, the two blocks stick together.
-        What is their common velocity after the collision?
-      </Text>
+      <View>
+        {parsed.map((val, index) => {
+          return (
+            <View key={val.data + index} pointerEvents="none">
+              {getParsedType(val.contentType, val.data)}
+            </View>
+          );
+        })}
+      </View>
     </>
   );
 };
