@@ -68,15 +68,15 @@ const ChapterWisePreparation = (props) => {
   const dispatch = useDispatch();
 
   useEffect(() => {
-    const showDetails = storage.getString('studentDetails');
+    const showDetails = storage.getString('studentlogindetails');
     const subjectDetails = showDetails ? JSON.parse(showDetails) : null;
     // setSubjectList(subjectDetails);
-    const showSubjectList = storage.getString('studentSubList');
-    const subjectListDetails = showSubjectList ? JSON.parse(showSubjectList) : null;
-    console.log('subjectListDetails', subjectListDetails);
-    setSubjectList(subjectListDetails);
-    setSelectedSubject(subjectListDetails[0]?.name);
-    getChapter(subjectListDetails[0]?.subjectId);
+    // const showSubjectList = storage.getString('studentSubList');
+    // const subjectListDetails = showSubjectList ? JSON.parse(showSubjectList) : null;
+    console.log('subjectListDetails', subjectDetails);
+    setSubjectList(subjectDetails?.subjectList);
+    setSelectedSubject(subjectDetails?.subjectList[0]?.name);
+    getChapter(subjectDetails?.subjectList[0]?.subjectId);
   }, []);
 
   //filtering the data by subject Id
@@ -104,7 +104,7 @@ const ChapterWisePreparation = (props) => {
     });
     dispatch(setChapterDetails(storeChapterIdFilterData));
     dispatch(setFilterHomeWork(homeWorkFilteredData));
-    // console.log('storeChapterIdFilterData', storeChapterIdFilterData);
+    console.log('storeChapterIdFilterData', storeChapterIdFilterData);
     setActualFilterData(storeChapterIdFilterData);
   }, [homeWorkFilteredData]);
 
