@@ -12,6 +12,7 @@ const FinishNEOTestSuccess = () => {
   const navigation = useNavigation();
   const progressPercentage = 90;
   const scorePercentage = 20;
+
   return (
     <View style={[Layout.container]}>
       <ScrollView>

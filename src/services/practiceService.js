@@ -17,6 +17,8 @@ export const chaptersList = async (token, subjectId) => {
 };
 
 export const neoChaptersList = async (token, subjectId) => {
+  // console.log('tokennn', token);
+  // console.log('subjectId', subjectId);
   return await api.get(`${masterDataService}/v1/subjects/${subjectId}`, {
     headers: {
       'Content-Type': 'application/json',
@@ -25,6 +27,20 @@ export const neoChaptersList = async (token, subjectId) => {
     },
     params: {
       query: 'mapped_diagnostic_subtopic',
+    },
+  });
+};
+
+export const diagnosticworks = async (token, _subjectId) => {
+  return await api.get(`${studentService}/v1/diagnosticworks`, {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${token}`,
+      Host: host,
+    },
+    params: {
+      query: 'mapped_diagnostic_subtopic',
+      ..._subjectId,
     },
   });
 };

@@ -17,7 +17,7 @@ import {
 } from 'react-native';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Colors } from '../../theme/Variables';
 import { ForgotPasswordBottomSheet, PrimaryGradient } from '../../components';
 import { useTheme } from '../../hooks';
@@ -53,13 +53,28 @@ const LoginScreen = () => {
     formState: { errors },
   } = useForm();
 
+
+  // useEffect(() => {
+  //   const checkAccessToken = async () => {
+  //     const accessToken = storage.getString('access_token');
+  //     if (accessToken) {
+  //       navigation.reset({
+  //         index: 0,
+  //         routes: [{ name: 'AuthorizecStack' }],
+  //       });
+  //     }
+  //   };
+  //   checkAccessToken();
+  // }, []);
+
+
   const handleUsernameLogin = (data) => {
     // storage.set('oldPassword', data.password);
     setIsLoading(true);
     data['mode'] = 'USERNAME_PASSWORD';
     loginByUsername(data)
       .then((res) => {
-        console.log('res', res);
+        // console.log('login resssssssss', res.data);
         // navigation.reset({
         //   index: 0,
         //   routes: [{ name: 'AuthorizedStack' }],
@@ -102,9 +117,13 @@ const LoginScreen = () => {
     const accessToken = storage.getString('access_token');
     getStudentDetailsById(accessToken, userName)
       .then((res) => {
+<<<<<<< HEAD
+        // console.log('getStudentDetailsById ressssss ', res.data.subjectList)
+=======
         console.log('getStudentDetailsById ressssss ', res.data);
+>>>>>>> ee721118e2a4892f0b7223b0dd0527fef1f7d4e1
         // console.log('getStudentDetailsById res ', res.data.selectedSubjects);
-        storage.set('studentDetails', JSON.stringify(res.data.selectedSubjects));
+        storage.set('studentDetails', JSON.stringify(res.data.subjectList));
         storage.set('studentlogindetails', JSON.stringify(res.data));
         // dispatch(setSubjectName(res.data.selectedSubjects));
 

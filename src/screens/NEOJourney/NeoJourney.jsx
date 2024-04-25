@@ -19,7 +19,7 @@ import {
 import { Colors, Opacity } from '../../theme/Variables';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 // import { useSelector } from 'react-redux';
-import { neoChaptersList, getDiagnosticsDetails } from '../../services/practiceService';
+import { neoChaptersList, getDiagnosticsDetails, diagnosticworks } from '../../services/practiceService';
 // import AsyncStorage from '@react-native-async-storage/async-storage';
 import { notifyMessage } from '../../utils/error-toast-API';
 // import { subjectList, roadData, stepperData } from '../../data';
@@ -36,65 +36,52 @@ const NeoJourney = () => {
   const [activeButton, setActiveButton] = useState('button1');
   const [makePaymentBottomSheetVisible, setmakePaymentBottomSheetVisible] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
-  const [chapLoading,setChapLoading] = useState(false);
-  const [payLoading] = useState(false);
-  const [topicList,setTopicList] = useState([]);
+  const [chapLoading, setChapLoading] = useState(false);
+  const [topicList, setTopicList] = useState([]);
   const [roadChapList, setRoadChapList] = useState([]);
   const [selectedTopic, setSelectedTopic] = useState();
-  const [chapListIndex,setChapListIndex] = useState(0);
-  const [chapList, setChapList] = useState([]);
+  const [chapListIndex, setChapListIndex] = useState(0);
+  const [unitList, setUnitList] = useState([]);
   // const [ setPlansOptions] = useState([]);
   const [isSubscribe] = useState(false);
-  const [attemptCount, setAttemptCount] = useState(0);
+  // const [attemptCount, setAttemptCount] = useState(0);
   const [isProgress, setIsProgress] = useState(false);
+
   const showDetails = storage.getString('studentDetails');
   const subjectDetails = showDetails ? JSON.parse(showDetails) : null;
+
   const accessToken = storage.getString('access_token');
+  // const [diagnosticworksSubIdData, setDiagnosticworksSubIdData] = useState([]);
+  const [diagnosticworksUnitIdData, setDiagnosticworksUnitIdData] = useState([]);
+  const [diagnosticworksData, setDiagnosticworksData] = useState([]);
 
-  // console.log('roadChapList', roadChapList);
-  // console.log('accessToken', accessToken);
-  // console.log('chapListIndex', chapListIndex);
-
-
-  // const coinCount = useSelector((state) => state.coinStore.coinContainer);
-
-  // const selectedGoals = useSelector((state) => state.myGoalData.chooseMyGoalDataContainer);
-
-  // const [selectedSubject, setSelectedSubject] = useState([
-  // selectedGoals[0]?.exams[0]?.subjects[0]
-  // ])
-
-  const [selectedSubject, setSelectedSubject] = React.useState(subjectDetails[0]);
-
-  // // const selectedSubName = useSelector((state) => state.selectedSubName);
-
-
-
-  // const [selectedSubject] = useState({
-  //   subjectId: 1,
-  //   subject: 'Physics',
-  // });
+  const [unitItem, setUnitItem] = useState([]);
+  const [selectedSubject, setSelectedSubject] = React.useState(subjectDetails[0].subjectId);
+  const [filteredUnits, setFilterUnits] = useState([]);
+  const [tempData, setTempData] = useState()
 
   useFocusEffect(
     React.useCallback(() => {
-      // getProductsList();
-      getChapterList();
+      // getChapterList();
+      if (selectedSubject) {
+        handlediagnosticapicall();
+      }
     }, [selectedSubject])
   );
 
+
   useEffect(() => {
-    if (selectedSubject) {
-      setChapList([]);
+    if (diagnosticworksData?.length && diagnosticworksUnitIdData?.length) {
+      setUnitList([]);
       setChapListIndex(0);
       getChapterList();
-      // getProductsList();
     }
-  }, [selectedSubject]);
+  }, [diagnosticworksUnitIdData]);
 
-  const handleButtonPress = (subject, index) => {
-    setSelectedSubject(subject);
-    const buttonWidth = 100; 
-    const scrollX = index * buttonWidth; 
+  const handleButtonPress = (subjectId, index) => {
+    setSelectedSubject(subjectId);
+    const buttonWidth = 100;
+    const scrollX = index * buttonWidth;
     if (scrollViewRef.current) {
       scrollViewRef.current.scrollTo({ x: scrollX, y: 0, animated: true });
     }
@@ -109,14 +96,14 @@ const NeoJourney = () => {
   const handleChapterChangePress = (type) => {
     const index = chapListIndex;
     if (type === 'right') {
-      if (index + 1 >= chapList.length) {
+      if (index + 1 >= filteredUnits.length) {
         setChapListIndex(0);
       } else {
         setChapListIndex((prev) => prev + 1);
       }
     } else {
       if (index - 1 < 0) {
-        setChapListIndex(chapList.length - 1);
+        setChapListIndex(filteredUnits.length - 1);
       } else {
         setChapListIndex((prev) => prev - 1);
       }
@@ -139,7 +126,7 @@ const NeoJourney = () => {
         // subjectId: selectedSubject.subjectId,
         subjectId: selectedSubject,
         chapterId: selectedTopic.chapterId,
-        unitId: chapList[chapListIndex].unitId,
+        unitId: unitList[chapListIndex].unitId,
         resumeId: selectedTopic.resumeId ?? '',
         chapterName: selectedTopic?.displayNames[0]?.name,
       });
@@ -151,105 +138,56 @@ const NeoJourney = () => {
         // subjectId: selectedSubject.subjectId,
         subjectId: selectedSubject,
         chapterId: selectedTopic.chapterId,
-        unitId: chapList[chapListIndex].unitId,
+        unitId: unitList[chapListIndex].unitId,
         resumeId: selectedTopic.resumeId ?? '',
       });
     }
     // }
   };
 
-
-
-
-
-
   useEffect(() => {
-    // let chapListIndex = 0;
-    if (chapList[chapListIndex]?.unitId) {
-      chapList[chapListIndex].chapters.sort(
+    if (unitList[chapListIndex]?.unitId) {
+      unitList[chapListIndex].chapters.sort(
         (a, b) => a.displaySeq - b.displaySeq
       );
-      const tpList = chapList[chapListIndex]?.chapters.map((val) => {
+
+      const _filteredUnits = []
+      unitList.forEach(unit => {
+        if (diagnosticworksData.find(dw => dw.unitId === unit.unitId && dw.subjectId === selectedSubject)) {
+          _filteredUnits.push(unit)
+        }
+      })
+
+      setFilterUnits(_filteredUnits);
+
+      // console.log('filterUnits', JSON.stringify(_filteredUnits, 2, 4))
+
+      const tpList = _filteredUnits[0]?.chapters?.map((val) => {
         return {
           ...val,
           status: '',
           resumeId: '',
         };
       });
+
       setTopicList(tpList);
       setSelectedTopic({
-        ...chapList[chapListIndex].chapters[0],
+        ..._filteredUnits[chapListIndex]?.chapters[0],
         status: '',
         resumeId: '',
       });
-      const roadData = tpList.map((val, index) => ({
+      const roadData = tpList?.map((val, index) => ({
         id: val.chapterId,
         name: val.displayNames[0].name,
         completed: false,
         isStarted: index === 0 ? true : false,
       }));
       setRoadChapList(roadData);
-      getDiagnosticsDetailsByUnitId(tpList);
+      getDiagnosticsDetailsByUnitId(tpList).catch(notifyMessage);
     }
-  }, [chapList, chapListIndex]);
 
-  // const getProductsList = async () => {
-  //   let isProductPurchased = false;
-  //   setPayLoading(true);
-  //   const accessToken = await AsyncStorage.getItem('accessToken');
-  //   try {
-  //     const res = await getMyPurchasedProducts(accessToken);
-  //     console.log('res from purchasedproduct', res.data);
-  //     res?.data?.forEach((ele) => {
-  //       if (ele.prop)
-  //         ele.prop.product.serviceMapping.forEach((val) => {
-  //           if (val.type === 'PRACTICE') {
-  //             isProductPurchased = true;
-  //             setIsSubscribe(true);
-  //           }
-  //         });
-  //     });
-  //     if (!isProductPurchased) {
-  //       const plansRes = await getProductsData(accessToken, {
-  //         active: true,
-  //         catagoryCode: selectedGoals[0].categoryName,
-  //         examId: selectedGoals[0].exams[0].examId,
-  //         keyFeature: 'PRACTICE',
-  //         state: 'PUBLISHED',
-  //         sort: 'rowCreatedDate dsc',
-  //       });
-  //       const attemptRes = await getDiagnosticsAttemptCount(accessToken);
-  //       const plan = plansRes.data.content
-  //         .map((val) => {
-  //           return {
-  //             price: val.totalPriceAfterDiscount,
-  //             productVisibility: val.productVisibility,
-  //             months: val.studentTenure,
-  //           };
-  //         })
-  //         .filter((ele) => ele.productVisibility === 'YES');
+  }, [unitList, chapListIndex]);
 
-  //       setPlansOptions(plan);
-  //       setAttemptCount(attemptRes.data.count);
-  //       // setAttemptCount(1);
-  //     }
-  //     setPayLoading(false);
-  //   } catch (error) {
-  //     console.log('product list error', error);
-  //     if (error?.response?.status === 401 || error.code === 'invalid_grant') {
-  //       navigation.reset({
-  //         index: 0,
-  //         routes: [{ name: 'Login' }],
-  //       });
-  //       await AsyncStorage.removeItem('accessToken');
-  //       setPayLoading(false);
-  //       notifyMessage('Login required');
-  //     } else {
-  //       notifyMessage('Something went wrong while fetching chapters');
-  //       navigation.goBack();
-  //     }
-  //   }
-  // };
 
   const getChapterList = () => {
     setIsLoading(true);
@@ -258,7 +196,8 @@ const NeoJourney = () => {
       // console.log('neoChaptersList', res.data)
 
       res.data.units.sort((a, b) => a.displaySeq - b.displaySeq);
-      setChapList(res.data.units);
+      console.log('chaplist', JSON.stringify(res.data?.units, 2, 4));
+      setUnitList(res.data?.units || []);
       setIsLoading(false);
     }).catch((error) => {
       if (error?.response?.status === 401 || error.code === 'invalid_grant') {
@@ -266,7 +205,7 @@ const NeoJourney = () => {
           index: 0,
           routes: [{ name: 'Login' }],
         });
-        AsyncStorage.removeItem('accessToken');
+        // AsyncStorage.removeItem('accessToken');
         setIsLoading(false);
         notifyMessage('Login required');
       } else {
@@ -274,30 +213,60 @@ const NeoJourney = () => {
         navigation.goBack();
       }
     })
+
   };
-  // console.log('chapList', chapList);
+
+  const handlediagnosticapicall = () => {
+    // setIsLoading(true)
+    const accessToken = storage.getString('access_token');
+
+    diagnosticworks(accessToken, selectedSubject)
+      .then((res) => {
+        console.log('diagnosticworksdata res', res.data);
+        const data = res.data;
+        setDiagnosticworksData(res.data);
+        // console.log('data', data[0].unitId);
+
+        // const chaplistUnitIds = diagnosticworksdata.map((item) => item.unitId);
+        const unitids = data.map(val => val.unitId);
+        // const subids = data.map(val => val.subjectId);
+        setDiagnosticworksUnitIdData(unitids);
+        // setIsLoading(false);
+      }).catch((error) => {
+        console.log('diagnosticworks error', error)
+        // if (error?.response?.status === 401 || error.code === 'invalid_grant') {
+        //   navigation.reset({
+        //     index: 0,
+        //     routes: [{ name: 'Login' }],
+        //   });
+        //   // AsyncStorage.removeItem('accessToken');
+        //   setIsLoading(false);
+        //   notifyMessage('Login required');
+        // } else {
+        //   notifyMessage('Something went wrong while fetching diagnosticworks');
+        // // navigation.goBack();
+        // }
+        // setIsLoading(false)
+
+      })
+  }
 
 
   const getDiagnosticsDetailsByUnitId = async (tpList) => {
-    setChapLoading(true);
-    // const accessToken = await AsyncStorage.getItem('accessToken');
+    // setChapLoading(true);
     const accessToken = storage.getString('access_token');
 
     let queryParams = {
-      // sort: [],
       subjectId: selectedSubject,
-      unitId: chapList[chapListIndex]?.unitId,
+      unitId: unitList[chapListIndex]?.unitId,
     };
-    console.log('queryParams', queryParams);
-    // console.log('unitId', unitId);
 
-    
-    getDiagnosticsDetails(accessToken, queryParams)
+
+    await getDiagnosticsDetails(accessToken, queryParams)
       .then((res) => {
-        console.log('getDiagnosticsDetailsss', res.data);
         if (res.data?.length) {
           const progressChap = res.data.find(
-            (val) => val.unitId === chapList[chapListIndex].unitId
+            (val) => val.unitId === unitList[chapListIndex].unitId
           );
           if (progressChap) {
             modifyChapList(progressChap, tpList);
@@ -323,7 +292,6 @@ const NeoJourney = () => {
 
 
   const modifyChapList = (progressChap, tpList) => {
-    // console.log('progressChap', progressChap);
     if (progressChap.currentChapterStatus === 'INPROGRESS') {
       setIsProgress(true);
     } else {
@@ -359,7 +327,6 @@ const NeoJourney = () => {
           ...val,
         };
       });
-      // console.log('tempList', tempList);
       setTopicList(tempList);
       const selected = tempList?.find((val) => val.status === 'INPROGRESS');
       if (selected) {
@@ -386,8 +353,6 @@ const NeoJourney = () => {
     }
   };
 
-
-  console.log('chapListIndex', chapListIndex);
 
   return (
     <View style={[Layout.container]}>
@@ -423,30 +388,34 @@ const NeoJourney = () => {
             <View style={[Layout.row, { marginTop: '2%', marginBottom: '2%' }]}>
               {subjectDetails && subjectDetails.map((subject, index) => (
                 <TouchableOpacity
-                  key={subject}
+                  key={subject.subjectId}
                   style={[
                     styles.button,
                     {
-                      borderColor: subject === selectedSubject ? Colors.buttonTextColor : Colors.buttonBorderColor,
-                      borderWidth: subject === selectedSubject ? 1 : 0,
+                      borderColor: subject.subjectId === selectedSubject ? Colors.buttonTextColor : Colors.buttonBorderColor,
+                      borderWidth: subject.subjectId === selectedSubject ? 1 : 0,
                     },
                   ]}
-                  onPress={() => handleButtonPress(subject, index)}
+                  onPress={() => handleButtonPress(subject.subjectId, index)}
                 >
                   <Text
                     style={[
-                      subject === selectedSubject ? styles.activeButton : styles.buttonText,
+                      subject.subjectId === selectedSubject ? styles.activeButton : styles.buttonText,
                       Fonts.fontWeightLarge,
                     ]}
                   >
-                    {subject}
+                    {subject.name}
                   </Text>
                 </TouchableOpacity>
               ))}
             </View>
 
           </ScrollView>
-          {isLoading || chapLoading ? null : (
+
+          {filteredUnits.length === 0 ? (
+            // <Text style={{ color: 'white', textAlign: 'center' }}>No data found</Text>
+            null
+          ) : (
             <View style={[Layout.rowHCenter, Layout.justifyContentBetween]}>
               <TouchableOpacity
                 onPress={() => handleChapterChangePress('left')}
@@ -463,29 +432,26 @@ const NeoJourney = () => {
                   { color: Colors.white, width: '80%' },
                 ]}
               >
-                 Unit {chapListIndex + 1}:{' '}
-                {chapList[chapListIndex]?.displayNames[0].name}
-             
+                Unit {chapListIndex + 1}: {filteredUnits[chapListIndex]?.displayNames[0]?.name}
               </Text>
               <TouchableOpacity
                 onPress={() => handleChapterChangePress('right')}
-                style={{
-                  opacity: chapListIndex === chapList.length - 1 ? 0.5 : 1,
-                }}
-                disabled={chapListIndex === chapList.length - 1}
+                style={{ opacity: chapListIndex === filteredUnits.length - 1 ? 0.5 : 1 }}
+                disabled={chapListIndex === filteredUnits.length - 1}
               >
                 <AntDesign name="arrowright" color={'#27D4FA'} size={20} />
               </TouchableOpacity>
             </View>
           )}
+
         </View>
       </View>
 
-      {isLoading || chapLoading ? (
+      {isLoading ? (
         <View style={styles.loader}>
           <ActivityIndicator size="large" color={Colors.buttonBackgroundColor} />
         </View>
-      ) : (
+      ) : filteredUnits.length > 0 ? (
         <ScrollView>
           <View style={[Layout.paddingForFullScreen]}>
             <View
@@ -514,8 +480,9 @@ const NeoJourney = () => {
                     numberOfLines={1}
                     style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white }]}
                   >
-                     Ch {selectedTopic?.displaySeq}:{' '}
-                    {selectedTopic?.displayNames[0]?.name} 
+                    Ch {selectedTopic?.displaySeq}:{' '}
+                    {selectedTopic?.displayNames?.[0]?.name}
+
                   </Text>
                   <Text
                     numberOfLines={2}
@@ -529,13 +496,13 @@ const NeoJourney = () => {
                       },
                     ]}
                   >
-                    {selectedTopic?.chapterDesc} 
+                    {selectedTopic?.chapterDesc}
                   </Text>
                 </View>
                 <View>
                   <Circularprogressbar
                     progress={Math.round(
-                      selectedTopic?.completionPercentage ?? 0  
+                      selectedTopic?.completionPercentage ?? 0
                     )}
                   />
                 </View>
@@ -651,8 +618,8 @@ const NeoJourney = () => {
                           { color: Colors.textGray },
                         ]}
                       >
-                        {selectedTopic?.maxCountDiagnostic} mins per chapter{' '} 
-                      
+                        {selectedTopic?.maxCountDiagnostic} mins per chapter{' '}
+
                       </Text>
                     ) : (
                       <Text
@@ -726,237 +693,16 @@ const NeoJourney = () => {
                 )}
               </View>
             </View>
-            {/* weak and strong areas */}
-            {/* <View
-              style={[
-                Layout.fullWidth,
-                Layout.paddingForCard,
-                {
-                  backgroundColor: Colors.CardBackgroundColor,
-                  height: 'auto',
-                  borderRadius: 14,
-                  marginTop: '4%',
-                  paddingLeft: 0,
-                  paddingRight: 0,
-                },
-              ]}
-            >
-              <View style={{ paddingLeft: '4%', paddingRight: '4%' }}>
-                <Text
-                  style={[
-                    Fonts.fontSizeTiny,
-                    Fonts.fontWeightLarge,
-                    { color: Colors.white },
-                  ]}
-                >
-                  Complete the Unit and unlock our custom Unit test feature:
-                </Text>
-              </View>
-              <View
-                style={[
-                  styles.divider,
-                  { marginTop: '3%', marginBottom: '3%' },
-                ]}
-              />
-              <TouchableOpacity
-                style={[
-                  Layout.row,
-                  Layout.justifyContentBetween,
-                  { paddingLeft: '4%', paddingRight: '4%' },
-                ]}
-                disabled={true}
-              >
-                <Text
-                  style={[
-                    Fonts.fontSizeRegular,
-                    Fonts.fontWeightRegular,
-                    { color: '#437681' },
-                  ]}
-                >
-                  Spot weak areas
-                </Text>
-                <AntDesign
-                  name="arrowright"
-                  color={'#437681'}
-                  size={20}
-                  style={{ marginLeft: '6%' }}
-                />
-              </TouchableOpacity>
-              <View
-                style={[
-                  styles.divider,
-                  { marginTop: '3%', marginBottom: '3%' },
-                ]}
-              />
-              <TouchableOpacity
-                style={[
-                  Layout.row,
-                  Layout.justifyContentBetween,
-                  { paddingLeft: '4%', paddingRight: '4%' },
-                ]}
-                disabled={true}
-              >
-                <Text
-                  style={[
-                    Fonts.fontSizeRegular,
-                    Fonts.fontWeightRegular,
-                    { color: '#437681' },
-                  ]}
-                >
-                  Enhance strong areas
-                </Text>
-                <AntDesign
-                  name="arrowright"
-                  color={'#437681'}
-                  size={20}
-                  style={{ marginLeft: '6%' }}
-                />
-              </TouchableOpacity>
-            </View> */}
-
-            {/* <View
-              style={[
-                Layout.fullWidth,
-                Layout.paddingForCard,
-                {
-                  backgroundColor: Colors.CardBackgroundColor,
-                  height: 100,
-                  borderRadius: 14,
-                  marginTop: '4%',
-                },
-              ]}
-            >
-              <Text
-                style={[
-                  Fonts.fontSizeSmall,
-                  Fonts.fontWeightSmall,
-                  { color: Colors.white, opacity: Opacity.opacity },
-                ]}
-              >
-                You will earn
-              </Text>
-              <View
-                style={[
-                  Layout.row,
-                  Layout.alignItemsCenter,
-                  { marginTop: '2%' },
-                ]}
-              >
-                <Image
-                  style={{ width: 16, height: 16 }}
-                  source={Images.header.coin}
-                  resizeMode={'contain'}
-                />
-                <Text
-                  style={[
-                    Fonts.fontSizeSmall,
-                    Fonts.fontWeightSmall,
-                    {
-                      color: Colors.white,
-                      marginLeft: '2%',
-                      opacity: Opacity.opacity,
-                    },
-                  ]}
-                >
-                  20 coins on chapter completion
-                </Text>
-              </View>
-              <View
-                style={[
-                  Layout.row,
-                  Layout.alignItemsCenter,
-                  { marginTop: '2%' },
-                ]}
-              >
-                <Image
-                  style={{ width: 16, height: 16 }}
-                  source={Images.header.coin}
-                  resizeMode={'contain'}
-                />
-                <Text
-                  style={[
-                    Fonts.fontSizeSmall,
-                    Fonts.fontWeightSmall,
-                    {
-                      color: Colors.white,
-                      marginLeft: '2%',
-                      opacity: Opacity.opacity,
-                    },
-                  ]}
-                >
-                  50 coins on unit completion
-                </Text>
-              </View>
-            </View> */}
           </View>
         </ScrollView>
-      )}
-
-      {/* {isLoading || chapLoading || payLoading ? null : isSubscribe ? null : (
-        <View
-          style={[
-            styles.buttomView,
-            Layout.row,
-            Layout.alignItemsCenter,
-            Layout.justifyContentBetween,
-            { backgroundColor: Colors.bottomTabBackgroundColor },
-          ]}
-        >
-          <View
-            style={[
-              Layout.col,
-              Layout.alignItemsCenter,
-              Layout.justifyContentCenter,
-            ]}
-          >
-            <Text
-              style={[
-                Fonts.fontSizeTiny,
-                Fonts.fontWeightSmall,
-                { color: Colors.white },
-              ]}
-            >
-              Get unlimited access
-            </Text>
-            <View style={[Layout.rowCenter]}>
-              <Text
-                style={[
-                  Fonts.fontSizeRegular,
-                  Fonts.fontWeightLarge,
-                  { color: Colors.white },
-                ]}
-              >
-                ₹ {planOptions[0]?.price}
-              </Text>
-              <Text
-                style={[
-                  Fonts.fontSizeSmall,
-                  Fonts.fontWeightSmall,
-                  { color: Colors.white, opacity: Opacity.opacity },
-                ]}
-              >
-                {' '}
-                for {planOptions[0]?.months} months
-              </Text>
-            </View>
-          </View>
-          <TouchableOpacity
-            onPress={() => setmakePaymentBottomSheetVisible(true)}
-          >
-            <PrimaryGradient
-              styleProp={[
-                styles.enrollBtn,
-                Layout.alignItemsCenter,
-                Layout.justifyContentCenter,
-              ]}
-            >
-              <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightRegular]}>
-                BUY NOW
-              </Text>
-            </PrimaryGradient>
-          </TouchableOpacity>
+      ) : (
+        <View style={[Layout.paddingForFullScreen, Layout.center]}>
+          <Text style={{ color: Colors.textGray, fontSize:20 }}>
+            No data found
+          </Text>
         </View>
-      )} */}
+      )
+      }
 
       <MakepaymentBottomSheet
         setmakePaymentBottomSheetVisible={setmakePaymentBottomSheetVisible}

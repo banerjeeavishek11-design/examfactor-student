@@ -7,7 +7,7 @@ import DiagonisticTopicAndSubtopicBottomSheet from '../CustomBottomSheet/Diagoni
 import { Colors, Opacity } from '../../theme/Variables';
 
 const ChapterStepper = ({ list, handlePress }) => {
-  console.log('List', list)
+  console.log('List', list);
   const { Layout, Images, Fonts } = useTheme();
   const [
     diagonisticTopicAndSubTopicBottomSheetVisible,
@@ -37,12 +37,7 @@ const ChapterStepper = ({ list, handlePress }) => {
           .map((subTopic) => {
             return {
               ...subTopic,
-              completedStatus:
-                ele.state === 'COMPLETED'
-                  ? 2
-                  : ele.state === 'INPROGRESS'
-                    ? 1
-                    : 0,
+              completedStatus: ele.state === 'COMPLETED' ? 2 : ele.state === 'INPROGRESS' ? 1 : 0,
             };
           })
           .sort((a, b) => a.displaySeq - b.displaySeq);
@@ -94,11 +89,12 @@ const ChapterStepper = ({ list, handlePress }) => {
               Layout.row,
             ]}
           >
-            <View style={{
-              alignItems: 'center',
-              // backgroundColor: 'red'
-
-            }}>
+            <View
+              style={{
+                alignItems: 'center',
+                // backgroundColor: 'red'
+              }}
+            >
               <View
                 style={[
                   styles.stepperBox,
@@ -138,20 +134,15 @@ const ChapterStepper = ({ list, handlePress }) => {
                   style={[
                     styles.stepperBoxVerticalLine,
                     {
-                      backgroundColor:
-                        ele.completedStatus === 1 ? '#3DD598' : '#4E4E58',
+                      backgroundColor: ele.completedStatus === 1 ? '#3DD598' : '#4E4E58',
                     },
                   ]}
                 ></View>
-
               </View>
             </View>
 
-            <View style={{ alignItems: 'center', top: "-15%" }}>
-              <Pressable
-                style={{ marginLeft: '10%', }}
-                onPress={() => handleChapterPress(ele.id)}
-              >
+            <View style={{ alignItems: 'center', top: '-15%' }}>
+              <Pressable style={{ marginLeft: '10%' }} onPress={() => handleChapterPress(ele.id)}>
                 <Text
                   style={[
                     Fonts.fontSizeTiny,
@@ -164,7 +155,7 @@ const ChapterStepper = ({ list, handlePress }) => {
                             ? Colors.buttonBorderColor
                             : '#FFFFFF',
                       // backgroundColor:"red"
-                      marginRight: 'auto'
+                      marginRight: 'auto',
                     },
                   ]}
                 >
@@ -186,7 +177,6 @@ const ChapterStepper = ({ list, handlePress }) => {
               ) : null} */}
               </Pressable>
             </View>
-
           </View>
           <View style={{ paddingRight: '4%', top: '-9%' }}>
             <TouchableOpacity onPress={() => buttonClick(ele.name, ele.id)}>

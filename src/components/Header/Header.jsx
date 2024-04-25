@@ -101,7 +101,7 @@ const Header = ({ goToCoinScreen, openCategoryBottomSheet, refresh }) => {
             ellipsizeMode="tail"
           >
             {/* CBSE Class IX */}
-            {studentAllDetails?.gradeId}
+            {studentAllDetails?.gradeDesc}
             {studentAllDetails?.sectionTag}
           </Text>
         </View>

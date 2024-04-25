@@ -4,6 +4,9 @@ import { Colors } from '../../theme/Variables';
 import { useTheme } from '../../hooks';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { notifyMessage } from '../../utils/error-toast-API';
+import { MMKV } from 'react-native-mmkv';
+
+const storage = new MMKV();
 
 const Logoscreen = ({ navigation }) => {
   const { Layout, Images, Fonts } = useTheme();
@@ -15,13 +18,44 @@ const Logoscreen = ({ navigation }) => {
   //   return () => clearTimeout(timer);
   // }, [navigation]);
 
+  // useEffect(() => {
+  //   const checkFirstTime = async () => {
+  //     try {
+  //       const isFirstTime = await AsyncStorage.getItem('@firstTime');
+  //       if (isFirstTime === null) {
+  //         await AsyncStorage.setItem('@firstTime', 'false');
+  //         navigation.navigate('SplashScreen');
+  //       } else {
+  //         // navigation.navigate("Login");
+  //         navigation.reset({
+  //           index: 0,
+  //           routes: [{ name: 'Login' }],
+  //         });
+  //       }
+  //     } catch (error) {
+  //       // console.error('Error reading AsyncStorage:', error);
+  //     }
+  //   };
+  //   const timer = setTimeout(() => {
+  //     checkFirstTime().catch(notifyMessage);
+  //   }, 2000);
+  //   return () => clearTimeout(timer);
+  // }, [navigation]);
+
   useEffect(() => {
+    const accessToken = storage.getString('access_token');
+
     const checkFirstTime = async () => {
       try {
         const isFirstTime = await AsyncStorage.getItem('@firstTime');
         if (isFirstTime === null) {
           await AsyncStorage.setItem('@firstTime', 'false');
           navigation.navigate('SplashScreen');
+        } else if (accessToken) {
+          navigation.reset({
+            index: 0,
+            routes: [{ name: 'AuthorizecStack' }],
+          });
         } else {
           // navigation.navigate("Login");
           navigation.reset({
@@ -33,9 +67,11 @@ const Logoscreen = ({ navigation }) => {
         // console.error('Error reading AsyncStorage:', error);
       }
     };
+
     const timer = setTimeout(() => {
       checkFirstTime().catch(notifyMessage);
     }, 2000);
+
     return () => clearTimeout(timer);
   }, [navigation]);
 

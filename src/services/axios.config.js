@@ -38,7 +38,7 @@ api.interceptors.response.use(
   async (error) => {
     const originalRequest = error.config;
     // console.log("original req: ",originalRequest);
-    console.log('token error', error);
+    // console.log('token error', error);
     if (error?.response?.status === 401 && !originalRequest.retry) {
       originalRequest.retry = true;
       // Check if there's already a refreshPromise ongoing
@@ -59,7 +59,7 @@ api.interceptors.response.use(
           return axios(originalRequest);
         } catch (err) {
           // Handle refresh token error or redirect to login
-          console.log('refresh token error', err);
+          // console.log('refresh token error', err);
           return Promise.reject(err);
         } finally {
           // Reset the refreshing state and resolve the promise

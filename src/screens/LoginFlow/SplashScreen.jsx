@@ -55,7 +55,6 @@ const CarouselCards = () => {
     return () => clearInterval(interval);
   }, [selectedIndex]);
 
-
   return (
     <View>
       <View
@@ -81,7 +80,7 @@ const CarouselCards = () => {
         </TouchableOpacity>
       </View>
       <FlatList
-       ref={flatListRef}
+        ref={flatListRef}
         data={subjectCarouselData}
         renderItem={({ item, index }) => {
           return (

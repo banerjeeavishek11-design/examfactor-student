@@ -89,13 +89,13 @@ const TabBar = (props) => {
               {props.state.index === 3 ? (
                 <Image
                   style={{ width: 55, height: 55 }}
-                  source={require("../../theme/assets/images/practiceactive.png")}
+                  source={require('../../theme/assets/images/practiceactive.png')}
                   resizeMode="contain"
                 />
               ) : (
                 <Image
                   style={{ width: 55, height: 55 }}
-                  source={require("../../theme/assets/images/practiceinactive.png")}
+                  source={require('../../theme/assets/images/practiceinactive.png')}
                   resizeMode="contain"
                 />
               )}
@@ -147,12 +147,7 @@ const TabBar = (props) => {
         </View>
       </View>
       <TouchableOpacity
-        style={[
-          Layout.justifyContentCenter,
-          Layout.alignItemsCenter,
-          ,
-          { width: '30%' },
-        ]}
+        style={[Layout.justifyContentCenter, Layout.alignItemsCenter, , { width: '30%' }]}
         onPress={() => {
           webengage.track('test_button_clicked', {
             test_button_clicked: 'clicked',
