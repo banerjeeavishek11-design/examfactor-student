@@ -53,7 +53,6 @@ const LoginScreen = () => {
     formState: { errors },
   } = useForm();
 
-
   // useEffect(() => {
   //   const checkAccessToken = async () => {
   //     const accessToken = storage.getString('access_token');
@@ -66,7 +65,6 @@ const LoginScreen = () => {
   //   };
   //   checkAccessToken();
   // }, []);
-
 
   const handleUsernameLogin = (data) => {
     // storage.set('oldPassword', data.password);
@@ -117,11 +115,7 @@ const LoginScreen = () => {
     const accessToken = storage.getString('access_token');
     getStudentDetailsById(accessToken, userName)
       .then((res) => {
-<<<<<<< HEAD
-        // console.log('getStudentDetailsById ressssss ', res.data.subjectList)
-=======
         console.log('getStudentDetailsById ressssss ', res.data);
->>>>>>> ee721118e2a4892f0b7223b0dd0527fef1f7d4e1
         // console.log('getStudentDetailsById res ', res.data.selectedSubjects);
         storage.set('studentDetails', JSON.stringify(res.data.subjectList));
         storage.set('studentlogindetails', JSON.stringify(res.data));
