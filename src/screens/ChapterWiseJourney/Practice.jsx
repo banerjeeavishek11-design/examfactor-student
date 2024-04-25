@@ -120,11 +120,16 @@ const Practice = () => {
       let quizData;
       console.log('practiceId:', practiceId);
       if (practiceId) {
-        quizData = await resumeQuestion(accessToken, practiceId, ['topic-id-1-1-1-1'], 'resume');
+        quizData = await resumeQuestion(accessToken, practiceId, selectedTopics, 'resume');
       } else {
-        quizData = await questionList(accessToken, 'CUET', subjectId, unitId, chapterId, [
-          'topic-id-1-1-1-1',
-        ]);
+        quizData = await questionList(
+          accessToken,
+          'CUET',
+          subjectId,
+          unitId,
+          chapterId,
+          selectedTopics
+        );
       }
 
       // quizData = await questionList(accessToken, 'CUET', '', subjectId, unitId, chapterId, ['']);

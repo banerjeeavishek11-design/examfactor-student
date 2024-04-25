@@ -36,7 +36,19 @@ const CurrentChapters = () => {
   const { chaperDetails, chapterName, subjectId, unitId, chapterId } = useRoute().params;
   console.log(chaperDetails, '007');
   const [practiceId, setPracticeId] = useState();
-  const selectedTopics = [''];
+  const [selectedTopics, setSelectedTopics] = useState([]);
+
+  //here all the topics are set, need to change this after checkBox implementation
+  useEffect(() => {
+    if (
+      chaperDetails &&
+      typeof chaperDetails.topics === 'object' &&
+      chaperDetails.topics !== null
+    ) {
+      const ids = Object.values(chaperDetails.topics).map((topic) => topic.topicId);
+      setSelectedTopics(ids);
+    }
+  }, [chaperDetails]);
 
   const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
@@ -116,10 +128,10 @@ const CurrentChapters = () => {
     const accessToken = storage.getString('access_token');
     getHomeWork(accessToken, params)
       .then((res) => {
-        console.log('get homework res', res);
+        // console.log('get homework res', res);
       })
       .catch((error) => {
-        console.log(' get homework error', error);
+        // console.log(' get homework error', error);
         notifyMessage('Something Went Wrong', error);
       });
   };
@@ -456,7 +468,7 @@ const CurrentChapters = () => {
                   <TouchableOpacity
                     key={button.id}
                     style={[styles.button, button.isActive && styles.activeButton]}
-                    onPress={() => handleFilterChange(button.id, index)}
+                    // onPress={() => handleFilterChange(button.id, index)}
                   >
                     <Text
                       style={[
