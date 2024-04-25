@@ -118,7 +118,7 @@ const Practice = () => {
     const accessToken = storage.getString('access_token');
     try {
       let quizData;
-      console.log('practiceId:', practiceId);
+      // console.log('practiceId:', practiceId);
       if (practiceId) {
         quizData = await resumeQuestion(accessToken, practiceId, selectedTopics, 'resume');
       } else {

@@ -66,6 +66,13 @@ const ToDoTab = () => {
     });
   };
 
+  //format astimated time format
+  const handleAstimatedTimeFormat = (time) => {
+    const date = new Date(time);
+    const dateString = date.toDateString();
+    return dateString;
+  };
+
   return (
     <View style={[Layout.paddingForFullScreen, { paddingTop: '0%' }]}>
       <ScrollView
@@ -134,24 +141,6 @@ const ToDoTab = () => {
 
                 {ele.topics &&
                   ele.topics.map((el) => {
-                    // let topicBackgroundColor;
-                    // switch (el.status) {
-                    //   case 'Recently Activated':
-                    //     topicBackgroundColor = '#3DD598';
-                    //     topicColor = '#09070E';
-                    //     break;
-                    //   case 'Reminded':
-                    //     topicBackgroundColor = '#D6872A';
-                    //     topicColor = '#FFFFFF';
-                    //     break;
-                    //   case 'Pending':
-                    //     topicBackgroundColor = '#EB5E21';
-                    //     topicColor = '#FFFFFF';
-                    //     break;
-                    //   default:
-                    //     topicBackgroundColor = '#09070E';
-                    // }
-
                     let topicBackgroundColor;
                     let topicColor;
 
@@ -205,7 +194,12 @@ const ToDoTab = () => {
                           ]}
                         >
                           {/* {el.timestatus} */}
-                          {`${el?.topicDuration} hours`}
+                          {filterHomeWorkList[index]?.assignmentTag === 'RECENTLY ACTIVATED'
+                            ? 'Activated on'
+                            : filterHomeWorkList[index]?.assignmentTag === 'PENDING'
+                              ? 'Activated on'
+                              : 'Reminded on'}{' '}
+                          {handleAstimatedTimeFormat(filterHomeWorkList[index]?.assignDate)}
                         </Text>
                         <Text
                           style={[

@@ -82,7 +82,7 @@ const CurrentChapters = () => {
   const [getTopicId, setGetTopicId] = useState();
 
   const chapterDataShow = useSelector((state) => {
-    console.log('222', state?.chapterDetailsSlice?.chapterDetails);
+    // console.log('222', state?.chapterDetailsSlice?.chapterDetails);
     return state?.chapterDetailsSlice?.chapterDetails;
   });
 
