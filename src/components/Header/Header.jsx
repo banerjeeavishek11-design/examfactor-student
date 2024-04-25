@@ -102,7 +102,7 @@ const Header = ({ goToCoinScreen, openCategoryBottomSheet, refresh }) => {
           >
             {/* CBSE Class IX */}
             {studentAllDetails?.gradeId}
-            {/* {studentAllDetails.sectionTag} */}
+            {studentAllDetails?.sectionTag}
           </Text>
         </View>
         <View style={[Layout.rowHCenter, Layout.justifyContentBetween, Layout.display]}>

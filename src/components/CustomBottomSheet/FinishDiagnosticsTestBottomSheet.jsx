@@ -43,7 +43,7 @@ const FinishDiagnosticsTestBottomSheet = (props) => {
   });
   const [rateUsBottomSheet, setRateUsBottomsheet] = useState(false);
   const [showDiagnosticsResult, setShowDiagnosticsResult] = useState();
-
+  // const [isFinishClicked, setIsFinishClicked]= useState(true);
   const handleSlideDown = () => {
     setfinishNEOJourneyBottomSheetVisible(false);
   };
@@ -105,7 +105,7 @@ const FinishDiagnosticsTestBottomSheet = (props) => {
   };
 
   const finishPractice = async () => {
-    navigation.navigate('NEOJourney');
+    navigation.navigate('FinishNEOTestSuccess');
     setFinishDiagnosticsTestBottomSheet(false);
   };
 
@@ -317,7 +317,7 @@ const FinishDiagnosticsTestBottomSheet = (props) => {
                   Layout.alignItemsCenter,
                   Layout.justifyContentBetween,
                   Layout.fullWidth,
-                  { marginVertical: '10%', flex: 1, width: 335, backgroundColor: 'red' },
+                  { marginVertical: '10%', flex: 1, width: 335 },
                 ]}
               >
                 {/* {stats.reattemptedAllowed && (
@@ -345,22 +345,27 @@ const FinishDiagnosticsTestBottomSheet = (props) => {
                 <TouchableOpacity
                   style={[
                     styles.previousAndNextBtn,
-                    { backgroundColor: Colors.CardBackgroundColor, width: 166 },
+                    { backgroundColor: Colors.CardBackgroundColor, width: 176 },
                   ]}
                   onPress={handleResume}
+                  disabled={btnLoader}
                 >
-                  <Text
-                    style={[
-                      Fonts.fontSizeTiny,
-                      Fonts.fontWeightRegular,
-                      {
-                        marginLeft: '6%',
-                        color: Colors.buttonBackgroundColor,
-                      },
-                    ]}
-                  >
-                    Resume
-                  </Text>
+                  {btnLoader ? (
+                    <ActivityIndicator />
+                  ) : (
+                    <Text
+                      style={[
+                        Fonts.fontSizeTiny,
+                        Fonts.fontWeightRegular,
+                        {
+                          // marginLeft: '6%',
+                          color: Colors.buttonBackgroundColor,
+                        },
+                      ]}
+                    >
+                      Resume
+                    </Text>
+                  )}
                 </TouchableOpacity>
                 <TouchableOpacity
                   // style={[
@@ -375,8 +380,8 @@ const FinishDiagnosticsTestBottomSheet = (props) => {
                     styles.previousAndNextBtn,
                     {
                       backgroundColor: Colors.buttonBackgroundColor,
-                      marginLeft: 27,
-                      width: 166,
+                      marginLeft: 10,
+                      width: 176,
                     },
                   ]}
                   onPress={finishPractice}
@@ -389,7 +394,7 @@ const FinishDiagnosticsTestBottomSheet = (props) => {
                       style={[
                         Fonts.fontSizeTiny,
                         Fonts.fontWeightRegular,
-                        { marginLeft: '6%', color: Colors.black },
+                        { marginLeft: 0, color: '#31313F' },
                       ]}
                     >
                       Finish

@@ -22,10 +22,11 @@ import AntDesign from 'react-native-vector-icons/AntDesign';
 import { neoChaptersList, getDiagnosticsDetails } from '../../services/practiceService';
 // import AsyncStorage from '@react-native-async-storage/async-storage';
 import { notifyMessage } from '../../utils/error-toast-API';
-import { subjectList, roadData, stepperData } from '../../data';
+// import { subjectList, roadData, stepperData } from '../../data';
 // import {selectedSubName} from '../../store/studentDetails'
 import { MMKV } from 'react-native-mmkv';
 import Toast from 'react-native-toast-message';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const storage = new MMKV();
 const NeoJourney = () => {
@@ -35,7 +36,7 @@ const NeoJourney = () => {
   const [activeButton, setActiveButton] = useState('button1');
   const [makePaymentBottomSheetVisible, setmakePaymentBottomSheetVisible] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
-  const [chapLoading] = useState(false);
+  const [chapLoading,setChapLoading] = useState(false);
   const [payLoading] = useState(false);
   const [topicList,setTopicList] = useState([]);
   const [roadChapList, setRoadChapList] = useState([]);
@@ -78,12 +79,13 @@ const NeoJourney = () => {
     React.useCallback(() => {
       // getProductsList();
       getChapterList();
-    }, [])
+    }, [selectedSubject])
   );
 
   useEffect(() => {
     if (selectedSubject) {
       setChapList([]);
+      setChapListIndex(0);
       getChapterList();
       // getProductsList();
     }
@@ -91,8 +93,8 @@ const NeoJourney = () => {
 
   const handleButtonPress = (subject, index) => {
     setSelectedSubject(subject);
-    const buttonWidth = 100; // Adjust this value as needed for your button width
-    const scrollX = index * buttonWidth; // Calculate the position to scroll to
+    const buttonWidth = 100; 
+    const scrollX = index * buttonWidth; 
     if (scrollViewRef.current) {
       scrollViewRef.current.scrollTo({ x: scrollX, y: 0, animated: true });
     }
@@ -162,6 +164,7 @@ const NeoJourney = () => {
 
 
   useEffect(() => {
+    // let chapListIndex = 0;
     if (chapList[chapListIndex]?.unitId) {
       chapList[chapListIndex].chapters.sort(
         (a, b) => a.displaySeq - b.displaySeq
@@ -276,7 +279,7 @@ const NeoJourney = () => {
 
 
   const getDiagnosticsDetailsByUnitId = async (tpList) => {
-    // setChapLoading(true);
+    setChapLoading(true);
     // const accessToken = await AsyncStorage.getItem('accessToken');
     const accessToken = storage.getString('access_token');
 
@@ -291,7 +294,7 @@ const NeoJourney = () => {
     
     getDiagnosticsDetails(accessToken, queryParams)
       .then((res) => {
-        console.log('getDiagnosticsDetails', res.data);
+        console.log('getDiagnosticsDetailsss', res.data);
         if (res.data?.length) {
           const progressChap = res.data.find(
             (val) => val.unitId === chapList[chapListIndex].unitId
@@ -300,7 +303,7 @@ const NeoJourney = () => {
             modifyChapList(progressChap, tpList);
           }
         }
-        // setChapLoading(false);
+        setChapLoading(false);
       })
       .catch(async (error) => {
         console.log('error From Diagnostics', error);
@@ -310,7 +313,7 @@ const NeoJourney = () => {
             routes: [{ name: 'Login' }],
           });
           await AsyncStorage.removeItem('accessToken');
-          // setChapLoading(false);
+          setChapLoading(false);
           notifyMessage('Login required');
         } else {
           notifyMessage('Something went wrong while fetching diagnostics details');
@@ -383,6 +386,9 @@ const NeoJourney = () => {
     }
   };
 
+
+  console.log('chapListIndex', chapListIndex);
+
   return (
     <View style={[Layout.container]}>
       <View style={{ backgroundColor: '#0D0D1B' }}>
@@ -440,7 +446,7 @@ const NeoJourney = () => {
             </View>
 
           </ScrollView>
-          {isLoading || payLoading ? null : (
+          {isLoading || chapLoading ? null : (
             <View style={[Layout.rowHCenter, Layout.justifyContentBetween]}>
               <TouchableOpacity
                 onPress={() => handleChapterChangePress('left')}
@@ -475,7 +481,7 @@ const NeoJourney = () => {
         </View>
       </View>
 
-      {isLoading || chapLoading || payLoading ? (
+      {isLoading || chapLoading ? (
         <View style={styles.loader}>
           <ActivityIndicator size="large" color={Colors.buttonBackgroundColor} />
         </View>
