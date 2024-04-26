@@ -32,6 +32,7 @@ import { useDispatch } from 'react-redux';
 import setSubjectName from '../../store/studentDetails/StudentDetailsSlice';
 import { loginalldetails, setloginalldetails } from '../../store/loginAllDetails';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import SetNewPasswordBottomSheet from '../../components/CustomBottomSheet/SetNewPasswordBottomSheet';
 
 const storage = new MMKV();
 const LoginScreen = () => {
@@ -43,6 +44,7 @@ const LoginScreen = () => {
   });
   const [isLoading, setIsLoading] = useState(false);
   const [showForgotPassword, setShowForgotPassword] = useState(false);
+  const [opensetNewPasswordBottomSheet, setOpensetNewPasswordBottomSheet] = useState(false);
   const navigation = useNavigation();
   const { Fonts, Images, Layout } = useTheme();
   const dispatch = useDispatch();
@@ -53,54 +55,22 @@ const LoginScreen = () => {
     formState: { errors },
   } = useForm();
 
-  // useEffect(() => {
-  //   const checkAccessToken = async () => {
-  //     const accessToken = storage.getString('access_token');
-  //     if (accessToken) {
-  //       navigation.reset({
-  //         index: 0,
-  //         routes: [{ name: 'AuthorizecStack' }],
-  //       });
-  //     }
-  //   };
-  //   checkAccessToken();
-  // }, []);
-
   const handleUsernameLogin = (data) => {
-    // storage.set('oldPassword', data.password);
+    storage.set('oldPassword', data.password);
     setIsLoading(true);
     data['mode'] = 'USERNAME_PASSWORD';
     loginByUsername(data)
       .then((res) => {
-        // console.log('login resssssssss', res.data);
-        // navigation.reset({
-        //   index: 0,
-        //   routes: [{ name: 'AuthorizedStack' }],
-        // });
-        // navigation.navigate('AuthorizecStack');
-        console.log('res.data.access_token', res.data.access_token);
         storage.set('username', data.userName);
         storage.set('access_token', res.data.access_token);
-        // AsyncStorage.setItem('accessToken', res.data.access_token).catch(notifyMessage);
-        navigation.reset({
-          index: 0,
-          routes: [{ name: 'AuthorizecStack' }],
-        });
-        const decodedPayload = jwtDecode(res.data.access_token);
-        // console.log('decodedPayload', decodedPayload?.preferred_username);
-        getStudentDetails(decodedPayload.preferred_username);
-        // if (res.data?.temporary) {
-        //   setOpensetNewPasswordBottomSheet(true);
-        // } else {
-        //   navigation.reset({
-        //     index: 0,
-        //     routes: [{ name: 'AuthorizecStack' }],
-        //   });
-        // }
+        if (res.data?.temporary) {
+          console.log('temporary?', res.data?.temporary);
+          setOpensetNewPasswordBottomSheet(true);
+        } else {
+          const decodedPayload = jwtDecode(res.data.access_token);
+          getStudentDetails(decodedPayload.preferred_username);
+        }
         setIsLoading(false);
-        // const base64Url = res.data.access_token.split('.')[1];
-        // const decodedPayload = JSON.parse(Base64.decode(base64Url));
-        // getTeacheDetails(decodedPayload.preferred_username);
       })
       .catch((error) => {
         console.log('error', error);
@@ -116,20 +86,12 @@ const LoginScreen = () => {
     getStudentDetailsById(accessToken, userName)
       .then((res) => {
         console.log('getStudentDetailsById ressssss ', res.data);
-        // console.log('getStudentDetailsById res ', res.data.selectedSubjects);
         storage.set('studentDetails', JSON.stringify(res.data.subjectList));
         storage.set('studentlogindetails', JSON.stringify(res.data));
-        // dispatch(setSubjectName(res.data.selectedSubjects));
-
-        // dispatch(setloginalldetails(res.data));
-
-        // dispatch(setLoginDetails(res.data.categoryId , res.data.gradeId, res.data.gradeLevel ,res.data.orgId ,res.data.sectionTag, res.data.selectedSubjects ));
-
-        // dispatch(showSelectedClasses(res.data));
-        // navigation.reset({
-        //   index: 0,
-        //   routes: [{ name: 'AuthorizedStack' }],
-        // });
+        navigation.reset({
+          index: 0,
+          routes: [{ name: 'AuthorizecStack' }],
+        });
       })
       .catch((error) => {
         console.log('error', error);
@@ -392,6 +354,10 @@ const LoginScreen = () => {
           </View>
         </View>
       </TouchableWithoutFeedback>
+      <SetNewPasswordBottomSheet
+        setOpensetNewPasswordBottomSheet={setOpensetNewPasswordBottomSheet}
+        opensetNewPasswordBottomSheet={opensetNewPasswordBottomSheet}
+      />
       <ForgotPasswordBottomSheet
         visible={showForgotPassword}
         closeModal={() => setShowForgotPassword(false)}
