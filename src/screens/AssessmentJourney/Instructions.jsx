@@ -5,6 +5,11 @@ import { useTheme } from '../../hooks';
 import { useNavigation } from '@react-navigation/native';
 import { ScrollView, TouchableOpacity } from 'react-native-gesture-handler';
 import HTMLView from 'react-native-htmlview';
+import { MMKV } from 'react-native-mmkv';
+import { getAssessmentsByAssessmentIdB2b } from '../../services/assessmentService';
+import { notifyWarningMessage } from '../../utils/error-toast-API';
+
+const storage = new MMKV();
 
 const customStyles = {
   p: {
@@ -76,35 +81,23 @@ const Instructions = () => {
   //     });
   // };
 
-  // const goToAssessmentScreen = async (assessmentIdAndProductId) => {
-  //   const accessToken = await AsyncStorage.getItem('accessToken');
-  //   const { assessmentId, productId } = assessmentIdAndProductId;
-  //   if (!assessmentId) {
-  //     console.error('Assessment ID is missing.');
-  //     return;
-  //   }
-  //   try {
-  //     const apiParams = productId ? assessmentIdAndProductId : { assessmentId };
-  //     const res = await getAssessmentsByAssessmentIdAndProductId(
-  //       accessToken,
-  //       apiParams
-  //     );
-  //     console.log('res', res.data);
-  //     navigation.replace('CountdownScreen', {
-  //       assessmentDetails: res?.data,
-  //       assessmentId,
-  //       productId,
-  //       assessmentName,
-  //       getIdFromInstruction: res?.data?.id,
-  //       type:'ASSESSMENT'
-  //     });
-  //   } catch (error) {
-  //     if (error?.response?.status === 400) {
-  //       notifyWarningMessage('Assessment already submitted');
-  //     }
-  //     console.error('Error from Instruction', error);
-  //   }
-  // };
+  const goToAssessmentScreen = async () => {
+    // const accessToken = await AsyncStorage.getItem('accessToken');
+    const accessToken = storage.getString('access_token');
+    try {
+      const apiParams = { assessmentId: '1231950091320918016' };
+      const res = await getAssessmentsByAssessmentIdB2b(accessToken, apiParams);
+      // console.log('res', res.data);
+      navigation.replace('CountdownScreen', {
+        assessmentDetails: res?.data,
+      });
+    } catch (error) {
+      if (error?.response?.status === 400) {
+        notifyWarningMessage('Assessment already submitted');
+      }
+      console.error('Error from Instruction', error);
+    }
+  };
 
   return (
     <View style={styles.container}>
@@ -326,7 +319,7 @@ const Instructions = () => {
               { backgroundColor: Colors.buttonBackgroundColor },
               { width: windowWidth - 32 },
             ]}
-            onPress={() => navigation.navigate('CountdownScreen')}
+            onPress={goToAssessmentScreen}
           >
             {/* <PrimaryGradient styleProp={[styles.enrollBtn, Layout.alignItemsCenter, Layout.justifyContentCenter,]}> */}
             <Text

@@ -72,14 +72,14 @@ const DiagnosTicsAssessment = () => {
     getQuestionsList().catch(notifyMessage);
   }, []);
 
-  useEffect(() => {
-    if (viewSolution && sView.current) {
-      console.log('solution', solution);
-      setTimeout(() => {
-        sView.current.scrollToEnd();
-      }, 200);
-    }
-  }, [viewSolution]);
+  // useEffect(() => {
+  //   if (viewSolution && sView.current) {
+  //     console.log('solution', solution);
+  //     setTimeout(() => {
+  //       sView.current.scrollToEnd();
+  //     }, 200);
+  //   }
+  // }, [viewSolution]);
 
   useEffect(() => {
     if (question) {

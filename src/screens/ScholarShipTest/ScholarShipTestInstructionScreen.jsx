@@ -15,8 +15,9 @@ import { useRoute } from '@react-navigation/native';
 import { ScrollView } from 'react-native-gesture-handler';
 import { getScholarShipTestInstructionDetails } from '../../services/studentService';
 import {
-  getAssessmentsByAssessmentIdAndProductId,
+  /* getAssessmentsByAssessmentIdAndProductId, */
   getAssessmentsByAssessmentId,
+  getAssessmentsByAssessmentIdB2b,
 } from '../../services/assessmentService';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { notifyMessage, notifyInfoMessage } from '../../utils/error-toast-API';
@@ -102,8 +103,10 @@ const ScholarShipTestInstructionScreen = () => {
     const accessToken = await AsyncStorage.getItem('accessToken');
     const { assessmentId, productId } = assessmentIdAndProductId;
     try {
-      const apiParams = productId ? assessmentIdAndProductId : { assessmentId };
-      const res = await getAssessmentsByAssessmentIdAndProductId(accessToken, apiParams);
+      const apiParams = productId
+        ? assessmentIdAndProductId
+        : { assessmentId: '1231950091320918016' };
+      const res = await getAssessmentsByAssessmentIdB2b(accessToken, apiParams);
       navigation.replace('CountdownScreen', {
         assessmentDetails: res?.data,
         assessmentId,

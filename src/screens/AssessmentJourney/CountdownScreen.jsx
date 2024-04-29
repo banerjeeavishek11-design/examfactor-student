@@ -1,14 +1,13 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import React, { useEffect, useState } from 'react';
 import { useRoute } from '@react-navigation/native';
 import { Colors } from '../../theme/Variables';
-import { useTheme } from '../../hooks';
 import * as Animatable from 'react-native-animatable';
 
 const CountdownModal = ({ navigation }) => {
-  const { Layout, Images, Fonts } = useTheme();
+  const route = useRoute();
+  const { assessmentDetails } = route.params;
   const [time, setTime] = useState(3);
-  const [modalVisible, setModalVisible] = React.useState(false);
 
   useEffect(() => {
     timesOut();
@@ -22,11 +21,14 @@ const CountdownModal = ({ navigation }) => {
       setTime(1);
     }, 3000);
     setTimeout(() => {
-      navigation.replace('Assessment', {});
+      navigation.replace('Assessment', {
+        assessmentDetails,
+      });
       setTime(null);
     }, 3500);
   };
 
+  // console.log('assessmentDetails', JSON.stringify(assessmentDetails, 2, 4));
   const renderCountdown = () => {
     return (
       <Animatable.Text animation="zoomInDown" duration={5000} style={styles.countdownText}>

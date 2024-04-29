@@ -196,7 +196,7 @@ const NeoJourney = () => {
       // console.log('neoChaptersList', res.data)
 
       res.data.units.sort((a, b) => a.displaySeq - b.displaySeq);
-      console.log('chaplist', JSON.stringify(res.data?.units, 2, 4));
+      // console.log('chaplist', JSON.stringify(res.data?.units, 2, 4));
       setUnitList(res.data?.units || []);
       setIsLoading(false);
     }).catch((error) => {
@@ -222,7 +222,7 @@ const NeoJourney = () => {
 
     diagnosticworks(accessToken, selectedSubject)
       .then((res) => {
-        console.log('diagnosticworksdata res', res.data);
+        // console.log('diagnosticworksdata res', res.data);
         const data = res.data;
         setDiagnosticworksData(res.data);
         // console.log('data', data[0].unitId);

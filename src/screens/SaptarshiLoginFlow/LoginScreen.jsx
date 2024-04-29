@@ -63,8 +63,9 @@ const LoginScreen = () => {
       .then((res) => {
         storage.set('username', data.userName);
         storage.set('access_token', res.data.access_token);
+        console.log('access_token', res.data.access_token);
         if (res.data?.temporary) {
-          console.log('temporary?', res.data?.temporary);
+          // console.log('temporary?', res.data?.temporary);
           setOpensetNewPasswordBottomSheet(true);
         } else {
           const decodedPayload = jwtDecode(res.data.access_token);
@@ -85,7 +86,7 @@ const LoginScreen = () => {
     const accessToken = storage.getString('access_token');
     getStudentDetailsById(accessToken, userName)
       .then((res) => {
-        console.log('getStudentDetailsById ressssss ', res.data);
+        // console.log('getStudentDetailsById ressssss ', res.data);
         storage.set('studentDetails', JSON.stringify(res.data.subjectList));
         storage.set('studentlogindetails', JSON.stringify(res.data));
         navigation.reset({

@@ -52,6 +52,8 @@ const ProgressBar = ({ progress, fontColor, alignment }) => {
         progressValueColor={'#3DD598'}
         maxValue={100}
         valueSuffix={'%'}
+        activeStrokeColor={'#3DD598'}
+        inActiveStrokeColor={'#2F2F39'}
       />
     </View>
   );

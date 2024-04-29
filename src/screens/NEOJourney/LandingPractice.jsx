@@ -1,17 +1,17 @@
-import { StyleSheet, Text, View, Image } from "react-native";
-import { ScrollView, TouchableOpacity } from "react-native-gesture-handler";
-import React, { useEffect, useState } from "react";
-import { Header } from "../../components";
-import { Colors, Opacity } from "../../theme/Variables";
-import { useTheme } from "../../hooks";
-import { useNavigation } from "@react-navigation/native";
-import AntDesign from "react-native-vector-icons/AntDesign";
-import BottomTabNavigator from "../../navigators/TabNavigator/BottomTabNavigator";
-import LinearGradient from "react-native-linear-gradient";
-import { ChangeYourCategoryBottomSheet } from "../../components";
-import WebEngage from "react-native-webengage";
-import { userActivity } from "../../utils/userActivity";
-import analytics from "@react-native-firebase/analytics";
+import { StyleSheet, Text, View, Image } from 'react-native';
+import { ScrollView, TouchableOpacity } from 'react-native-gesture-handler';
+import React, { useEffect, useState } from 'react';
+import { Header } from '../../components';
+import { Colors, Opacity } from '../../theme/Variables';
+import { useTheme } from '../../hooks';
+import { useNavigation } from '@react-navigation/native';
+import AntDesign from 'react-native-vector-icons/AntDesign';
+import BottomTabNavigator from '../../navigators/TabNavigator/BottomTabNavigator';
+import LinearGradient from 'react-native-linear-gradient';
+import { ChangeYourCategoryBottomSheet } from '../../components';
+import WebEngage from 'react-native-webengage';
+import { userActivity } from '../../utils/userActivity';
+import analytics from '@react-native-firebase/analytics';
 
 var webengage = new WebEngage();
 
@@ -31,7 +31,7 @@ const LandingPractice = () => {
   };
 
   const goToCoinScreen = () => {
-    navigation.navigate("Coins");
+    navigation.navigate('Coins');
   };
 
   const handleStartChapterWise = () => {
@@ -39,21 +39,19 @@ const LandingPractice = () => {
     //   module_name: 'chapter wise',
     // });
 
-    webengage.track("practice_tools", { module_name: "chapter wise" });
-    navigation.navigate("ChapterWisePreparation");
+    webengage.track('practice_tools', { module_name: 'chapter wise' });
+    navigation.navigate('ChapterWisePreparation');
   };
 
   const handleStartNeoJourney = () => {
-    webengage.track("practice_tools", { module_name: "neo journey" });
-    navigation.navigate("NEOJourney");
+    webengage.track('practice_tools', { module_name: 'neo journey' });
+    navigation.navigate('NEOJourney');
   };
 
   return (
     <View style={[Layout.container]}>
-      <View style={{ backgroundColor: "#0D0D1B" }}>
-        <Header
-          openCategoryBottomSheet={openCategoryBottomSheet}
-        />
+      <View style={{ backgroundColor: '#0D0D1B' }}>
+        <Header openCategoryBottomSheet={openCategoryBottomSheet} />
       </View>
       <View style={[Layout.paddingForFullScreen]}>
         <ScrollView>
@@ -61,12 +59,12 @@ const LandingPractice = () => {
           <LinearGradient
             start={{ x: 0.0, y: 0.0 }}
             end={{ x: 1.0, y: 0.0 }}
-            colors={["#2E554E", "#22222D"]}
+            colors={['#2E554E', '#22222D']}
             style={[
               Layout.paddingForFullScreen,
               Layout.fullWidth,
               {
-                height: "auto",
+                height: 'auto',
                 borderRadius: 14,
                 paddingLeft: 0,
                 paddingRight: 0,
@@ -78,7 +76,7 @@ const LandingPractice = () => {
               style={[
                 Layout.row,
                 Layout.justifyContentBetween,
-                { paddingLeft: "4%", paddingRight: "4%" },
+                { paddingLeft: '4%', paddingRight: '4%' },
               ]}
             >
               <Image
@@ -87,16 +85,8 @@ const LandingPractice = () => {
                 resizeMode="contain"
               />
             </View>
-            <View
-              style={{ marginTop: "3%", paddingLeft: "4%", paddingRight: "4%" }}
-            >
-              <Text
-                style={[
-                  Fonts.fontSizeRegular,
-                  Fonts.fontWeightLarge,
-                  { color: Colors.white },
-                ]}
-              >
+            <View style={{ marginTop: '3%', paddingLeft: '4%', paddingRight: '4%' }}>
+              <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge, { color: Colors.white }]}>
                 Home Work
               </Text>
               <Text
@@ -133,7 +123,7 @@ const LandingPractice = () => {
               >
                 START HOME WORK
               </Text>
-              <AntDesign name="arrowright" color={"#27D4FA"} size={20} />
+              <AntDesign name="arrowright" color={'#27D4FA'} size={20} />
             </TouchableOpacity>
           </LinearGradient>
 
@@ -141,12 +131,12 @@ const LandingPractice = () => {
           <LinearGradient
             start={{ x: 0.0, y: 0.0 }}
             end={{ x: 1.0, y: 0.0 }}
-            colors={["#2F406D", "#22222D"]}
+            colors={['#2F406D', '#22222D']}
             style={[
               Layout.paddingForFullScreen,
               Layout.fullWidth,
               {
-                height: "auto",
+                height: 'auto',
                 borderRadius: 14,
                 paddingLeft: 0,
                 paddingRight: 0,
@@ -159,7 +149,7 @@ const LandingPractice = () => {
               style={[
                 Layout.row,
                 Layout.justifyContentBetween,
-                { paddingLeft: "4%", paddingRight: "4%" },
+                { paddingLeft: '4%', paddingRight: '4%' },
               ]}
             >
               <Image
@@ -205,16 +195,8 @@ const LandingPractice = () => {
                 </Text>
               </View> */}
             </View>
-            <View
-              style={{ marginTop: "3%", paddingLeft: "4%", paddingRight: "4%" }}
-            >
-              <Text
-                style={[
-                  Fonts.fontSizeRegular,
-                  Fonts.fontWeightLarge,
-                  { color: Colors.white },
-                ]}
-              >
+            <View style={{ marginTop: '3%', paddingLeft: '4%', paddingRight: '4%' }}>
+              <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge, { color: Colors.white }]}>
                 Diagnostic buddy!
               </Text>
               <Text
@@ -247,7 +229,7 @@ const LandingPractice = () => {
               >
                 START DIAGNOSTIC TEST
               </Text>
-              <AntDesign name="arrowright" color={"#27D4FA"} size={20} />
+              <AntDesign name="arrowright" color={'#27D4FA'} size={20} />
             </TouchableOpacity>
           </LinearGradient>
         </ScrollView>
@@ -264,10 +246,10 @@ export default LandingPractice;
 
 const styles = StyleSheet.create({
   enrollBtn: {
-    width: "100%",
+    width: '100%',
     height: 55,
     borderBottomLeftRadius: 14,
     borderBottomRightRadius: 14,
-    marginTop: "4%",
+    marginTop: '4%',
   },
 });

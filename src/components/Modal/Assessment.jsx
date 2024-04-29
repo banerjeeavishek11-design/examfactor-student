@@ -1,4 +1,4 @@
-import { StyleSheet, Text, View, TouchableOpacity, Image } from 'react-native';
+import { StyleSheet, Text, View, TouchableOpacity, Image, BackHandler } from 'react-native';
 import React, { useState, useEffect } from 'react';
 import { useTheme } from '../../hooks';
 import { Colors, Opacity } from '../../theme/Variables';
@@ -20,18 +20,21 @@ import { GoalChangeConfirmationBottomSheet, ContentParser } from '../../componen
 
 import { PrimaryGradient, MathJax, Timer } from '../../components';
 import { notifyMessage } from '../../utils/error-toast-API';
-import assessmentQuestions from '../../data/AssessmentQuestions';
+import { MMKV } from 'react-native-mmkv';
+
+const storage = new MMKV();
 
 let sectionId;
 let allSectionAnswers = [];
 let answers = [];
 let questionIdForReportQuestion;
-const Assessment = (/* props */) => {
+const Assessment = () => {
   const { /* Images, */ Fonts, Layout } = useTheme();
   const navigation = useNavigation();
   const dispatch = useDispatch();
   const route = useRoute();
   const {
+    assessmentDetails,
     assessmentId,
     /* assessmentName, */
     productId,
@@ -40,24 +43,26 @@ const Assessment = (/* props */) => {
     type,
     scholarShipTestSubjectId,
   } = route.params;
+
   const [selected, setSelected] = useState(null);
-  /* const [selectedCheckboxes, setSelectedCheckboxes] = useState([]); */
-  const [sectionIndex /* , setSectionIndex */] = useState(0);
+  // /* const [selectedCheckboxes, setSelectedCheckboxes] = useState([]);
+  const [sectionIndex, setSectionIndex] = useState(0);
   const [sectionQustions, setSectionQuestions] = useState([]);
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [finishAssessmentBottomSheet, setFinishAssessmentBottomSheet] = useState(false);
   const [questionGridBottomSheet, setQuestionGridBottomSheet] = useState(false);
   const [bookmarkAndReportbottomSheet, setbookmarkAndReportBottomSheet] = useState(false);
-  const [assessmentInstruction /* , setAssessmentInstruction */] = useState([]);
-  const [questionAfterAddProperty /* , setQuestionAfterAddProperty */] = useState([]);
+  const [assessmentInstruction, setAssessmentInstruction] = useState([]);
+
+  const [questionAfterAddProperty, setQuestionAfterAddProperty] = useState([]);
   const [visible, setVisible] = React.useState(true);
-  const [clickedButton /* , setClickedButton */] = useState(null);
+  const [clickedButton, setClickedButton] = useState(null);
   /* const [scrollViewHeight , setScrollViewHeight] = useState(0); */
   const [submittedManually, setSubmittedManually] = useState(false);
   const [submitting, setSubmitting] = useState(false);
-  const [/* isLoading, */ setIsLoading] = useState(true);
-  const [totalTime /* , setTotalTime */] = useState(0);
-  const [timeSpentForEachQuestion /* , setTimeSpentForEachQuestion */] = useState(0);
+  const [isLoading, setIsLoading] = useState(true);
+  const [totalTime, setTotalTime] = useState(0);
+  const [timeSpentForEachQuestion, setTimeSpentForEachQuestion] = useState(0);
   const [rateUsBottomSheet, setRateUsBottomsheet] = useState(false);
   const [questionContent, setQuestionContent] = useState([]);
   const [
@@ -67,9 +72,8 @@ const Assessment = (/* props */) => {
   const [isTestSubmitted, setIsTestSubmitted] = useState(false);
   const [maximumQuestionAttemptBottomSheetVisible, setMaximumQuestionAttemptBottomSheetVisible] =
     useState(false);
-
-  /* const [totalAnswered, setTotalAnswered] = useState(0); */
-
+  const [totalAnswered, setTotalAnswered] = useState(0);
+  const [activeIndex, setActiveIndex] = useState(0);
   const mmlOptions = {
     styles: {
       '#formula': {
@@ -91,52 +95,51 @@ const Assessment = (/* props */) => {
     userActivity(tabPath).catch(notifyMessage);
   }, []);
 
-  // useEffect(() => {
-  //   setIsLoading(true);
-  //   if (
-  //     route.params &&
-  //     route.params.assessmentDetails.assessment.assessmentSections
-  //   ) {
-  //     // console.log(' route.params.assessmentDetails?.assessment?.assessmentSections', route.params.assessmentDetails?.assessment?.assessmentSections)
-  //     setAssessmentInstruction(
-  //       route.params.assessmentDetails?.assessment?.assessmentSections
-  //     );
-  //     setIsLoading(false);
-  //   }
-  //   setTotalTime(route.params.assessmentDetails.assessment.totalTime);
-  // }, [route.params]);
+  useEffect(() => {
+    setIsLoading(true);
+    if (route.params && route.params.assessmentDetails.assessment.assessmentSections) {
+      // console.log(' route.params.assessmentDetails?.assessment?.assessmentSections', route.params.assessmentDetails?.assessment?.assessmentSections)
+      setAssessmentInstruction(route.params.assessmentDetails?.assessment?.assessmentSections);
+      setIsLoading(false);
+    }
+    setTotalTime(route.params.assessmentDetails.assessment.totalTime);
+  }, [route.params]);
 
   /// for setsection question index
   useEffect(() => {
-    setSectionQuestions(assessmentQuestions);
-    // sectionId = assessmentInstruction[sectionIndex].sectionName;
-  }, []);
+    if (assessmentInstruction && assessmentInstruction.length) {
+      for (let x = 0; x < assessmentInstruction.length; x++) {
+        setSectionQuestions(assessmentInstruction[x]?.questions);
+        sectionId = assessmentInstruction[x].sectionName;
+      }
+    }
+  }, [assessmentInstruction]);
 
-  // useEffect(() => {
-  //   if (
-  //     sectionIndex < assessmentInstruction.length &&
-  //     assessmentInstruction[sectionIndex]?.questions
-  //   ) {
-  //     setSectionQuestions(assessmentInstruction[sectionIndex].questions);
-  //     let allSectionsQuestionsAfterAddProperty = assessmentInstruction[
-  //       sectionIndex
-  //     ].questions.map((ques) => {
-  //       let obj = {
-  //         questionId: ques.id,
-  //         answers: [],
-  //         visited: false,
-  //         marked: false,
-  //         timeSpent: 0,
-  //       };
-  //       return obj;
-  //     });
-  //     let sectionQuestionsObj = {
-  //       sectionId: sectionId,
-  //       answers: [...allSectionsQuestionsAfterAddProperty],
-  //     };
-  //     setQuestionAfterAddProperty(sectionQuestionsObj);
-  //   }
-  // }, [sectionIndex, assessmentInstruction]);
+  useEffect(() => {
+    if (
+      sectionIndex < assessmentInstruction.length &&
+      assessmentInstruction[sectionIndex]?.questions
+    ) {
+      setSectionQuestions(assessmentInstruction[sectionIndex].questions);
+      let allSectionsQuestionsAfterAddProperty = assessmentInstruction[sectionIndex].questions.map(
+        (ques) => {
+          let obj = {
+            questionId: ques.id,
+            answers: [],
+            visited: false,
+            marked: false,
+            timeSpent: 0,
+          };
+          return obj;
+        }
+      );
+      let sectionQuestionsObj = {
+        sectionId: sectionId,
+        answers: [...allSectionsQuestionsAfterAddProperty],
+      };
+      setQuestionAfterAddProperty(sectionQuestionsObj);
+    }
+  }, [sectionIndex, assessmentInstruction]);
 
   // useEffect(() => {
   //   let interval;
@@ -150,37 +153,32 @@ const Assessment = (/* props */) => {
   //   };
   // }, [assessmentInstruction[sectionIndex]?.timeDuration]);
 
-  // useEffect(() => {
-  //   const backHandler = BackHandler.addEventListener(
-  //     'hardwareBackPress',
-  //     handleBackPress
-  //   );
-  //   return () => {
-  //     backHandler.remove();
-  //   };
-  // }, []);
+  useEffect(() => {
+    const backHandler = BackHandler.addEventListener('hardwareBackPress', handleBackPress);
+    return () => {
+      backHandler.remove();
+    };
+  }, []);
 
-  // useEffect(() => {
-  //   if (sectionQustions) {
-  //     questionIdForReportQuestion = sectionQustions[currentQuestionIndex]?.id;
-  //     console.log('questionIdForReportQuestion from assessment',questionIdForReportQuestion)
-  //     const ta = sectionQustions.filter(
-  //       (val) =>
-  //         val.status === 'SAVE_AND_NEXT' ||
-  //         val.status === 'SAVE_AND_MARK_FOR_REVIEW'
-  //     );
-  //     setTotalAnswered(ta.length);
-  //   }
-  // }, [sectionQustions]);
+  useEffect(() => {
+    if (sectionQustions) {
+      questionIdForReportQuestion = sectionQustions[currentQuestionIndex]?.id;
+      // console.log('questionIdForReportQuestion from assessment', questionIdForReportQuestion);
+      const ta = sectionQustions.filter(
+        (val) => val.status === 'SAVE_AND_NEXT' || val.status === 'SAVE_AND_MARK_FOR_REVIEW'
+      );
+      setTotalAnswered(ta.length);
+    }
+  }, [sectionQustions]);
 
-  // const handleBackPress = () => {
-  //   SetExitFromExamConfirmationBottomSheetVisible(true);
-  //   return true;
-  // };
+  const handleBackPress = () => {
+    SetExitFromExamConfirmationBottomSheetVisible(true);
+    return true;
+  };
 
-  // const resetTimer = () => {
-  //   setTimeSpentForEachQuestion(0);
-  // };
+  const resetTimer = () => {
+    setTimeSpentForEachQuestion(0);
+  };
 
   //OpenQuestionGridBottomsheet
   const openQuestionGridBottomSheet = () => {
@@ -253,51 +251,46 @@ const Assessment = (/* props */) => {
 
   //saveQuestionsButton
   const saveAndNextQuestion = (status, currentIndex) => {
-    // if (
-    //   totalAnswered + 1 >
-    //     assessmentInstruction[sectionIndex]?.maxQuestionToAttempt &&
-    //   !(
-    //     status === "SAVE_AND_NEXT" &&
-    //     sectionQustions[currentIndex].status === "SAVE_AND_MARK_FOR_REVIEW"
-    //   ) &&
-    //   !(
-    //     status === "SAVE_AND_MARK_FOR_REVIEW" &&
-    //     sectionQustions[currentIndex].status === "SAVE_AND_NEXT"
-    //   ) &&
-    //   status !== "MARK_FOR_REVIEW_AND_NEXT"
-    // ) {
-    //   setMaximumQuestionAttemptBottomSheetVisible(true);
-    //   return;
-    // }
-    // const updatedSectionQuestions = [...sectionQustions];
-    // updatedSectionQuestions[currentQuestionIndex].status = status;
-    // if (status === "MARK_FOR_REVIEW_AND_NEXT") {
-    //   questionAfterAddProperty.answers[currentQuestionIndex].answers = [];
-    //   questionAfterAddProperty.answers[currentQuestionIndex].visited = true;
-    //   questionAfterAddProperty.answers[currentQuestionIndex].marked = true;
-    //   questionAfterAddProperty.answers[currentQuestionIndex].timeSpent =
-    //     timeSpentForEachQuestion;
-    //   setQuestionAfterAddProperty(questionAfterAddProperty);
-    // } else {
-    //   updatedSectionQuestions[currentIndex].selectedId = selected;
-    //   questionAfterAddProperty.answers[currentQuestionIndex].answers = [
-    //     selected,
-    //   ];
-    //   questionAfterAddProperty.answers[currentQuestionIndex].visited = true;
-    //   questionAfterAddProperty.answers[currentQuestionIndex].marked = false;
-    //   questionAfterAddProperty.answers[currentQuestionIndex].timeSpent =
-    //     timeSpentForEachQuestion;
-    //   setQuestionAfterAddProperty(questionAfterAddProperty);
-    // }
+    if (
+      totalAnswered + 1 > assessmentInstruction[sectionIndex]?.maxQuestionToAttempt &&
+      !(
+        status === 'SAVE_AND_NEXT' &&
+        sectionQustions[currentIndex].status === 'SAVE_AND_MARK_FOR_REVIEW'
+      ) &&
+      !(
+        status === 'SAVE_AND_MARK_FOR_REVIEW' &&
+        sectionQustions[currentIndex].status === 'SAVE_AND_NEXT'
+      ) &&
+      status !== 'MARK_FOR_REVIEW_AND_NEXT'
+    ) {
+      setMaximumQuestionAttemptBottomSheetVisible(true);
+      return;
+    }
+    const updatedSectionQuestions = [...sectionQustions];
+    updatedSectionQuestions[currentQuestionIndex].status = status;
+    if (status === 'MARK_FOR_REVIEW_AND_NEXT') {
+      questionAfterAddProperty.answers[currentQuestionIndex].answers = [];
+      questionAfterAddProperty.answers[currentQuestionIndex].visited = true;
+      questionAfterAddProperty.answers[currentQuestionIndex].marked = true;
+      questionAfterAddProperty.answers[currentQuestionIndex].timeSpent = timeSpentForEachQuestion;
+      setQuestionAfterAddProperty(questionAfterAddProperty);
+    } else {
+      updatedSectionQuestions[currentIndex].selectedId = selected;
+      questionAfterAddProperty.answers[currentQuestionIndex].answers = [selected];
+      questionAfterAddProperty.answers[currentQuestionIndex].visited = true;
+      questionAfterAddProperty.answers[currentQuestionIndex].marked = false;
+      questionAfterAddProperty.answers[currentQuestionIndex].timeSpent = timeSpentForEachQuestion;
+      setQuestionAfterAddProperty(questionAfterAddProperty);
+    }
 
-    // if (sectionQustions.length - 1 == currentIndex) {
-    //   setFinishAssessmentBottomSheet(true);
-    // } else {
-    //   setCurrentQuestionIndex(currentIndex + 1);
-    //   setSectionQuestions(updatedSectionQuestions);
-    // }
-    // setClickedButton(status);
-    // resetTimer();
+    if (sectionQustions.length - 1 == currentIndex) {
+      setFinishAssessmentBottomSheet(true);
+    } else {
+      setCurrentQuestionIndex(currentIndex + 1);
+      setSectionQuestions(updatedSectionQuestions);
+    }
+    setClickedButton(status);
+    resetTimer();
     setCurrentQuestionIndex(currentIndex + 1);
   };
 
@@ -319,16 +312,21 @@ const Assessment = (/* props */) => {
   const goToFinishTestSuccessScreen = async () => {
     if (!submittedManually) {
       setIsLoading(true);
-      const accessToken = await AsyncStorage.getItem('accessToken');
+      // const accessToken = await AsyncStorage.getItem('accessToken');
+      const accessToken = storage.getString('access_token');
       allSectionAnswers.push(questionAfterAddProperty);
       let submitBody = {
         sectionAnswers: allSectionAnswers,
       };
       try {
+        console.log('getIdFromInstruction', getIdFromInstruction);
+        console.log('submitBody', submitBody);
+        const getIdFromInstruction = '1231950091320918016';
         const res = await assessmentSubmit(accessToken, getIdFromInstruction, submitBody);
         setSubmitting(false);
-        dispatch(storeAssessmentSubmitData(res.data));
-        await AsyncStorage.setItem('assessmentSubmitData', JSON.stringify(res.data));
+        console.log('submitAssessment res', res.data);
+        // dispatch(storeAssessmentSubmitData(res.data));
+        // await AsyncStorage.setItem('assessmentSubmitData', JSON.stringify(res.data));
         setFinishAssessmentBottomSheet(false);
         setIsLoading(false);
         if (scholarShipTestName) {
@@ -399,6 +397,7 @@ const Assessment = (/* props */) => {
 
     return content;
   };
+  // console.log('assessmentIntruction ', assessmentInstruction[0].sectionName);
   return (
     <View style={styles.container}>
       {/* {isLoading ? (
@@ -439,15 +438,13 @@ const Assessment = (/* props */) => {
               },
             ]}
           >
-            {/* {assessmentInstruction && assessmentInstruction.length ? ( */}
-            <Timer
-              totalDuration={
-                // assessmentInstruction[sectionIndex]?.timeDuration
-                50
-              }
-              goToFinishTestSuccessScreen={goToFinishTestSuccessScreen}
-              isTestSubmitted={isTestSubmitted}
-            />
+            {assessmentInstruction && assessmentInstruction.length ? (
+              <Timer
+                totalDuration={assessmentInstruction[activeIndex]?.timeDuration}
+                goToFinishTestSuccessScreen={goToFinishTestSuccessScreen}
+                isTestSubmitted={isTestSubmitted}
+              />
+            ) : null}
 
             <TouchableOpacity onPress={() => openFinishBottomSheet()}>
               <PrimaryGradient styleProp={[styles.button]}>
@@ -479,7 +476,7 @@ const Assessment = (/* props */) => {
             },
           ]}
         >
-          {/* {assessmentName} */} Mathematics Mock Test
+          {assessmentDetails?.assessment?.assessmentName}
         </Text>
 
         {/* {assessmentInstruction?.map((ele, i) => ( */}
@@ -498,7 +495,8 @@ const Assessment = (/* props */) => {
               <TouchableOpacity onPress={openQuestionGridBottomSheet}>
                 <View style={[Layout.row]}>
                   <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightRegular, { color: '#27D4FA' }]}>
-                    Section Section 1 - Question {currentQuestionIndex + 1}/
+                    {/* assessmentInstruction?.assessment?.assessmentSections[0]?.sectionName */}
+                    {assessmentInstruction[0]?.sectionName} - Question {currentQuestionIndex + 1}/
                     {sectionQustions && sectionQustions.length}
                   </Text>
                   <Downarrow
@@ -550,7 +548,8 @@ const Assessment = (/* props */) => {
                     },
                   ]}
                 >
-                  {'+2 marks'}
+                  {/* {`+${assessmentInstruction[0].positive} marks`} */}
+                  +1 marks
                 </Text>
               </View>
               <View
@@ -577,7 +576,8 @@ const Assessment = (/* props */) => {
                     },
                   ]}
                 >
-                  {'-1 marks'}
+                  {/* {`-${assessmentInstruction[0].negative} marks`} */}
+                  -1 marks
                 </Text>
               </View>
             </View>

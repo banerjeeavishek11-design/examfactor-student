@@ -494,23 +494,11 @@
 
 // export default QuestionGridBottmsheet;
 
-import React, { useState } from 'react';
-import {
-  View,
-  Button,
-  Modal,
-  StyleSheet,
-  TouchableOpacity,
-  Text,
-  Image,
-  ScrollView,
-} from 'react-native';
+import React from 'react';
+import { View, Modal, StyleSheet, TouchableOpacity, Text, Image, ScrollView } from 'react-native';
 import { Colors, Opacity } from '../../theme/Variables';
 import { useTheme } from '../../hooks';
 import AntDesign from 'react-native-vector-icons/AntDesign';
-import { sampleQuestion } from '../Modal/SampleQuestions';
-import { useSelector, useDispatch } from 'react-redux';
-import { storeCurrentQuestionIndex } from 'mobile-app-rn/src/store/questionGridBottomSheetData';
 
 const QuestionGridBottmsheet = (props) => {
   const {
@@ -829,9 +817,9 @@ const QuestionGridBottmsheet = (props) => {
                         }}
                       >
                         <TouchableOpacity
-                          // onPress={() => {
-                          //   getSectionIndex(index);
-                          // }}
+                          onPress={() => {
+                            getSectionIndex(index);
+                          }}
                           style={[
                             styles.questionsGridBox,
                             {
