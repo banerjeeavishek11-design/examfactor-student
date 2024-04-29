@@ -1377,93 +1377,122 @@
 //   },
 // });
 
-import {
-  StyleSheet,
-  Text,
-  View,
-  Image,
-  ScrollView,
-  TouchableOpacity,
-} from "react-native";
-import React, { useRef, useState } from "react";
-import arrow from "@/theme/assets/images/arrow.png";
-import { useTheme } from "../../hooks";
-import { Colors, Opacity } from "../../theme/Variables";
-import AntDesign from "react-native-vector-icons/AntDesign";
-import { Header } from "../../components";
-import subjectList from "../../data/subjectlistwithAll";
-import { useNavigation } from "@react-navigation/native";
+import { StyleSheet, Text, View, Image, ScrollView, TouchableOpacity } from 'react-native';
+import React, { useEffect, useRef, useState } from 'react';
+import { useTheme } from '../../hooks';
+import { Colors, Opacity } from '../../theme/Variables';
+import AntDesign from 'react-native-vector-icons/AntDesign';
+import { Header } from '../../components';
+import { useNavigation } from '@react-navigation/native';
+import { MMKV } from 'react-native-mmkv';
+import { notifyMessage } from '../../utils/error-toast-API';
+import { getClassWork } from '../../services/getClassWorkService';
+import { ActivityIndicator } from 'react-native';
 
-const CURRENTLY_LIVE = [
-  { id: 1, title: "Science  -  Thermodynamics", questions: 20, time: 30 },
-  { id: 2, title: "Physics  -  Magnetism", questions: 20, time: 30 },
-];
-
-const COMPLETED = [
-  { id: 1, title: "Science  -  Thermodynamics", completeOn: "May 5, 2024" },
-  { id: 2, title: "Physics  -  Magnetism", completeOn: "May 10, 2024" },
-];
-
-const MISSED = [
-  { id: 1, title: "Science  -  Thermodynamics", completeOn: "May 5, 2024" },
-  { id: 2, title: "Science  -  Thermodynamics", completeOn: "May 5, 2024" },
-  { id: 3, title: "Science  -  Thermodynamics", completeOn: "May 5, 2024" },
-];
+const storage = new MMKV();
 
 const ClassWork = () => {
   const { Layout, Images, Fonts } = useTheme();
   const scrollViewRef = useRef(null);
   const navigation = useNavigation();
-  const [selectedSubject, setSelectedSubject] = useState({
-    subjectId: 1,
-    subject: "Physics",
-  });
+  const [selectedSubject, setSelectedSubject] = useState();
+  const [subjectListData, setSubjectListData] = useState([
+    { displaySeq: '0', active: true, name: 'All', subjectId: '' },
+  ]);
+  const [loading, setLoading] = useState(false);
+  const [gradeId, setGradeId] = useState('');
+  const [sectionId, setSectionId] = useState('');
+  const [currentlyLiveData, setCurrentlyLiveData] = useState([]);
+  const [completedData, setCompletedData] = useState([]);
+  const [missedData, setMissedData] = useState([]);
+
+  useEffect(() => {
+    const showDetails = storage.getString('studentlogindetails');
+    const subjectDetails = showDetails ? JSON.parse(showDetails) : null;
+    console.log('SubSUbsub', subjectDetails);
+    setGradeId(subjectDetails?.gradeId);
+    setSectionId(subjectDetails?.partnerSectionId);
+
+    setSubjectListData([
+      { displaySeq: '0', active: true, name: 'All', subjectId: '' },
+      ...(subjectDetails && subjectDetails.subjectList ? subjectDetails.subjectList : []),
+    ]);
+    // setSubjectListData(subjectDetails?.subjectList);
+    // setSubjectList(subjectDetails?.subjectList);
+    setSelectedSubject('All');
+    getChapter('');
+  }, []);
+
+  useEffect(() => {
+    console.log('subjectListData', subjectListData);
+  }, [subjectListData]);
+
+  const getChapter = (subjectId) => {
+    const accessToken = storage.getString('access_token');
+    setLoading(true);
+    let parameters = {
+      subjectId: subjectId,
+      gradeId: gradeId,
+      sectionId: sectionId,
+    };
+    console.log('parameters', parameters);
+    getClassWork(accessToken, parameters)
+      .then((res) => {
+        console.log('classWorkResponse', res.data);
+
+        // Filter data based on groupTag
+        const currentlyLive = res.data.filter((item) => item.groupTag === 'CURRENTLY LIVE');
+        const completed = res.data.filter((item) => item.groupTag === 'COMPLETED');
+        const missed = res.data.filter(
+          (item) => item.groupTag !== 'CURRENTLY LIVE' && item.groupTag !== 'COMPLETED'
+        );
+        setCurrentlyLiveData(currentlyLive);
+        setCompletedData(completed);
+        setMissedData(missed);
+
+        setLoading(false);
+      })
+      .catch((error) => {
+        // console.log('error', error);
+        notifyMessage('Something Went Wrong', error);
+      });
+  };
+
   return (
     <View>
-      <View style={{ backgroundColor: "#0D0D1B" }}>
+      <View style={{ backgroundColor: '#0D0D1B' }}>
         <Header />
       </View>
-      <ScrollView
-        contentContainerStyle={[
-          Layout.paddingForFullScreen,
-          { paddingBottom: "30%" },
-        ]}
-      >
-        <Image
-          source={Images.assessment.SchoolImage}
-          style={{ width: "100%", height: 140 }}
-        />
-        <View style={{ marginTop: "2%" }}>
-          <ScrollView
-            ref={scrollViewRef}
-            horizontal={true}
-            showsHorizontalScrollIndicator={false}
-          >
-            <View style={[Layout.row, { marginTop: "2%", marginBottom: "2%" }]}>
-              {subjectList.map((ele, i) => (
+      <ScrollView contentContainerStyle={[Layout.paddingForFullScreen, { paddingBottom: '30%' }]}>
+        <Image source={Images.assessment.SchoolImage} style={{ width: '100%', height: 140 }} />
+        <View style={{ marginTop: '2%' }}>
+          <ScrollView ref={scrollViewRef} horizontal={true} showsHorizontalScrollIndicator={false}>
+            <View style={[Layout.row, { marginTop: '2%', marginBottom: '2%' }]}>
+              {subjectListData.map((ele) => (
                 <TouchableOpacity
-                  key={ele.subject}
+                  key={ele.subjectId}
                   style={[
                     styles.button,
                     {
                       borderColor: Colors.buttonBorderColor,
-                      borderWidth:
-                        ele.subjectId === selectedSubject.subjectId ? 1 : 0,
+                      borderWidth: ele.name === selectedSubject ? 1 : 0,
                     },
                   ]}
                   // onPress={() => {
                   //   handleButtonPress(ele, i);
                   // }}
+                  onPress={() => {
+                    getChapter(ele?.subjectId);
+                    setSelectedSubject(ele?.name);
+                  }}
                 >
                   <Text
                     style={[
-                      ele.subjectId === selectedSubject.subjectId
-                        ? styles.activeButtonText
-                        : styles.buttonText,
+                      ele.name === selectedSubject ? styles.activeButtonText : styles.buttonText,
                       Fonts.fontWeightLarge,
                     ]}
                   >
-                    {ele.subject}
+                    {ele.name}
                   </Text>
                 </TouchableOpacity>
               ))}
@@ -1471,42 +1500,95 @@ const ClassWork = () => {
           </ScrollView>
         </View>
 
-        <View style={{}}>
-          <Text
-            style={[
-              Fonts.fontSizeTiny,
-              Fonts.fontWeightLarge,
-              { color: Colors.streakTextColor },
-            ]}
-          >
-            CURRENTLY LIVE
-          </Text>
-          <View>
-            {CURRENTLY_LIVE.map((item) => {
-              return (
-                <TouchableOpacity
-                  key={item.id}
-                  style={[
-                    Layout.fullWidth,
-                    Layout.paddingForCard,
-                    Layout.rowHCenter,
-                    Layout.justifyContentBetween,
-                    {
-                      backgroundColor: Colors.CardBackgroundColor,
-                      borderRadius: 14,
-                      marginTop: "3%",
-                      marginBottom: "2%",
-                    },
-                  ]}
-                  onPress={() => navigation.navigate("Instructions")}
-                >
-                  <View>
-                    <Text
+        {currentlyLiveData?.length > 0 && (
+          <View style={{}}>
+            <Text
+              style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.streakTextColor }]}
+            >
+              CURRENTLY LIVE
+            </Text>
+            <View>
+              {loading ? (
+                <ActivityIndicator size="large" color={Colors.buttonBackgroundColor} />
+              ) : (
+                currentlyLiveData.map((item, index) => {
+                  return (
+                    <TouchableOpacity
+                      key={index}
                       style={[
-                        Fonts.fontWeightLarge,
-                        Fonts.fontSizeTiny,
-                        { color: Colors.white },
+                        Layout.fullWidth,
+                        Layout.paddingForCard,
+                        Layout.rowHCenter,
+                        Layout.justifyContentBetween,
+                        {
+                          backgroundColor: Colors.CardBackgroundColor,
+                          borderRadius: 14,
+                          marginTop: '3%',
+                          marginBottom: '2%',
+                        },
                       ]}
+                      onPress={() =>
+                        navigation.navigate('Instructions', { assessmentId: item?.assessmentId })
+                      }
+                    >
+                      <View>
+                        <Text
+                          style={[
+                            Fonts.fontWeightLarge,
+                            Fonts.fontSizeTiny,
+                            { color: Colors.white },
+                          ]}
+                        >
+                          {item.assessmentName}
+                        </Text>
+                        <Text
+                          style={[
+                            Fonts.fontSizeSmall,
+                            Fonts.fontWeightSmall,
+                            {
+                              color: Colors.white,
+                              opacity: Opacity.opacity,
+                              marginTop: '2%',
+                            },
+                          ]}
+                        >
+                          {item.totalQuestions} Questions {item.totalTime} mins
+                        </Text>
+                      </View>
+                      <AntDesign name="arrowright" color={'#27D4FA'} size={20} />
+                    </TouchableOpacity>
+                  );
+                })
+              )}
+            </View>
+          </View>
+        )}
+
+        {completedData > 0 && (
+          <View style={{ marginTop: '5%' }}>
+            <Text
+              style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.streakTextColor }]}
+            >
+              COMPLETED
+            </Text>
+            <View>
+              {completedData.map((item) => {
+                return (
+                  <View
+                    key={item.id}
+                    style={[
+                      Layout.fullWidth,
+                      Layout.paddingForCard,
+                      {
+                        backgroundColor: Colors.CardBackgroundColor,
+                        borderRadius: 14,
+                        marginTop: '3%',
+                        marginBottom: '2%',
+                      },
+                    ]}
+                  >
+                    <Text
+                      style={[Fonts.fontWeightLarge, Fonts.fontSizeTiny, { color: Colors.white }]}
                     >
                       {item.title}
                     </Text>
@@ -1515,155 +1597,92 @@ const ClassWork = () => {
                         Fonts.fontSizeSmall,
                         Fonts.fontWeightSmall,
                         {
-                          color: Colors.white,
-                          opacity: Opacity.opacity,
-                          marginTop: "2%",
+                          color: Colors.streakTextColor,
+                          marginVertical: '3%',
+                          fontStyle: 'italic',
                         },
                       ]}
                     >
-                      {item.questions} Questions {item.time} mins
+                      Completed on {item.completeOn}
                     </Text>
+                    <TouchableOpacity style={[Layout.rowHCenter, { gap: 6 }]}>
+                      <Text
+                        style={[
+                          Fonts.fontWeightSmall,
+                          Fonts.fontWeightSmall,
+                          { color: Colors.buttonBackgroundColor },
+                        ]}
+                      >
+                        View Report
+                      </Text>
+                      <AntDesign name="right" color={'#27D4FA'} size={12} />
+                    </TouchableOpacity>
                   </View>
-                  <AntDesign name="arrowright" color={"#27D4FA"} size={20} />
-                </TouchableOpacity>
-              );
-            })}
+                );
+              })}
+            </View>
           </View>
-        </View>
+        )}
 
-        <View style={{ marginTop: "5%" }}>
-          <Text
-            style={[
-              Fonts.fontSizeTiny,
-              Fonts.fontWeightLarge,
-              { color: Colors.streakTextColor },
-            ]}
-          >
-            COMPLETED
-          </Text>
-          <View>
-            {COMPLETED.map((item) => {
-              return (
-                <View
-                  key={item.id}
-                  style={[
-                    Layout.fullWidth,
-                    Layout.paddingForCard,
-                    {
-                      backgroundColor: Colors.CardBackgroundColor,
-                      borderRadius: 14,
-                      marginTop: "3%",
-                      marginBottom: "2%",
-                    },
-                  ]}
-                >
-                  <Text
+        {missedData > 0 && (
+          <View style={{ marginTop: '5%' }}>
+            <Text
+              style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.streakTextColor }]}
+            >
+              MISSED CLASS WORK
+            </Text>
+            <View>
+              {missedData.map((item) => {
+                return (
+                  <View
+                    key={item.id}
                     style={[
-                      Fonts.fontWeightLarge,
-                      Fonts.fontSizeTiny,
-                      { color: Colors.white },
-                    ]}
-                  >
-                    {item.title}
-                  </Text>
-                  <Text
-                    style={[
-                      Fonts.fontSizeSmall,
-                      Fonts.fontWeightSmall,
+                      Layout.fullWidth,
+                      Layout.paddingForCard,
                       {
-                        color: Colors.streakTextColor,
-                        marginVertical: "3%",
-                        fontStyle: "italic",
+                        backgroundColor: Colors.CardBackgroundColor,
+                        borderRadius: 14,
+                        marginTop: '3%',
+                        marginBottom: '2%',
                       },
                     ]}
                   >
-                    Completed on {item.completeOn}
-                  </Text>
-                  <TouchableOpacity style={[Layout.rowHCenter, , { gap: 6 }]}>
                     <Text
-                      style={[
-                        Fonts.fontWeightSmall,
-                        Fonts.fontWeightSmall,
-                        { color: Colors.buttonBackgroundColor },
-                      ]}
+                      style={[Fonts.fontWeightLarge, Fonts.fontSizeTiny, { color: Colors.white }]}
                     >
-                      View Report
+                      {item.title}
                     </Text>
-                    <AntDesign name="right" color={"#27D4FA"} size={12} />
-                  </TouchableOpacity>
-                </View>
-              );
-            })}
-          </View>
-        </View>
-
-        <View style={{ marginTop: "5%" }}>
-          <Text
-            style={[
-              Fonts.fontSizeTiny,
-              Fonts.fontWeightLarge,
-              { color: Colors.streakTextColor },
-            ]}
-          >
-            MISSED CLASS WORK
-          </Text>
-          <View>
-            {MISSED.map((item) => {
-              return (
-                <View
-                  key={item.id}
-                  style={[
-                    Layout.fullWidth,
-                    Layout.paddingForCard,
-                    {
-                      backgroundColor: Colors.CardBackgroundColor,
-                      borderRadius: 14,
-                      marginTop: "3%",
-                      marginBottom: "2%",
-                    },
-                  ]}
-                >
-                  <Text
-                    style={[
-                      Fonts.fontWeightLarge,
-                      Fonts.fontSizeTiny,
-                      { color: Colors.white },
-                    ]}
-                  >
-                    {item.title}
-                  </Text>
-                  <Text
-                    style={[
-                      Fonts.fontSizeSmall,
-                      Fonts.fontWeightSmall,
-                      {
-                        color: Colors.streakTextColor,
-                        marginVertical: "3%",
-                        fontStyle: "italic",
-                      },
-                    ]}
-                  >
-                    Completed on {item.completeOn}
-                  </Text>
-                  <TouchableOpacity
-                    style={[Layout.row, Layout.itemsCenter, { gap: 6 }]}
-                  >
                     <Text
                       style={[
                         Fonts.fontSizeSmall,
                         Fonts.fontWeightSmall,
-                        { color: Colors.buttonBackgroundColor },
+                        {
+                          color: Colors.streakTextColor,
+                          marginVertical: '3%',
+                          fontStyle: 'italic',
+                        },
                       ]}
                     >
-                      View Report
+                      Completed on {item.completeOn}
                     </Text>
-                    <AntDesign name="right" color={"#27D4FA"} size={12} />
-                  </TouchableOpacity>
-                </View>
-              );
-            })}
+                    <TouchableOpacity style={[Layout.row, Layout.itemsCenter, { gap: 6 }]}>
+                      <Text
+                        style={[
+                          Fonts.fontSizeSmall,
+                          Fonts.fontWeightSmall,
+                          { color: Colors.buttonBackgroundColor },
+                        ]}
+                      >
+                        View Report
+                      </Text>
+                      <AntDesign name="right" color={'#27D4FA'} size={12} />
+                    </TouchableOpacity>
+                  </View>
+                );
+              })}
+            </View>
           </View>
-        </View>
+        )}
       </ScrollView>
     </View>
   );
@@ -1678,8 +1697,8 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.CardBackgroundColor,
     paddingLeft: 22,
     paddingRight: 22,
-    alignItems: "center",
-    justifyContent: "center",
+    alignItems: 'center',
+    justifyContent: 'center',
     margin: 6,
     marginLeft: 0,
     borderWidth: 1,

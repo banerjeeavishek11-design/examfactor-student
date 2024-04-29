@@ -23,7 +23,7 @@ const ToDoTab = () => {
   });
 
   const filterHomeWorkDataShow = useSelector((state) => {
-    console.log('remain filter data', state?.filterHomeWorkSlice?.filterHomeWorkDetails);
+    console.log('remain', state?.filterHomeWorkSlice?.filterHomeWorkDetails);
     return state?.filterHomeWorkSlice?.filterHomeWorkDetails;
   });
 
@@ -54,7 +54,14 @@ const ToDoTab = () => {
   //   //   });
   // };
 
-  const handleChapterSelect = (chaperDetails, subjectId, unitId, chapterId, chapterName) => {
+  const handleChapterSelect = (
+    chaperDetails,
+    subjectId,
+    unitId,
+    chapterId,
+    chapterName,
+    isWeakCheck
+  ) => {
     navigation.navigate('CurrentChapters', {
       // chapterId: chapter.chapterid,
       chaperDetails,
@@ -62,6 +69,7 @@ const ToDoTab = () => {
       unitId,
       chapterId,
       chapterName,
+      isWeakCheck,
       // Add any other data you want to pass
     });
   };
@@ -83,7 +91,7 @@ const ToDoTab = () => {
           {chapterList && chapterList.length ? (
             chapterList.map((ele, index) => (
               <View
-                key={ele.chapterId}
+                key={ele?.displaySeq}
                 style={[
                   Layout.fullWidth,
                   Layout.paddingForCard,
@@ -131,16 +139,22 @@ const ToDoTab = () => {
                         ele?.subjectId,
                         ele?.unitId,
                         ele?.chapterId,
-                        ele.chapterDesc
+                        ele.chapterDesc,
+                        filterHomeWorkList[index]?.isWeak ? filterHomeWorkList[index]?.isWeak : ''
                       );
                     }}
+                    // onPress={() => {
+                    //   console.log(
+                    //     filterHomeWorkList[index]?.isWeak ? filterHomeWorkList[index]?.isWeak : ''
+                    //   );
+                    // }}
                   >
                     <AntDesign name="arrowright" color={'#27D4FA'} size={20} />
                   </TouchableOpacity>
                 </View>
 
                 {ele.topics &&
-                  ele.topics.map((el) => {
+                  ele.topics.map((el, idx) => {
                     let topicBackgroundColor;
                     let topicColor;
 
@@ -163,7 +177,7 @@ const ToDoTab = () => {
 
                     return (
                       <View
-                        key={el.topicid}
+                        key={idx}
                         style={[
                           Layout.fullWidth,
                           Layout.paddingForCard,

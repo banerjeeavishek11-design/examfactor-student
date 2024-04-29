@@ -33,7 +33,8 @@ const FILTER = {
 const storage = new MMKV();
 
 const CurrentChapters = () => {
-  const { chaperDetails, chapterName, subjectId, unitId, chapterId } = useRoute().params;
+  const { chaperDetails, chapterName, subjectId, unitId, chapterId, isWeakCheck } =
+    useRoute().params;
   console.log(chaperDetails, '007');
   const [practiceId, setPracticeId] = useState();
   const [selectedTopics, setSelectedTopics] = useState([]);
@@ -49,6 +50,10 @@ const CurrentChapters = () => {
       setSelectedTopics(ids);
     }
   }, [chaperDetails]);
+
+  useEffect(() => {
+    console.log('7788', selectedTopics);
+  }, [selectedTopics]);
 
   const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
@@ -80,6 +85,10 @@ const CurrentChapters = () => {
   const [practiceTestRefreshBottomSheetVisible, setPracticeTestRefreshBottomSheetVisible] =
     useState(false);
   const [getTopicId, setGetTopicId] = useState();
+
+  const [allAreaData, setAllAreaData] = useState([]);
+  const [weakAreaData, setWeakAreaData] = useState([]);
+  const [strongAreaData, setStrongAreaData] = useState([]);
 
   const chapterDataShow = useSelector((state) => {
     // console.log('222', state?.chapterDetailsSlice?.chapterDetails);
@@ -117,6 +126,7 @@ const CurrentChapters = () => {
   //   }
   // }, [progress]);
 
+  const [filterWeakCheck, setFilterWeakCheck] = useState([]);
   //home work api
   const getHomeWorkDetails = (subjectId) => {
     const params = {
@@ -128,7 +138,8 @@ const CurrentChapters = () => {
     const accessToken = storage.getString('access_token');
     getHomeWork(accessToken, params)
       .then((res) => {
-        // console.log('get homework res', res);
+        console.log('get homework res', res);
+        setFilterWeakCheck(res?.data);
       })
       .catch((error) => {
         // console.log(' get homework error', error);
@@ -354,6 +365,7 @@ const CurrentChapters = () => {
       }
       return val;
     });
+    console.log(temp, 'tttt');
 
     if (!isAlreadySelected) {
       setButtons([...temp]);
@@ -362,27 +374,45 @@ const CurrentChapters = () => {
       if (scrollViewRef.current) {
         scrollViewRef.current.scrollTo({ x: scrollX, y: 0, animated: true });
       }
-      setFilterData(filterType);
+      setFilterNewData(filterType);
     }
   };
 
-  const setFilterData = (filter) => {
+  const setFilterNewData = (filter) => {
     switch (filter) {
       case FILTER.ALL:
-        setTopicData([...topicOriginal]);
+        setTopicData([...allAreaData]);
         break;
       case FILTER.WEAK:
-        setTopicData(getFilteredData(true));
+        setTopicData([...weakAreaData]);
         break;
       case FILTER.STRONG:
-        setTopicData(getFilteredData(false));
+        setTopicData([...strongAreaData]);
         break;
       default:
-        setTopicData([...topicOriginal]);
+        setTopicData([...allAreaData]);
         break;
     }
     // console.log("filtered data", getFilteredData(false));
   };
+
+  // const setFilterData = (filter) => {
+  //   switch (filter) {
+  //     case FILTER.ALL:
+  //       setTopicData([...topicOriginal]);
+  //       break;
+  //     case FILTER.WEAK:
+  //       setTopicData(getFilteredData(true));
+  //       break;
+  //     case FILTER.STRONG:
+  //       setTopicData(getFilteredData(false));
+  //       break;
+  //     default:
+  //       setTopicData([...topicOriginal]);
+  //       break;
+  //   }
+  //   // console.log("filtered data", getFilteredData(false));
+  // };
 
   const getFilteredData = (weak) => {
     const compData = [];
@@ -421,6 +451,95 @@ const CurrentChapters = () => {
     //   time: new Date(),
     // });
   };
+
+  const [seeTopic, setSeeTopic] = useState([]);
+  const [weakData, setWeakData] = useState([]);
+  useEffect(() => {
+    // Create an array to hold all the topic IDs
+    const topicIds = [];
+
+    topicData.forEach((chap) => {
+      // Iterate over each topic in the chapter
+      let isWeak = false;
+      chap.topics.forEach((topic) => {
+        filterWeakCheck.forEach((filWeak) => {
+          const newTopic = topic.topicId === filWeak?.topicId ? true : false;
+          console.log('newTopicnewTopic', topic);
+          if (newTopic) {
+            if (filWeak & filWeak?.isWeak) {
+              setWeakData((prevWeakData) => [...prevWeakData, topic]);
+            }
+          }
+        });
+
+        // Push the topic ID to the topicIds array
+        // topicIds.push(topic.topicId);
+      });
+    });
+
+    if (topicData && topicData.length > 0) {
+      const updatedChapterDetails = {
+        ...topicData[0], // Accessing the first item in topicData array
+        topics: topicData[0].topics.map((topic) => {
+          if (typeof topic === 'object' && topic !== null) {
+            return {
+              ...topic,
+              isWeak: false,
+            };
+          } else {
+            // Handle the case where topic is not an object
+            console.log('Invalid topic data:', topic);
+            return topic; // Return the original topic as it is
+          }
+        }),
+      };
+
+      setTopicData([updatedChapterDetails]);
+      setAllAreaData([updatedChapterDetails]);
+      // Update topicData state with the modified chapterDetails
+    } else {
+      // Handle the case where topicData is not defined or is an empty array
+      console.log('Invalid topic data or topicData array is empty');
+    }
+
+    // console.log('filterWeakCheck', filterWeakCheck);
+    // Update the seeTopic state with the topicIds array
+    // setSeeTopic(topicIds);
+  }, [filterWeakCheck]);
+
+  useEffect(() => {
+    // Update weakAreaData and strongAreaData whenever allAreaData changes
+    console.log('allArea', allAreaData);
+    const weakTopics = allAreaData.filter((topic) => {
+      // Assuming isWeak is a property of each topic object
+      return topic.topics.some((topic) => topic.isWeak === true);
+    });
+
+    const strongTopics = allAreaData.filter((topic) => {
+      // Assuming isWeak is a property of each topic object
+      return topic.topics.every((topic) => topic.isWeak === false);
+    });
+
+    setWeakAreaData(weakTopics);
+    setStrongAreaData(strongTopics);
+  }, [allAreaData]);
+
+  useEffect(() => {
+    console.log('weakAreaData', weakAreaData);
+    console.log('strongAreaData', strongAreaData);
+  }, [weakAreaData, strongAreaData]);
+
+  useEffect(() => {
+    console.log('kk', topicData);
+  }, [topicData]);
+
+  // useEffect(() => {
+  //   console.log('weakData', weakData);
+  // }, [weakData]);
+
+  // useEffect(() => {
+  //   console.log('1234', seeTopic);
+  // }, [seeTopic]);
 
   return (
     <View style={[Layout.container]}>
@@ -466,9 +585,9 @@ const CurrentChapters = () => {
               >
                 {buttons.map((button, index) => (
                   <TouchableOpacity
-                    key={button.id}
+                    key={index}
                     style={[styles.button, button.isActive && styles.activeButton]}
-                    // onPress={() => handleFilterChange(button.id, index)}
+                    onPress={() => handleFilterChange(button.id, index)}
                   >
                     <Text
                       style={[
@@ -501,15 +620,17 @@ const CurrentChapters = () => {
               {topicData && topicData.length ? (
                 topicData.map((chap) => (
                   <View key={chap.chapterId} style={{ marginBottom: 10 }}>
-                    {chap.topics.map((topic, idx) => (
-                      <CurrentChapterWiseStepper
-                        index={idx + 1}
-                        key={topic.topicId}
-                        data={topic}
-                        handleCheckbox={handleCheckbox}
-                        handleReset={handleReset}
-                      />
-                    ))}
+                    {chap.topics.map((topic, idx) => {
+                      return (
+                        <CurrentChapterWiseStepper
+                          index={idx + 1}
+                          key={idx + 1}
+                          data={topic}
+                          handleCheckbox={handleCheckbox}
+                          handleReset={handleReset}
+                        />
+                      );
+                    })}
                   </View>
                 ))
               ) : (

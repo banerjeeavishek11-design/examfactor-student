@@ -547,7 +547,7 @@ const Practice = () => {
                 <View style={[styles.cardContainer, styles.insightContainer]}>
                   {insight.map((val, index) => (
                     <View
-                      key={val.id}
+                      key={index}
                       style={[
                         styles.insightContent,
                         index !== insight.length - 1 && styles.borderBottom,

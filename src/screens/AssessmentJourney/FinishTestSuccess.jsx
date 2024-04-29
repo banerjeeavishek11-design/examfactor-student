@@ -9,7 +9,7 @@ import {
 import React, { useState, useEffect } from 'react';
 import { useTheme } from '../../hooks';
 import { Colors, Opacity } from '../../theme/Variables';
-import { useNavigation, useRoute } from '@react-navigation/native';
+import { useNavigation } from '@react-navigation/native';
 import { Divider } from 'react-native-paper';
 import { TouchableOpacity } from 'react-native-gesture-handler';
 import { useSelector } from 'react-redux';
@@ -22,7 +22,7 @@ const FinishTestSuccess = () => {
   const { width } = useWindowDimensions();
   const [isLoading, setIsLoading] = useState(true);
   const navigation = useNavigation();
-  const { totalTime, timeSpentForEachQuestion, scholarShipTestName } = useRoute().params;
+  // const { totalTime, timeSpentForEachQuestion, scholarShipTestName } = useRoute().params;
 
   useEffect(() => {
     setTimeout(() => {
@@ -34,19 +34,19 @@ const FinishTestSuccess = () => {
     (state) => state.assessmentSubmitData.getAssessmentSubmitData
   );
 
-  const goToReportScreen = () => {
-    if (totalTime && timeSpentForEachQuestion && !scholarShipTestName) {
-      navigation.navigate('ReportScreen', {
-        totalTime,
-        timeSpentForEachQuestion,
-      });
-    } else {
-      navigation.navigate('ScholarShipTestResult', {
-        scholarShipTestName,
-        assessmentIdFromScholarshipResult: getSubmittedData?.assessmentId,
-      });
-    }
-  };
+  // const goToReportScreen = () => {
+  //   if (totalTime && timeSpentForEachQuestion && !scholarShipTestName) {
+  //     navigation.navigate('ReportScreen', {
+  //       totalTime,
+  //       timeSpentForEachQuestion,
+  //     });
+  //   } else {
+  //     navigation.navigate('ScholarShipTestResult', {
+  //       scholarShipTestName,
+  //       assessmentIdFromScholarshipResult: getSubmittedData?.assessmentId,
+  //     });
+  //   }
+  // };
 
   const correctCount = getSubmittedData?.correctCount || 0;
   const incorrectCount = getSubmittedData?.incorrectCount || 0;
@@ -251,7 +251,7 @@ const FinishTestSuccess = () => {
                     width: width / 2 - 30,
                   },
                 ]}
-                onPress={goToReportScreen}
+                // onPress={goToReportScreen}
               >
                 {/* <PrimaryGradient styleProp={[styles.previousAndNextBtn]}> */}
                 <Text

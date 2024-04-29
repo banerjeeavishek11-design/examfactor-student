@@ -102,11 +102,16 @@ const ReferandearnBottomsheet = (props) => {
       const res = await verifyAnswer(accessToken, practiceId, 'finish', {
         duration: 0,
       });
-      // console.log('finished ', res.data);
+      console.log('finished ', res);
       // navigation.navigate("ChapterWiseFinish", { subjectId });
       setfinishNEOJourneyBottomSheetVisible(false);
-      setRateUsBottomsheet(true);
+      // setRateUsBottomsheet(true);
       setBtnLoader(false);
+      navigation.replace('FinishTestSuccess', {
+        // totalTime,
+        // timeSpentForEachQuestion,
+        // scholarShipTestName,
+      });
     } catch (error) {
       // console.log('finished', error);
       if (error?.response?.status === 401 || error.code === 'invalid_grant') {
