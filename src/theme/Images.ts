@@ -27,6 +27,8 @@ export default function () {
       splashScreenLogo: require('./assets/images/splashscreenlogo.png'),
       rightArrow: require('./assets/images/rightarrow.png'),
       dropdown: require('./assets/images/dropdownarrow.png'),
+      showPasswordIcon: require('./assets/images/passwordshowicon.png'),
+      hidePasswordIcon: require('./assets/images/passwordhideicon.png'),
     },
     categoryScreenArrow: {
       arrow: require('./assets/images/categoryscreenarrow.png'),

@@ -160,7 +160,6 @@ const NeoJourney = () => {
 
       setFilterUnits(_filteredUnits);
 
-      // console.log('filterUnits', JSON.stringify(_filteredUnits, 2, 4))
 
       const tpList = _filteredUnits[0]?.chapters?.map((val) => {
         return {
@@ -193,8 +192,6 @@ const NeoJourney = () => {
     setIsLoading(true);
     const accessToken = storage.getString('access_token');
     neoChaptersList(accessToken, selectedSubject).then((res) => {
-      // console.log('neoChaptersList', res.data)
-
       res.data.units.sort((a, b) => a.displaySeq - b.displaySeq);
       // console.log('chaplist', JSON.stringify(res.data?.units, 2, 4));
       setUnitList(res.data?.units || []);
@@ -222,18 +219,14 @@ const NeoJourney = () => {
 
     diagnosticworks(accessToken, selectedSubject)
       .then((res) => {
-        // console.log('diagnosticworksdata res', res.data);
         const data = res.data;
         setDiagnosticworksData(res.data);
-        // console.log('data', data[0].unitId);
-
-        // const chaplistUnitIds = diagnosticworksdata.map((item) => item.unitId);
         const unitids = data.map(val => val.unitId);
         // const subids = data.map(val => val.subjectId);
         setDiagnosticworksUnitIdData(unitids);
         // setIsLoading(false);
-      }).catch((error) => {
-        console.log('diagnosticworks error', error)
+      }).catch(() => {
+        // console.log('diagnosticworks error', error)
         // if (error?.response?.status === 401 || error.code === 'invalid_grant') {
         //   navigation.reset({
         //     index: 0,
@@ -275,7 +268,7 @@ const NeoJourney = () => {
         setChapLoading(false);
       })
       .catch(async (error) => {
-        console.log('error From Diagnostics', error);
+        // console.log('error From Diagnostics', error);
         if (error?.response?.status === 401 || error.code === 'invalid_grant') {
           navigation.reset({
             index: 0,

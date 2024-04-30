@@ -24,7 +24,8 @@ import { MMKV } from 'react-native-mmkv';
 
 const storage = new MMKV();
 
-let sectionId;
+// let sectionId;
+let sectionName;
 let allSectionAnswers = [];
 let answers = [];
 let questionIdForReportQuestion;
@@ -36,7 +37,7 @@ const Assessment = () => {
   const {
     assessmentDetails,
     assessmentId,
-    /* assessmentName, */
+    assessmentName,
     productId,
     scholarShipTestName,
     getIdFromInstruction,
@@ -74,6 +75,8 @@ const Assessment = () => {
     useState(false);
   const [totalAnswered, setTotalAnswered] = useState(0);
   const [activeIndex, setActiveIndex] = useState(0);
+
+ 
   const mmlOptions = {
     styles: {
       '#formula': {
@@ -97,12 +100,11 @@ const Assessment = () => {
 
   useEffect(() => {
     setIsLoading(true);
-    if (route.params && route.params.assessmentDetails.assessment.assessmentSections) {
-      // console.log(' route.params.assessmentDetails?.assessment?.assessmentSections', route.params.assessmentDetails?.assessment?.assessmentSections)
+    if (route.params && route.params?.assessmentDetails?.assessment.assessmentSections) {
       setAssessmentInstruction(route.params.assessmentDetails?.assessment?.assessmentSections);
       setIsLoading(false);
     }
-    setTotalTime(route.params.assessmentDetails.assessment.totalTime);
+    setTotalTime(route.params.assessmentDetails?.assessment.totalTime);
   }, [route.params]);
 
   /// for setsection question index
@@ -110,7 +112,8 @@ const Assessment = () => {
     if (assessmentInstruction && assessmentInstruction.length) {
       for (let x = 0; x < assessmentInstruction.length; x++) {
         setSectionQuestions(assessmentInstruction[x]?.questions);
-        sectionId = assessmentInstruction[x].sectionName;
+        sectionName = assessmentInstruction[x].sectionName;
+        // sectionId = assessmentInstruction[x].sectionId;
       }
     }
   }, [assessmentInstruction]);
@@ -120,7 +123,7 @@ const Assessment = () => {
       sectionIndex < assessmentInstruction.length &&
       assessmentInstruction[sectionIndex]?.questions
     ) {
-      setSectionQuestions(assessmentInstruction[sectionIndex].questions);
+      setSectionQuestions(assessmentInstruction[sectionIndex]?.questions);
       let allSectionsQuestionsAfterAddProperty = assessmentInstruction[sectionIndex].questions.map(
         (ques) => {
           let obj = {
@@ -134,7 +137,8 @@ const Assessment = () => {
         }
       );
       let sectionQuestionsObj = {
-        sectionId: sectionId,
+        // sectionId: sectionId,
+        sectionName: sectionName,
         answers: [...allSectionsQuestionsAfterAddProperty],
       };
       setQuestionAfterAddProperty(sectionQuestionsObj);
@@ -163,7 +167,6 @@ const Assessment = () => {
   useEffect(() => {
     if (sectionQustions) {
       questionIdForReportQuestion = sectionQustions[currentQuestionIndex]?.id;
-      // console.log('questionIdForReportQuestion from assessment', questionIdForReportQuestion);
       const ta = sectionQustions.filter(
         (val) => val.status === 'SAVE_AND_NEXT' || val.status === 'SAVE_AND_MARK_FOR_REVIEW'
       );
@@ -310,6 +313,7 @@ const Assessment = () => {
   };
 
   const goToFinishTestSuccessScreen = async () => {
+    const getIdFromInstruction = assessmentId;
     if (!submittedManually) {
       setIsLoading(true);
       // const accessToken = await AsyncStorage.getItem('accessToken');
@@ -319,12 +323,8 @@ const Assessment = () => {
         sectionAnswers: allSectionAnswers,
       };
       try {
-        console.log('getIdFromInstruction', getIdFromInstruction);
-        console.log('submitBody', submitBody);
-        const getIdFromInstruction = '1231950091320918016';
         const res = await assessmentSubmit(accessToken, getIdFromInstruction, submitBody);
         setSubmitting(false);
-        console.log('submitAssessment res', res.data);
         // dispatch(storeAssessmentSubmitData(res.data));
         // await AsyncStorage.setItem('assessmentSubmitData', JSON.stringify(res.data));
         setFinishAssessmentBottomSheet(false);
@@ -342,6 +342,7 @@ const Assessment = () => {
         allSectionAnswers = [];
         setIsTestSubmitted(true);
       } catch (error) {
+        // console.log('error of submit ans', error);
         setSubmitting(false);
         if (error?.response?.status === 401 || error.code === 'invalid_grant') {
           navigation.reset({
@@ -355,7 +356,7 @@ const Assessment = () => {
           navigation.goBack();
         }
         allSectionAnswers = [];
-        console.log('submitAssessment', error);
+        // console.log('submitAssessment', error);
       }
     }
   };
@@ -397,7 +398,6 @@ const Assessment = () => {
 
     return content;
   };
-  // console.log('assessmentIntruction ', assessmentInstruction[0].sectionName);
   return (
     <View style={styles.container}>
       {/* {isLoading ? (
@@ -731,7 +731,8 @@ const Assessment = () => {
           setFinishAssessmentBottomSheet={setFinishAssessmentBottomSheet}
           goToFinishTestSuccessScreen={goToFinishTestSuccessScreen}
           sectionQustions={sectionQustions}
-          sectionId={sectionId}
+          // sectionId={sectionId}
+          sectionName={sectionName}
           answers={answers}
           assessmentId={assessmentId}
           productId={productId}

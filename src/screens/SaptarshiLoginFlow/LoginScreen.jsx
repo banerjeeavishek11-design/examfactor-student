@@ -48,7 +48,8 @@ const LoginScreen = () => {
   const navigation = useNavigation();
   const { Fonts, Images, Layout } = useTheme();
   const dispatch = useDispatch();
-
+  const [showPassword, setShowPassword] = useState(false);
+  
   const {
     control,
     handleSubmit,
@@ -224,7 +225,6 @@ const LoginScreen = () => {
                       >
                         <TextInput
                           style={[
-                            Layout.fullWidth,
                             Layout.justifyContentCenter,
                             Fonts.textCenter,
                             Fonts.fontSizeExtraSmall,
@@ -233,11 +233,12 @@ const LoginScreen = () => {
                               textAlign: 'left',
                               paddingLeft: '0%',
                               top: '.6%',
+                              width: '93%'
                             },
                           ]}
                           placeholder="Password"
                           placeholderTextColor="#94939B"
-                          secureTextEntry={true}
+                          secureTextEntry={!showPassword}
                           onBlur={onBlur}
                           onChangeText={(value) => {
                             onChange(value);
@@ -248,6 +249,20 @@ const LoginScreen = () => {
                           }}
                           value={textInputValues.password}
                         />
+
+                        <TouchableOpacity onPress={() => setShowPassword(!showPassword)}>
+                          {showPassword ? (
+                            <Image
+                              style={{ height: 16, width: 24, tintColor: '#94939B' }}
+                              source={Images.loginScreenImage.showPasswordIcon}
+                            />
+                          ) : (
+                            <Image
+                              style={{ height: 20, width: 25, tintColor: '#94939B' }}
+                              source={Images.loginScreenImage.hidePasswordIcon}
+                            />
+                          )}
+                        </TouchableOpacity>
                       </View>
                     )}
                   />

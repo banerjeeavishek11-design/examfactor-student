@@ -1,5 +1,5 @@
 import { StyleSheet, Text, View, StatusBar, Image, Dimensions } from 'react-native';
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Colors, Opacity } from '../../theme/Variables';
 import { useTheme } from '../../hooks';
 import { useNavigation } from '@react-navigation/native';
@@ -7,7 +7,8 @@ import { ScrollView, TouchableOpacity } from 'react-native-gesture-handler';
 import HTMLView from 'react-native-htmlview';
 import { MMKV } from 'react-native-mmkv';
 import { getAssessmentsByAssessmentIdB2b } from '../../services/assessmentService';
-import { notifyWarningMessage } from '../../utils/error-toast-API';
+import { useRoute } from '@react-navigation/native';
+import { notifyMessage } from '../../utils/error-toast-API';
 
 const storage = new MMKV();
 
@@ -32,7 +33,7 @@ const customStyles = {
   },
   'img[src="https://lh4.googleusercontent.com/OqmT1i0fdOvt0sBMdhW3N6FpI_FRY-4RZSaEycgInNgw-ASoArpxpdHdStkXmHFFOuyEBCJyqd6JqVMaBpmDFO7-CHxvCO24o43HLV8mEH0kujUDnJu4X06MLK056WgWtunCJmPM9EAuPPtNmiTXMKY"]':
     {
-      maxWidth: 20, // Customize the maximum width
+      maxWidth: 20,
       height: 20,
     },
 };
@@ -41,14 +42,47 @@ const windowWidth = Dimensions.get('window').width;
 
 const Instructions = () => {
   const { Layout, Images, Fonts } = useTheme();
-  // const route = useRoute();
+  const route = useRoute();
   const navigation = useNavigation();
-  // const { assessmentId, assessmentName, productId } = route.params;
-  // const [isLoading] = useState(true);
+  const { assessmentId, assessmentName } = route.params;
+  const [assessmentDetails, setassessmentDetails] = useState('');
+  const [instructions, setinstructions] = useState('');
 
-  const [assessmentInstruction] = useState(
-    ' <p>This assessment consists of 50 questions and 5 sections.Each of 4 section consists of total of questions reSpectively.Your clock will be set at the server. The countdown timer at the top right corner of screen will display the remaining time available for you to complete the examination.No negative markingAll questions are of different type.All answers will be autosaved. </p>'
-  );
+
+  // const [instructions] = useState(
+  //   ' <p>This assessment consists of 50 questions and 5 sections.Each of 4 section consists of total of questions reSpectively.Your clock will be set at the server. The countdown timer at the top right corner of screen will display the remaining time available for you to complete the examination.No negative markingAll questions are of different type.All answers will be autosaved. </p>'
+  // );
+
+  useEffect(() => {
+    getAssessmentQuestionData().catch(notifyMessage);
+  }, []);
+
+  const getAssessmentQuestionData = async () => {
+    // const accessToken = await AsyncStorage.getItem('accessToken');
+    const accessToken = storage.getString('access_token');
+    try {
+      const apiParams = { assessmentId: assessmentId };
+      const res = await getAssessmentsByAssessmentIdB2b(accessToken, apiParams);
+      setinstructions(res.data?.assessment.instructions);
+      setassessmentDetails(res?.data);
+    } catch (error) {
+      if (error?.response?.status === 400) {
+        notifyMessage('Assessment already submitted');
+      }
+      console.error('Error from Instruction', error);
+    }
+  };
+
+  const goToAssessmentScreen = () => {
+    navigation.replace('CountdownScreen', {
+      assessmentDetails,
+      assessmentId: assessmentId,
+      assessmentName: assessmentName,
+    });
+  };
+
+  // console.log("assessmentDetails", assessmentDetails);
+  // console.log("instructions", instructions);
 
   // useEffect(() => {
   //   getAssessmentInstructionById();
@@ -81,23 +115,24 @@ const Instructions = () => {
   //     });
   // };
 
-  const goToAssessmentScreen = async () => {
-    // const accessToken = await AsyncStorage.getItem('accessToken');
-    const accessToken = storage.getString('access_token');
-    try {
-      const apiParams = { assessmentId: '1231950091320918016' };
-      const res = await getAssessmentsByAssessmentIdB2b(accessToken, apiParams);
-      // console.log('res', res.data);
-      navigation.replace('CountdownScreen', {
-        assessmentDetails: res?.data,
-      });
-    } catch (error) {
-      if (error?.response?.status === 400) {
-        notifyWarningMessage('Assessment already submitted');
-      }
-      console.error('Error from Instruction', error);
-    }
-  };
+  // const goToAssessmentScreen = async () => {
+  //   // const accessToken = await AsyncStorage.getItem('accessToken');
+  //   const accessToken = storage.getString('access_token');
+  //   console.log('accessToken', accessToken);
+  //   try {
+  //     const apiParams = { assessmentId: '1231950091320918016' };
+  //     const res = await getAssessmentsByAssessmentIdB2b(accessToken, apiParams);
+  //     // console.log('res', res.data);
+  //     navigation.replace('CountdownScreen', {
+  //       assessmentDetails: res?.data,
+  //     });
+  //   } catch (error) {
+  //     if (error?.response?.status === 400) {
+  //       notifyMessage('Assessment already submitted');
+  //     }
+  //     console.error('Error from Instruction', error);
+  //   }
+  // };
 
   return (
     <View style={styles.container}>
@@ -149,7 +184,8 @@ const Instructions = () => {
               { color: Colors.white, marginTop: 25 },
             ]}
           >
-            2.1 Science - Thermodynamics
+            {/* 2.1 Science - Thermodynamics */}
+            {assessmentName}
           </Text>
 
           <Text
@@ -186,8 +222,18 @@ const Instructions = () => {
                 <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightLarge, { color: Colors.white }]}>
                   Read the instruction carefully before attempting the questions
                 </Text>
-                <HTMLView value={assessmentInstruction} stylesheet={customStyles} />
-
+                {/* <HTMLView value={instructions} stylesheet={customStyles} /> */}
+                <Text
+                  style={{
+                    fontSize: 14,
+                    fontWeight: '400',
+                    color: 'white',
+                    marginTop: '2%',
+                    textAlign: 'left',
+                  }}
+                >
+                  {instructions && instructions}
+                </Text>
                 <View
                   style={[
                     Layout.rowHCenter,
@@ -311,28 +357,30 @@ const Instructions = () => {
           </View>
         ) : ( */}
         <View style={[styles.footerContainer]}>
-          <TouchableOpacity
-            style={[
-              styles.enrollBtn,
-              Layout.alignItemsCenter,
-              Layout.justifyContentCenter,
-              { backgroundColor: Colors.buttonBackgroundColor },
-              { width: windowWidth - 32 },
-            ]}
-            onPress={goToAssessmentScreen}
-          >
-            {/* <PrimaryGradient styleProp={[styles.enrollBtn, Layout.alignItemsCenter, Layout.justifyContentCenter,]}> */}
-            <Text
+          {assessmentDetails?.assessment?.assessmentSections[0]?.sectionName != '' && (
+            <TouchableOpacity
               style={[
-                Fonts.fontSizeRegular,
-                Fonts.fontWeightLarge,
-                { color: Colors.homeScreenSmallBtnText },
+                styles.enrollBtn,
+                Layout.alignItemsCenter,
+                Layout.justifyContentCenter,
+                { backgroundColor: Colors.buttonBackgroundColor },
+                { width: windowWidth - 32 },
               ]}
+              onPress={goToAssessmentScreen}
             >
-              START ASSESSMENT
-            </Text>
-            {/* </PrimaryGradient> */}
-          </TouchableOpacity>
+              {/* <PrimaryGradient styleProp={[styles.enrollBtn, Layout.alignItemsCenter, Layout.justifyContentCenter,]}> */}
+              <Text
+                style={[
+                  Fonts.fontSizeRegular,
+                  Fonts.fontWeightLarge,
+                  { color: Colors.homeScreenSmallBtnText },
+                ]}
+              >
+                START ASSESSMENT
+              </Text>
+              {/* </PrimaryGradient> */}
+            </TouchableOpacity>
+          )}
         </View>
         {/* )} */}
       </View>

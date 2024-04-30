@@ -65,7 +65,7 @@ const DiagnosTicsAssessment = () => {
 
   const studentloginAlldetails = storage.getString('studentlogindetails');
   const studentAllDetails = studentloginAlldetails ? JSON.parse(studentloginAlldetails) : {};
-  
+
   // console.log('resumeId', resumeId);
 
   useEffect(() => {
@@ -433,9 +433,9 @@ const DiagnosTicsAssessment = () => {
                 style={[
                   Layout.row,
                   Layout.alignItemsCenter,
-                  {
-                    opacity: checkEdAnswer ? 1 : 0.4,
-                  },
+                  // {
+                  //   opacity: checkEdAnswer ? 1 : 0.5,
+                  // },
                 ]}
                 disabled={!checkEdAnswer}
                 onPress={handleViewSolution}
@@ -454,7 +454,7 @@ const DiagnosTicsAssessment = () => {
                   style={[
                     Fonts.fontSizeSmall,
                     Fonts.fontWeightTiny,
-                    { color: Colors.white, marginLeft: '8%' },
+                    { color: Colors.white, marginLeft: '8%', opacity: checkEdAnswer ? 1 : 0.4 },
                   ]}
                 >
                   View Solution
@@ -465,9 +465,9 @@ const DiagnosTicsAssessment = () => {
                   Layout.row,
                   Layout.alignItemsCenter,
                   { marginLeft: '6%' },
-                  {
-                    opacity: isCheckAnswerEnabled() && !checkEdAnswer ? 1 : 0.4,
-                  },
+                  // {
+                  //   opacity: isCheckAnswerEnabled() && !checkEdAnswer ? 1 : 0.4,
+                  // },
                 ]}
                 disabled={!(isCheckAnswerEnabled() && !checkEdAnswer)}
                 onPress={handleClearResponse}
@@ -486,7 +486,11 @@ const DiagnosTicsAssessment = () => {
                   style={[
                     Fonts.fontSizeSmall,
                     Fonts.fontWeightTiny,
-                    { color: Colors.white, marginLeft: '8%' },
+                    {
+                      color: Colors.white,
+                      marginLeft: '8%',
+                      opacity: isCheckAnswerEnabled() && !checkEdAnswer ? 1 : 0.4,
+                    },
                   ]}
                 >
                   Clear response
@@ -607,8 +611,8 @@ const DiagnosTicsAssessment = () => {
                     Layout.row,
                     Layout.justifyContentCenter,
                     {
-                      backgroundColor: Colors.CardBackgroundColor,
-                      opacity: isCheckAnswerEnabled() ? 1 : 0.5,
+                      backgroundColor: Colors.black,
+                      // opacity: isCheckAnswerEnabled() ? 1 : 0.5,
                     },
                   ]}
                   disabled={!isCheckAnswerEnabled() || btnLoader}
@@ -626,6 +630,7 @@ const DiagnosTicsAssessment = () => {
                         {
                           marginLeft: '6%',
                           color: Colors.buttonBackgroundColor,
+                          opacity: isCheckAnswerEnabled() ? 1 : 0.5,
                         },
                       ]}
                     >

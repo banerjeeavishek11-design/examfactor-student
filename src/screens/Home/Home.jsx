@@ -30,7 +30,7 @@ import { getSocialProofText, getScholarShipTestResult } from '../../services/stu
 import WebEngage from 'react-native-webengage';
 import { getCoinDetails, getCoinDetailsMsgUpdate } from '../../services/coinService';
 import { getMyProfile } from '../../services/myProfileService';
-
+import BatCharts from '../../components/Charts/BatCharts';
 var webengage = new WebEngage();
 
 const Home = () => {
@@ -876,6 +876,7 @@ const Home = () => {
               </LinearGradient>
             </TouchableOpacity>
           </View> */}
+          {/* <BatCharts /> */}
 
           <View
             style={[

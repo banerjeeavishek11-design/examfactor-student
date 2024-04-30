@@ -15,7 +15,7 @@ export const getMyPurchasedProducts = async (token, summary) => {
 };
 
 export const assessmentSubmit = async (token, idFromInstruction, submitBody) => {
-  return await api.put(`${studentService}/v1/my-assessments/${idFromInstruction}`, submitBody, {
+  return await api.put(`${studentService}/v1/my-classWork/${idFromInstruction}`, submitBody, {
     headers: {
       'Content-Type': 'application/json',
       Authorization: `Bearer ${token}`,

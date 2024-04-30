@@ -1409,7 +1409,6 @@ const ClassWork = () => {
   useEffect(() => {
     const showDetails = storage.getString('studentlogindetails');
     const subjectDetails = showDetails ? JSON.parse(showDetails) : null;
-    console.log('SubSUbsub', subjectDetails);
     setGradeId(subjectDetails?.gradeId);
     setSectionId(subjectDetails?.partnerSectionId);
 
@@ -1424,7 +1423,7 @@ const ClassWork = () => {
   }, []);
 
   useEffect(() => {
-    console.log('subjectListData', subjectListData);
+    // console.log('subjectListData', subjectListData);
   }, [subjectListData]);
 
   const getChapter = (subjectId) => {
@@ -1435,12 +1434,8 @@ const ClassWork = () => {
       gradeId: gradeId,
       sectionId: sectionId,
     };
-    console.log('parameters', parameters);
     getClassWork(accessToken, parameters)
       .then((res) => {
-        console.log('classWorkResponse', res.data);
-
-        // Filter data based on groupTag
         const currentlyLive = res.data.filter((item) => item.groupTag === 'CURRENTLY LIVE');
         const completed = res.data.filter((item) => item.groupTag === 'COMPLETED');
         const missed = res.data.filter(
@@ -1528,7 +1523,10 @@ const ClassWork = () => {
                         },
                       ]}
                       onPress={() =>
-                        navigation.navigate('Instructions', { assessmentId: item?.assessmentId })
+                        navigation.navigate('Instructions', {
+                          assessmentId: item?.assessmentId,
+                          assessmentName: item?.assessmentName,
+                        })
                       }
                     >
                       <View>
