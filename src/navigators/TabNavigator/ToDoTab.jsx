@@ -6,7 +6,6 @@ import { Colors } from '../../theme/Variables';
 import { useNavigation } from '@react-navigation/native';
 import { useSelector } from 'react-redux';
 
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
 const ToDoTab = () => {
   const navigation = useNavigation();
 
@@ -14,28 +13,20 @@ const ToDoTab = () => {
   const [chapterList, setChapterList] = useState([]);
   const [filterHomeWorkList, setFilterHomeWorkList] = useState([]);
 
-  // const chapterDetails = storage.getString('chapterDetails');
-  // const showchapterDetails = chapterDetails ? JSON.parse(chapterDetails) : null;
-
   const chapterDataShow = useSelector((state) => {
-    console.log('main filter data', state?.chapterDetailsSlice?.chapterDetails);
     return state?.chapterDetailsSlice?.chapterDetails;
   });
 
   const filterHomeWorkDataShow = useSelector((state) => {
-    console.log('remain', state?.filterHomeWorkSlice?.filterHomeWorkDetails);
     return state?.filterHomeWorkSlice?.filterHomeWorkDetails;
   });
 
   useEffect(() => {
-    console.log('chapterDataShow', chapterDataShow);
     setChapterList(chapterDataShow);
-    // console.log('showchapterDetails', showchapterDetails);
   }, [chapterDataShow]);
 
   useEffect(() => {
     setFilterHomeWorkList(filterHomeWorkDataShow);
-    console.log('filterHomeWorkListassignmentTag', filterHomeWorkList[0]?.assignmentTag);
   }, [filterHomeWorkDataShow]);
 
   // const handleChapterSelect = (chaperDetails, chapterName) => {
@@ -54,14 +45,7 @@ const ToDoTab = () => {
   //   //   });
   // };
 
-  const handleChapterSelect = (
-    chaperDetails,
-    subjectId,
-    unitId,
-    chapterId,
-    chapterName,
-    isWeakCheck
-  ) => {
+  const handleChapterSelect = (chaperDetails, subjectId, unitId, chapterId, chapterName) => {
     navigation.navigate('CurrentChapters', {
       // chapterId: chapter.chapterid,
       chaperDetails,
@@ -69,8 +53,6 @@ const ToDoTab = () => {
       unitId,
       chapterId,
       chapterName,
-      isWeakCheck,
-      // Add any other data you want to pass
     });
   };
 
@@ -139,15 +121,10 @@ const ToDoTab = () => {
                         ele?.subjectId,
                         ele?.unitId,
                         ele?.chapterId,
-                        ele.chapterDesc,
-                        filterHomeWorkList[index]?.isWeak ? filterHomeWorkList[index]?.isWeak : ''
+                        ele.chapterDesc
+                        // filterHomeWorkList[index]?.isWeak ? filterHomeWorkList[index]?.isWeak : ''
                       );
                     }}
-                    // onPress={() => {
-                    //   console.log(
-                    //     filterHomeWorkList[index]?.isWeak ? filterHomeWorkList[index]?.isWeak : ''
-                    //   );
-                    // }}
                   >
                     <AntDesign name="arrowright" color={'#27D4FA'} size={20} />
                   </TouchableOpacity>

@@ -1,49 +1,21 @@
 import React from 'react';
-import { View, Text } from 'react-native';
+import { View } from 'react-native';
 // import { CircularProgress } from "react-native-circular-progress";
-import Svg, { Text as SvgText } from 'react-native-svg';
 import CircularProgress from 'react-native-circular-progress-indicator';
 
-const ProgressBar = ({ progress, fontColor, alignment }) => {
+const ProgressBar = ({ progress }) => {
   // console.log('progress',progress)
-  const getAlignment = () => {
-    if (alignment === 'right') {
-      return 'end';
-    } else if (alignment === 'left') {
-      return 'start';
-    } else {
-      return 'middle';
-    }
-  };
+  // const getAlignment = () => {
+  //   if (alignment === 'right') {
+  //     return 'end';
+  //   } else if (alignment === 'left') {
+  //     return 'start';
+  //   } else {
+  //     return 'middle';
+  //   }
+  // };
 
   return (
-    // <View>
-    //     <Svg>
-    //         <CircularProgress
-    //             size={70}
-    //             width={5}
-    //             fill={progress}
-    //             tintColor="#3DD598"
-    //             backgroundColor="#2F2F39"
-    //             rotation={-90}
-    //             lineCap="round"
-    //             arcSweepAngle={360}
-    //             style={{ transform: [{ rotateZ: '90deg' }] }}
-    //         />
-    //         <SvgText
-    //             x="50%"
-    //             y="50%"
-    //             fontSize="18"
-    //             fill={'#3DD598'}
-    //             textAnchor={getAlignment()}
-    //             alignmentBaseline="central"
-
-    //         >
-    //             {progress + '%'}
-    //         </SvgText>
-    //     </Svg>
-
-    // </View>
     <View>
       <CircularProgress
         value={progress}

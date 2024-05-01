@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 import { StyleSheet, Text, View, TouchableOpacity, Image, BackHandler } from 'react-native';
 import React, { useState, useEffect } from 'react';
 import { useTheme } from '../../hooks';
@@ -10,10 +11,8 @@ import { ScrollView } from 'react-native-gesture-handler';
 import FinishAssessmentBottomSheet from '../CustomBottomSheet/FinishAssessmentBottomSheet';
 import QuestionGridBottomSheet from '../CustomBottomSheet/QuestionGridBottomSheet';
 import BookmarkAndReportBottomSheet from '../CustomBottomSheet/BookmarkAndReportBottomSheet';
-import { useDispatch } from 'react-redux';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { assessmentSubmit } from '../../services/studentService';
-import { storeAssessmentSubmitData } from '../../store/assessmentSubmitData';
 import { ExperienceBottomSheet, MaximumQuestionAttemptBottomSheet } from '../../components';
 import { userActivity } from '../../utils/userActivity';
 import { GoalChangeConfirmationBottomSheet, ContentParser } from '../../components';
@@ -32,7 +31,6 @@ let questionIdForReportQuestion;
 const Assessment = () => {
   const { /* Images, */ Fonts, Layout } = useTheme();
   const navigation = useNavigation();
-  const dispatch = useDispatch();
   const route = useRoute();
   const {
     assessmentDetails,
@@ -40,14 +38,13 @@ const Assessment = () => {
     assessmentName,
     productId,
     scholarShipTestName,
-    getIdFromInstruction,
     type,
     scholarShipTestSubjectId,
   } = route.params;
 
   const [selected, setSelected] = useState(null);
   // /* const [selectedCheckboxes, setSelectedCheckboxes] = useState([]);
-  const [sectionIndex, setSectionIndex] = useState(0);
+  const [sectionIndex] = useState(0);
   const [sectionQustions, setSectionQuestions] = useState([]);
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [finishAssessmentBottomSheet, setFinishAssessmentBottomSheet] = useState(false);
@@ -76,7 +73,6 @@ const Assessment = () => {
   const [totalAnswered, setTotalAnswered] = useState(0);
   const [activeIndex, setActiveIndex] = useState(0);
 
- 
   const mmlOptions = {
     styles: {
       '#formula': {

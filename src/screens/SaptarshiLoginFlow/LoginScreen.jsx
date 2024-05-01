@@ -49,7 +49,7 @@ const LoginScreen = () => {
   const { Fonts, Images, Layout } = useTheme();
   const dispatch = useDispatch();
   const [showPassword, setShowPassword] = useState(false);
-  
+
   const {
     control,
     handleSubmit,
@@ -233,7 +233,7 @@ const LoginScreen = () => {
                               textAlign: 'left',
                               paddingLeft: '0%',
                               top: '.6%',
-                              width: '93%'
+                              width: '93%',
                             },
                           ]}
                           placeholder="Password"

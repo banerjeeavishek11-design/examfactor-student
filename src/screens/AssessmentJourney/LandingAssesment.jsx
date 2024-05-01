@@ -1422,10 +1422,6 @@ const ClassWork = () => {
     getChapter('');
   }, []);
 
-  useEffect(() => {
-    // console.log('subjectListData', subjectListData);
-  }, [subjectListData]);
-
   const getChapter = (subjectId) => {
     const accessToken = storage.getString('access_token');
     setLoading(true);
@@ -1448,7 +1444,6 @@ const ClassWork = () => {
         setLoading(false);
       })
       .catch((error) => {
-        // console.log('error', error);
         notifyMessage('Something Went Wrong', error);
       });
   };

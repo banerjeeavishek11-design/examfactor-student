@@ -1,17 +1,14 @@
 import { StyleSheet, Text, View, Image } from 'react-native';
 import { ScrollView, TouchableOpacity } from 'react-native-gesture-handler';
-import React, { useEffect, useState } from 'react';
+import React, { useEffect } from 'react';
 import { Header } from '../../components';
 import { Colors, Opacity } from '../../theme/Variables';
 import { useTheme } from '../../hooks';
 import { useNavigation } from '@react-navigation/native';
 import AntDesign from 'react-native-vector-icons/AntDesign';
-import BottomTabNavigator from '../../navigators/TabNavigator/BottomTabNavigator';
 import LinearGradient from 'react-native-linear-gradient';
 import { ChangeYourCategoryBottomSheet } from '../../components';
 import WebEngage from 'react-native-webengage';
-import { userActivity } from '../../utils/userActivity';
-import analytics from '@react-native-firebase/analytics';
 
 var webengage = new WebEngage();
 
@@ -28,10 +25,6 @@ const LandingPractice = () => {
 
   const openCategoryBottomSheet = () => {
     setchangeYourCategoryBottomsheetVisible(true);
-  };
-
-  const goToCoinScreen = () => {
-    navigation.navigate('Coins');
   };
 
   const handleStartChapterWise = () => {

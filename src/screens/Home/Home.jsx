@@ -8,7 +8,6 @@ import {
   Image,
   ImageBackground,
   RefreshControl,
-  Clipboard,
 } from 'react-native';
 import React, { useState, useEffect, useRef } from 'react';
 import { Colors, Opacity } from '../../theme/Variables';
@@ -20,18 +19,9 @@ import {
   SubjectPreparednessCard,
 } from '../../components';
 import { useNavigation } from '@react-navigation/native';
-import { getCouponDetails } from '../../services/couponService';
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import { getDayStreak } from '../../services/streakService';
 import { useSelector } from 'react-redux';
-import { getProductsData } from '../../services/productService';
-import { notifyMessage } from '../../utils/error-toast-API';
-import { getSocialProofText, getScholarShipTestResult } from '../../services/studentService';
-import WebEngage from 'react-native-webengage';
-import { getCoinDetails, getCoinDetailsMsgUpdate } from '../../services/coinService';
-import { getMyProfile } from '../../services/myProfileService';
-import BatCharts from '../../components/Charts/BatCharts';
-var webengage = new WebEngage();
+// import BatCharts from '../../components/Charts/BatCharts';
+// var webengage = new WebEngage();
 
 const Home = () => {
   const { Layout, Images, Fonts } = useTheme();
@@ -40,9 +30,9 @@ const Home = () => {
   // const [referAndEarnBottomsheetVisible, setreferAndEarnBottomsheetVisible] = React.useState(false);
   const [setchangeYourCategoryBottomsheetVisible] = React.useState(false);
   // const [coinRedemptionBottomSheetVisible, setCoinRedemptionBottomSheetVisible] = useState(false);
-  const [setselectOptionBeforeMakePaymentBottomSheetVisibleVisible] = useState(false);
-  const [setmakePaymentBottomSheetVisible] = useState(false);
-  const [setCouponsDetails] = useState([]);
+  // const [setselectOptionBeforeMakePaymentBottomSheetVisibleVisible] = useState(false);
+  // const [setmakePaymentBottomSheetVisible] = useState(false);
+  // const [setCouponsDetails] = useState([]);
   const [text, setText] = useState([]);
   const [currentIndex, setCurrentIndex] = useState(0);
   // const [dayStreak, setDayStreak] = useState();
@@ -83,28 +73,28 @@ const Home = () => {
       select: false,
     },
   ];
-  const [socialProofText, setSocialProofText] = useState();
+  const [socialProofText] = useState();
 
   const selectedGoals = useSelector((state) => state.myGoalData.chooseMyGoalDataContainer);
   // const getCoinFromRedux = useSelector((state) => state.coinStore.coinContainer);
 
   const [refreshing, setRefreshing] = React.useState(false);
-  const [setPlansOptions] = useState([]);
-  const [setLoading] = useState(false);
+  // const [setPlansOptions] = useState([]);
+  // const [setLoading] = useState(false);
   // const [assessmentId, setAssessmentId] = useState();
-  const [setIsCodeCopied] = useState(false);
-  const [setShowModal] = useState(false);
+  // const [setIsCodeCopied] = useState(false);
+  // const [setShowModal] = useState(false);
   const [selectedSubjectCode, setSelectedSubjectCode] = useState('');
-  const [setShowFetchCoinDetails] = useState({});
-  const [setShowAutoProfileBottomSheet] = useState(false);
+  // const [setShowFetchCoinDetails] = useState({});
+  // const [setShowAutoProfileBottomSheet] = useState(false);
   // const [
   //   openScholarShipTestAllSubjectBottomSheetVisible,
   //   setOpenScholarShipTestAllSubjectBottomSheetVisible,
   // ] = useState(false);
-  const [setScholarShipResult] = useState();
+  // const [setScholarShipResult] = useState();
   // const [isCouponValid, setIsCouponValid] = useState(false);
   const isInitialRender = useRef(true);
-  const [setProfileData] = useState();
+  // const [setProfileData] = useState();
 
   useEffect(() => {
     // fetchMyProfileDetails();
@@ -200,223 +190,223 @@ const Home = () => {
     }
   }, [selectedGoals]);
 
-  const showSocialProofText = async () => {
-    const accessToken = await AsyncStorage.getItem('accessToken');
-    await getSocialProofText(accessToken)
-      .then((res) => {
-        setSocialProofText(res.data);
-      })
-      .catch((error) => {
-        console.log('errorFromSocialProof', error);
-        if (error.code === 'invalid_grant') {
-          navigation.reset({
-            index: 0,
-            routes: [{ name: 'Login' }],
-          });
-          AsyncStorage.removeItem('accessToken');
-          notifyMessage('Login required');
-        } else {
-          notifyMessage('Something went wrong while fetching coupon details');
-        }
-      });
-  };
+  // const showSocialProofText = async () => {
+  //   const accessToken = await AsyncStorage.getItem('accessToken');
+  //   await getSocialProofText(accessToken)
+  //     .then((res) => {
+  //       setSocialProofText(res.data);
+  //     })
+  //     .catch((error) => {
+  //       console.log('errorFromSocialProof', error);
+  //       if (error.code === 'invalid_grant') {
+  //         navigation.reset({
+  //           index: 0,
+  //           routes: [{ name: 'Login' }],
+  //         });
+  //         AsyncStorage.removeItem('accessToken');
+  //         notifyMessage('Login required');
+  //       } else {
+  //         notifyMessage('Something went wrong while fetching coupon details');
+  //       }
+  //     });
+  // };
 
-  const getCouponDetailsByToken = async () => {
-    let params = {
-      page: 0,
-      size: 10,
-      active: true,
-      categoryId: selectedGoals[0].categoryName,
-      examId: selectedGoals[0].exams[0].examId,
-      couponType: 'GENERAL_DISCOUNT',
-    };
-    const accessToken = await AsyncStorage.getItem('accessToken');
-    await getCouponDetails(accessToken, params)
-      .then((res) => {
-        console.log('res from coupon', res.data);
-        // let filteredCoupon = res.data.content.filter(
-        //   (ele) => ele.couponType === 'GENERAL_DISCOUNT'
-        // );
-        setCouponsDetails(res.data);
-      })
-      .catch((error) => {
-        console.log('consolefromHomeForCoupons', error);
-        if (error.code === 'invalid_grant') {
-          navigation.reset({
-            index: 0,
-            routes: [{ name: 'Login' }],
-          });
-          AsyncStorage.removeItem('accessToken');
-          notifyMessage('Login required');
-        } else {
-          notifyMessage('Something went wrong while fetching coupon details');
-        }
-      });
-  };
+  // const getCouponDetailsByToken = async () => {
+  //   let params = {
+  //     page: 0,
+  //     size: 10,
+  //     active: true,
+  //     categoryId: selectedGoals[0].categoryName,
+  //     examId: selectedGoals[0].exams[0].examId,
+  //     couponType: 'GENERAL_DISCOUNT',
+  //   };
+  //   const accessToken = await AsyncStorage.getItem('accessToken');
+  //   await getCouponDetails(accessToken, params)
+  //     .then((res) => {
+  //       console.log('res from coupon', res.data);
+  //       // let filteredCoupon = res.data.content.filter(
+  //       //   (ele) => ele.couponType === 'GENERAL_DISCOUNT'
+  //       // );
+  //       setCouponsDetails(res.data);
+  //     })
+  //     .catch((error) => {
+  //       console.log('consolefromHomeForCoupons', error);
+  //       if (error.code === 'invalid_grant') {
+  //         navigation.reset({
+  //           index: 0,
+  //           routes: [{ name: 'Login' }],
+  //         });
+  //         AsyncStorage.removeItem('accessToken');
+  //         notifyMessage('Login required');
+  //       } else {
+  //         notifyMessage('Something went wrong while fetching coupon details');
+  //       }
+  //     });
+  // };
 
-  const getDayStreakDetailsByToken = async () => {
-    const accessToken = await AsyncStorage.getItem('accessToken');
-    await getDayStreak(accessToken)
-      .then((res) => {
-        setDayStreak(res.data);
-      })
-      .catch((error) => {
-        console.log('consolefromHomeForCoupons', error);
-        if (error?.response?.status === 401 || error.code === 'invalid_grant') {
-          navigation.reset({
-            index: 0,
-            routes: [{ name: 'Login' }],
-          });
-          AsyncStorage.removeItem('accessToken');
-          notifyMessage('Login required');
-        } else {
-          notifyMessage('Something went wrong while fetching day streak');
-        }
-      });
-  };
+  // const getDayStreakDetailsByToken = async () => {
+  //   const accessToken = await AsyncStorage.getItem('accessToken');
+  //   await getDayStreak(accessToken)
+  //     .then((res) => {
+  //       setDayStreak(res.data);
+  //     })
+  //     .catch((error) => {
+  //       console.log('consolefromHomeForCoupons', error);
+  //       if (error?.response?.status === 401 || error.code === 'invalid_grant') {
+  //         navigation.reset({
+  //           index: 0,
+  //           routes: [{ name: 'Login' }],
+  //         });
+  //         AsyncStorage.removeItem('accessToken');
+  //         notifyMessage('Login required');
+  //       } else {
+  //         notifyMessage('Something went wrong while fetching day streak');
+  //       }
+  //     });
+  // };
 
-  const loadPlans = async () => {
-    setLoading(true);
-    const accessToken = await AsyncStorage.getItem('accessToken');
-    try {
-      const res = await getProductsData(accessToken, {
-        active: true,
-        catagoryCode: selectedGoals[0].categoryName,
-        examId: selectedGoals[0].exams[0].examId,
-        keyFeature: 'PRACTICE',
-        state: 'PUBLISHED',
-        sort: 'rowCreatedDate dsc',
-      });
-      setPlansOptions(
-        res.data.content.map((val) => {
-          return {
-            months: val.studentTenure,
-            price: val.totalPriceAfterDiscount,
-            summary: val.faqs,
-            coupons: val.coupons.sort((a, b) => a.displayOrder - b.displayOrder),
-          };
-        })
-      );
-      setLoading(false);
-    } catch (error) {
-      console.log('product list error', error);
-      setLoading(false);
-      if (error?.response?.status === 401 || error.code === 'invalid_grant') {
-        navigation.reset({
-          index: 0,
-          routes: [{ name: 'Login' }],
-        });
-        AsyncStorage.removeItem('accessToken');
-        notifyMessage('Login required');
-      } else {
-        notifyMessage('Something went wrong while fetching prices');
-        setmakePaymentBottomSheetVisible(false);
-      }
-    }
-  };
+  // const loadPlans = async () => {
+  //   setLoading(true);
+  //   const accessToken = await AsyncStorage.getItem('accessToken');
+  //   try {
+  //     const res = await getProductsData(accessToken, {
+  //       active: true,
+  //       catagoryCode: selectedGoals[0].categoryName,
+  //       examId: selectedGoals[0].exams[0].examId,
+  //       keyFeature: 'PRACTICE',
+  //       state: 'PUBLISHED',
+  //       sort: 'rowCreatedDate dsc',
+  //     });
+  //     setPlansOptions(
+  //       res.data.content.map((val) => {
+  //         return {
+  //           months: val.studentTenure,
+  //           price: val.totalPriceAfterDiscount,
+  //           summary: val.faqs,
+  //           coupons: val.coupons.sort((a, b) => a.displayOrder - b.displayOrder),
+  //         };
+  //       })
+  //     );
+  //     setLoading(false);
+  //   } catch (error) {
+  //     console.log('product list error', error);
+  //     setLoading(false);
+  //     if (error?.response?.status === 401 || error.code === 'invalid_grant') {
+  //       navigation.reset({
+  //         index: 0,
+  //         routes: [{ name: 'Login' }],
+  //       });
+  //       AsyncStorage.removeItem('accessToken');
+  //       notifyMessage('Login required');
+  //     } else {
+  //       notifyMessage('Something went wrong while fetching prices');
+  //       setmakePaymentBottomSheetVisible(false);
+  //     }
+  //   }
+  // };
 
-  const fetchMyProfileDetails = async () => {
-    const accessToken = await AsyncStorage.getItem('accessToken');
-    getMyProfile(accessToken)
-      .then(async (res) => {
-        const { fullName, dob, email } = res.data;
-        if (!fullName || !dob || !email) {
-          setProfileData({ fullName, dob, email });
-          setShowAutoProfileBottomSheet(true);
-        } else {
-          await fetchCoinDetails();
-        }
-      })
-      .catch((error) => {
-        console.log('errorFromFetchProfileDetails', error);
-        if (error.code === 'invalid_grant') {
-          navigation.reset({
-            index: 0,
-            routes: [{ name: 'Login' }],
-          });
-          AsyncStorage.removeItem('accessToken');
-          notifyMessage('Login required');
-        } else {
-          notifyMessage('Something went wrong while fetching Profile details');
-        }
-      });
-  };
+  // const fetchMyProfileDetails = async () => {
+  //   const accessToken = await AsyncStorage.getItem('accessToken');
+  //   getMyProfile(accessToken)
+  //     .then(async (res) => {
+  //       const { fullName, dob, email } = res.data;
+  //       if (!fullName || !dob || !email) {
+  //         setProfileData({ fullName, dob, email });
+  //         setShowAutoProfileBottomSheet(true);
+  //       } else {
+  //         await fetchCoinDetails();
+  //       }
+  //     })
+  //     .catch((error) => {
+  //       console.log('errorFromFetchProfileDetails', error);
+  //       if (error.code === 'invalid_grant') {
+  //         navigation.reset({
+  //           index: 0,
+  //           routes: [{ name: 'Login' }],
+  //         });
+  //         AsyncStorage.removeItem('accessToken');
+  //         notifyMessage('Login required');
+  //       } else {
+  //         notifyMessage('Something went wrong while fetching Profile details');
+  //       }
+  //     });
+  // };
 
-  const fetchCoinDetails = async () => {
-    const accessToken = await AsyncStorage.getItem('accessToken');
-    const userName = await AsyncStorage.getItem('studentId');
-    getCoinDetails(accessToken, userName)
-      .then((res) => {
-        setShowFetchCoinDetails(res.data);
-        if (res.data?.status === 'success') {
-          setShowModal(true);
-          const id = res.data.id;
-          fetchCoinDetailsMsgUpdate(accessToken, id, userName);
-        }
-        setTimeout(() => {
-          setShowModal(false);
-        }, 5000);
-      })
-      .catch((error) => {
-        console.log('errorFromFetchCoinDetails', error);
-        if (error.code === 'invalid_grant') {
-          console.log('errorFromFetchCoinDetails', error);
-          navigation.reset({
-            index: 0,
-            routes: [{ name: 'Login' }],
-          });
-          AsyncStorage.removeItem('accessToken');
-          notifyMessage('Login required');
-        } else {
-          notifyMessage('Something went wrong while fetching coupon details');
-        }
-      });
-  };
+  // const fetchCoinDetails = async () => {
+  //   const accessToken = await AsyncStorage.getItem('accessToken');
+  //   const userName = await AsyncStorage.getItem('studentId');
+  //   getCoinDetails(accessToken, userName)
+  //     .then((res) => {
+  //       setShowFetchCoinDetails(res.data);
+  //       if (res.data?.status === 'success') {
+  //         setShowModal(true);
+  //         const id = res.data.id;
+  //         fetchCoinDetailsMsgUpdate(accessToken, id, userName);
+  //       }
+  //       setTimeout(() => {
+  //         setShowModal(false);
+  //       }, 5000);
+  //     })
+  //     .catch((error) => {
+  //       console.log('errorFromFetchCoinDetails', error);
+  //       if (error.code === 'invalid_grant') {
+  //         console.log('errorFromFetchCoinDetails', error);
+  //         navigation.reset({
+  //           index: 0,
+  //           routes: [{ name: 'Login' }],
+  //         });
+  //         AsyncStorage.removeItem('accessToken');
+  //         notifyMessage('Login required');
+  //       } else {
+  //         notifyMessage('Something went wrong while fetching coupon details');
+  //       }
+  //     });
+  // };
 
-  const fetchCoinDetailsMsgUpdate = (accessToken, id, userName) => {
-    getCoinDetailsMsgUpdate(accessToken, id, userName)
-      .then((res) => {})
-      .catch((error) => {
-        console.log('errorFromFetchCoinDetails', error);
-        if (error.code === 'invalid_grant') {
-          console.log('assessmentsErr', error, error.code);
-          navigation.reset({
-            index: 0,
-            routes: [{ name: 'Login' }],
-          });
-          AsyncStorage.removeItem('accessToken');
-          notifyMessage('Login required');
-        } else {
-          notifyMessage('Something went wrong while fetching coupon details');
-        }
-        console.log('errorFromFetchDetails', error);
-      });
-  };
+  // const fetchCoinDetailsMsgUpdate = (accessToken, id, userName) => {
+  //   getCoinDetailsMsgUpdate(accessToken, id, userName)
+  //     .then((res) => {})
+  //     .catch((error) => {
+  //       console.log('errorFromFetchCoinDetails', error);
+  //       if (error.code === 'invalid_grant') {
+  //         console.log('assessmentsErr', error, error.code);
+  //         navigation.reset({
+  //           index: 0,
+  //           routes: [{ name: 'Login' }],
+  //         });
+  //         AsyncStorage.removeItem('accessToken');
+  //         notifyMessage('Login required');
+  //       } else {
+  //         notifyMessage('Something went wrong while fetching coupon details');
+  //       }
+  //       console.log('errorFromFetchDetails', error);
+  //     });
+  // };
 
-  const getScholarShipTestResultDetailsByStudentId = async () => {
-    const accessToken = await AsyncStorage.getItem('accessToken');
-    const studentId = await AsyncStorage.getItem('studentId');
-    let queryParams = {
-      studentId: studentId,
-      result: 'assigncoupon',
-    };
-    getScholarShipTestResult(accessToken, queryParams)
-      .then((res) => {
-        setScholarShipResult(res.data);
-      })
-      .catch((error) => {
-        console.log('error from scholarship result', error);
-        if (error.code === 'invalid_grant') {
-          navigation.reset({
-            index: 0,
-            routes: [{ name: 'Login' }],
-          });
-          AsyncStorage.removeItem('accessToken');
-          notifyMessage('Login required');
-        }
-        console.log('error From scholarship result', error);
-      });
-  };
+  // const getScholarShipTestResultDetailsByStudentId = async () => {
+  //   const accessToken = await AsyncStorage.getItem('accessToken');
+  //   const studentId = await AsyncStorage.getItem('studentId');
+  //   let queryParams = {
+  //     studentId: studentId,
+  //     result: 'assigncoupon',
+  //   };
+  //   getScholarShipTestResult(accessToken, queryParams)
+  //     .then((res) => {
+  //       setScholarShipResult(res.data);
+  //     })
+  //     .catch((error) => {
+  //       console.log('error from scholarship result', error);
+  //       if (error.code === 'invalid_grant') {
+  //         navigation.reset({
+  //           index: 0,
+  //           routes: [{ name: 'Login' }],
+  //         });
+  //         AsyncStorage.removeItem('accessToken');
+  //         notifyMessage('Login required');
+  //       }
+  //       console.log('error From scholarship result', error);
+  //     });
+  // };
 
   // useEffect(() => {
   //   const couponValidityDate = new Date(
@@ -443,33 +433,33 @@ const Home = () => {
     setchangeYourCategoryBottomsheetVisible(true);
   };
 
-  const openCoinRedeptionModal = () => {
-    // setCoinRedemptionBottomSheetVisible(true);
-    setselectOptionBeforeMakePaymentBottomSheetVisibleVisible(true);
-  };
+  // const openCoinRedeptionModal = () => {
+  //   // setCoinRedemptionBottomSheetVisible(true);
+  //   setselectOptionBeforeMakePaymentBottomSheetVisibleVisible(true);
+  // };
 
-  const openMakePaymentBottomSheet = () => {
-    setselectOptionBeforeMakePaymentBottomSheetVisibleVisible(true);
-    webengage.track('select_plan_button_clicked', {
-      select_plan_button_clicked: 'clicked',
-    });
-  };
+  // const openMakePaymentBottomSheet = () => {
+  //   setselectOptionBeforeMakePaymentBottomSheetVisibleVisible(true);
+  //   webengage.track('select_plan_button_clicked', {
+  //     select_plan_button_clicked: 'clicked',
+  //   });
+  // };
 
-  const handleCopyCode = (code) => {
-    Clipboard.setString(code);
-    setIsCodeCopied(true);
-    setTimeout(() => {
-      setIsCodeCopied(false);
-    }, 3000);
-  };
+  // const handleCopyCode = (code) => {
+  //   Clipboard.setString(code);
+  //   setIsCodeCopied(true);
+  //   setTimeout(() => {
+  //     setIsCodeCopied(false);
+  //   }, 3000);
+  // };
 
   const goToCoinScreen = () => {
     navigation.navigate('Coins');
   };
-  const goToCouponsDetailsScreen = (couponCode) => {
-    // navigation.navigate("CouponsDetails", { couponCode });
-  };
-  const goToSubjectInsightsScreen = async () => {
+  // const goToCouponsDetailsScreen = (couponCode) => {
+  //   // navigation.navigate("CouponsDetails", { couponCode });
+  // };
+  const goToSubjectInsightsScreen = () => {
     navigation.navigate('SubjectInsights', { subjectId: selectedSubjectCode });
   };
 

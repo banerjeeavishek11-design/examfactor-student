@@ -1,10 +1,11 @@
+/* eslint-disable prettier/prettier */
 import { StyleSheet, Text, View, StatusBar, Image, Dimensions } from 'react-native';
 import React, { useState, useEffect } from 'react';
 import { Colors, Opacity } from '../../theme/Variables';
 import { useTheme } from '../../hooks';
 import { useNavigation } from '@react-navigation/native';
 import { ScrollView, TouchableOpacity } from 'react-native-gesture-handler';
-import HTMLView from 'react-native-htmlview';
+// import HTMLView from 'react-native-htmlview';
 import { MMKV } from 'react-native-mmkv';
 import { getAssessmentsByAssessmentIdB2b } from '../../services/assessmentService';
 import { useRoute } from '@react-navigation/native';
@@ -12,31 +13,31 @@ import { notifyMessage } from '../../utils/error-toast-API';
 
 const storage = new MMKV();
 
-const customStyles = {
-  p: {
-    // Add your custom styles for the span tag here
-    fontSize: 14,
-    fontWeight: '400',
-    color: 'white',
-    marginTop: '2%',
-    textAlign: 'left',
-    // marginTop: 0,
-  },
-  li: {
-    color: 'white',
-  },
-  ul: {
-    color: 'white',
-  },
-  ol: {
-    color: 'white',
-  },
-  'img[src="https://lh4.googleusercontent.com/OqmT1i0fdOvt0sBMdhW3N6FpI_FRY-4RZSaEycgInNgw-ASoArpxpdHdStkXmHFFOuyEBCJyqd6JqVMaBpmDFO7-CHxvCO24o43HLV8mEH0kujUDnJu4X06MLK056WgWtunCJmPM9EAuPPtNmiTXMKY"]':
-    {
-      maxWidth: 20,
-      height: 20,
-    },
-};
+// const customStyles = {
+//   p: {
+//     // Add your custom styles for the span tag here
+//     fontSize: 14,
+//     fontWeight: '400',
+//     color: 'white',
+//     marginTop: '2%',
+//     textAlign: 'left',
+//     // marginTop: 0,
+//   },
+//   li: {
+//     color: 'white',
+//   },
+//   ul: {
+//     color: 'white',
+//   },
+//   ol: {
+//     color: 'white',
+//   },
+//   'img[src="https://lh4.googleusercontent.com/OqmT1i0fdOvt0sBMdhW3N6FpI_FRY-4RZSaEycgInNgw-ASoArpxpdHdStkXmHFFOuyEBCJyqd6JqVMaBpmDFO7-CHxvCO24o43HLV8mEH0kujUDnJu4X06MLK056WgWtunCJmPM9EAuPPtNmiTXMKY"]':
+//   {
+//     maxWidth: 20,
+//     height: 20,
+//   },
+// };
 
 const windowWidth = Dimensions.get('window').width;
 
@@ -47,7 +48,6 @@ const Instructions = () => {
   const { assessmentId, assessmentName } = route.params;
   const [assessmentDetails, setassessmentDetails] = useState('');
   const [instructions, setinstructions] = useState('');
-
 
   // const [instructions] = useState(
   //   ' <p>This assessment consists of 50 questions and 5 sections.Each of 4 section consists of total of questions reSpectively.Your clock will be set at the server. The countdown timer at the top right corner of screen will display the remaining time available for you to complete the examination.No negative markingAll questions are of different type.All answers will be autosaved. </p>'
@@ -86,7 +86,7 @@ const Instructions = () => {
 
   // useEffect(() => {
   //   getAssessmentInstructionById();
-  //   const tabPath = `/post-login/AssessmentTab/ProductInfositeBeforeEnroll/${productId}/Instructions/${assessmentId}`;
+  //   const tabPath = /post-login/AssessmentTab/ProductInfositeBeforeEnroll/${productId}/Instructions/${assessmentId};
   //   userActivity(tabPath);
   // }, []);
 

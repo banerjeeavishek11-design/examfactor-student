@@ -56,10 +56,12 @@ const SetNewPasswordBottomSheet = ({
       .then(() => {
         const accessToken = storage.getString('access_token');
         const decodedPayload = jwtDecode(accessToken);
+        console.log('decodedPayload', decodedPayload);
         getTeacheDetails(decodedPayload.preferred_username);
         setOpensetNewPasswordBottomSheet(false);
       })
       .catch((error) => {
+        console.log('error', error);
         if (error?.response?.status === 400 || error.code === 'ERR_BAD_REQUEST') {
           notifyMessage('Invalid UserName Or Passowrd');
         }

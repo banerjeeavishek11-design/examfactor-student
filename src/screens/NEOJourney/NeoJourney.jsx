@@ -1,3 +1,5 @@
+/* eslint-disable indent */
+/* eslint-disable @typescript-eslint/no-unused-vars */
 /* eslint-disable prettier/prettier */
 import {
   StyleSheet,
@@ -14,18 +16,22 @@ import { useNavigation, useFocusEffect } from '@react-navigation/native';
 import {
   Circularprogressbar,
   UnitProgressChapterStepper,
-  MakepaymentBottomSheet, ProgressGamify
+  MakepaymentBottomSheet,
+  ProgressGamify,
 } from '../../components';
 import { Colors, Opacity } from '../../theme/Variables';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 // import { useSelector } from 'react-redux';
-import { neoChaptersList, getDiagnosticsDetails, diagnosticworks } from '../../services/practiceService';
+import {
+  neoChaptersList,
+  getDiagnosticsDetails,
+  diagnosticworks,
+} from '../../services/practiceService';
 // import AsyncStorage from '@react-native-async-storage/async-storage';
 import { notifyMessage } from '../../utils/error-toast-API';
 // import { subjectList, roadData, stepperData } from '../../data';
 // import {selectedSubName} from '../../store/studentDetails'
 import { MMKV } from 'react-native-mmkv';
-import Toast from 'react-native-toast-message';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const storage = new MMKV();
@@ -58,7 +64,7 @@ const NeoJourney = () => {
   const [unitItem, setUnitItem] = useState([]);
   const [selectedSubject, setSelectedSubject] = React.useState(subjectDetails[0].subjectId);
   const [filteredUnits, setFilterUnits] = useState([]);
-  const [tempData, setTempData] = useState()
+  const [tempData, setTempData] = useState();
 
   useFocusEffect(
     React.useCallback(() => {
@@ -68,7 +74,6 @@ const NeoJourney = () => {
       }
     }, [selectedSubject])
   );
-
 
   useEffect(() => {
     if (diagnosticworksData?.length && diagnosticworksUnitIdData?.length) {
@@ -86,8 +91,6 @@ const NeoJourney = () => {
       scrollViewRef.current.scrollTo({ x: scrollX, y: 0, animated: true });
     }
   };
-
-
 
   const handleButtonClick = (buttonName) => {
     setActiveButton(buttonName);
@@ -120,7 +123,7 @@ const NeoJourney = () => {
     //   });
     //   return;
     // }
-    selectedTopic.resumeId = selectedTopic.id
+    selectedTopic.resumeId = selectedTopic.id;
     if (selectedTopic?.resumeId) {
       navigation.navigate('DiagnosTicsAssessment', {
         // subjectId: selectedSubject.subjectId,
@@ -147,19 +150,20 @@ const NeoJourney = () => {
 
   useEffect(() => {
     if (unitList[chapListIndex]?.unitId) {
-      unitList[chapListIndex].chapters.sort(
-        (a, b) => a.displaySeq - b.displaySeq
-      );
+      unitList[chapListIndex].chapters.sort((a, b) => a.displaySeq - b.displaySeq);
 
-      const _filteredUnits = []
-      unitList.forEach(unit => {
-        if (diagnosticworksData.find(dw => dw.unitId === unit.unitId && dw.subjectId === selectedSubject)) {
-          _filteredUnits.push(unit)
+      const _filteredUnits = [];
+      unitList.forEach((unit) => {
+        if (
+          diagnosticworksData.find(
+            (dw) => dw.unitId === unit.unitId && dw.subjectId === selectedSubject
+          )
+        ) {
+          _filteredUnits.push(unit);
         }
-      })
+      });
 
       setFilterUnits(_filteredUnits);
-
 
       const tpList = _filteredUnits[0]?.chapters?.map((val) => {
         return {
@@ -184,33 +188,32 @@ const NeoJourney = () => {
       setRoadChapList(roadData);
       getDiagnosticsDetailsByUnitId(tpList).catch(notifyMessage);
     }
-
   }, [unitList, chapListIndex]);
-
 
   const getChapterList = () => {
     setIsLoading(true);
     const accessToken = storage.getString('access_token');
-    neoChaptersList(accessToken, selectedSubject).then((res) => {
-      res.data.units.sort((a, b) => a.displaySeq - b.displaySeq);
-      // console.log('chaplist', JSON.stringify(res.data?.units, 2, 4));
-      setUnitList(res.data?.units || []);
-      setIsLoading(false);
-    }).catch((error) => {
-      if (error?.response?.status === 401 || error.code === 'invalid_grant') {
-        navigation.reset({
-          index: 0,
-          routes: [{ name: 'Login' }],
-        });
-        // AsyncStorage.removeItem('accessToken');
+    neoChaptersList(accessToken, selectedSubject)
+      .then((res) => {
+        res.data.units.sort((a, b) => a.displaySeq - b.displaySeq);
+        // console.log('chaplist', JSON.stringify(res.data?.units, 2, 4));
+        setUnitList(res.data?.units || []);
         setIsLoading(false);
-        notifyMessage('Login required');
-      } else {
-        notifyMessage('Something went wrong while fetching chapters');
-        navigation.goBack();
-      }
-    })
-
+      })
+      .catch((error) => {
+        if (error?.response?.status === 401 || error.code === 'invalid_grant') {
+          navigation.reset({
+            index: 0,
+            routes: [{ name: 'Login' }],
+          });
+          // AsyncStorage.removeItem('accessToken');
+          setIsLoading(false);
+          notifyMessage('Login required');
+        } else {
+          notifyMessage('Something went wrong while fetching chapters');
+          navigation.goBack();
+        }
+      });
   };
 
   const handlediagnosticapicall = () => {
@@ -221,11 +224,12 @@ const NeoJourney = () => {
       .then((res) => {
         const data = res.data;
         setDiagnosticworksData(res.data);
-        const unitids = data.map(val => val.unitId);
+        const unitids = data.map((val) => val.unitId);
         // const subids = data.map(val => val.subjectId);
         setDiagnosticworksUnitIdData(unitids);
         // setIsLoading(false);
-      }).catch(() => {
+      })
+      .catch(() => {
         // console.log('diagnosticworks error', error)
         // if (error?.response?.status === 401 || error.code === 'invalid_grant') {
         //   navigation.reset({
@@ -240,10 +244,8 @@ const NeoJourney = () => {
         // // navigation.goBack();
         // }
         // setIsLoading(false)
-
-      })
-  }
-
+      });
+  };
 
   const getDiagnosticsDetailsByUnitId = async (tpList) => {
     // setChapLoading(true);
@@ -253,7 +255,6 @@ const NeoJourney = () => {
       subjectId: selectedSubject,
       unitId: unitList[chapListIndex]?.unitId,
     };
-
 
     await getDiagnosticsDetails(accessToken, queryParams)
       .then((res) => {
@@ -282,7 +283,6 @@ const NeoJourney = () => {
         }
       });
   };
-
 
   const modifyChapList = (progressChap, tpList) => {
     if (progressChap.currentChapterStatus === 'INPROGRESS') {
@@ -346,7 +346,6 @@ const NeoJourney = () => {
     }
   };
 
-
   return (
     <View style={[Layout.container]}>
       <View style={{ backgroundColor: '#0D0D1B' }}>
@@ -379,36 +378,38 @@ const NeoJourney = () => {
           </View>
           <ScrollView ref={scrollViewRef} horizontal={true} showsHorizontalScrollIndicator={false}>
             <View style={[Layout.row, { marginTop: '2%', marginBottom: '2%' }]}>
-              {subjectDetails && subjectDetails.map((subject, index) => (
-                <TouchableOpacity
-                  key={subject.subjectId}
-                  style={[
-                    styles.button,
-                    {
-                      borderColor: subject.subjectId === selectedSubject ? Colors.buttonTextColor : Colors.buttonBorderColor,
-                      borderWidth: subject.subjectId === selectedSubject ? 1 : 0,
-                    },
-                  ]}
-                  onPress={() => handleButtonPress(subject.subjectId, index)}
-                >
-                  <Text
+              {subjectDetails &&
+                subjectDetails.map((subject, index) => (
+                  <TouchableOpacity
+                    key={subject.subjectId}
                     style={[
-                      subject.subjectId === selectedSubject ? styles.activeButton : styles.buttonText,
-                      Fonts.fontWeightLarge,
+                      styles.button,
+                      {
+                        borderColor:
+                          subject.subjectId === selectedSubject
+                            ? Colors.buttonTextColor
+                            : Colors.buttonBorderColor,
+                        borderWidth: subject.subjectId === selectedSubject ? 1 : 0,
+                      },
                     ]}
+                    onPress={() => handleButtonPress(subject.subjectId, index)}
                   >
-                    {subject.name}
-                  </Text>
-                </TouchableOpacity>
-              ))}
+                    <Text
+                      style={[
+                        subject.subjectId === selectedSubject
+                          ? styles.activeButton
+                          : styles.buttonText,
+                        Fonts.fontWeightLarge,
+                      ]}
+                    >
+                      {subject.name}
+                    </Text>
+                  </TouchableOpacity>
+                ))}
             </View>
-
           </ScrollView>
 
-          {filteredUnits.length === 0 ? (
-            // <Text style={{ color: 'white', textAlign: 'center' }}>No data found</Text>
-            null
-          ) : (
+          {filteredUnits.length === 0 ? null : ( // <Text style={{ color: 'white', textAlign: 'center' }}>No data found</Text>
             <View style={[Layout.rowHCenter, Layout.justifyContentBetween]}>
               <TouchableOpacity
                 onPress={() => handleChapterChangePress('left')}
@@ -436,7 +437,6 @@ const NeoJourney = () => {
               </TouchableOpacity>
             </View>
           )}
-
         </View>
       </View>
 
@@ -464,7 +464,6 @@ const NeoJourney = () => {
                   Layout.justifyContentBetween,
                   {
                     padding: '4%',
-
                   },
                 ]}
               >
@@ -473,9 +472,7 @@ const NeoJourney = () => {
                     numberOfLines={1}
                     style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white }]}
                   >
-                    Ch {selectedTopic?.displaySeq}:{' '}
-                    {selectedTopic?.displayNames?.[0]?.name}
-
+                    Ch {selectedTopic?.displaySeq}: {selectedTopic?.displayNames?.[0]?.name}
                   </Text>
                   <Text
                     numberOfLines={2}
@@ -494,9 +491,7 @@ const NeoJourney = () => {
                 </View>
                 <View>
                   <Circularprogressbar
-                    progress={Math.round(
-                      selectedTopic?.completionPercentage ?? 0
-                    )}
+                    progress={Math.round(selectedTopic?.completionPercentage ?? 0)}
                   />
                 </View>
               </View>
@@ -507,9 +502,10 @@ const NeoJourney = () => {
                   Layout.alignItemsCenter,
                   Layout.justifyContentBetween,
                   {
-                    paddingTop: '3%', paddingRight: '4%', paddingLeft: '4%',
+                    paddingTop: '3%',
+                    paddingRight: '4%',
+                    paddingLeft: '4%',
                     // backgroundColor:'red',
-
                   },
                 ]}
               >
@@ -601,31 +597,29 @@ const NeoJourney = () => {
                     Estimated time:{' '}
                   </Text>
 
-                  {selectedTopic?.minCountDiagnostic ===
-                    selectedTopic?.maxCountDiagnostic ||
-                    selectedTopic?.minCountDiagnostic === 0 ? (
-                      <Text
-                        style={[
-                          Fonts.fontSizeSmall,
-                          Fonts.fontWeightSmall,
-                          { color: Colors.textGray },
-                        ]}
-                      >
-                        {selectedTopic?.maxCountDiagnostic} mins per chapter{' '}
-
-                      </Text>
-                    ) : (
-                      <Text
-                        style={[
-                          Fonts.fontSizeSmall,
-                          Fonts.fontWeightSmall,
-                          { color: Colors.textGray },
-                        ]}
-                      >
-                        {selectedTopic?.minCountDiagnostic}-{selectedTopic?.maxCountDiagnostic} mins
+                  {selectedTopic?.minCountDiagnostic === selectedTopic?.maxCountDiagnostic ||
+                  selectedTopic?.minCountDiagnostic === 0 ? (
+                    <Text
+                      style={[
+                        Fonts.fontSizeSmall,
+                        Fonts.fontWeightSmall,
+                        { color: Colors.textGray },
+                      ]}
+                    >
+                      {selectedTopic?.maxCountDiagnostic} mins per chapter{' '}
+                    </Text>
+                  ) : (
+                    <Text
+                      style={[
+                        Fonts.fontSizeSmall,
+                        Fonts.fontWeightSmall,
+                        { color: Colors.textGray },
+                      ]}
+                    >
+                      {selectedTopic?.minCountDiagnostic}-{selectedTopic?.maxCountDiagnostic} mins
                       per chapter{' '}
-                      </Text>
-                    )}
+                    </Text>
+                  )}
                 </View>
                 <View style={[Layout.row]}>
                   <TouchableOpacity
@@ -638,7 +632,7 @@ const NeoJourney = () => {
                         styles.buttonImage,
                         { width: 25, height: 25 },
                         activeButton === 'button1' && { tintColor: '#27D4FA' },
-                        activeButton === 'button2' && { tintColor: 'white' }
+                        activeButton === 'button2' && { tintColor: 'white' },
                       ]}
                     />
                   </TouchableOpacity>
@@ -690,12 +684,9 @@ const NeoJourney = () => {
         </ScrollView>
       ) : (
         <View style={[Layout.paddingForFullScreen, Layout.center]}>
-          <Text style={{ color: Colors.textGray, fontSize:20 }}>
-            No data found
-          </Text>
+          <Text style={{ color: Colors.textGray, fontSize: 20 }}>No data found</Text>
         </View>
-      )
-      }
+      )}
 
       <MakepaymentBottomSheet
         setmakePaymentBottomSheetVisible={setmakePaymentBottomSheetVisible}

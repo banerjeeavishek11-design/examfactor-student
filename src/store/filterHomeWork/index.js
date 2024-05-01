@@ -10,7 +10,7 @@ const filterHomeWorkSlice = createSlice({
   initialState,
   reducers: {
     setFilterHomeWork(state, action) {
-      console.log('filter action.payload', action.payload);
+      // console.log('filter action.payload', action.payload);
       state.filterHomeWorkDetails = action.payload;
     },
   },

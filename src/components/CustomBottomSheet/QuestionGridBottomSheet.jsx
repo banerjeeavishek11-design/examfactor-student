@@ -1,3 +1,5 @@
+/* eslint-disable prettier/prettier */
+/* eslint-disable indent */
 // import React, { useState } from "react";
 // import {
 //   View,
@@ -769,7 +771,7 @@ const QuestionGridBottmsheet = (props) => {
                 </Text>
               </View> */}
 
-              {assessmentInstruction?.map((ele, i) => (
+              {assessmentInstruction?.map((ele) => (
                 <View key={ele.sectionName}>
                   {scholarShipName === 'Scholarship Test' ? (
                     <Text
@@ -980,48 +982,48 @@ const QuestionGridBottmsheet = (props) => {
                             {i + 1}
                           </Text>
                           {item?.correct === true && currentQuestionIndexFromSolution !== i ? (
-                          <Image
-                            style={[
-                              {
-                                width: 20,
-                                height: 20,
-                                position: 'absolute',
-                                top: -9,
-                                left: 28,
-                              },
-                            ]}
-                            source={Images.instructions.attempted}
-                            resizeMode="contain"
-                          />
-                        ) : item?.correct === false && currentQuestionIndexFromSolution !== i ? (
-                          <Image
+                            <Image
                               style={[
-                              {
+                                {
                                   width: 20,
                                   height: 20,
                                   position: 'absolute',
-                                top: -9,
+                                  top: -9,
+                                  left: 28,
+                                },
+                              ]}
+                              source={Images.instructions.attempted}
+                              resizeMode="contain"
+                            />
+                          ) : item?.correct === false && currentQuestionIndexFromSolution !== i ? (
+                            <Image
+                              style={[
+                                {
+                                  width: 20,
+                                  height: 20,
+                                  position: 'absolute',
+                                  top: -9,
                                   left: 28,
                                 },
                               ]}
                               source={Images.instructions.notAnswered}
                               resizeMode="contain"
-                          />
+                            />
                           ) : currentQuestionIndexFromSolution == i ? (
                             <Image
                               style={[
-                              {
+                                {
                                   width: 20,
                                   height: 20,
                                   position: 'absolute',
-                                top: -9,
+                                  top: -9,
                                   left: 28,
                                 },
-                            ]}
+                              ]}
                               source={Images.instructions.current}
                               resizeMode="contain"
                             />
-                        ) : null}
+                          ) : null}
                         </TouchableOpacity>
                       </View>
                     ))}

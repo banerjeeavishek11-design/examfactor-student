@@ -5,7 +5,6 @@ import {
   Modal,
   TouchableOpacity,
   Image,
-  Alert,
   ActivityIndicator,
 } from 'react-native';
 import React, { useState, useEffect } from 'react';
@@ -13,17 +12,15 @@ import { Colors, Opacity } from '../../theme/Variables';
 import { useTheme } from '../../hooks';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import { Divider } from 'react-native-paper';
-import { useNavigation } from '@react-navigation/native';
-import { useDispatch } from 'react-redux';
 import { PrimaryGradient } from '../../components';
 
 const FinishAssessmentBottomSheet = (props) => {
   const {
     finishAssessmentBottomSheet,
     setFinishAssessmentBottomSheet,
-    goToFinishTestSuccessScreen,
+    // goToFinishTestSuccessScreen,
     sectionQustions,
-    setSubmittedManually,
+    // setSubmittedManually,
     submitting,
     scholarShipTestName,
   } = props;

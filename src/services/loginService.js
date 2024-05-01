@@ -13,6 +13,7 @@ export const loginByUsername = async (requiredBody) => {
 };
 
 export const resetPassword = async (token, requiredBody) => {
+  console.log('requiredBody', requiredBody, token);
   return await axios.put(`${loginService}/v1/auth/reset-password`, requiredBody, {
     headers: {
       'Content-Type': 'application/json',

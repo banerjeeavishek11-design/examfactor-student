@@ -71,10 +71,6 @@ const ChapterWisePreparation = (props) => {
   useEffect(() => {
     const showDetails = storage.getString('studentlogindetails');
     const subjectDetails = showDetails ? JSON.parse(showDetails) : null;
-    // setSubjectList(subjectDetails);
-    // const showSubjectList = storage.getString('studentSubList');
-    // const subjectListDetails = showSubjectList ? JSON.parse(showSubjectList) : null;
-    console.log('subjectListDetails', subjectDetails);
     setSubjectList(subjectDetails?.subjectList);
     setSelectedSubject(subjectDetails?.subjectList[0]?.name);
     getChapter(subjectDetails?.subjectList[0]?.subjectId);
@@ -82,19 +78,13 @@ const ChapterWisePreparation = (props) => {
 
   //filtering the data by subject Id
   useEffect(() => {
-    console.log('storeInitialChapterData', storeInitialChapterData);
-    console.log('filteredData', homeWorkFilteredData);
-    // const actualFilterData = [];
     const storeChapterIdFilterDataToDo = [];
     const storeChapterIdFilterDataCompleted = [];
     storeInitialChapterData.forEach((masterItem) => {
-      // console.log('filterItem', filterItem);
       const newTopicListForTodo = [];
       const newTopicListForCompleted = [];
       homeWorkFilteredData.forEach((hwItem) => {
-        if (masterItem.chapterId === hwItem.chapterId) {
-          // console.log("item.topics", item.topics, item.chapterId)
-          // console.log("filterItem", filterItem)
+        if (masterItem.chapterId === hwItem.chapterId && hwItem.topicId) {
           const newTopic = masterItem.topics.find((topic) => topic.topicId === hwItem.topicId);
           if (hwItem?.progressStatus === 'COMPLETED') {
             newTopicListForCompleted.push(newTopic);
@@ -119,12 +109,8 @@ const ChapterWisePreparation = (props) => {
     dispatch(setChapterDetails(storeChapterIdFilterDataToDo));
     dispatch(setChapterCompletedDetails(storeChapterIdFilterDataCompleted));
     dispatch(setFilterHomeWork(homeWorkFilteredData));
-    console.log('storeChapterIdFilterData', storeChapterIdFilterDataCompleted);
     setActualFilterData(storeChapterIdFilterDataToDo);
   }, [homeWorkFilteredData]);
-
-  // console.log('mainChapListtt',mainChapList);
-  // console.log('chapterListttt',chapterList);
 
   // useEffect(() => {
   //   getProductsList();
@@ -149,7 +135,6 @@ const ChapterWisePreparation = (props) => {
     setLoading(true);
     getChapterDetails(accessToken, subjectId)
       .then((res) => {
-        console.log('res chapter', res.data.chapters);
         setStoreInitialChapterData(res.data.chapters);
         // dispatch(setChapterDetails(res.data.chapters));
         getHomeWorkDetails(subjectId);
@@ -158,7 +143,6 @@ const ChapterWisePreparation = (props) => {
         // getHomeWorkDetails(subjectId);
       })
       .catch((error) => {
-        // console.log('error', error);
         notifyMessage('Something Went Wrong', error);
       });
   };
@@ -174,92 +158,11 @@ const ChapterWisePreparation = (props) => {
     const accessToken = storage.getString('access_token');
     getHomeWork(accessToken, params)
       .then((res) => {
-        console.log('get homework res', res.data);
         setFilteredData(res.data);
-        // dispatch(setChapterDetails(res.data.chapters));
-        // storage.set('chapterDetails', JSON.stringify(res.data.chapters));
       })
       .catch((error) => {
-        console.log(' get homework error', error);
         notifyMessage('Something Went Wrong', error);
       });
-  };
-
-  useEffect(() => {
-    // console.log('chap list', chapterList);
-  }, [chapterList]);
-  useEffect(() => {
-    console.log('locked chap list', lockedChapList);
-  }, [lockedChapList]);
-
-  const getProductsList = async () => {
-    // setLoading(true);
-    // const accessToken = await AsyncStorage.getItem("accessToken");
-    // try {
-    //   const res = await getMyPurchasedProducts(accessToken);
-    //   console.log("product data", res.data);
-    //   res.data.forEach((ele) => {
-    //     if (ele.prop)
-    //       ele.prop.product.serviceMapping.forEach((val) => {
-    //         if (val.type === "PRACTICE") {
-    //           setLocked(false);
-    //         }
-    //       });
-    //   });
-    //   manageSelectedSubject();
-    // } catch (error) {
-    //   console.log("product list error", error);
-    //   if (error?.response?.status === 401 || error.code === "invalid_grant") {
-    //     navigation.reset({
-    //       index: 0,
-    //       routes: [{ name: "Login" }],
-    //     });
-    //     AsyncStorage.removeItem("accessToken");
-    //     setLoading(false);
-    //     notifyMessage("Login required");
-    //   } else {
-    //     notifyMessage("Something went wrong while fetching chapters");
-    //     navigation.goBack();
-    //   }
-    // }
-  };
-
-  const getChapterList = async () => {
-    // setLoading(true);
-    // const accessToken = await AsyncStorage.getItem("accessToken");
-    // try {
-    //   const chapterData = await chaptersList(
-    //     accessToken,
-    //     selectedSubject.subjectId
-    //   );
-    //   chapterData.data.chapters.sort((a, b) => a.displaySeq - b.displaySeq);
-    //   console.log("locked", locked);
-    //   if (locked) {
-    //     setChapterList([chapterData.data.chapters[0]]);
-    //     setMainChapList([chapterData.data.chapters[0]]);
-    //     const slicedAr = chapterData.data.chapters.slice(1);
-    //     setMainLockedChapList(slicedAr);
-    //     setLockedChapList(slicedAr);
-    //   } else {
-    //     setChapterList(chapterData.data.chapters);
-    //     setMainChapList(chapterData.data.chapters);
-    //   }
-    //   setLoading(false);
-    // } catch (error) {
-    //   console.log("chapter list error", error);
-    //   if (error?.response?.status === 401 || error.code === "invalid_grant") {
-    //     navigation.reset({
-    //       index: 0,
-    //       routes: [{ name: "Login" }],
-    //     });
-    //     AsyncStorage.removeItem("accessToken");
-    //     setLoading(false);
-    //     notifyMessage("Login required");
-    //   } else {
-    //     notifyMessage("Something went wrong while fetching chapters");
-    //     navigation.goBack();
-    //   }
-    // }
   };
 
   const manageSelectedSubject = () => {
@@ -278,7 +181,6 @@ const ChapterWisePreparation = (props) => {
   };
 
   const handleButtonPress = (subject, index) => {
-    console.log('subject', subject);
     webengage.track('course_selected', {
       course_name: subject.subjectId,
       course_url: '',

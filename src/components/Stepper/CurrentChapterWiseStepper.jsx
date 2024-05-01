@@ -228,10 +228,8 @@ const ChapterWiseStepper = (data, handleCheckbox, handleReset) => {
 
   useEffect(() => {
     setTopicDetails(data.data);
-    console.log('topicDetails', topicDetails);
+    // console.log('topicDetails', data.data);
   }, [data]);
-
-  console.log('topicDetails', topicDetails);
 
   // const renderName = (ele) => {
   //   if (open) {
@@ -475,9 +473,12 @@ const ChapterWiseStepper = (data, handleCheckbox, handleReset) => {
             <View style={[{ display: 'flex', width: '95%' }, Layout.row]}>
               <View style={{ alignItems: 'center' }}>
                 <TouchableOpacity
-                  // onPress={() => handleCheckbox(ele.id)}
+                  onPress={() =>
+                    // console.log(topicDetails?.topicId)
+                    handleCheckbox(topicDetails?.topicId)
+                  }
                   style={[
-                    // ele.isSelected ?
+                    // topicDetails.isSelected ?
                     styles.checkBox,
                     // : styles.uncheckBox,
                   ]}

@@ -10,28 +10,20 @@ const CompletedTab = () => {
   const [chapterList, setChapterList] = useState([]);
   const [filterHomeWorkList, setFilterHomeWorkList] = useState([]);
 
-  // const chapterDetails = storage.getString('chapterDetails');
-  // const showchapterDetails = chapterDetails ? JSON.parse(chapterDetails) : null;
-
   const chapterDataShow = useSelector((state) => {
-    console.log('Completed filter data', state?.chapterDetailsCompletedSlice?.chapterCompleted);
     return state?.chapterDetailsCompletedSlice?.chapterCompleted;
   });
 
   const filterHomeWorkDataShow = useSelector((state) => {
-    // console.log('remain filter data', state?.filterHomeWorkSlice?.filterHomeWorkDetails);
     return state?.filterHomeWorkSlice?.filterHomeWorkDetails;
   });
 
   useEffect(() => {
-    console.log('chapterDataShow', chapterDataShow);
     setChapterList(chapterDataShow);
-    // console.log('showchapterDetails', showchapterDetails);
   }, [chapterDataShow]);
 
   useEffect(() => {
     setFilterHomeWorkList(filterHomeWorkDataShow);
-    console.log('filterHomeWorkListassignmentTag', filterHomeWorkList[0]?.assignmentTag);
   }, [filterHomeWorkDataShow]);
 
   // const handleChapterSelect = (chaperDetails, chapterName) => {
@@ -67,7 +59,7 @@ const CompletedTab = () => {
           {chapterList && chapterList.length ? (
             chapterList.map((ele, index) => (
               <View
-                key={ele.chapterId}
+                key={index}
                 style={[
                   Layout.fullWidth,
                   Layout.paddingForCard,
@@ -107,10 +99,10 @@ const CompletedTab = () => {
                 </View>
 
                 {ele.topics &&
-                  ele.topics.map((el) => {
+                  ele.topics.map((el, i) => {
                     return (
                       <View
-                        key={el.topicid}
+                        key={i}
                         style={[
                           Layout.fullWidth,
                           Layout.paddingForCard,

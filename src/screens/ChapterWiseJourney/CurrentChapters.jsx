@@ -1,5 +1,4 @@
-/* eslint-disable @typescript-eslint/no-unused-vars */
-import { StyleSheet, Text, View, Image, ActivityIndicator, Alert } from 'react-native';
+import { StyleSheet, Text, View, Image, ActivityIndicator } from 'react-native';
 import { TouchableOpacity } from 'react-native-gesture-handler';
 import React, { useState, useEffect, useRef } from 'react';
 import { Colors, Opacity } from '../../theme/Variables';
@@ -11,19 +10,14 @@ import {
   PrimaryGradient,
   PracticeTestRefreshBottomSheet,
 } from '../../components';
-import { chapterProgress, resumeQuestion, topicsList } from '../../services/practiceService';
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import { useSelector } from 'react-redux';
+import { chapterProgress } from '../../services/practiceService';
 import { notifyMessage } from '../../utils/error-toast-API';
-import WebEngage from 'react-native-webengage';
-import { subjectInsightDetails } from '../../services/subjectPreparednessService';
-import { userActivity } from '../../utils/userActivity';
 import { MMKV } from 'react-native-mmkv';
 import { getHomeWork } from '../../services/homeWorkService';
 
 // import chapterData from '../../data/chapterData';
 
-var webengage = new WebEngage();
+// var webengage = new WebEngage();
 const FILTER = {
   ALL: 'all',
   WEAK: 'weak',
@@ -33,9 +27,7 @@ const FILTER = {
 const storage = new MMKV();
 
 const CurrentChapters = () => {
-  const { chaperDetails, chapterName, subjectId, unitId, chapterId, isWeakCheck } =
-    useRoute().params;
-  console.log(chaperDetails, '007');
+  const { chaperDetails, chapterName, subjectId, unitId, chapterId } = useRoute().params;
   const [practiceId, setPracticeId] = useState();
   const [selectedTopics, setSelectedTopics] = useState([]);
 
@@ -51,19 +43,16 @@ const CurrentChapters = () => {
     }
   }, [chaperDetails]);
 
-  useEffect(() => {
-    console.log('7788', selectedTopics);
-  }, [selectedTopics]);
+  useEffect(() => {}, [selectedTopics]);
 
   const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
   const scrollViewRef = useRef(null);
-  const [coinCount, setCoinCount] = useState();
+  // const [coinCount, setCoinCount] = useState();
   const [topicData, setTopicData] = useState([chaperDetails]);
-  const [topicOriginal, setTopicOriginal] = useState([]);
-  const [progress, setProgress] = useState([]);
-  const [btnText, setBtnText] = useState('START PRACTICE');
-  const [duration, setDuration] = useState(0);
+  // const [progress, setProgress] = useState([]);
+  const [btnText] = useState('START PRACTICE');
+  const [duration] = useState(0);
   const [loading, setLoading] = useState(false);
   const [buttons, setButtons] = useState([
     {
@@ -90,34 +79,25 @@ const CurrentChapters = () => {
   const [weakAreaData, setWeakAreaData] = useState([]);
   const [strongAreaData, setStrongAreaData] = useState([]);
 
-  const chapterDataShow = useSelector((state) => {
-    // console.log('222', state?.chapterDetailsSlice?.chapterDetails);
-    return state?.chapterDetailsSlice?.chapterDetails;
-  });
+  // const chapterDataShow = useSelector((state) => {
+  //   return state?.chapterDetailsSlice?.chapterDetails;
+  // });
 
   /*  useEffect(() => {
      setTopicData(chapterDataShow);
    }, [chapterDataShow]);
   */
-  const selectedGoals = useSelector((state) => state.myGoalData.chooseMyGoalDataContainer);
+  // const selectedGoals = useSelector((state) => state.myGoalData.chooseMyGoalDataContainer);
 
   useEffect(() => {
     getHomeWorkDetails(subjectId);
   }, [subjectId]);
-
-  // console.log("chaperDetails",chaperDetails);
-  // console.log("chapterName",chapterName);
-  // console.log("topicdata", topicData);
 
   // useEffect(() => {
   //   getTopicsList();
   //   const tabPath = /post-login/PracticeTab/ChapterWisePreparation/CurrentChapters;
   //   userActivity(tabPath);
   // }, []);
-
-  // useEffect(() => {
-  //   console.log("topic data", topicData);
-  // }, [topicData]);
 
   // useEffect(() => {
   //   if (topicData.length && progress.practiceSubTopics) {
@@ -138,22 +118,20 @@ const CurrentChapters = () => {
     const accessToken = storage.getString('access_token');
     getHomeWork(accessToken, params)
       .then((res) => {
-        console.log('get homework res', res);
         setFilterWeakCheck(res?.data);
       })
       .catch((error) => {
-        // console.log(' get homework error', error);
         notifyMessage('Something Went Wrong', error);
       });
   };
 
-  const goToCoinScreen = () => {
-    navigation.navigate('Coins');
-  };
+  // const goToCoinScreen = () => {
+  //   navigation.navigate('Coins');
+  // };
 
   useEffect(() => {
     // getTopicsList().catch(notifyMessage);
-    const accessToken = storage.getString('access_token');
+    // const accessToken = storage.getString('access_token');
     /* chapterProgress(
       accessToken,
       'CUET',
@@ -163,7 +141,6 @@ const CurrentChapters = () => {
       'CBSE_CLASS_12'
     )
       .then(th => {
-        console.log("chap progress", th)
       })
       .catch(notifyMessage); */
     getTopicsList().catch(notifyMessage);
@@ -174,9 +151,6 @@ const CurrentChapters = () => {
     // const accessToken = await AsyncStorage.getItem('accessToken');
     const accessToken = storage.getString('access_token');
     try {
-      /* const topicsData = await topicsList(accessToken, subjectId, unitId, chapterId);
-      console.log('topicsData', topicsData); */
-
       const progressData = await chapterProgress(
         accessToken,
         'CUET',
@@ -185,17 +159,13 @@ const CurrentChapters = () => {
         chapterId,
         'CBSE_CLASS_12'
       );
-      // const insightData = await subjectInsightDetails(accessToken, subjectId);
-      // loadTopicsList(topicsData.data, insightData.data.summary.subjectWiseSubTopicInfos);
-      console.log('progress:', progressData.data);
+
       if (progressData.data.content[0]) {
-        // console.log('progress data: ', progressData.data?.content[0]);
-        setProgress(progressData.data.content[0]);
+        // setProgress(progressData.data.content[0]);
         setPracticeId(progressData.data.content[0]?.id);
       }
       setLoading(false);
     } catch (error) {
-      console.log('topic list error', error);
       if (error?.response?.status === 401 || error.code === 'invalid_grant') {
         // navigation.reset({
         //   index: 0,
@@ -211,28 +181,20 @@ const CurrentChapters = () => {
     }
   };
 
-  const resetTopic = async (topicId) => {
+  const resetTopic = async () => {
     // setLoading(true);
     // const subTopicIdList = topicData
     //   .filter((topic) => topic.id === topicId)[0]
     //   .data.filter((val) => val.id !== topicId)
     //   .map((val) => val.id);
-    // const practiceId =
-    //   progress.id && progress.state === 'INPROGRESS' ? progress.id : 0;
+    // const practiceId = progress.id && progress.state === 'INPROGRESS' ? progress.id : 0;
     // const accessToken = await AsyncStorage.getItem('accessToken');
     // try {
-    //   const res = await resumeQuestion(
-    //     accessToken,
-    //     practiceId,
-    //     subTopicIdList,
-    //     'reset'
-    //   );
-    //   console.log('reset topic data', res);
+    //   const res = await resumeQuestion(accessToken, practiceId, subTopicIdList, 'reset');
     //   navigateToPracticeAssessment(practiceId, [topicId]);
     //   setPracticeTestRefreshBottomSheetVisible(false);
     // } catch (error) {
     //   setLoading(false);
-    //   console.log('reset topic', error);
     //   if (error?.response?.status === 401 || error.code === 'invalid_grant') {
     //     navigation.reset({
     //       index: 0,
@@ -245,73 +207,71 @@ const CurrentChapters = () => {
     //     notifyMessage(error.response.data.message);
     //   }
     // }
-    // console.log('topicIdacll');
   };
 
-  const loadTopicsList = (chap, insights) => {
-    // let time = 0;
-    // chap.topics.sort((a, b) => a.displaySeq - b.displaySeq);
-    // console.log('chap', chap);
-    // const temp = chap.topics.map((topic) => {
-    //   time += topic.topicDuration;
-    //   const subTemp = topic.subTopics.map((subTopic, i) => {
-    //     const insightTopic = insights.find(
-    //       (insight) => insight.subTopicId === subTopic.subTopicId
-    //     );
-    //     const weak = insightTopic ? insightTopic.weak : true;
-    //     return {
-    //       name: subTopic.displayNames[0].name,
-    //       id: subTopic.subTopicId,
-    //       topicId: '',
-    //       completedStatus: false,
-    //       displaySeq: subTopic.displaySeq,
-    //       weak,
-    //       // weak:
-    //       //   i === Math.floor(Math.random() * (5 - 1 + 1)) + 1 ? false : true,
-    //     };
-    //   });
-    //   subTemp.sort((a, b) => a.displaySeq - b.displaySeq);
-    //   const val = {
-    //     name: topic.displayNames[0].name,
-    //     id: topic.topicId,
-    //     topicId: topic.topicId,
-    //     completedStatus: false,
-    //     displaySeq: topic.displaySeq,
-    //     isSelected: false,
-    //   };
-    //   return { id: val.id, data: [val, ...subTemp] };
-    // });
-    // setDuration(time);
-    // setTopicData(temp);
-    // setTopicOriginal(temp);
-  };
+  // const loadTopicsList = (chap, insights) => {
+  // let time = 0;
+  // chap.topics.sort((a, b) => a.displaySeq - b.displaySeq);
+  // const temp = chap.topics.map((topic) => {
+  //   time += topic.topicDuration;
+  //   const subTemp = topic.subTopics.map((subTopic, i) => {
+  //     const insightTopic = insights.find(
+  //       (insight) => insight.subTopicId === subTopic.subTopicId
+  //     );
+  //     const weak = insightTopic ? insightTopic.weak : true;
+  //     return {
+  //       name: subTopic.displayNames[0].name,
+  //       id: subTopic.subTopicId,
+  //       topicId: '',
+  //       completedStatus: false,
+  //       displaySeq: subTopic.displaySeq,
+  //       weak,
+  //       // weak:
+  //       //   i === Math.floor(Math.random() * (5 - 1 + 1)) + 1 ? false : true,
+  //     };
+  //   });
+  //   subTemp.sort((a, b) => a.displaySeq - b.displaySeq);
+  //   const val = {
+  //     name: topic.displayNames[0].name,
+  //     id: topic.topicId,
+  //     topicId: topic.topicId,
+  //     completedStatus: false,
+  //     displaySeq: topic.displaySeq,
+  //     isSelected: false,
+  //   };
+  //   return { id: val.id, data: [val, ...subTemp] };
+  // });
+  // setDuration(time);
+  // setTopicData(temp);
+  // setTopicOriginal(temp);
+  // };
 
-  const updateBtnText = () => {
-    // if (progress.state === 'INPROGRESS') setBtnText('RESUME PRACTICE');
-  };
+  // const updateBtnText = () => {
+  // if (progress.state === 'INPROGRESS') setBtnText('RESUME PRACTICE');
+  // };
 
-  const updateTopicsProgress = () => {
-    // const temp = [...topicData];
-    // const modTemp = temp.map((val) => {
-    //   for (let i = 0; i < progress.practiceSubTopics.length; i++) {
-    //     for (let j = 0; j < val.data.length; j++) {
-    //       const prog = progress.practiceSubTopics[i];
-    //       if (val.data[j].id === prog.topicId && prog.completed) {
-    //         val.data[j].completedStatus = true;
-    //       }
-    //       if (val.data[j].id === prog.subTopicId && prog.completed) {
-    //         val.data[j].completedStatus = true;
-    //       }
-    //     }
-    //   }
-    //   return val;
-    // });
-    // modTemp.sort((a, b) => a.id.localeCompare(b.id));
-    // setTopicData(modTemp);
-    // setTopicOriginal(modTemp);
-  };
+  // const updateTopicsProgress = () => {
+  // const temp = [...topicData];
+  // const modTemp = temp.map((val) => {
+  //   for (let i = 0; i < progress.practiceSubTopics.length; i++) {
+  //     for (let j = 0; j < val.data.length; j++) {
+  //       const prog = progress.practiceSubTopics[i];
+  //       if (val.data[j].id === prog.topicId && prog.completed) {
+  //         val.data[j].completedStatus = true;
+  //       }
+  //       if (val.data[j].id === prog.subTopicId && prog.completed) {
+  //         val.data[j].completedStatus = true;
+  //       }
+  //     }
+  //   }
+  //   return val;
+  // });
+  // modTemp.sort((a, b) => a.id.localeCompare(b.id));
+  // setTopicData(modTemp);
+  // setTopicOriginal(modTemp);
+  // };
 
-  const handleCheckbox = (topicId) => {
+  const handleCheckbox = () => {
     // const temp = JSON.parse(JSON.stringify(topicData));
     // const modTemp = temp.map((val) => {
     //   if (val.data[0].id === topicId) {
@@ -320,20 +280,21 @@ const CurrentChapters = () => {
     //   return val;
     // });
     // setTopicData(modTemp);
+    // const updatedTopics = topicData[0].topics.map((topic) => {
+    //   If the current topic's ID matches the provided topicId
+    //   if (topic.topicId === topicId) {
+    //     Toggle the isSelected property
+    //     return {
+    //       ...topic,
+    //       isSelected: !topic.isSelected,
+    //     };
+    //   }
+    //   For other topics, just return them as they are
+    //   return topic;
+    // });
   };
 
   const handleReset = (topicId) => {
-    // Alert.alert(
-    //   "Do you want to start this topic from the beginning?",
-    //   "Resetting will result in the loss of previous performance data.",
-    //   [
-    //     {
-    //       text: "No",
-    //     },
-    //     { text: "Yes Reset The Topic", onPress: () => resetTopic(topicId) },
-    //   ]
-    // );
-    // console.log('topicId',topicId)
     setGetTopicId(topicId);
     setPracticeTestRefreshBottomSheetVisible(true);
   };
@@ -365,7 +326,6 @@ const CurrentChapters = () => {
       }
       return val;
     });
-    console.log(temp, 'tttt');
 
     if (!isAlreadySelected) {
       setButtons([...temp]);
@@ -393,81 +353,60 @@ const CurrentChapters = () => {
         setTopicData([...allAreaData]);
         break;
     }
-    // console.log("filtered data", getFilteredData(false));
   };
 
-  // const setFilterData = (filter) => {
-  //   switch (filter) {
-  //     case FILTER.ALL:
-  //       setTopicData([...topicOriginal]);
-  //       break;
-  //     case FILTER.WEAK:
-  //       setTopicData(getFilteredData(true));
-  //       break;
-  //     case FILTER.STRONG:
-  //       setTopicData(getFilteredData(false));
-  //       break;
-  //     default:
-  //       setTopicData([...topicOriginal]);
-  //       break;
+  // const getFilteredData = (weak) => {
+  //   const compData = [];
+  //   for (let i = 0; i < topicOriginal.length; i++) {
+  //     const filterData = [];
+  //     for (let j = 0; j < topicOriginal[i].data.length; j++) {
+  //       if (
+  //         topicOriginal[i].data[j].id === topicOriginal[i].id ||
+  //         topicOriginal[i].data[j].weak === weak
+  //       ) {
+  //         filterData.push(topicOriginal[i].data[j]);
+  //       }
+  //     }
+  //     if (filterData.length > 1) {
+  //       compData.push({ id: topicOriginal[i].id, data: [...filterData] });
+  //     }
   //   }
-  //   // console.log("filtered data", getFilteredData(false));
+  //   return compData;
   // };
 
-  const getFilteredData = (weak) => {
-    const compData = [];
-    for (let i = 0; i < topicOriginal.length; i++) {
-      const filterData = [];
-      for (let j = 0; j < topicOriginal[i].data.length; j++) {
-        if (
-          topicOriginal[i].data[j].id === topicOriginal[i].id ||
-          topicOriginal[i].data[j].weak === weak
-        ) {
-          filterData.push(topicOriginal[i].data[j]);
-        }
-      }
-      if (filterData.length > 1) {
-        compData.push({ id: topicOriginal[i].id, data: [...filterData] });
-      }
-    }
-    return compData;
-  };
+  // const navigateToPracticeAssessment = (practiceId, selectedTopics) => {
+  // navigation.navigate('Practice', {
+  //   categoryId: selectedGoals[0].categoryId,
+  //   examId: selectedGoals[0].exams[0].examId,
+  //   subjectId,
+  //   unitId,
+  //   chapterId,
+  //   chapterName,
+  //   practiceId,
+  //   selectedTopics,
+  // });
+  // webengage.track('start_practice_clicked', {
+  //   chapter_name: chapterName,
+  //   course_name: subjectId,
+  //   course_url: '',
+  //   time: new Date(),
+  // });
+  // };
 
-  const navigateToPracticeAssessment = (practiceId, selectedTopics) => {
-    // navigation.navigate('Practice', {
-    //   categoryId: selectedGoals[0].categoryId,
-    //   examId: selectedGoals[0].exams[0].examId,
-    //   subjectId,
-    //   unitId,
-    //   chapterId,
-    //   chapterName,
-    //   practiceId,
-    //   selectedTopics,
-    // });
-    // webengage.track('start_practice_clicked', {
-    //   chapter_name: chapterName,
-    //   course_name: subjectId,
-    //   course_url: '',
-    //   time: new Date(),
-    // });
-  };
-
-  const [seeTopic, setSeeTopic] = useState([]);
-  const [weakData, setWeakData] = useState([]);
+  // const [weakData, setWeakData] = useState([]);
   useEffect(() => {
     // Create an array to hold all the topic IDs
-    const topicIds = [];
+    // const topicIds = [];
 
     topicData.forEach((chap) => {
       // Iterate over each topic in the chapter
-      let isWeak = false;
+      // let isWeak = false;
       chap.topics.forEach((topic) => {
         filterWeakCheck.forEach((filWeak) => {
           const newTopic = topic.topicId === filWeak?.topicId ? true : false;
-          console.log('newTopicnewTopic', topic);
           if (newTopic) {
             if (filWeak & filWeak?.isWeak) {
-              setWeakData((prevWeakData) => [...prevWeakData, topic]);
+              // setWeakData((prevWeakData) => [...prevWeakData, topic]);
             }
           }
         });
@@ -485,10 +424,10 @@ const CurrentChapters = () => {
             return {
               ...topic,
               isWeak: false,
+              isSelected: true,
             };
           } else {
             // Handle the case where topic is not an object
-            console.log('Invalid topic data:', topic);
             return topic; // Return the original topic as it is
           }
         }),
@@ -499,17 +438,11 @@ const CurrentChapters = () => {
       // Update topicData state with the modified chapterDetails
     } else {
       // Handle the case where topicData is not defined or is an empty array
-      console.log('Invalid topic data or topicData array is empty');
     }
-
-    // console.log('filterWeakCheck', filterWeakCheck);
-    // Update the seeTopic state with the topicIds array
-    // setSeeTopic(topicIds);
   }, [filterWeakCheck]);
 
   useEffect(() => {
     // Update weakAreaData and strongAreaData whenever allAreaData changes
-    console.log('allArea', allAreaData);
     const weakTopics = allAreaData.filter((topic) => {
       // Assuming isWeak is a property of each topic object
       return topic.topics.some((topic) => topic.isWeak === true);
@@ -523,23 +456,6 @@ const CurrentChapters = () => {
     setWeakAreaData(weakTopics);
     setStrongAreaData(strongTopics);
   }, [allAreaData]);
-
-  useEffect(() => {
-    console.log('weakAreaData', weakAreaData);
-    console.log('strongAreaData', strongAreaData);
-  }, [weakAreaData, strongAreaData]);
-
-  useEffect(() => {
-    console.log('kk', topicData);
-  }, [topicData]);
-
-  // useEffect(() => {
-  //   console.log('weakData', weakData);
-  // }, [weakData]);
-
-  // useEffect(() => {
-  //   console.log('1234', seeTopic);
-  // }, [seeTopic]);
 
   return (
     <View style={[Layout.container]}>
@@ -618,8 +534,8 @@ const CurrentChapters = () => {
               ]}
             >
               {topicData && topicData.length ? (
-                topicData.map((chap) => (
-                  <View key={chap.chapterId} style={{ marginBottom: 10 }}>
+                topicData.map((chap, i) => (
+                  <View key={i} style={{ marginBottom: 10 }}>
                     {chap.topics.map((topic, idx) => {
                       return (
                         <CurrentChapterWiseStepper

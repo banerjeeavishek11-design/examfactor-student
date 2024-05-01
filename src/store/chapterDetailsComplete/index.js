@@ -10,7 +10,7 @@ const chapterDetailsCompletedSlice = createSlice({
   initialState,
   reducers: {
     setChapterCompletedDetails(state, action) {
-      console.log('action.payload', action.payload);
+      // console.log('action.payload', action.payload);
       state.chapterCompleted = action.payload;
     },
   },
