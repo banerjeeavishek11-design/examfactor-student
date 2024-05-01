@@ -1388,6 +1388,7 @@ import { MMKV } from 'react-native-mmkv';
 import { notifyMessage } from '../../utils/error-toast-API';
 import { getClassWork } from '../../services/getClassWorkService';
 import { ActivityIndicator } from 'react-native';
+import moment from 'moment';
 
 const storage = new MMKV();
 
@@ -1447,6 +1448,7 @@ const ClassWork = () => {
         notifyMessage('Something Went Wrong', error);
       });
   };
+
 
   return (
     <View>
@@ -1557,7 +1559,7 @@ const ClassWork = () => {
           </View>
         )}
 
-        {completedData > 0 && (
+        {completedData?.length > 0 && (
           <View style={{ marginTop: '5%' }}>
             <Text
               style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.streakTextColor }]}
@@ -1565,10 +1567,10 @@ const ClassWork = () => {
               COMPLETED
             </Text>
             <View>
-              {completedData.map((item) => {
+              {completedData.map((item, index) => {
                 return (
                   <View
-                    key={item.id}
+                    key={index}
                     style={[
                       Layout.fullWidth,
                       Layout.paddingForCard,
@@ -1583,7 +1585,7 @@ const ClassWork = () => {
                     <Text
                       style={[Fonts.fontWeightLarge, Fonts.fontSizeTiny, { color: Colors.white }]}
                     >
-                      {item.title}
+                      {item.assessmentName}
                     </Text>
                     <Text
                       style={[
@@ -1596,7 +1598,7 @@ const ClassWork = () => {
                         },
                       ]}
                     >
-                      Completed on {item.completeOn}
+                      Completed on {moment(item.endDate).format('MMM D, YYYY')}
                     </Text>
                     <TouchableOpacity style={[Layout.rowHCenter, { gap: 6 }]}>
                       <Text
@@ -1617,7 +1619,7 @@ const ClassWork = () => {
           </View>
         )}
 
-        {missedData > 0 && (
+        {missedData?.length > 0 && (
           <View style={{ marginTop: '5%' }}>
             <Text
               style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.streakTextColor }]}

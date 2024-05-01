@@ -35,7 +35,7 @@ const Assessment = () => {
   const {
     assessmentDetails,
     assessmentId,
-    assessmentName,
+    // assessmentName,
     productId,
     scholarShipTestName,
     type,
@@ -325,20 +325,14 @@ const Assessment = () => {
         // await AsyncStorage.setItem('assessmentSubmitData', JSON.stringify(res.data));
         setFinishAssessmentBottomSheet(false);
         setIsLoading(false);
-        if (scholarShipTestName) {
-          setRateUsBottomsheet(false);
-          navigation.replace('FinishTestSuccess', {
-            totalTime,
-            timeSpentForEachQuestion,
-            scholarShipTestName,
-          });
-        } else {
-          setRateUsBottomsheet(true);
-        }
+        navigation.replace('FinishTestSuccess', {
+          totalTime,
+          timeSpentForEachQuestion,
+          scholarShipTestName,
+        });
         allSectionAnswers = [];
         setIsTestSubmitted(true);
       } catch (error) {
-        // console.log('error of submit ans', error);
         setSubmitting(false);
         if (error?.response?.status === 401 || error.code === 'invalid_grant') {
           navigation.reset({
@@ -352,7 +346,6 @@ const Assessment = () => {
           navigation.goBack();
         }
         allSectionAnswers = [];
-        // console.log('submitAssessment', error);
       }
     }
   };

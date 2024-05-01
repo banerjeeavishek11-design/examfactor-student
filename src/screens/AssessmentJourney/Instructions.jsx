@@ -48,7 +48,7 @@ const Instructions = () => {
   const { assessmentId, assessmentName } = route.params;
   const [assessmentDetails, setassessmentDetails] = useState('');
   const [instructions, setinstructions] = useState('');
-
+  const [studentAssessmentId, setstudentAssessmentId] = useState('');
   // const [instructions] = useState(
   //   ' <p>This assessment consists of 50 questions and 5 sections.Each of 4 section consists of total of questions reSpectively.Your clock will be set at the server. The countdown timer at the top right corner of screen will display the remaining time available for you to complete the examination.No negative markingAll questions are of different type.All answers will be autosaved. </p>'
   // );
@@ -63,26 +63,24 @@ const Instructions = () => {
     try {
       const apiParams = { assessmentId: assessmentId };
       const res = await getAssessmentsByAssessmentIdB2b(accessToken, apiParams);
+      // console.log('getAssessmentQuestionData', res.data);
       setinstructions(res.data?.assessment.instructions);
       setassessmentDetails(res?.data);
+      setstudentAssessmentId(res.data.id);
     } catch (error) {
       if (error?.response?.status === 400) {
         notifyMessage('Assessment already submitted');
       }
-      console.error('Error from Instruction', error);
     }
   };
 
   const goToAssessmentScreen = () => {
     navigation.replace('CountdownScreen', {
       assessmentDetails,
-      assessmentId: assessmentId,
+      assessmentId: studentAssessmentId,
       assessmentName: assessmentName,
     });
   };
-
-  // console.log("assessmentDetails", assessmentDetails);
-  // console.log("instructions", instructions);
 
   // useEffect(() => {
   //   getAssessmentInstructionById();
