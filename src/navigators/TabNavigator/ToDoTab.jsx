@@ -63,6 +63,15 @@ const ToDoTab = () => {
     return dateString;
   };
 
+  const getAssignmentTag = (targetId) => {
+    const foundItem = filterHomeWorkList.find((item) => item.topicId === targetId);
+    return foundItem ? foundItem.assignmentTag : 'Assignment tag not found';
+  };
+
+  const assignData = (tId) => {
+    const foundItem = filterHomeWorkList.find((item) => item.topicId === tId);
+    return foundItem ? foundItem.assignDate : 'not found';
+  };
   return (
     <View style={[Layout.paddingForFullScreen, { paddingTop: '0%' }]}>
       <ScrollView
@@ -71,7 +80,7 @@ const ToDoTab = () => {
       >
         <View>
           {chapterList && chapterList.length ? (
-            chapterList.map((ele, index) => (
+            chapterList.map((ele) => (
               <View
                 key={ele?.displaySeq}
                 style={[
@@ -135,7 +144,7 @@ const ToDoTab = () => {
                     let topicBackgroundColor;
                     let topicColor;
 
-                    switch (filterHomeWorkList[index]?.assignmentTag) {
+                    switch (getAssignmentTag(el?.topicId)) {
                       case 'RECENTLY ACTIVATED':
                         topicBackgroundColor = '#3DD598';
                         topicColor = '#09070E';
@@ -185,12 +194,12 @@ const ToDoTab = () => {
                           ]}
                         >
                           {/* {el.timestatus} */}
-                          {filterHomeWorkList[index]?.assignmentTag === 'RECENTLY ACTIVATED'
+                          {getAssignmentTag(el?.topicId) === 'RECENTLY ACTIVATED'
                             ? 'Activated on'
-                            : filterHomeWorkList[index]?.assignmentTag === 'PENDING'
+                            : getAssignmentTag(el?.topicId) === 'PENDING'
                               ? 'Activated on'
                               : 'Reminded on'}{' '}
-                          {handleAstimatedTimeFormat(filterHomeWorkList[index]?.assignDate)}
+                          {handleAstimatedTimeFormat(assignData(el?.topicId))}
                         </Text>
                         <Text
                           style={[
@@ -209,7 +218,7 @@ const ToDoTab = () => {
                           ]}
                         >
                           {/* {el.status} */}
-                          {filterHomeWorkList[index]?.assignmentTag}
+                          {getAssignmentTag(el?.topicId)}
                         </Text>
                       </View>
                     );

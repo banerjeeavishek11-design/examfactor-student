@@ -15,9 +15,6 @@ import { notifyMessage } from '../../utils/error-toast-API';
 import { MMKV } from 'react-native-mmkv';
 import { getHomeWork } from '../../services/homeWorkService';
 
-// import chapterData from '../../data/chapterData';
-
-// var webengage = new WebEngage();
 const FILTER = {
   ALL: 'all',
   WEAK: 'weak',
@@ -28,6 +25,7 @@ const storage = new MMKV();
 
 const CurrentChapters = () => {
   const { chaperDetails, chapterName, subjectId, unitId, chapterId } = useRoute().params;
+
   const [practiceId, setPracticeId] = useState();
   const [selectedTopics, setSelectedTopics] = useState([]);
 
@@ -43,16 +41,14 @@ const CurrentChapters = () => {
     }
   }, [chaperDetails]);
 
-  useEffect(() => {}, [selectedTopics]);
-
   const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
   const scrollViewRef = useRef(null);
-  // const [coinCount, setCoinCount] = useState();
+
   const [topicData, setTopicData] = useState([chaperDetails]);
-  // const [progress, setProgress] = useState([]);
+
   const [btnText] = useState('START PRACTICE');
-  const [duration] = useState(0);
+
   const [loading, setLoading] = useState(false);
   const [buttons, setButtons] = useState([
     {
@@ -78,10 +74,6 @@ const CurrentChapters = () => {
   const [allAreaData, setAllAreaData] = useState([]);
   const [weakAreaData, setWeakAreaData] = useState([]);
   const [strongAreaData, setStrongAreaData] = useState([]);
-
-  // const chapterDataShow = useSelector((state) => {
-  //   return state?.chapterDetailsSlice?.chapterDetails;
-  // });
 
   /*  useEffect(() => {
      setTopicData(chapterDataShow);
@@ -111,9 +103,6 @@ const CurrentChapters = () => {
   const getHomeWorkDetails = (subjectId) => {
     const params = {
       subjectId: subjectId,
-      // status: status,
-      // chapterId: chapterId,
-      // topicId: topicId,
     };
     const accessToken = storage.getString('access_token');
     getHomeWork(accessToken, params)
@@ -130,19 +119,6 @@ const CurrentChapters = () => {
   // };
 
   useEffect(() => {
-    // getTopicsList().catch(notifyMessage);
-    // const accessToken = storage.getString('access_token');
-    /* chapterProgress(
-      accessToken,
-      'CUET',
-      'CUET_MATH',
-      'unit-id-1-1',
-      'chpater-id-1-1-1',
-      'CBSE_CLASS_12'
-    )
-      .then(th => {
-      })
-      .catch(notifyMessage); */
     getTopicsList().catch(notifyMessage);
   }, []);
 
@@ -161,17 +137,11 @@ const CurrentChapters = () => {
       );
 
       if (progressData.data.content[0]) {
-        // setProgress(progressData.data.content[0]);
         setPracticeId(progressData.data.content[0]?.id);
       }
       setLoading(false);
     } catch (error) {
       if (error?.response?.status === 401 || error.code === 'invalid_grant') {
-        // navigation.reset({
-        //   index: 0,
-        //   routes: [{ name: 'Login' }],
-        // });
-        // AsyncStorage.removeItem('accessToken');
         setLoading(false);
         notifyMessage('Login required');
       } else {
@@ -271,27 +241,21 @@ const CurrentChapters = () => {
   // setTopicOriginal(modTemp);
   // };
 
-  const handleCheckbox = () => {
-    // const temp = JSON.parse(JSON.stringify(topicData));
-    // const modTemp = temp.map((val) => {
-    //   if (val.data[0].id === topicId) {
-    //     val.data[0].isSelected = !val.data[0].isSelected;
-    //   }
-    //   return val;
-    // });
-    // setTopicData(modTemp);
-    // const updatedTopics = topicData[0].topics.map((topic) => {
-    //   If the current topic's ID matches the provided topicId
-    //   if (topic.topicId === topicId) {
-    //     Toggle the isSelected property
-    //     return {
-    //       ...topic,
-    //       isSelected: !topic.isSelected,
-    //     };
-    //   }
-    //   For other topics, just return them as they are
-    //   return topic;
-    // });
+  const handleCheckbox = (topicId) => {
+    const updatedTopics = topicData[0].topics.map((topic) => {
+      // If the current topic's ID matches the provided topicId
+      if (topic.topicId === topicId) {
+        // Toggle the isSelected property
+        return {
+          ...topic,
+          isSelected: !topic.isSelected,
+        };
+      }
+      // For other topics, just return them as they are
+      return topic;
+    });
+
+    setTopicData([{ ...topicData[0], topics: updatedTopics }]);
   };
 
   const handleReset = (topicId) => {
@@ -410,9 +374,6 @@ const CurrentChapters = () => {
             }
           }
         });
-
-        // Push the topic ID to the topicIds array
-        // topicIds.push(topic.topicId);
       });
     });
 
@@ -427,7 +388,6 @@ const CurrentChapters = () => {
               isSelected: true,
             };
           } else {
-            // Handle the case where topic is not an object
             return topic; // Return the original topic as it is
           }
         }),
@@ -461,7 +421,7 @@ const CurrentChapters = () => {
     <View style={[Layout.container]}>
       {loading ? (
         <View style={styles.loader}>
-          <ActivityIndicator size="large" color={Colors.buttonBackgroundColor} />
+          <ActivityIndicator size="large" color={'#7AF4FC'} />
         </View>
       ) : (
         <View style={{ height: '100%', justifyContent: 'flex-start' }}>
@@ -535,16 +495,18 @@ const CurrentChapters = () => {
             >
               {topicData && topicData.length ? (
                 topicData.map((chap, i) => (
-                  <View key={i} style={{ marginBottom: 10 }}>
+                  <View key={`chap-id-ccws-${chap.chapterId}-${i}`} style={{ marginBottom: 10 }}>
                     {chap.topics.map((topic, idx) => {
                       return (
-                        <CurrentChapterWiseStepper
-                          index={idx + 1}
-                          key={idx + 1}
-                          data={topic}
-                          handleCheckbox={handleCheckbox}
-                          handleReset={handleReset}
-                        />
+                        <View key={`topic-id-ccws-${topic.topicId}-${idx}`}>
+                          <CurrentChapterWiseStepper
+                            index={idx + 1}
+                            data={topic}
+                            handleCheckbox={handleCheckbox}
+                            handleReset={handleReset}
+                            filterWeakCheck={filterWeakCheck}
+                          />
+                        </View>
                       );
                     })}
                   </View>
@@ -580,7 +542,7 @@ const CurrentChapters = () => {
                   { color: Colors.white, opacity: Opacity.opacity },
                 ]}
               >
-                Estimated test time: {duration} mins
+                Estimated test time: {topicData[0]?.estimatedDuration} mins
               </Text>
               <TouchableOpacity onPress={handleStartPractice}>
                 <PrimaryGradient

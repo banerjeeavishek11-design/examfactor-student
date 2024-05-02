@@ -1449,7 +1449,6 @@ const ClassWork = () => {
       });
   };
 
-
   return (
     <View>
       <View style={{ backgroundColor: '#0D0D1B' }}>

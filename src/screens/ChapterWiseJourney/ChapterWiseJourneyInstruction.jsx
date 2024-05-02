@@ -26,7 +26,6 @@ const ChapterWiseJourneyInstruction = () => {
   const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
   const { subjectId, unitId, chapterId, practiceId, selectedTopics } = useRoute().params;
-  console.log(subjectId, unitId, chapterId, practiceId, selectedTopics, 'seeeee ');
 
   return (
     <View style={styles.container}>

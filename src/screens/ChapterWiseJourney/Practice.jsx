@@ -31,9 +31,6 @@ const Practice = () => {
   const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
 
-  // const { subjectId, unitId, chapterId } = useRoute().params;
-  // console.log(subjectId, unitId, chapterId, '0000');
-
   const sView = useRef();
   const [checkEdAnswer, setCheckedAnswer] = useState(false);
   const [question, setQuestion] = useState();
@@ -84,7 +81,6 @@ const Practice = () => {
   //   if (question) {
   //     createOptionStructure(question);
   //   }
-  //   console.log('question list from function',question[0]?.optionChoices)
   // }, [question]);
 
   useEffect(() => {
@@ -105,7 +101,6 @@ const Practice = () => {
 
   // useEffect(() => {
   //   if (viewSolution && sView.current) {
-  //     console.log("solution", solution);
   //     setTimeout(() => {
   //       sView.current.scrollToEnd();
   //     }, 200);
@@ -118,7 +113,6 @@ const Practice = () => {
     const accessToken = storage.getString('access_token');
     try {
       let quizData;
-      // console.log('practiceId:', practiceId);
       if (practiceId) {
         quizData = await resumeQuestion(accessToken, practiceId, selectedTopics, 'resume');
       } else {
@@ -132,20 +126,15 @@ const Practice = () => {
         );
       }
 
-      // quizData = await questionList(accessToken, 'CUET', '', subjectId, unitId, chapterId, ['']);
-      console.log('Practics API Success Data', quizData.data.question);
       if (quizData?.data) {
-        // console.log('quiz data:', quizData.data);
         setChapterName(quizData?.data?.question?.topic);
         setQuestion(quizData.data.question);
-        console.log('question ::::::::: ', question);
         createOptionStructure(quizData.data.question);
         setPracId(practiceId ? practiceId : '');
         setLoading(false);
         startTimer();
       }
     } catch (error) {
-      console.log('question list error', error);
       setLoading(false);
       if (error?.response?.status === 401 || error.code === 'invalid_grant') {
         navigation.reset({
@@ -173,7 +162,7 @@ const Practice = () => {
         answers: [...ansIds],
         duration: timeSpent,
       });
-      console.log('verify answer', res.data);
+
       setNextQuestion(res.data.question);
       setSolution(res.data.lastQuestion.solution);
       setStatus(res.data.status);
@@ -189,7 +178,6 @@ const Practice = () => {
         skippedCount: res.data.skippedCount,
       });
     } catch (error) {
-      console.log('check answer error', error);
       if (error?.response?.status === 401 || error.code === 'invalid_grant') {
         navigation.reset({
           index: 0,
@@ -213,11 +201,10 @@ const Practice = () => {
       const res = await verifyAnswer(accessToken, pracId, 'reattempt', {
         duration: 0,
       });
-      console.log('reattempt: ', res.data);
+
       setLoading(false);
       setTimeSpent(0);
     } catch (error) {
-      console.log('reattempt error', error);
       setLoading(false);
       if (error?.response?.status === 401 || error.code === 'invalid_grant') {
         navigation.reset({
@@ -234,7 +221,6 @@ const Practice = () => {
   };
 
   const createOptionStructure = (question) => {
-    // console.log('first', question);
     const id = question?.id;
     const answerChoices = question?.answerChoices;
     const modified = answerChoices?.map((ans) => {
@@ -250,7 +236,6 @@ const Practice = () => {
     });
     setOptions(modified);
   };
-  // console.log('options', options);
 
   // to start the timer
   const startTimer = () => {
@@ -322,7 +307,7 @@ const Practice = () => {
   const getCompleteText = (contentArr) => {
     if (contentArr?.length) {
       const data = contentArr.map((ques) => ques.data).join(' ');
-      // console.log(data);
+
       return data;
     }
     return '';
@@ -547,7 +532,7 @@ const Practice = () => {
                 <View style={[styles.cardContainer, styles.insightContainer]}>
                   {insight.map((val, index) => (
                     <View
-                      key={index}
+                      key={`insight-${index}`}
                       style={[
                         styles.insightContent,
                         index !== insight.length - 1 && styles.borderBottom,
@@ -680,7 +665,6 @@ const Practice = () => {
         practiceId={pracId}
         ansStats={ansStats}
         status={status}
-        // subjectId={subjectId}
       />
       {/* <ViewSolutionBottomSheet
         visible={viewSolution}

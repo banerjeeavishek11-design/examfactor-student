@@ -13,7 +13,7 @@ import { useNavigation } from '@react-navigation/native';
 import { Divider } from 'react-native-paper';
 import { TouchableOpacity } from 'react-native-gesture-handler';
 import { useSelector } from 'react-redux';
-import { useRoute } from '@react-navigation/native';
+// import { useRoute } from '@react-navigation/native';
 // import { getViewReportByAssessmentSubmitId } from "../../services/studentService";
 // import { showViewReport } from "../../store/viewReportData";
 // import { notifyMessage } from "../../utils/error-toast-API";
@@ -23,7 +23,7 @@ const FinishTestSuccess = () => {
   const { width } = useWindowDimensions();
   const [isLoading, setIsLoading] = useState(true);
   const navigation = useNavigation();
-  const { totalTime, timeSpentForEachQuestion, scholarShipTestName } = useRoute().params;
+  // const { totalTime, timeSpentForEachQuestion, scholarShipTestName } = useRoute().params;
 
   useEffect(() => {
     setTimeout(() => {

@@ -1,4 +1,4 @@
-import { StyleSheet, Text, View, Image, ActivityIndicator, Linking } from 'react-native';
+import { Text, View, Image, ActivityIndicator } from 'react-native';
 import { TouchableOpacity } from 'react-native-gesture-handler';
 import React, { useState, useEffect } from 'react';
 import { Colors, Opacity } from '../../theme/Variables';
@@ -8,24 +8,23 @@ import { ScrollView } from 'react-native-gesture-handler';
 import { Divider } from 'react-native-paper';
 import { EditProfileDetailsBottomSheet, EditAcademicDetailsBottomSheet } from '../../components';
 import { launchImageLibrary } from 'react-native-image-picker';
-import { useRoute } from '@react-navigation/native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import moment from 'moment';
-import { getMyProfile, uploadProfilePic } from '../../services/myProfileService';
+import { getMyProfile } from '../../services/myProfileService';
 import { showProfileDetails } from '../../store/profileDetails';
 import { useDispatch } from 'react-redux';
 import { notifyMessage } from '../../utils/error-toast-API';
 import RNFS from 'react-native-fs';
 import Toast from 'react-native-toast-message';
+import { MMKV } from 'react-native-mmkv';
+
+const storage = new MMKV();
 
 const ProfileDetails = () => {
   const { Layout, Images, Fonts } = useTheme();
   const getImage = Images.profile.adduserImage;
   const navigation = useNavigation();
   const dispatch = useDispatch();
-  const route = useRoute();
-  const phoneNumber = '931-356-2823';
-  // const { profile } = route.params;
 
   const [editProfileDetailsBottomSheet, setEditProfileDetailsBottomSheet] = useState(false);
   const [editAcademicDetailsBottomSheet, setEditAcademicDetailsBottomSheet] = useState(false);
@@ -33,7 +32,15 @@ const ProfileDetails = () => {
   const [loading, setLoading] = useState(false);
   const [profile, setprofile] = useState();
   const [isLoading, setIsLoading] = useState(false);
-  const [studentId, setStudentId] = useState(null);
+  // const [studentId, setStudentId] = useState(null);
+  const [studentDetails, setStudentDetails] = useState([]);
+
+  useEffect(() => {
+    const showDetails = storage.getString('studentlogindetails');
+    const subjectDetails = showDetails ? JSON.parse(showDetails) : null;
+    console.log('subjectDetails', subjectDetails);
+    setStudentDetails(subjectDetails);
+  }, []);
 
   const goToProfileScreen = () => {
     navigation.goBack();
@@ -54,11 +61,10 @@ const ProfileDetails = () => {
   // }, []);
 
   useEffect(() => {
-    const fetchData = async () => {
-      const id = await AsyncStorage.getItem('studentId');
-      setStudentId(id);
-    };
-
+    // const fetchData = async () => {
+    //   const id = await AsyncStorage.getItem('studentId');
+    //   setStudentId(id);
+    // };
     // fetchData();
   }, []);
 
@@ -77,7 +83,7 @@ const ProfileDetails = () => {
   const MAX_UPLOAD_SIZE = 2 * 1024 * 1024;
   const upload = async (imageUri, fileName, imageType) => {
     try {
-      const accessToken = await AsyncStorage.getItem('accessToken');
+      // const accessToken = await AsyncStorage.getItem('accessToken');
       const doesExit = await RNFS.exists(imageUri);
       if (doesExit) {
         const response = await fetch(imageUri);
@@ -97,7 +103,7 @@ const ProfileDetails = () => {
           name: fileName,
           type: imageType,
         });
-        const uploadResponse = await uploadProfilePic(accessToken, formData);
+        // const uploadResponse = await uploadProfilePic(accessToken, formData);
         await getMyProfileDetails();
       } else {
         Toast.show({
@@ -141,36 +147,38 @@ const ProfileDetails = () => {
       });
   };
 
-  const formattedDate = profile?.dob ? moment(profile.dob).format('DD-MM-YYYY') : '--';
+  const formattedDate = studentDetails?.dob
+    ? moment(studentDetails?.dob).format('DD-MM-YYYY')
+    : '--';
 
   const openEditModal = () => {
     setEditProfileDetailsBottomSheet(true);
   };
 
-  const maskEmail = (email) => {
-    // Split the email address into local and domain parts
-    const [localPart, domainPart] = email.split('@');
+  // const maskEmail = (email) => {
+  //   // Split the email address into local and domain parts
+  //   const [localPart, domainPart] = email.split('@');
 
-    // Keep the first and last characters of the local part
-    const maskedLocalPart =
-      localPart.length > 2
-        ? localPart[0] + '*'.repeat(localPart.length - 2) + localPart.slice(-1)
-        : localPart;
+  //   // Keep the first and last characters of the local part
+  //   const maskedLocalPart =
+  //     localPart.length > 2
+  //       ? localPart[0] + '*'.repeat(localPart.length - 2) + localPart.slice(-1)
+  //       : localPart;
 
-    // Combine the masked local part and the domain part
-    return `${maskedLocalPart}@${domainPart}`;
-  };
+  //   // Combine the masked local part and the domain part
+  //   return `${maskedLocalPart}@${domainPart}`;
+  // };
 
-  const handleCallPress = () => {
-    const phoneNumberWithPrefix = `tel:${phoneNumber}`;
-    Linking.openURL(phoneNumberWithPrefix)
-      .then((result) => {
-        console.log('Opened phone dialer successfully:', result);
-      })
-      .catch((error) => {
-        console.log('Error opening phone dialer:', error);
-      });
-  };
+  // const handleCallPress = () => {
+  //   const phoneNumberWithPrefix = `tel:${phoneNumber}`;
+  //   Linking.openURL(phoneNumberWithPrefix)
+  //     .then((result) => {
+  //       console.log('Opened phone dialer successfully:', result);
+  //     })
+  //     .catch((error) => {
+  //       console.log('Error opening phone dialer:', error);
+  //     });
+  // };
 
   const encryptNumber = (phoneNumber) => {
     // Check if the phone number is valid and has more than one digit
@@ -372,7 +380,7 @@ const ProfileDetails = () => {
                   // backgroundColor:'red',
                   borderRadius: 14,
                   marginTop: '5%',
-                  height:50
+                  height: 50,
                 },
               ]}
             >
@@ -394,7 +402,7 @@ const ProfileDetails = () => {
                   Phone number
                 </Text>
                 <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}>
-                  +91 9876543210
+                  {studentDetails?.mobileNumber}
                 </Text>
                 {/* {isPhoneNumber(studentId) ? (
                   <Text
@@ -543,7 +551,7 @@ const ProfileDetails = () => {
                       style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}
                     >
                       {/* {profile?.fullName || '--'} */}
-                      Viney Dua
+                      {studentDetails?.firstName} {studentDetails?.lastName}
                     </Text>
                   </View>
                   <Divider style={{ marginTop: '4%' }} />
@@ -569,7 +577,7 @@ const ProfileDetails = () => {
                       style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}
                     >
                       {/* {profile?.fullName || '--'} */}
-                      viney.dua@davcps.com
+                      {studentDetails?.userName}
                     </Text>
                   </View>
                   <Divider style={{ marginTop: '4%' }} />
@@ -594,12 +602,11 @@ const ProfileDetails = () => {
                     <Text
                       style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}
                     >
-                      {/* {formattedDate || '--'} */}
-                      18
+                      {formattedDate || '--'}
                     </Text>
                   </View>
                   <Divider style={{ marginTop: '4%' }} />
-                  
+
                   <View
                     style={[
                       Layout.display,
@@ -622,7 +629,7 @@ const ProfileDetails = () => {
                       style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}
                     >
                       {/* {profile?.gender || '--'} */}
-                      Male
+                      {studentDetails?.gender || '--'}
                     </Text>
                   </View>
                   <Divider style={{ marginTop: '4%' }} />
@@ -648,7 +655,7 @@ const ProfileDetails = () => {
                       style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}
                     >
                       {/* {profile?.city || '--'} */}
-                      New Delhi
+                      {'--'}
                     </Text>
                   </View>
                   <Divider style={{ marginTop: '4%' }} />
@@ -713,7 +720,7 @@ const ProfileDetails = () => {
                         ]}
                       >
                         {/* {profile?.email ? maskEmail(profile.email) : '--'} */}
-                        vin****a@gmail.com
+                        {studentDetails?.emailId || '--'}
                       </Text>
                     </View>
                   </View>
@@ -739,8 +746,7 @@ const ProfileDetails = () => {
                     <Text
                       style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}
                     >
-                      {/* {encryptNumber(profile?.guardianNumber) || '--'} */}
-                      9*****3210
+                      {encryptNumber(studentDetails?.parentMobileNumber) || '--'}
                     </Text>
                   </View>
                   <Divider style={{ marginTop: '4%' }} />
@@ -771,8 +777,7 @@ const ProfileDetails = () => {
                           { color: Colors.white, textAlign: 'right' },
                         ]}
                       >
-                        {/* {profile?.address || '--'} */}
-                        A22 DLF One, Golf Course Road, Gurgaon
+                        {studentDetails?.address || '--'}
                       </Text>
                     </View>
                   </View>
@@ -906,7 +911,7 @@ const ProfileDetails = () => {
                     Layout.row,
                     Layout.justifyContentBetween,
                     Layout.alignItemsCenter,
-                    { marginTop: '4%',marginBottom:'3%' },
+                    { marginTop: '4%', marginBottom: '3%' },
                   ]}
                 >
                   <Text
@@ -950,48 +955,48 @@ const ProfileDetails = () => {
 
 export default ProfileDetails;
 
-const styles = StyleSheet.create({
-  container: {
-    // flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  modalContainer: {
-    flex: 1,
-    justifyContent: 'flex-end',
-    backgroundColor: 'rgba(0, 0, 0, 0.9)',
-  },
-  bottomSheetContent: {
-    height: 300,
-    borderTopLeftRadius: 10,
-    borderTopRightRadius: 10,
-  },
-  center: {
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  slideIndicator: {
-    width: 88,
-    height: 8,
-    backgroundColor: '#2F2B3A',
-    borderRadius: 20,
-    alignSelf: 'center',
-  },
+// const styles = StyleSheet.create({
+//   container: {
+//     // flex: 1,
+//     justifyContent: 'center',
+//     alignItems: 'center',
+//   },
+//   modalContainer: {
+//     flex: 1,
+//     justifyContent: 'flex-end',
+//     backgroundColor: 'rgba(0, 0, 0, 0.9)',
+//   },
+//   bottomSheetContent: {
+//     height: 300,
+//     borderTopLeftRadius: 10,
+//     borderTopRightRadius: 10,
+//   },
+//   center: {
+//     display: 'flex',
+//     alignItems: 'center',
+//     justifyContent: 'center',
+//   },
+//   slideIndicator: {
+//     width: 88,
+//     height: 8,
+//     backgroundColor: '#2F2B3A',
+//     borderRadius: 20,
+//     alignSelf: 'center',
+//   },
 
-  button: {
-    backgroundColor: Colors.buttonBackgroundColor,
-    padding: 10,
-    paddingTop: 11,
-    borderRadius: 9,
-    alignItems: 'center',
-  },
-  // loader: {
-  //   minHeight: "100%",
-  //   display: "flex",
-  //   justifyContent: "center",
-  //   alignItems: "center",
-  // },
-});
+//   button: {
+//     backgroundColor: Colors.buttonBackgroundColor,
+//     padding: 10,
+//     paddingTop: 11,
+//     borderRadius: 9,
+//     alignItems: 'center',
+//   },
+//   // loader: {
+//   //   minHeight: "100%",
+//   //   display: "flex",
+//   //   justifyContent: "center",
+//   //   alignItems: "center",
+//   // },
+// });
 
 // 'https://cdn3.iconfinder.com/data/icons/3d-printing-icon-set/512/User.png'

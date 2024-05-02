@@ -1,16 +1,3 @@
-/* eslint-disable indent */
-/* eslint-disable quotes */
-/* eslint-disable prettier/prettier */
-/* eslint-disable @typescript-eslint/no-unused-vars */
-// import { StyleSheet, Text, View } from 'react-native';
-// import React, { useState } from 'react';
-// import SimpleLineIcons from 'react-native-vector-icons/SimpleLineIcons';
-// import AntDesign from 'react-native-vector-icons/AntDesign';
-// import FontAwesome from 'react-native-vector-icons/FontAwesome';
-// import { useTheme } from '../../hooks';
-// import { TouchableOpacity } from 'react-native-gesture-handler';
-// import { Colors } from '../../theme/Variables';
-
 // const ChapterWiseStepper = (props) => {
 //   const { Layout, Fonts } = useTheme();
 //   const { data, handleCheckbox, handleReset } = props;
@@ -209,27 +196,24 @@ import { StyleSheet, Text, View } from 'react-native';
 import React, { useEffect, useState } from 'react';
 import SimpleLineIcons from 'react-native-vector-icons/SimpleLineIcons';
 import AntDesign from 'react-native-vector-icons/AntDesign';
-import FontAwesome from 'react-native-vector-icons/FontAwesome';
 import { useTheme } from '../../hooks';
 import { TouchableOpacity } from 'react-native-gesture-handler';
 import { Colors } from '../../theme/Variables';
-import { color } from 'react-native-elements/dist/helpers';
 
-const ChapterWiseStepper = (data, handleCheckbox, handleReset) => {
+const ChapterWiseStepper = (props) => {
   const { Layout, Fonts } = useTheme();
-  // const { data, handleCheckbox, handleReset } = props;
-  // console.log('9999', data);
+  const { data, handleCheckbox, filterWeakCheck } = props;
 
-  const [open, setOpen] = useState(false);
-  // const {chapterid, chaptername, completedStatus, topics } = data;
-
-  const [topicDetails, setTopicDetails] = useState(data.data);
-  let i = 0;
+  const [topicDetails, setTopicDetails] = useState(data);
+  const [filterDetails, setFilterDetails] = useState([]);
 
   useEffect(() => {
-    setTopicDetails(data.data);
-    // console.log('topicDetails', data.data);
+    setTopicDetails(data);
   }, [data]);
+
+  useEffect(() => {
+    setFilterDetails(filterWeakCheck);
+  }, [filterWeakCheck]);
 
   // const renderName = (ele) => {
   //   if (open) {
@@ -330,129 +314,12 @@ const ChapterWiseStepper = (data, handleCheckbox, handleReset) => {
     );
   };
 
-  const toggleOpen = () => {
-    setOpen((prev) => !prev);
+  const getAssignmentTag = (targetId) => {
+    const foundItem = filterDetails.find((item) => item.topicId === targetId);
+    return foundItem ? foundItem.assignmentTag : '';
   };
 
   return (
-    // <View>
-    //   <View style={[
-    //     Layout.fullWidth,
-    //     Layout.paddingForCard,
-    //     Layout.autoHeight,
-    //     {
-    //       backgroundColor: Colors.CardBackgroundColor,
-    //       borderRadius: 14,
-    //       height: 'auto'
-    //     },
-    //   ]}
-    //   >
-    //     <View style={[{ display: 'flex', marginTop: 10 }, Layout.col]}>
-    //       <View
-    //         style={[
-    //           { display: 'flex' },
-    //           Layout.row,
-    //           Layout.justifyContentBetween,
-    //         ]}
-    //       >
-    //         <View style={[{ display: 'flex', width: '95%' }, Layout.row]}>
-    //           <View style={{ alignItems: 'center' }}>
-    //             <TouchableOpacity
-    //               // onPress={() => handleCheckbox(ele.id)}
-    //               style={[
-    //                 // ele.isSelected ?
-    //                 styles.checkBox
-    //                 // : styles.uncheckBox,
-    //               ]}
-    //             >
-    //               <AntDesign name='check' color={'black'} size={15} />
-    //             </TouchableOpacity>
-
-    //           </View>
-    //           <View
-    //             style={[
-    //               Layout.row,
-    //               Layout.justifyContentBetween,
-    //               { width: '100%' },
-    //             ]}
-    //           >
-    //             <TouchableOpacity
-    //               activeOpacity={1}
-    //               style={{
-    //                 marginLeft: '5%',
-    //                 top: -3,
-    //                 flexDirection: 'row',
-    //                 gap: 5,
-    //                 // alignItems: 'center',
-    //               }}
-    //             // onPress={toggleOpen}
-    //             >
-    //               <Text
-    //                 style={[
-    //                   styles.stepperText,
-    //                   Fonts.fontSizeTiny,
-    //                   Fonts.fontWeightSmall,
-    //                   {
-    //                     color: '#FFFFFF',
-    //                     // maxWidth:
-    //                     //   ele.topicId && ele.completedStatus
-    //                     //     ? '91%'
-    //                     //     : '95%',
-    //                   },
-    //                 ]}
-    //               >
-    //                 {topicDetails.topicname}
-    //               </Text>
-
-    //             </TouchableOpacity>
-
-    //             <TouchableOpacity
-    //               style={{ top: -3 }}
-    //             // onPress={() => handleReset(ele.topicId)}
-    //             >
-    //               <SimpleLineIcons
-    //                 name='reload'
-    //                 color={Colors.white}
-    //                 size={18}
-    //               />
-    //             </TouchableOpacity>
-
-    //           </View>
-
-    //         </View>
-
-    //       </View>
-
-    //       {/* {topicDetails.topicchildren.map((ele))}
-    //       <Text style={{ color: 'white' }}>{ele.subtopicname}</Text> */}
-
-    //       <Text
-    //         style={[
-    //           styles.stepperText,
-    //           Fonts.fontSizeSmall,
-    //           Fonts.fontWeightSmall,
-    //           { color: '#3DD598' }
-    //           // {
-    //           //   color: ele.completedStatus ? '#3DD598' : '#96A7AF',
-    //           // },
-    //         ]}
-    //       >{'Rest and Motion'}</Text>
-    //       <Text
-    //         style={[
-    //           styles.stepperText,
-    //           Fonts.fontSizeSmall,
-    //           Fonts.fontWeightSmall,
-    //           { color: '#3DD598' }
-    //           // {
-    //           //   color: ele.completedStatus ? '#3DD598' : '#96A7AF',
-    //           // },
-    //         ]}
-    //       >{'Distance and Displacement'}</Text>
-
-    //     </View>
-    //   </View>
-    // </View>
-
     <View style={{ flexDirection: 'row' }}>
       <View
         style={[
@@ -473,15 +340,8 @@ const ChapterWiseStepper = (data, handleCheckbox, handleReset) => {
             <View style={[{ display: 'flex', width: '95%' }, Layout.row]}>
               <View style={{ alignItems: 'center' }}>
                 <TouchableOpacity
-                  onPress={() =>
-                    // console.log(topicDetails?.topicId)
-                    handleCheckbox(topicDetails?.topicId)
-                  }
-                  style={[
-                    // topicDetails.isSelected ?
-                    styles.checkBox,
-                    // : styles.uncheckBox,
-                  ]}
+                  onPress={() => handleCheckbox(topicDetails?.topicId)}
+                  style={[topicDetails.isSelected ? styles.checkBox : styles.uncheckBox]}
                 >
                   <AntDesign name="check" color={'black'} size={15} />
                 </TouchableOpacity>
@@ -496,7 +356,6 @@ const ChapterWiseStepper = (data, handleCheckbox, handleReset) => {
                     gap: 5,
                     alignSelf: 'center',
                   }}
-                  // onPress={toggleOpen}
                 >
                   <Text
                     style={[
@@ -522,14 +381,42 @@ const ChapterWiseStepper = (data, handleCheckbox, handleReset) => {
             </View>
           </View>
 
+          <View
+            style={{
+              paddingHorizontal: 6,
+              backgroundColor:
+                getAssignmentTag(topicDetails?.topicId) === 'RECENTLY ACTIVATED'
+                  ? '#3DD598'
+                  : getAssignmentTag(topicDetails?.topicId) === 'REMINDED'
+                    ? '#D6872A'
+                    : '#EB5E21',
+              borderRadius: 3,
+              justifyContent: 'center',
+              position: 'absolute',
+              top: -32,
+            }}
+          >
+            <Text
+              style={{
+                fontSize: 10,
+                color:
+                  getAssignmentTag(topicDetails?.topicId) === 'RECENTLY ACTIVATED'
+                    ? Colors.black
+                    : getAssignmentTag(topicDetails?.topicId) === 'REMINDED'
+                      ? Colors.white
+                      : Colors.white,
+                fontWeight: '700',
+                textAlign: 'center',
+              }}
+            >
+              {getAssignmentTag(topicDetails?.topicId)}
+            </Text>
+          </View>
           {topicDetails &&
             topicDetails.subTopics &&
-            topicDetails.subTopics.map((ele, index) => (
-              <>
-                <View
-                  key={index}
-                  style={[Layout.row, { alignItems: 'center', paddingHorizontal: 3 }]}
-                >
+            topicDetails.subTopics.map((ele) => (
+              <View key={`sti-${ele?.subTopicId}`}>
+                <View style={[Layout.row, { alignItems: 'center', paddingHorizontal: 3 }]}>
                   {renderSphere()}
                   {renderLine()}
                   <Text
@@ -544,29 +431,7 @@ const ChapterWiseStepper = (data, handleCheckbox, handleReset) => {
                     {ele?.subTopicDesc}
                   </Text>
                 </View>
-
-                <View
-                  style={{
-                    paddingHorizontal: 6,
-                    backgroundColor: '#3DD598',
-                    borderRadius: 3,
-                    justifyContent: 'center',
-                    position: 'absolute',
-                    top: -32,
-                  }}
-                >
-                  <Text
-                    style={{
-                      fontSize: 10,
-                      Colors: Colors.black,
-                      fontWeight: '700',
-                      textAlign: 'center',
-                    }}
-                  >
-                    Recently Activated
-                  </Text>
-                </View>
-              </>
+              </View>
             ))}
         </View>
       </View>
@@ -635,7 +500,6 @@ const styles = StyleSheet.create({
   stepperBoxVerticalLine: {
     width: 1.5,
     height: 30,
-    // backgroundColor: '#3DD598',
   },
 
   checkBox: {

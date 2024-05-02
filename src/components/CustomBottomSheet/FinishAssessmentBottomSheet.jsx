@@ -302,8 +302,8 @@ const FinishAssessmentBottomSheet = (props) => {
               <View style={{ flex: 1, justifyContent: 'flex-end' }}>
                 <TouchableOpacity
                   onPress={() => {
-                    setSubmittedManually(true);
-                    goToFinishTestSuccessScreen();
+                    // setSubmittedManually(true);
+                    // goToFinishTestSuccessScreen();
                   }}
                   disabled={submitting}
                 >
