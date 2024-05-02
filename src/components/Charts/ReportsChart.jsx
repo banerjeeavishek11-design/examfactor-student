@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { View, Text } from 'react-native';
 import { Svg, Path } from 'react-native-svg';
 import { Colors, Opacity } from '../../theme/Variables';
@@ -8,12 +8,42 @@ import { useSelector } from 'react-redux';
 const ReportsChart = () => {
   const { Layout, Images, Fonts } = useTheme();
   const viewReportDetails = useSelector((state) => state.viewReportData.viewReportContainer);
+  const [correct, setCorrect] = useState('');
+  const [inCorrect, setIncorrect] = useState('');
+  const [unAttemptedCount, setUnAttemptedCount] = useState('');
+  const [notVisited, setNotVisited] = useState('');
+
+  console.log('viewReportDetails', viewReportDetails);
+  useEffect(() => {
+    console.log(
+      'gg',
+      viewReportDetails?.numberOfQuestions ||
+        0 - (viewReportDetails?.answeredCount || 0 + viewReportDetails?.unAttemptedCount || 0)
+    );
+    console.log('viewReportDetails', viewReportDetails);
+    setCorrect(viewReportDetails?.correctCount);
+    setIncorrect(viewReportDetails?.incorrectCount);
+    setUnAttemptedCount(viewReportDetails?.unAttemptedCount);
+    setNotVisited(
+      viewReportDetails?.numberOfQuestions ||
+        0 - (viewReportDetails?.answeredCount || 0 + viewReportDetails?.unAttemptedCount || 0)
+    );
+  }, [viewReportDetails]);
+
+  // const questionStatus = {
+  //   correct: viewReportDetails?.correctCount,
+  //   incorrect: viewReportDetails?.incorrectCount,
+  //   unAttemptedCount: viewReportDetails?.unAttemptedCount,
+  //   notVisited:
+  //     viewReportDetails?.numberOfQuestions -
+  //     (viewReportDetails?.answeredCount + viewReportDetails?.unAttemptedCount),
+  // };
 
   const questionStatus = {
-    correct: 10,
-    incorrect: 20,
-    unAttemptedCount: 25,
-    notvisite:45
+    correct: correct || '',
+    incorrect: inCorrect || '',
+    unAttemptedCount: unAttemptedCount || '',
+    notVisited: notVisited || 1,
   };
   const totalQuestions = Object.values(questionStatus).reduce((sum, value) => sum + value, 0);
 
@@ -91,8 +121,7 @@ const ReportsChart = () => {
                 },
               ]}
             >
-              {/* {viewReportDetails.numberOfQuestions} */}
-              100
+              {viewReportDetails?.numberOfQuestions || 0}
             </Text>
             <Text
               style={[
@@ -111,9 +140,7 @@ const ReportsChart = () => {
           </View>
         </Svg>
       </View>
-      <View
-        style={[{ marginTop: '0%', justifyContent: 'center', width: '40%' }]}
-      >
+      <View style={[{ marginTop: '0%', justifyContent: 'center', width: '40%' }]}>
         <View style={[Layout.rowHCenter, { left: 5 }]}>
           <View
             style={[
@@ -136,7 +163,7 @@ const ReportsChart = () => {
               },
             ]}
           >
-            Correct (10)
+            Correct ({viewReportDetails?.correctCount || 0})
           </Text>
         </View>
         <View style={[Layout.rowHCenter, { left: 5, marginTop: '10%' }]}>
@@ -161,7 +188,7 @@ const ReportsChart = () => {
               },
             ]}
           >
-            Incorrect (20)
+            Incorrect ({viewReportDetails?.incorrectCount || 0})
           </Text>
         </View>
         <View style={[Layout.rowHCenter, { left: 5, marginTop: '10%' }]}>
@@ -187,7 +214,7 @@ const ReportsChart = () => {
               },
             ]}
           >
-            Unattempted (25)
+            Unattempted ({viewReportDetails?.unAttemptedCount || 0})
           </Text>
         </View>
 
@@ -214,7 +241,7 @@ const ReportsChart = () => {
               },
             ]}
           >
-            Not visited (45)
+            Not visited {notVisited || 0}
           </Text>
         </View>
       </View>

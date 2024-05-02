@@ -355,7 +355,7 @@ const Instructions = () => {
           </View>
         ) : ( */}
         <View style={[styles.footerContainer]}>
-          {assessmentDetails?.assessment?.assessmentSections[0]?.sectionName != '' && (
+          {assessmentDetails  && (
             <TouchableOpacity
               style={[
                 styles.enrollBtn,

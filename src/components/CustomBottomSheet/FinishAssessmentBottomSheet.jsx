@@ -18,9 +18,9 @@ const FinishAssessmentBottomSheet = (props) => {
   const {
     finishAssessmentBottomSheet,
     setFinishAssessmentBottomSheet,
-    // goToFinishTestSuccessScreen,
+    goToFinishTestSuccessScreen,
     sectionQustions,
-    // setSubmittedManually,
+    setSubmittedManually,
     submitting,
     scholarShipTestName,
   } = props;

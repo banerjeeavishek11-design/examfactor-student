@@ -1,6 +1,6 @@
 import { StyleSheet, Text, View, ScrollView, Image } from 'react-native';
 import { TouchableOpacity } from 'react-native-gesture-handler';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Divider } from 'react-native-paper';
 import { Colors, Opacity } from '../../theme/Variables';
 import { useTheme } from '../../hooks';
@@ -9,27 +9,36 @@ import { useNavigation } from '@react-navigation/native';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import { useRoute } from '@react-navigation/native';
 import { Reportcharts } from '../../components';
+import { notifyMessage } from '../../utils/error-toast-API';
+import { MMKV } from 'react-native-mmkv';
+import { getViewReportByStudentClassWorkId } from '../../services/reportQuestionService';
+import { showViewReport } from '../../store/viewReportData';
+const storage = new MMKV();
 
 const Report = () => {
   const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
   const route = useRoute();
   const dispatch = useDispatch();
-  const { sessionId, assessmentId, totalTime } = route.params || {};
+  const { sessionId, assessmentId, totalTime, studentClassWorkId } = route.params || {};
   const [isLoading, setIsLoading] = useState(true);
-  const [reportDetailsData, setReportDetailsData] = useState();
-  const [leaderBoardDetails, setLeaderBoardDetails] = useState([]);
-  const [studentId, setStudentId] = useState(null);
-  const [scoreFromProduct, setScoreFromProduct] = useState();
-  const [studentIdIndex, setStudentIdIndex] = useState();
-  const [specificStudentId, setSpecificStudentId] = useState();
+  const [reportDetailsData, setReportDetailsData] = useState([]);
+  // const [leaderBoardDetails, setLeaderBoardDetails] = useState([]);
+  // const [studentId, setStudentId] = useState(null);
+  // const [scoreFromProduct, setScoreFromProduct] = useState();
+  // const [studentIdIndex, setStudentIdIndex] = useState();
+  // const [specificStudentId, setSpecificStudentId] = useState();
 
   // const getSubmittedData = useSelector(
   //   (state) => state.assessmentSubmitData.getAssessmentSubmitData
   // );
 
+  useEffect(() => {
+    getReportDetails();
+  }, [studentClassWorkId]);
+
   // useEffect(() => {
-  //   fetchData();
+
   // }, []);
 
   // const fetchData = async () => {
@@ -39,6 +48,31 @@ const Report = () => {
   //     console.error('Error fetching data:', error);
   //   }
   // };
+
+  const getReportDetails = () => {
+    setIsLoading(true);
+    const accessToken = storage.getString('access_token');
+    getViewReportByStudentClassWorkId(accessToken, studentClassWorkId)
+      .then((res) => {
+        console.log('11', res);
+        dispatch(showViewReport(res.data));
+        setReportDetailsData(res.data);
+        setIsLoading(false);
+      })
+      .catch((error) => {
+        setIsLoading(false);
+        if (error?.response?.status === 401 || error.code === 'invalid_grant') {
+          navigation.reset({
+            index: 0,
+            routes: [{ name: 'Login' }],
+          });
+          // AsyncStorage.removeItem('accessToken');
+          notifyMessage('Login required');
+        } else {
+          notifyMessage('Something went wrong while Featching ReportDetails');
+        }
+      });
+  };
 
   // const getReportDetails = async () => {
   //   setIsLoading(true);
@@ -129,15 +163,6 @@ const Report = () => {
   //   });
   // };
 
-  const displayedData = [
-    {
-      id: 1,
-    },
-    {
-      id: 2,
-    },
-  ];
-
   const demoLeaderBoard = [
     {
       id: 1,
@@ -219,7 +244,7 @@ const Report = () => {
               },
             ]}
           >
-            Report: 2.1 Science - Thermodynamics
+            Report: {reportDetailsData?.assessmentName || ''}
           </Text>
         </View>
         <ScrollView
@@ -251,7 +276,7 @@ const Report = () => {
                   Layout.alignItemsCenter,
                   Layout.justifyContentBetween,
                 ]}
-              // onPress={()=> navigation.navigate('SolutionScreen')}
+                // onPress={()=> navigation.navigate('SolutionScreen')}
               >
                 <Text
                   style={[
@@ -314,7 +339,7 @@ const Report = () => {
                   Score
                 </Text>
                 <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightTiny, { color: Colors.white }]}>
-                  80/100
+                  {reportDetailsData?.score || ''}/{reportDetailsData?.fullMark || ''}
                 </Text>
               </View>
             </View>
@@ -341,7 +366,7 @@ const Report = () => {
                   Accuracy
                 </Text>
                 <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightTiny, { color: Colors.white }]}>
-                  50%
+                  {reportDetailsData?.accuracy || ''}%
                 </Text>
               </View>
             </View>
@@ -374,7 +399,7 @@ const Report = () => {
                   Percentage
                 </Text>
                 <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightTiny, { color: Colors.white }]}>
-                  70%
+                  {reportDetailsData?.percentage || ''}%
                 </Text>
               </View>
             </View>
@@ -400,7 +425,7 @@ const Report = () => {
                   Percentile
                 </Text>
                 <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightTiny, { color: Colors.white }]}>
-                  20
+                  {reportDetailsData?.percentile || ''}
                 </Text>
               </View>
             </View>
@@ -411,7 +436,7 @@ const Report = () => {
                 Layout.display,
                 Layout.row,
                 Layout.justifyContentBetween,
-                { marginTop: '5%', },
+                { marginTop: '5%' },
               ]}
             >
               <Text
@@ -426,13 +451,13 @@ const Report = () => {
               </Text>
               <TouchableOpacity
                 onPress={() => navigation.navigate('LeaderboardScreen')}
-                style={{ flexDirection: 'row'}}
+                style={{ flexDirection: 'row' }}
               >
                 <Text
                   style={[
                     Fonts.fontSizeTiny,
                     Fonts.fontWeightLarge,
-                    { color: Colors.buttonTextColor,top:1.5, },
+                    { color: Colors.buttonTextColor, top: 1.5 },
                   ]}
                 >
                   SEE ALL
@@ -552,7 +577,7 @@ const Report = () => {
                           backgroundColor: Colors.white,
                         }}
                       >
-                        <View
+                        {/* <View
                           style={{
                             width:
                               reportDetailsData?.percentage < 0
@@ -562,7 +587,7 @@ const Report = () => {
                             borderRadius: 6,
                             backgroundColor: Colors.correctAnswerColor,
                           }}
-                        ></View>
+                        ></View> */}
                       </View>
                       <Text
                         style={[
@@ -622,7 +647,7 @@ const Report = () => {
                           backgroundColor: Colors.white,
                         }}
                       >
-                        <View
+                        {/* <View
                           style={{
                             width:
                               reportDetailsData?.percentage < 0
@@ -632,7 +657,7 @@ const Report = () => {
                             borderRadius: 6,
                             backgroundColor: Colors.correctAnswerColor,
                           }}
-                        ></View>
+                        ></View> */}
                       </View>
                       <Text
                         style={[

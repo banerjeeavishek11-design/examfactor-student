@@ -10,3 +10,13 @@ export const reportIndividualQuestions = async (token, values) => {
     },
   });
 };
+
+export const getViewReportByStudentClassWorkId = async (token, studentClassWorkId) => {
+  return await api.get(`${studentService}/v1/my-classWork/${studentClassWorkId}`, {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${token}`,
+      Host: host,
+    },
+  });
+};

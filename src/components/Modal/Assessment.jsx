@@ -538,7 +538,7 @@ const Assessment = () => {
                   ]}
                 >
                   {/* {`+${assessmentInstruction[0].positive} marks`} */}
-                  +1 marks
+                  +5 marks
                 </Text>
               </View>
               <View
