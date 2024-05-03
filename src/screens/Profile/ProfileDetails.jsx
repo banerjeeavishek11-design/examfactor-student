@@ -38,7 +38,6 @@ const ProfileDetails = () => {
   useEffect(() => {
     const showDetails = storage.getString('studentlogindetails');
     const subjectDetails = showDetails ? JSON.parse(showDetails) : null;
-    console.log('subjectDetails', subjectDetails);
     setStudentDetails(subjectDetails);
   }, []);
 

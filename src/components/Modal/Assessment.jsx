@@ -20,6 +20,8 @@ import { GoalChangeConfirmationBottomSheet, ContentParser } from '../../componen
 import { PrimaryGradient, MathJax, Timer } from '../../components';
 import { notifyMessage } from '../../utils/error-toast-API';
 import { MMKV } from 'react-native-mmkv';
+import { storeAssessmentSubmitData } from '../../store/assessmentSubmitData';
+import { useDispatch } from 'react-redux';
 
 const storage = new MMKV();
 
@@ -72,7 +74,7 @@ const Assessment = () => {
     useState(false);
   const [totalAnswered, setTotalAnswered] = useState(0);
   const [activeIndex, setActiveIndex] = useState(0);
-
+  const dispatch = useDispatch();
   const mmlOptions = {
     styles: {
       '#formula': {
@@ -133,8 +135,7 @@ const Assessment = () => {
         }
       );
       let sectionQuestionsObj = {
-        // sectionId: sectionId,
-        sectionName: sectionName,
+        sectionId: sectionName,
         answers: [...allSectionsQuestionsAfterAddProperty],
       };
       setQuestionAfterAddProperty(sectionQuestionsObj);
@@ -321,7 +322,7 @@ const Assessment = () => {
       try {
         const res = await assessmentSubmit(accessToken, getIdFromInstruction, submitBody);
         setSubmitting(false);
-        // dispatch(storeAssessmentSubmitData(res.data));
+        dispatch(storeAssessmentSubmitData(res.data));
         // await AsyncStorage.setItem('assessmentSubmitData', JSON.stringify(res.data));
         setFinishAssessmentBottomSheet(false);
         setIsLoading(false);

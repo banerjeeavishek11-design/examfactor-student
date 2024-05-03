@@ -13,31 +13,15 @@ const ReportsChart = () => {
   const [unAttemptedCount, setUnAttemptedCount] = useState('');
   const [notVisited, setNotVisited] = useState('');
 
-  console.log('viewReportDetails', viewReportDetails);
   useEffect(() => {
-    console.log(
-      'gg',
-      viewReportDetails?.numberOfQuestions ||
-        0 - (viewReportDetails?.answeredCount || 0 + viewReportDetails?.unAttemptedCount || 0)
-    );
-    console.log('viewReportDetails', viewReportDetails);
     setCorrect(viewReportDetails?.correctCount);
     setIncorrect(viewReportDetails?.incorrectCount);
     setUnAttemptedCount(viewReportDetails?.unAttemptedCount);
     setNotVisited(
-      viewReportDetails?.numberOfQuestions ||
-        0 - (viewReportDetails?.answeredCount || 0 + viewReportDetails?.unAttemptedCount || 0)
+      viewReportDetails?.numberOfQuestions -
+        (viewReportDetails?.answeredCount || 0 + viewReportDetails?.unAttemptedCount || 0)
     );
   }, [viewReportDetails]);
-
-  // const questionStatus = {
-  //   correct: viewReportDetails?.correctCount,
-  //   incorrect: viewReportDetails?.incorrectCount,
-  //   unAttemptedCount: viewReportDetails?.unAttemptedCount,
-  //   notVisited:
-  //     viewReportDetails?.numberOfQuestions -
-  //     (viewReportDetails?.answeredCount + viewReportDetails?.unAttemptedCount),
-  // };
 
   const questionStatus = {
     correct: correct || '',

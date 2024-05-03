@@ -4,7 +4,7 @@ import { useTheme } from '../../hooks';
 import { Colors, Opacity } from '../../theme/Variables';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import { Header } from '../../components';
-import { useNavigation } from '@react-navigation/native';
+import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import { MMKV } from 'react-native-mmkv';
 import { notifyMessage } from '../../utils/error-toast-API';
 import { getClassWork } from '../../services/getClassWorkService';
@@ -29,19 +29,21 @@ const ClassWork = () => {
   const [completedData, setCompletedData] = useState([]);
   const [missedData, setMissedData] = useState([]);
 
-  useEffect(() => {
-    const showDetails = storage.getString('studentlogindetails');
-    const subjectDetails = showDetails ? JSON.parse(showDetails) : null;
-    setGradeId(subjectDetails?.gradeId);
-    setSectionId(subjectDetails?.partnerSectionId);
+  useFocusEffect(
+    React.useCallback(() => {
+      const showDetails = storage.getString('studentlogindetails');
+      const subjectDetails = showDetails ? JSON.parse(showDetails) : null;
+      setGradeId(subjectDetails?.gradeId);
+      setSectionId(subjectDetails?.partnerSectionId);
 
-    setSubjectListData([
-      { displaySeq: '0', active: true, name: 'All', subjectId: '' },
-      ...(subjectDetails && subjectDetails.subjectList ? subjectDetails.subjectList : []),
-    ]);
-    setSelectedSubject('All');
-    getChapter('');
-  }, []);
+      setSubjectListData([
+        { displaySeq: '0', active: true, name: 'All', subjectId: '' },
+        ...(subjectDetails && subjectDetails.subjectList ? subjectDetails.subjectList : []),
+      ]);
+      setSelectedSubject('All');
+      getChapter('');
+    }, [])
+  );
 
   const getChapter = (subjectId) => {
     const accessToken = storage.getString('access_token');
@@ -74,7 +76,6 @@ const ClassWork = () => {
     navigation.navigate('ReportScreen', { studentClassWorkId });
   };
 
-  // console.log("completedData", completedData);
   return (
     <View>
       <View style={{ backgroundColor: '#0D0D1B' }}>

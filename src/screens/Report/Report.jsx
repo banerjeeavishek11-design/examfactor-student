@@ -37,24 +37,11 @@ const Report = () => {
     getReportDetails();
   }, [studentClassWorkId]);
 
-  // useEffect(() => {
-
-  // }, []);
-
-  // const fetchData = async () => {
-  //   try {
-  //     await getReportDetails();
-  //   } catch (error) {
-  //     console.error('Error fetching data:', error);
-  //   }
-  // };
-
   const getReportDetails = () => {
     setIsLoading(true);
     const accessToken = storage.getString('access_token');
     getViewReportByStudentClassWorkId(accessToken, studentClassWorkId)
       .then((res) => {
-        console.log('11', res);
         dispatch(showViewReport(res.data));
         setReportDetailsData(res.data);
         setIsLoading(false);
