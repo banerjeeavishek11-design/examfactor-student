@@ -50,15 +50,12 @@ const ScholarShipTestInstructionBottomSheet = (props) => {
     const accessToken = await AsyncStorage.getItem('accessToken');
     getScholarShipTestInstructionDetails(accessToken, queryParams)
       .then((res) => {
-        console.log('res From ScholarShip', res.data.assessment);
         setAssessmentInstruction(res.data.assessment);
         getScholarShipInstructionsById(res?.data?.assessment?.id);
         setIsLoading(false);
       })
       .catch((error) => {
-        console.log('error From Scholarship Instruction', error.response.data.message);
         if (error.code === 'invalid_grant') {
-          console.log('assessmentsErr', error, error.code);
           navigation.reset({
             index: 0,
             routes: [{ name: 'Login' }],
@@ -84,7 +81,6 @@ const ScholarShipTestInstructionBottomSheet = (props) => {
         setIsLoading(false);
       })
       .catch((error) => {
-        console.log('assessmentInstruction', error);
         if (error?.response?.status === 401 || error.code === 'invalid_grant') {
           navigation.reset({
             index: 0,

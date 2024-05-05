@@ -1,4 +1,3 @@
-/* eslint-disable prettier/prettier */
 import {
   StyleSheet,
   Text,
@@ -15,13 +14,11 @@ import { useTheme } from '../../hooks';
 import { useNavigation } from '@react-navigation/native';
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
 import Entypo from 'react-native-vector-icons/Entypo';
-import Tripledot from 'react-native-vector-icons/Entypo';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import { Divider } from 'react-native-paper';
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import { useSelector, useDispatch } from 'react-redux';
+import { useSelector } from 'react-redux';
 import { QuestionGridBottomSheet, BookmarkAndReportBottomSheet } from '../../components';
-import { testAllQuestionSolution } from '../../services/testViewSolutionService';
+// import { testAllQuestionSolution } from '../../services/testViewSolutionService';
 import { PrimaryGradient, MathJax, QuestionTable, ContentParser } from '../../components';
 // import { FontAwesome } from '@expo/vector-icons';
 
@@ -36,15 +33,8 @@ const Solution = () => {
   const [isLoading, setIsLoading] = useState(true);
   const [questionSolution, setQuestionsolution] = useState([]);
   const [questionContent, setQuestionContent] = useState([]);
-  const [buttons, setButtons] = useState([
-    { id: 1, text: 'All', active: true },
-    { id: 2, text: 'Correct', active: false },
-    { id: 3, text: 'Incorrect', active: false },
-  ]);
 
   const viewReportDetails = useSelector((state) => state.viewReportData.viewReportContainer);
-
-  console.log('viewReportDetails', viewReportDetails);
 
   const mmlOptions = {
     styles: {
@@ -72,26 +62,17 @@ const Solution = () => {
     return () => clearTimeout(loaderTimeout);
   }, []);
 
-  // useEffect(() => {
-  //   if (viewReportDetails.sections[sectionIndex].questions) {
-  //     setQuestionContent(allQuestionsContent());
-  //   }
-  // }, [viewReportDetails.sections[sectionIndex].questions, currentQuestionIndexFromSolution]);
+  useEffect(() => {
+    if (viewReportDetails.sections[sectionIndex].questions) {
+      setQuestionContent(allQuestionsContent());
+    }
+  }, [viewReportDetails.sections[sectionIndex].questions, currentQuestionIndexFromSolution]);
 
-  // useEffect(() => {
-  //   if (viewReportDetails?.sections[sectionIndex].answers) {
-  //     setQuestionsolution(viewReportDetails?.sections[sectionIndex].answers);
-  //   }
-  // }, []);
-
-  const handleButtonPress = (id) => {
-    setButtons((prevButtons) =>
-      prevButtons.map((button) => ({
-        ...button,
-        active: button.id === id,
-      }))
-    );
-  };
+  useEffect(() => {
+    if (viewReportDetails?.sections[sectionIndex].answers) {
+      setQuestionsolution(viewReportDetails?.sections[sectionIndex].answers);
+    }
+  }, []);
 
   const getCurrentQuestionIndex = (i) => {
     setCurrentQuestionIndexFromSolution(i);
@@ -101,7 +82,7 @@ const Solution = () => {
   const allQuestionsContent = () => {
     const qcs = viewReportDetails.sections[sectionIndex].questions
       ? viewReportDetails.sections[sectionIndex].questions[currentQuestionIndexFromSolution]
-        ?.questionContents
+          ?.questionContents
       : null;
     if (!qcs) return [];
 
@@ -167,36 +148,36 @@ const Solution = () => {
     return { color: 'rgba(255, 255, 255, 0.2)' };
   };
 
-  // const allQuestionsSolutions = () => {
-  //   const qcs = viewReportDetails.sections[sectionIndex].questions[currentQuestionIndexFromSolution]
-  //     .solution
-  //     ? viewReportDetails.sections[sectionIndex].questions[currentQuestionIndexFromSolution]
-  //       .solution
-  //     : null;
-  //   if (!qcs) return [];
+  const allQuestionsSolutions = () => {
+    const qcs = viewReportDetails.sections[sectionIndex].questions[currentQuestionIndexFromSolution]
+      .solution
+      ? viewReportDetails.sections[sectionIndex].questions[currentQuestionIndexFromSolution]
+        .solution
+      : null;
+    if (!qcs) return [];
 
-  //   let questionparts = [];
-  //   let currentQc = '';
+    let questionparts = [];
+    let currentQc = '';
 
-  //   for (const qc of qcs) {
-  //     if (qc.startPosition === 'NEW_LINE') {
-  //       if (currentQc.trim()) {
-  //         questionparts.push(currentQc.trim());
-  //       }
-  //       currentQc = '';
-  //     }
+    for (const qc of qcs) {
+      if (qc.startPosition === 'NEW_LINE') {
+        if (currentQc.trim()) {
+          questionparts.push(currentQc.trim());
+        }
+        currentQc = '';
+      }
 
-  //     if (qc.contentType === 'TEXT') {
-  //       currentQc += ` ${qc.data}`;
-  //     } else if (qc.contentType === 'IMAGE') {
-  //       currentQc = qc.data;
-  //     }
-  //   }
-  //   if (currentQc.trim()) {
-  //     questionparts.push(currentQc.trim());
-  //   }
-  //   return questionparts;
-  // };
+      if (qc.contentType === 'TEXT') {
+        currentQc += ` ${qc.data}`;
+      } else if (qc.contentType === 'IMAGE') {
+        currentQc = qc.data;
+      }
+    }
+    if (currentQc.trim()) {
+      questionparts.push(currentQc.trim());
+    }
+    return questionparts;
+  };
 
   const renderOption = (optionContent) => {
     const content = optionContent?.map((val) => {
@@ -246,7 +227,7 @@ const Solution = () => {
     }
   };
 
-  // const questionsSolutions = allQuestionsSolutions();
+  const questionsSolutions = allQuestionsSolutions();
 
   return (
     <View style={[Layout.container]}>
@@ -289,34 +270,6 @@ const Solution = () => {
                 </View>
               </TouchableOpacity>
             </View>
-            {/* <ScrollView
-              horizontal={true}
-              showsHorizontalScrollIndicator={false}
-            >
-              <View style={[Layout.row, { marginTop: '1%' }]}>
-                {buttons.map((button, index) => (
-                  <TouchableOpacity
-                    key={index}
-                    style={[
-                      styles.button,
-                      button.active && styles.activeButton,
-                    ]}
-                    onPress={() => {
-                      handleButtonPress(button.id);
-                    }}
-                  >
-                    <Text
-                      style={[
-                        styles.buttonText,
-                        button.active && styles.activeButtonText,
-                      ]}
-                    >
-                      {button.text}
-                    </Text>
-                  </TouchableOpacity>
-                ))}
-              </View>
-            </ScrollView> */}
 
             <View
               style={[
@@ -328,11 +281,11 @@ const Solution = () => {
             >
               <TouchableOpacity onPress={() => setQuestionGridBottomSheet(true)}>
                 <View style={[Layout.row]}>
-                  {/* <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightRegular, { color: '#27D4FA' }]}>
+                  <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightRegular, { color: '#27D4FA' }]}>
                     Section {viewReportDetails?.sections[sectionIndex].sectionId} - Question{' '}
                     {currentQuestionIndexFromSolution + 1}/
                     {viewReportDetails?.sections[sectionIndex].questions.length}
-                  </Text> */}
+                  </Text>
                   <FontAwesome
                     name="angle-down"
                     color={'#27D4FA'}
@@ -342,9 +295,7 @@ const Solution = () => {
                 </View>
               </TouchableOpacity>
 
-              <TouchableOpacity
-              // onPress={() => setbookmarkAndReportBottomSheet(true)}
-              >
+              <TouchableOpacity onPress={() => setbookmarkAndReportBottomSheet(true)}>
                 <Entypo name="dots-three-vertical" color={'#FFFFFF'} size={20} />
               </TouchableOpacity>
             </View>
@@ -362,7 +313,7 @@ const Solution = () => {
                 ]}
               >
                 <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.white }]}>
-                  + 5 marks
+                  +{viewReportDetails?.sections[0]?.correctMark} Mark
                 </Text>
               </View>
               <View
@@ -378,11 +329,13 @@ const Solution = () => {
                   },
                 ]}
               >
-                <Text style={{ color: 'white' }}>- 1 marks</Text>
+                <Text style={{ color: 'white' }}>
+                  -{viewReportDetails?.sections[0]?.incorrectMark} Mark
+                </Text>
               </View>
             </View>
 
-            {/* {viewReportDetails.sections[sectionIndex].questions && (
+            {viewReportDetails.sections[sectionIndex].questions && (
               <View pointerEvents="none">
                 <ContentParser
                   content={
@@ -392,9 +345,9 @@ const Solution = () => {
                   }
                 />
               </View>
-            )} */}
+            )}
 
-            {/* {viewReportDetails.sections[sectionIndex].questions &&
+            {viewReportDetails.sections[sectionIndex].questions &&
               viewReportDetails.sections[sectionIndex].questions.length >
                 currentQuestionIndexFromSolution &&
               viewReportDetails.sections[sectionIndex].questions[
@@ -475,7 +428,7 @@ const Solution = () => {
                     <Text style={{ color: isCorrect(item)?.color }}>{isCorrect(item)?.text}</Text>
                   </View>
                 );
-              })} */}
+              })}
 
             <Text
               style={[
@@ -517,7 +470,7 @@ const Solution = () => {
               ]}
               pointerEvents="none"
             >
-              {/* {viewReportDetails.sections[sectionIndex].questions[currentQuestionIndexFromSolution]
+              {viewReportDetails.sections[sectionIndex].questions[currentQuestionIndexFromSolution]
                 .solution &&
                 questionsSolutions &&
                 questionsSolutions.map((qcon) => (
@@ -542,7 +495,7 @@ const Solution = () => {
                       />
                     )}
                   </View>
-                ))} */}
+                ))}
             </View>
             <Text
               style={[
@@ -594,11 +547,11 @@ const Solution = () => {
                     { color: Colors.white, opacity: Opacity.opacity },
                   ]}
                 >
-                  {/* {
+                  {
                     viewReportDetails.sections[sectionIndex].answers[
                       currentQuestionIndexFromSolution
                     ]?.dificullty
-                  } */}
+                  }
                 </Text>
               </View>
               {/* <Divider style={{ marginTop: "4%" }} /> */}
@@ -686,9 +639,9 @@ const Solution = () => {
                     { color: Colors.white, opacity: Opacity.opacity },
                   ]}
                 >
-                  {/* {viewReportDetails.sections[sectionIndex].answers[
+                  {viewReportDetails.sections[sectionIndex].answers[
                     currentQuestionIndexFromSolution
-                  ]?.timeSpent || '0'}{' '} */}
+                  ]?.timeSpent || '0'}{' '}
                   secs
                 </Text>
               </View>
@@ -696,7 +649,6 @@ const Solution = () => {
           </View>
         </ScrollView>
       )}
-
       <View
         style={[
           Layout.rowHCenter,
@@ -738,18 +690,18 @@ const Solution = () => {
             Layout.justifyContentCenter,
             {
               backgroundColor: Colors.categoryScreenbuttonBackgroundColor,
-              opacity: 0.5
-                // currentQuestionIndexFromSolution >=
-                // viewReportDetails?.sections[sectionIndex].questions.length - 1
-                //   ? 0.5
-                //   : 1,
+              opacity:
+                currentQuestionIndexFromSolution >=
+                viewReportDetails?.sections[sectionIndex].questions.length - 1
+                  ? 0.5
+                  : 1,
             },
           ]}
-          // disabled={
-          //   currentQuestionIndexFromSolution >=
-          //   viewReportDetails?.sections[sectionIndex].questions.length - 1
-          // }
-          // onPress={handleNext}
+          disabled={
+            currentQuestionIndexFromSolution >=
+            viewReportDetails?.sections[sectionIndex].questions.length - 1
+          }
+          onPress={handleNext}
         >
           <Text
             style={[
@@ -773,10 +725,10 @@ const Solution = () => {
         getCurrentQuestionIndex={getCurrentQuestionIndex}
       />
 
-      {/* <BookmarkAndReportBottomSheet
+      <BookmarkAndReportBottomSheet
         bookmarkAndReportbottomSheet={bookmarkAndReportbottomSheet}
         setbookmarkAndReportBottomSheet={setbookmarkAndReportBottomSheet}
-      /> */}
+      />
     </View>
   );
 };

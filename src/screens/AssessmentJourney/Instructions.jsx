@@ -63,7 +63,6 @@ const Instructions = () => {
     try {
       const apiParams = { assessmentId: assessmentId };
       const res = await getAssessmentsByAssessmentIdB2b(accessToken, apiParams);
-      // console.log('getAssessmentQuestionData', res.data);
       setinstructions(res.data?.assessment.instructions);
       setassessmentDetails(res?.data);
       setstudentAssessmentId(res.data.id);

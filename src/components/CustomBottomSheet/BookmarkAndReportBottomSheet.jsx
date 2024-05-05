@@ -27,7 +27,6 @@ const BookmarkAndReportBottomSheet = (props) => {
     scholarShipTestName,
     scholarShipTestSubjectId,
   } = props;
-  // console.log('questionIdForReportQuestion from bookmarkbottomsheet',questionIdForReportQuestion)
 
   const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
@@ -50,8 +49,7 @@ const BookmarkAndReportBottomSheet = (props) => {
     if (type === 'ASSESSMENT') {
       setAssessmentGeneralInstrucitionsBottomSheetVisible(true);
     } else {
-      console.log('first');
-      // navigation.navigate('ScholarShipTestInstruction',{subjectId:scholarShipTestSubjectId})
+      navigation.navigate('ScholarShipTestInstruction', { subjectId: scholarShipTestSubjectId });
       setscholarShipTestInstructionBottomSheetVisible(true);
     }
     setbookmarkAndReportBottomSheet(false);
@@ -79,14 +77,12 @@ const BookmarkAndReportBottomSheet = (props) => {
   }, [isBookmarked]);
 
   const questionBookmark = async (quesId) => {
-    console.log('quesId', quesId.questionIds[0]);
     if (quesId) {
       setBookmarkQuestionId(quesId);
     }
     const accessToken = await AsyncStorage.getItem('accessToken');
     await bookmarkIndividualQuestions(accessToken, quesId)
       .then((res) => {
-        console.log('res after bookamrk', res.data);
         setIsBookmarked(true);
         setbookmarkAndReportBottomSheet(false);
         setTimeout(() => {
@@ -95,7 +91,6 @@ const BookmarkAndReportBottomSheet = (props) => {
       })
       .catch((error) => {
         if (error.code === 'invalid_grant') {
-          console.log('Question Bookmarked', error, error.code);
           navigation.reset({
             index: 0,
             routes: [{ name: 'Login' }],
@@ -147,7 +142,7 @@ const BookmarkAndReportBottomSheet = (props) => {
                   marginTop: '8%',
                 },
               ]}
-              onPress={oepnAssessmentInstructionsBottomSheet}
+              // onPress={oepnAssessmentInstructionsBottomSheet}
             >
               <View style={[Layout.row, Layout.alignItemsCenter]}>
                 <Image

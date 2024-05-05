@@ -27,7 +27,7 @@ const ReportsChart = () => {
     correct: correct || '',
     incorrect: inCorrect || '',
     unAttemptedCount: unAttemptedCount || '',
-    notVisited: notVisited || 1,
+    notVisited: notVisited || 0.000000000001,
   };
   const totalQuestions = Object.values(questionStatus).reduce((sum, value) => sum + value, 0);
 
@@ -82,7 +82,6 @@ const ReportsChart = () => {
       return <Path key={`segment-${index}`} d={pathData} fill={colors[index]} />;
     });
   };
-
   return (
     <View style={[Layout.row]}>
       <View style={{ width: '60%' }}>

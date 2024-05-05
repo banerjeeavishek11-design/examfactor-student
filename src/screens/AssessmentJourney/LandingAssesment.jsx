@@ -55,7 +55,6 @@ const ClassWork = () => {
     };
     getClassWork(accessToken, parameters)
       .then((res) => {
-        console.log('getClassWork res', res.data);
         const currentlyLive = res.data.filter((item) => item.groupTag === 'CURRENTLY LIVE');
         const completed = res.data.filter((item) => item.groupTag === 'COMPLETED');
         const missed = res.data.filter(
@@ -75,6 +74,7 @@ const ClassWork = () => {
   const goToViewReportScreen = (studentClassWorkId) => {
     navigation.navigate('ReportScreen', { studentClassWorkId });
   };
+
 
   return (
     <View>
@@ -261,10 +261,10 @@ const ClassWork = () => {
               MISSED CLASS WORK
             </Text>
             <View>
-              {missedData.map((item) => {
+              {missedData.map((item, index) => {
                 return (
                   <View
-                    key={item.id}
+                    key={index}
                     style={[
                       Layout.fullWidth,
                       Layout.paddingForCard,
@@ -279,7 +279,7 @@ const ClassWork = () => {
                     <Text
                       style={[Fonts.fontWeightLarge, Fonts.fontSizeTiny, { color: Colors.white }]}
                     >
-                      {item.title}
+                      {item.assessmentName}
                     </Text>
                     <Text
                       style={[
@@ -292,9 +292,16 @@ const ClassWork = () => {
                         },
                       ]}
                     >
-                      Completed on {item.completeOn}
+                      Completed on {moment(item.endDate).format('MMM D, YYYY')}
                     </Text>
-                    <TouchableOpacity style={[Layout.row, Layout.itemsCenter, { gap: 6 }]}>
+                    <TouchableOpacity
+                      onPress={() =>
+                        item?.studentClassWorkId
+                          ? goToViewReportScreen(item?.studentClassWorkId)
+                          : notifyMessage('studentClassWorkId is not found')
+                      }
+                      style={[Layout.row, Layout.itemsCenter, { gap: 6 }]}
+                    >
                       <Text
                         style={[
                           Fonts.fontSizeSmall,

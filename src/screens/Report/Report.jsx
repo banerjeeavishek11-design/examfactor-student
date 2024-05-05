@@ -33,6 +33,7 @@ const Report = () => {
   //   (state) => state.assessmentSubmitData.getAssessmentSubmitData
   // );
 
+
   useEffect(() => {
     getReportDetails();
   }, [studentClassWorkId]);
@@ -263,7 +264,7 @@ const Report = () => {
                   Layout.alignItemsCenter,
                   Layout.justifyContentBetween,
                 ]}
-                // onPress={()=> navigation.navigate('SolutionScreen')}
+                onPress={() => navigation.navigate('SolutionScreen')}
               >
                 <Text
                   style={[

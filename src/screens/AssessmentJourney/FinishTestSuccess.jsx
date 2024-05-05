@@ -16,7 +16,7 @@ import { useSelector } from 'react-redux';
 // import { useRoute } from '@react-navigation/native';
 // import { getViewReportByAssessmentSubmitId } from "../../services/studentService";
 // import { showViewReport } from "../../store/viewReportData";
-// import { notifyMessage } from "../../utils/error-toast-API";
+import { notifyMessage } from '../../utils/error-toast-API';
 
 const FinishTestSuccess = () => {
   const { Images, Fonts, Layout } = useTheme();
@@ -34,6 +34,15 @@ const FinishTestSuccess = () => {
   const getSubmittedData = useSelector(
     (state) => state.assessmentSubmitData.getAssessmentSubmitData
   );
+  const studentClassWorkId = getSubmittedData?.id;
+
+  const goToViewReportScreen = () => {
+    if (getSubmittedData) {
+      navigation.navigate('ReportScreen', { studentClassWorkId });
+    } else {
+      notifyMessage('studentClassWorkId is not found');
+    }
+  };
 
   // const goToReportScreen = () => {
   //   if (totalTime && timeSpentForEachQuestion && !scholarShipTestName) {
@@ -252,7 +261,7 @@ const FinishTestSuccess = () => {
                     width: width / 2 - 30,
                   },
                 ]}
-                // onPress={goToReportScreen}
+                onPress={goToViewReportScreen}
               >
                 {/* <PrimaryGradient styleProp={[styles.previousAndNextBtn]}> */}
                 <Text

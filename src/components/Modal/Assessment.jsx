@@ -75,6 +75,7 @@ const Assessment = () => {
   const [totalAnswered, setTotalAnswered] = useState(0);
   const [activeIndex, setActiveIndex] = useState(0);
   const dispatch = useDispatch();
+
   const mmlOptions = {
     styles: {
       '#formula': {
@@ -142,17 +143,17 @@ const Assessment = () => {
     }
   }, [sectionIndex, assessmentInstruction]);
 
-  // useEffect(() => {
-  //   let interval;
-  //   if (assessmentInstruction[sectionIndex]?.timeDuration) {
-  //     interval = setInterval(() => {
-  //       setTimeSpentForEachQuestion((prevTime) => prevTime + 1);
-  //     }, 1000);
-  //   }
-  //   return () => {
-  //     clearInterval(interval);
-  //   };
-  // }, [assessmentInstruction[sectionIndex]?.timeDuration]);
+  useEffect(() => {
+    let interval;
+    if (assessmentInstruction[sectionIndex]?.timeDuration) {
+      interval = setInterval(() => {
+        setTimeSpentForEachQuestion((prevTime) => prevTime + 1);
+      }, 1000);
+    }
+    return () => {
+      clearInterval(interval);
+    };
+  }, [assessmentInstruction[sectionIndex]?.timeDuration]);
 
   useEffect(() => {
     const backHandler = BackHandler.addEventListener('hardwareBackPress', handleBackPress);
@@ -538,8 +539,8 @@ const Assessment = () => {
                     },
                   ]}
                 >
-                  {/* {`+${assessmentInstruction[0].positive} marks`} */}
-                  +5 marks
+                  {`+${assessmentInstruction[0]?.positive} marks`}
+                  {/* +5 marks */}
                 </Text>
               </View>
               <View
@@ -566,8 +567,8 @@ const Assessment = () => {
                     },
                   ]}
                 >
-                  {/* {`-${assessmentInstruction[0].negative} marks`} */}
-                  -1 marks
+                  {`-${assessmentInstruction[0]?.negative} marks`}
+                  {/* -1 marks */}
                 </Text>
               </View>
             </View>
