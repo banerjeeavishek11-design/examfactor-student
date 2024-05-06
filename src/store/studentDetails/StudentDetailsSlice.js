@@ -3,6 +3,7 @@ import { createSlice } from '@reduxjs/toolkit';
 
 const initialState = {
   selectedSubName: [],
+  studentId: '',
 };
 
 const studentDetailsSlice = createSlice({
@@ -10,7 +11,8 @@ const studentDetailsSlice = createSlice({
   initialState,
   reducers: {
     setSubjectName(state, action) {
-      state.selectedSubName = action.payload;
+      state.selectedSubName = action.payload.selectedSubName;
+      state.studentId = action.payload.studentId;
     },
   },
 });

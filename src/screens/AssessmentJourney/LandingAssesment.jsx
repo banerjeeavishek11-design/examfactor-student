@@ -1,5 +1,5 @@
 import { StyleSheet, Text, View, Image, ScrollView, TouchableOpacity } from 'react-native';
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { useTheme } from '../../hooks';
 import { Colors, Opacity } from '../../theme/Variables';
 import AntDesign from 'react-native-vector-icons/AntDesign';
@@ -74,7 +74,6 @@ const ClassWork = () => {
   const goToViewReportScreen = (studentClassWorkId) => {
     navigation.navigate('ReportScreen', { studentClassWorkId });
   };
-
 
   return (
     <View>
@@ -231,7 +230,7 @@ const ClassWork = () => {
                       onPress={() =>
                         item?.studentClassWorkId
                           ? goToViewReportScreen(item?.studentClassWorkId)
-                          : notifyMessage('studentClassWorkId is not found')
+                          : notifyMessage('Not found!')
                       }
                       style={[Layout.rowHCenter, { gap: 6 }]}
                     >
@@ -287,18 +286,18 @@ const ClassWork = () => {
                         Fonts.fontWeightSmall,
                         {
                           color: Colors.streakTextColor,
-                          marginVertical: '3%',
+                          marginVertical: '1%',
                           fontStyle: 'italic',
                         },
                       ]}
                     >
                       Completed on {moment(item.endDate).format('MMM D, YYYY')}
                     </Text>
-                    <TouchableOpacity
+                    {/* <TouchableOpacity
                       onPress={() =>
                         item?.studentClassWorkId
                           ? goToViewReportScreen(item?.studentClassWorkId)
-                          : notifyMessage('studentClassWorkId is not found')
+                          : notifyMessage('Not found!')
                       }
                       style={[Layout.row, Layout.itemsCenter, { gap: 6 }]}
                     >
@@ -312,7 +311,7 @@ const ClassWork = () => {
                         View Report
                       </Text>
                       <AntDesign name="right" color={'#27D4FA'} size={12} />
-                    </TouchableOpacity>
+                    </TouchableOpacity> */}
                   </View>
                 );
               })}

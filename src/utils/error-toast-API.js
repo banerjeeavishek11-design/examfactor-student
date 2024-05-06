@@ -22,8 +22,8 @@ export const notifyWarningMessage = (msg) => {
 
 export const notifyInfoMessage = (msg) => {
   Toast.show({
-    type: 'info',
-    text1: '',
+    type: 'success',
+    text1: 'Success',
     text2: msg,
     position: 'bottom',
   });

@@ -1,3 +1,4 @@
+/* eslint-disable indent */
 import {
   StyleSheet,
   Text,
@@ -19,7 +20,7 @@ import { Divider } from 'react-native-paper';
 import { useSelector } from 'react-redux';
 import { QuestionGridBottomSheet, BookmarkAndReportBottomSheet } from '../../components';
 // import { testAllQuestionSolution } from '../../services/testViewSolutionService';
-import { PrimaryGradient, MathJax, QuestionTable, ContentParser } from '../../components';
+import { MathJax, ContentParser } from '../../components';
 // import { FontAwesome } from '@expo/vector-icons';
 
 const Solution = () => {
@@ -28,10 +29,11 @@ const Solution = () => {
   const [questionGridBottomSheet, setQuestionGridBottomSheet] = useState(false);
   const [bookmarkAndReportbottomSheet, setbookmarkAndReportBottomSheet] = useState(false);
   const [currentQuestionIndexFromSolution, setCurrentQuestionIndexFromSolution] = useState(0);
-  const [sectionQustions, setSectionQuestions] = useState();
-  const [sectionIndex, setSectionIndex] = useState(0);
+  /* const [sectionQustions, setSectionQuestions] = useState(); */
+  const [sectionIndex /*, setSectionIndex */] = useState(0);
   const [isLoading, setIsLoading] = useState(true);
   const [questionSolution, setQuestionsolution] = useState([]);
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const [questionContent, setQuestionContent] = useState([]);
 
   const viewReportDetails = useSelector((state) => state.viewReportData.viewReportContainer);
@@ -152,7 +154,7 @@ const Solution = () => {
     const qcs = viewReportDetails.sections[sectionIndex].questions[currentQuestionIndexFromSolution]
       .solution
       ? viewReportDetails.sections[sectionIndex].questions[currentQuestionIndexFromSolution]
-        .solution
+          .solution
       : null;
     if (!qcs) return [];
 
@@ -728,6 +730,15 @@ const Solution = () => {
       <BookmarkAndReportBottomSheet
         bookmarkAndReportbottomSheet={bookmarkAndReportbottomSheet}
         setbookmarkAndReportBottomSheet={setbookmarkAndReportBottomSheet}
+        questionIdForReportQuestion={
+          viewReportDetails.sections[sectionIndex].questions[currentQuestionIndexFromSolution]?.id
+        }
+        subjectCode={
+          viewReportDetails.sections[sectionIndex].questions[currentQuestionIndexFromSolution]
+            ?.subjectCode
+        }
+        type="ASSESSMENT"
+        assessmentId={viewReportDetails?.id}
       />
     </View>
   );

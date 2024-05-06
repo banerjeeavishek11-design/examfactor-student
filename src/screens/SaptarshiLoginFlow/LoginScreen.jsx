@@ -17,7 +17,7 @@ import {
 } from 'react-native';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { Colors } from '../../theme/Variables';
 import { ForgotPasswordBottomSheet, PrimaryGradient } from '../../components';
 import { useTheme } from '../../hooks';
@@ -29,9 +29,6 @@ import { MMKV } from 'react-native-mmkv';
 import { jwtDecode } from 'jwt-decode';
 import { getStudentDetailsById } from '../../services/getStudentDetailsService';
 import { useDispatch } from 'react-redux';
-import setSubjectName from '../../store/studentDetails/StudentDetailsSlice';
-import { loginalldetails, setloginalldetails } from '../../store/loginAllDetails';
-import AsyncStorage from '@react-native-async-storage/async-storage';
 import SetNewPasswordBottomSheet from '../../components/CustomBottomSheet/SetNewPasswordBottomSheet';
 
 const storage = new MMKV();
@@ -64,9 +61,7 @@ const LoginScreen = () => {
       .then((res) => {
         storage.set('username', data.userName);
         storage.set('access_token', res.data.access_token);
-        console.log('access_token', res.data.access_token);
         if (res.data?.temporary) {
-          // console.log('temporary?', res.data?.temporary);
           setOpensetNewPasswordBottomSheet(true);
         } else {
           const decodedPayload = jwtDecode(res.data.access_token);
@@ -75,7 +70,6 @@ const LoginScreen = () => {
         setIsLoading(false);
       })
       .catch((error) => {
-        console.log('error', error);
         if (error?.response?.status === 400 || error.code === 'ERR_BAD_REQUEST') {
           notifyMessage('Invalid UserName Or Passowrd');
           setIsLoading(false);
@@ -96,7 +90,6 @@ const LoginScreen = () => {
         });
       })
       .catch((error) => {
-        console.log('error', error);
         notifyMessage('Something Went Wrong', error);
       });
   };

@@ -1,3 +1,4 @@
+/* eslint-disable indent */
 import { StyleSheet, Text, View, Modal, TouchableOpacity, Image } from 'react-native';
 import React, { useState, useEffect } from 'react';
 import { Colors } from '../../theme/Variables';
@@ -5,31 +6,38 @@ import { useTheme } from '../../hooks';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
-import { Divider } from 'react-native-paper';
-import { useNavigation } from '@react-navigation/native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import AssessmentGeneralInstructions from './AssessmentGeneralInstructionsBottomSheet';
 import ScholarShipTestInstructionBottomSheet from './ScholarShipTestInstructionBottomSheet';
 import ReportQuestionBottomSheet from './ReportQuestionBottomSheet';
-import { bookmarkIndividualQuestions } from '../../services/bookmarkService';
+import {
+  bookMarkedQuestionsList,
+  bookmarkIndividualQuestions,
+  removeBookmarksQuestions,
+} from '../../services/bookmarkService';
 import Toast from 'react-native-toast-message';
 import { toastConfig } from '../../utils/toast.config';
+import { notifyInfoMessage, notifyMessage } from '../../utils/error-toast-API';
+import { MMKV } from 'react-native-mmkv';
+
+const storage = new MMKV();
 
 const BookmarkAndReportBottomSheet = (props) => {
   const {
     bookmarkAndReportbottomSheet,
     setbookmarkAndReportBottomSheet,
-    visible,
-    setVisible,
+    /* visible,
+    setVisible, */
     questionIdForReportQuestion,
     type,
     assessmentId,
     scholarShipTestName,
     scholarShipTestSubjectId,
+    subjectCode,
   } = props;
 
   const { Layout, Images, Fonts } = useTheme();
-  const navigation = useNavigation();
+
   const [
     assessmentGeneralInstrucitionsBottomSheetVisible,
     setAssessmentGeneralInstrucitionsBottomSheetVisible,
@@ -45,7 +53,8 @@ const BookmarkAndReportBottomSheet = (props) => {
   const handleSlideDown = () => {
     setbookmarkAndReportBottomSheet(false);
   };
-  const oepnAssessmentInstructionsBottomSheet = () => {
+
+  /* const oepnAssessmentInstructionsBottomSheet = () => {
     if (type === 'ASSESSMENT') {
       setAssessmentGeneralInstrucitionsBottomSheetVisible(true);
     } else {
@@ -53,53 +62,57 @@ const BookmarkAndReportBottomSheet = (props) => {
       setscholarShipTestInstructionBottomSheetVisible(true);
     }
     setbookmarkAndReportBottomSheet(false);
-  };
-  const [isBookmarked, setIsBookmarked] = useState(false);
-  const [bookmarkQuestionId, setBookmarkQuestionId] = useState();
+  }; */
+
+  const [bookmarkQuestionIds, setBookmarkQuestionIds] = useState([]);
 
   useEffect(() => {
     const fetchData = async () => {
       const id = await AsyncStorage.getItem('studentId');
       setStudentIdForBookmark(id);
     };
-    fetchData();
+    fetchData().catch(notifyMessage);
+    getBookmarkedQuestions().catch(notifyInfoMessage);
   }, []);
 
-  useEffect(() => {
-    if (isBookmarked) {
-      Toast.show({
-        type: 'success',
-        text1: '',
-        text2: 'Question Bookmarked',
-        position: 'top',
-      });
-    }
-  }, [isBookmarked]);
-
   const questionBookmark = async (quesId) => {
-    if (quesId) {
-      setBookmarkQuestionId(quesId);
-    }
-    const accessToken = await AsyncStorage.getItem('accessToken');
+    const accessToken = storage.getString('access_token');
     await bookmarkIndividualQuestions(accessToken, quesId)
-      .then((res) => {
-        setIsBookmarked(true);
+      .then(async (/* res */) => {
         setbookmarkAndReportBottomSheet(false);
-        setTimeout(() => {
-          setIsBookmarked(false);
-        }, 1000);
+        notifyInfoMessage('Successfully bookmarked!');
+        await getBookmarkedQuestions();
       })
       .catch((error) => {
-        if (error.code === 'invalid_grant') {
-          navigation.reset({
-            index: 0,
-            routes: [{ name: 'Login' }],
-          });
-          AsyncStorage.removeItem('accessToken');
-          notifyMessage('Login required');
-        } else {
-          notifyMessage('Something went wrong while Bookmarked Question');
+        notifyMessage('Something went wrong while Bookmarked Question', error);
+      });
+  };
+
+  const questionUnBookmark = async (quesId) => {
+    const accessToken = storage.getString('access_token');
+    await removeBookmarksQuestions(accessToken, quesId)
+      .then(async (/* res */) => {
+        setbookmarkAndReportBottomSheet(false);
+        notifyInfoMessage('Successfully unbookmarked!');
+        await getBookmarkedQuestions();
+      })
+      .catch((error) => {
+        notifyMessage('Something went wrong while Un-bookmarking Question', error);
+      });
+  };
+
+  const getBookmarkedQuestions = async () => {
+    const accessToken = storage.getString('access_token');
+    await bookMarkedQuestionsList(accessToken, subjectCode)
+      .then((res) => {
+        let qIds = [];
+        if (res.data?.content) {
+          qIds = res.data.content.map((r) => r.questionId);
         }
+        setBookmarkQuestionIds(qIds);
+      })
+      .catch((error) => {
+        notifyMessage('Something went wrong while Bookmarking Question', error);
       });
   };
 
@@ -169,16 +182,20 @@ const BookmarkAndReportBottomSheet = (props) => {
                   marginTop: '3%',
                 },
               ]}
-              // onPress={() =>
-              //   questionBookmark({
-              //     questionIds: [questionIdForReportQuestion],
-              //     studentId: studentIdForBookmark,
-              //   })
-              // }
+              onPress={() => {
+                if (!bookmarkQuestionIds.includes(questionIdForReportQuestion)) {
+                  questionBookmark({
+                    questionIds: [questionIdForReportQuestion],
+                    studentId: studentIdForBookmark,
+                  }).catch(notifyMessage);
+                } else {
+                  questionUnBookmark(questionIdForReportQuestion).catch(notifyInfoMessage);
+                }
+              }}
             >
               <View style={[Layout.row, Layout.alignItemsCenter]}>
-                {!bookmarkQuestionId ||
-                !bookmarkQuestionId.questionIds.includes(questionIdForReportQuestion) ? (
+                {!bookmarkQuestionIds ||
+                !bookmarkQuestionIds.includes(questionIdForReportQuestion) ? (
                   <FontAwesome
                     name="bookmark-o"
                     size={24}

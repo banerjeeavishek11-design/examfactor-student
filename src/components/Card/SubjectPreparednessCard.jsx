@@ -33,29 +33,19 @@ const SubjectPreparednessCard = ({ item }) => {
           { color: Colors.white, marginTop: '5%' },
         ]}
       >
-        {/* {item ? item.subject : null} */} Physics
+        {item ? item.subject : null}
       </Text>
 
       <View>
-        {/* <Concentrix scorePercentage={item ? item?.achievableScore.toFixed(2) : null} /> */}
-        <Concentrix scorePercentage={75} />
+        <Concentrix scorePercentage={item ? item?.achievableScore.toFixed(2) : null} />
       </View>
-      <Progressbar percentage={60} />
+      <Progressbar percentage={item?.completionPercentage || 0} />
       <TouchableOpacity style={{ top: '-20%' }} onPress={handleImproveScore}>
-        {item?.completionPercentage === 0 ? (
-          <Text
-            style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.buttonTextColor }]}
-          >
-            CHECK YOUR SCORE
-          </Text>
-        ) : (
-          <Text
-            style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.buttonTextColor }]}
-          >
-            {/* Attempt Homework */}
-            ATTEMPT HOMEWORK
-          </Text>
-        )}
+        <Text
+          style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.buttonTextColor }]}
+        >
+          ATTEMPT HOMEWORK
+        </Text>
       </TouchableOpacity>
     </View>
   );

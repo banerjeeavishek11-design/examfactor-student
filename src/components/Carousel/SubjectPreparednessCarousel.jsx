@@ -1,12 +1,13 @@
 import { View, Dimensions, StyleSheet, FlatList } from 'react-native';
-import React from 'react';
+import React, { useState } from 'react';
 import SubjectPreparednessCard from '../Card/SubjectPreparednessCard';
-import AsyncStorage from '@react-native-async-storage/async-storage';
 import { subjectPreparednessList } from '../../services/subjectPreparednessService';
-import { useSelector } from 'react-redux';
 import { useTheme } from '../../hooks';
 import { notifyMessage } from '../../utils/error-toast-API';
-import { useNavigation } from '@react-navigation/native';
+import { MMKV } from 'react-native-mmkv';
+import { ActivityIndicator } from 'react-native-paper';
+
+const storage = new MMKV();
 
 // const SLIDER_WIDTH = Dimensions.get("window").width;
 // const ITEM_WIDTH = Math.round(SLIDER_WIDTH);
@@ -14,60 +15,50 @@ const { width } = Dimensions.get('window');
 const ITEM_LENGTH = width * 0.92;
 
 const SubjectPreparednessCarousel = ({ refresh, setSelectedSubjectCode }) => {
-  // const isFocused = useIsFocused();
   const [subjectData, setSubjectData] = React.useState([]);
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const [loader, setLoader] = React.useState(true);
   const [selectedIndex, setSelectedIndex] = React.useState(0);
-  const isCarousel = React.useRef(null);
-  const selectedGoals = useSelector((state) => state.myGoalData.chooseMyGoalDataContainer);
-
-  const navigation = useNavigation();
+  const [studentIdDetails, setSudentIdDetails] = useState(null);
   const { Layout } = useTheme();
 
   React.useEffect(() => {
-    getSubjectPreparednessList().catch(notifyMessage);
+    const showDetails = storage.getString('studentlogindetails');
+    const subjectDetails = showDetails ? JSON.parse(showDetails) : null;
+    setSudentIdDetails(subjectDetails);
+    getSubjectPreparednessList(subjectDetails).catch(notifyMessage);
   }, []);
 
   React.useEffect(() => {
-    if (refresh) getSubjectPreparednessList().catch(notifyMessage);
+    if (refresh) getSubjectPreparednessList(studentIdDetails).catch(notifyMessage);
   }, [refresh]);
 
-  React.useEffect(() => {
-    // setSelectedSubjectCode(selectedGoals[0]?.exams[0]?.subjects[selectedIndex]?.subjectId)
-  }, [selectedIndex]);
-
-  const getSubjectPreparednessList = async () => {
+  const getSubjectPreparednessList = async (_subjectDetails) => {
     setLoader(true);
-    const accessToken = await AsyncStorage.getItem('accessToken');
     try {
-      const res = await subjectPreparednessList(accessToken);
-      const modData = addDisplaySeq(res.data);
+      const accessToken = storage.getString('access_token');
+      const res = await subjectPreparednessList(accessToken, null, _subjectDetails?.gradeId);
+      const modData = addDisplaySeq(res.data, _subjectDetails);
       modData.sort((a, b) => a.displaySequence - b.displaySequence);
       setSubjectData(modData);
       setLoader(false);
     } catch (error) {
-      console.log('Subject prepare list error', error);
-      if (error?.response?.status === 401 || error.code === 'invalid_grant') {
-        navigation.reset({
-          index: 0,
-          routes: [{ name: 'Login' }],
-        });
-        await AsyncStorage.removeItem('accessToken');
-        setLoader(false);
-        notifyMessage('Login required');
-      } else {
-        notifyMessage('Something went wrong while fetching subject progress');
-      }
+      setLoader(false);
+      notifyMessage('Something went wrong while fetching subject progress', error);
     }
   };
 
-  const addDisplaySeq = (data) => {
+  const addDisplaySeq = (data, _subjectDetails) => {
     const temp = [...data];
-    const subjects = selectedGoals[0].exams[0].subjects;
+    const subjects = _subjectDetails?.subjectList;
+    if (!subjects) {
+      return [];
+    }
     for (let i = 0; i < subjects.length; i++) {
       for (let j = 0; j < temp.length; j++) {
         if (temp[j].subjectCode === subjects[i].subjectId) {
           temp[j].displaySequence = subjects[i].displaySequence;
+          temp[j].subject = subjects[i].name;
         }
       }
     }
@@ -76,7 +67,7 @@ const SubjectPreparednessCarousel = ({ refresh, setSelectedSubjectCode }) => {
 
   return (
     <View>
-      {/* {loader ? (
+      {loader ? (
         <View
           style={{
             height: 300,
@@ -87,59 +78,60 @@ const SubjectPreparednessCarousel = ({ refresh, setSelectedSubjectCode }) => {
         >
           <ActivityIndicator />
         </View>
-      ) : ( */}
-      <View style={styles.container}>
-        <FlatList
-          data={subjectData}
-          renderItem={({ item, index }) => {
-            return (
-              <View
-                key={index}
-                style={{
-                  width: ITEM_LENGTH,
-                  justifyContent: 'center',
-                  alignItems: 'center',
-                }}
-              >
-                <SubjectPreparednessCard />
-              </View>
-            );
-          }}
-          horizontal
-          showsHorizontalScrollIndicator={false}
-          keyExtractor={(item, i) => `${i}-${Math.random()}`}
-          pagingEnabled
-          onMomentumScrollEnd={(event) => {
-            const newIndex = Math.round(event.nativeEvent.contentOffset.x / ITEM_LENGTH);
-            setSelectedIndex(newIndex);
-          }}
-        />
-        <View
-          style={[
-            Layout.row,
-            Layout.alignItemsCenter,
-            Layout.justifyContentCenter,
-            styles.pagination,
-          ]}
-        >
-          {subjectData.map((item, index) => {
-            return (
-              <View
-                key={index}
-                style={{
-                  marginTop: 10,
-                  width: selectedIndex == index ? 20 : 8,
-                  height: selectedIndex == index ? 10 : 8,
-                  borderRadius: selectedIndex == index ? 5 : 4,
-                  backgroundColor: selectedIndex == index ? '#FFFFFF' : 'gray',
-                  marginLeft: 5,
-                }}
-              ></View>
-            );
-          })}
+      ) : (
+        <View style={styles.container}>
+          <FlatList
+            data={subjectData}
+            renderItem={({ item, index }) => {
+              return (
+                <View
+                  key={index}
+                  style={{
+                    width: ITEM_LENGTH,
+                    justifyContent: 'center',
+                    alignItems: 'center',
+                  }}
+                >
+                  <SubjectPreparednessCard item={item} />
+                </View>
+              );
+            }}
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            keyExtractor={(item, i) => `${i}-${Math.random()}`}
+            pagingEnabled
+            onMomentumScrollEnd={(event) => {
+              const newIndex = Math.round(event.nativeEvent.contentOffset.x / ITEM_LENGTH);
+              setSelectedIndex(newIndex);
+              setSelectedSubjectCode(subjectData[newIndex]?.subjectCode);
+            }}
+          />
+          <View
+            style={[
+              Layout.row,
+              Layout.alignItemsCenter,
+              Layout.justifyContentCenter,
+              styles.pagination,
+            ]}
+          >
+            {subjectData.map((item, index) => {
+              return (
+                <View
+                  key={index}
+                  style={{
+                    marginTop: 10,
+                    width: selectedIndex == index ? 20 : 8,
+                    height: selectedIndex == index ? 10 : 8,
+                    borderRadius: selectedIndex == index ? 5 : 4,
+                    backgroundColor: selectedIndex == index ? '#FFFFFF' : 'gray',
+                    marginLeft: 5,
+                  }}
+                ></View>
+              );
+            })}
+          </View>
         </View>
-      </View>
-      {/* )} */}
+      )}
     </View>
   );
 };

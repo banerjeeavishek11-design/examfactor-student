@@ -1,27 +1,28 @@
 import React, { useState } from 'react';
 import {
   View,
-  Button,
   Modal,
   StyleSheet,
   TouchableOpacity,
   Text,
-  Image,
   TextInput,
   KeyboardAvoidingView,
   ActivityIndicator,
+  Platform,
+  Alert,
 } from 'react-native';
 import { Colors } from '../../theme/Variables';
 import { useTheme } from '../../hooks';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import PrimaryGradient from '../LinearGradient/PrimaryGradient';
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import { useNavigation } from '@react-navigation/native';
 import { reportIndividualQuestions } from '../../services/reportQuestionService';
 import ReportReviewBottomSheet from './ReportReviewBottomSheet';
-import { notifyMessage, notifyWarningMessage } from '../../utils/error-toast-API';
+import { notifyMessage } from '../../utils/error-toast-API';
 import Toast from 'react-native-toast-message';
 import { toastConfig } from '../../utils/toast.config';
+import { MMKV } from 'react-native-mmkv';
+
+const storage = new MMKV();
 
 const lessThanThreeStarOptions = [
   { id: 1, name: 'Question confusing', isChecked: false },
@@ -33,7 +34,6 @@ const lessThanThreeStarOptions = [
 ];
 
 const ReportQuestionBottomSheet = (props) => {
-  const navigation = useNavigation();
   const {
     setOpenQuestionReportBottomSheetVisible,
     openQuestionReportBottomSheetVisible,
@@ -41,7 +41,9 @@ const ReportQuestionBottomSheet = (props) => {
     type,
     questionIdForReportQuestion,
   } = props;
-  const { Layout, Images, Fonts } = useTheme();
+
+  console.log('assessmentId,type,', assessmentId, type);
+  const { Layout, /* Images, */ Fonts } = useTheme();
   const [comment, setComment] = useState('');
   const [selectedIssues, setSelectedIssues] = useState([]);
   const [reportReviewBottomSheet, setReportReviewBottomSheet] = useState(false);
@@ -59,7 +61,7 @@ const ReportQuestionBottomSheet = (props) => {
 
   const submitReport = async (values) => {
     setIsLoading(true);
-    const accessToken = await AsyncStorage.getItem('accessToken');
+    const accessToken = storage.getString('access_token');
     await reportIndividualQuestions(accessToken, values)
       .then((res) => {
         console.log('resultaftersubmit', res.data);
@@ -70,18 +72,9 @@ const ReportQuestionBottomSheet = (props) => {
         setIsLoading(false);
       })
       .catch((error) => {
-        console.log('errorFromQuestionReport', error);
-        if (error.code === 'invalid_grant') {
-          navigation.reset({
-            index: 0,
-            routes: [{ name: 'Login' }],
-          });
-          AsyncStorage.removeItem('accessToken');
-          notifyMessage('Login required');
-        } else {
-          notifyMessage('Something went wrong while report question');
-          setIsLoading(false);
-        }
+        Alert.alert();
+        notifyMessage('Something went wrong while report question', error);
+        setIsLoading(false);
       });
   };
 
@@ -213,15 +206,15 @@ const ReportQuestionBottomSheet = (props) => {
 
                 <TouchableOpacity
                   style={styles.buttonContainer}
-                  // onPress={() =>
-                  //   submitReport({
-                  //     questionId: questionIdForReportQuestion,
-                  //     functionPoint: type,
-                  //     functionPointId: assessmentId,
-                  //     reportReasonType: selectedIssues,
-                  //     comment: comment,
-                  //   })
-                  // }
+                  onPress={() => {
+                    submitReport({
+                      questionId: questionIdForReportQuestion,
+                      functionPoint: type,
+                      functionPointId: assessmentId,
+                      reportReasonType: selectedIssues,
+                      comment: comment,
+                    }).catch(notifyMessage);
+                  }}
                   disabled={selectedIssues.length === 0}
                 >
                   <PrimaryGradient

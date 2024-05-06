@@ -1,7 +1,7 @@
 import api from './axios.config';
 import { host, studentService } from '../environment/Environment';
 
-export const subjectPreparednessList = async (token) => {
+export const subjectPreparednessList = async (token, subjectCode, gradeId) => {
   return await api.get(`${studentService}/v1/my-summary-report`, {
     headers: {
       'Content-Type': 'application/json',
@@ -10,6 +10,8 @@ export const subjectPreparednessList = async (token) => {
     },
     params: {
       active: true,
+      subjectCode: subjectCode || undefined,
+      gradeId,
     },
   });
 };

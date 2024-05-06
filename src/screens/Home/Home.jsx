@@ -12,12 +12,7 @@ import {
 import React, { useState, useEffect, useRef } from 'react';
 import { Colors, Opacity } from '../../theme/Variables';
 import { useTheme } from '../../hooks';
-import {
-  Header,
-  Blogscarousel,
-  TestSubjectPreparednessCarousel,
-  SubjectPreparednessCard,
-} from '../../components';
+import { Header, Blogscarousel, SubjectPreparednessCarousel } from '../../components';
 import { useNavigation } from '@react-navigation/native';
 import { useSelector } from 'react-redux';
 // import BatCharts from '../../components/Charts/BatCharts';
@@ -84,7 +79,10 @@ const Home = () => {
   // const [assessmentId, setAssessmentId] = useState();
   // const [setIsCodeCopied] = useState(false);
   // const [setShowModal] = useState(false);
+
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const [selectedSubjectCode, setSelectedSubjectCode] = useState('');
+
   // const [setShowFetchCoinDetails] = useState({});
   // const [setShowAutoProfileBottomSheet] = useState(false);
   // const [
@@ -460,7 +458,7 @@ const Home = () => {
   //   // navigation.navigate("CouponsDetails", { couponCode });
   // };
   const goToSubjectInsightsScreen = () => {
-    navigation.navigate('SubjectInsights', { subjectId: selectedSubjectCode });
+    // navigation.navigate('SubjectInsights', { subjectId: selectedSubjectCode });
   };
 
   return (
@@ -572,15 +570,15 @@ const Home = () => {
           </View>
 
           <View>
-            {/* <SubjectPreparednessCarousel
+            <SubjectPreparednessCarousel
               refresh={refreshing}
               setSelectedSubjectCode={setSelectedSubjectCode}
-            /> */}
-            <SubjectPreparednessCard />
+            />
+            {/* <SubjectPreparednessCard />
             <TestSubjectPreparednessCarousel
               refresh={false}
               setSelectedSubjectCode={setSelectedSubjectCode}
-            />
+            /> */}
           </View>
 
           {/* <View
