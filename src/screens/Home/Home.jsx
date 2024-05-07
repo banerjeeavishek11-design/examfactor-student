@@ -458,7 +458,7 @@ const Home = () => {
   //   // navigation.navigate("CouponsDetails", { couponCode });
   // };
   const goToSubjectInsightsScreen = () => {
-    // navigation.navigate('SubjectInsights', { subjectId: selectedSubjectCode });
+    navigation.navigate('SubjectInsights', { subjectId: selectedSubjectCode });
   };
 
   return (

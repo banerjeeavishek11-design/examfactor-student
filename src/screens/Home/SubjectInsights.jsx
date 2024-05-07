@@ -1,51 +1,35 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 import { StyleSheet, Text, View, Image, ScrollView } from 'react-native';
 import { TouchableOpacity } from 'react-native-gesture-handler';
-import React, { useState, useEffect, useRef } from 'react';
-import { TestSubjectPreparednessCard } from '../../components';
+import React, { useState, useRef } from 'react';
+import { SubjectPreparednessCard } from '../../components';
 import { Colors, Opacity } from '../../theme/Variables';
 import { useTheme } from '../../hooks';
-import { useRoute, useNavigation, useFocusEffect } from '@react-navigation/native';
+import { useRoute, useNavigation } from '@react-navigation/native';
 import { CommonButton } from '../../theme';
 import AntDesign from 'react-native-vector-icons/AntDesign';
-import AsyncStorage from '@react-native-async-storage/async-storage';
 import { subjectInsightDetails } from '../../services/subjectPreparednessService';
 import { bookMarkedQuestionsList } from '../../services/bookmarkService';
-import {
-  mySumaryMockDetails
-} from '../../services/mySubjectInsightsService';
 import Feather from 'react-native-vector-icons/Feather';
-import { useSelector } from 'react-redux';
-import { userActivity } from '../../utils/userActivity';
 import { notifyMessage } from '../../utils/error-toast-API';
+import { MMKV } from 'react-native-mmkv';
+import { ActivityIndicator } from 'react-native-paper';
+import { formatSecond2 } from '../../utils/date-time-utility';
+
+const storage = new MMKV();
 
 const SubjectInsights = () => {
-  const progressPercentage = 60;
   const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
   const scrollViewRef = useRef(null);
   const route = useRoute();
-  const { subjectId } = route.params;
-  const selectedGoals = useSelector((state) => state.myGoalData.chooseMyGoalDataContainer);
-
-  const [subjectData, setSubjectData] = React.useState([
-    {
-      id: 1,
-      sub: 'Physics',
-    },
-    {
-      id: 2,
-      sub: 'Chemistry',
-    },
-    {
-      id: 3,
-      sub: 'Mathematics',
-    },
-  ]);
+  const { subjectId: incomingSubjectId } = route.params;
+  const [subjectData, setSubjectData] = React.useState([]);
   const [getSubjectDetailsAfterClick, setGetSubjectDetailsAfterClick] = useState();
-  // subjectData.find((sub) => sub.subjectId === subjectId)
+
   const [selectSubjectInsightDetails, setSelectSubjectInsightDetails] = useState();
   const [allBookmarkedQuestionsDetails, setAllBookmarkedQuestionsDetails] = useState();
-  const [isLoading, setIsLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
   const [mySubjectInsight, setMySubjectInsight] = useState();
   const [subjectCodeForGetBookmarkData, setSubjectCodeForGetBookmarkData] = useState();
   const [mockSummaryData, setMockSummaryData] = useState([]);
@@ -53,46 +37,35 @@ const SubjectInsights = () => {
   const [thisWeek, setThisWeek] = useState(564);
   const [lastWeek, setLastWeek] = useState(675);
   const [peers, setPeers] = useState(1000);
-  const [selectedSubject, setSelectedSubject] = useState(subjectData[0]);
+  const [studentIdDetails, setSudentIdDetails] = useState(null);
+  const [selectedSubject, setSelectedSubject] = useState(null);
 
-  useFocusEffect(
-    React.useCallback(() => {
-      // const subject = subjectData.find((sub) => sub.subjectId === subjectId);
-      // getBookmarkQuestions(subject?.subjectId);
-    }, [subjectId])
-  );
-
-  useEffect(() => {
-    const tabPath = '/post-login/HomeTab/SubjectInsights';
-    userActivity(tabPath).catch(notifyMessage);
-    setIsLoading(true);
-    // const subject = subjectData.find((sub) => sub.subjectId === subjectId);
-    // if (subject) {
-    //   getSubjectInsightsDetails(subject.subjectId);
-    //   getBookmarkQuestions(subject.subjectId);
-    //   getMySummaryMockReportDetails(subject?.subjectId);
-    //   setSelectedSubject(subject);
-    // } else {
-    //   getSubjectInsightsDetails(subjectData[0].subjectId);
-    //   getBookmarkQuestions(subjectData[0].subjectId);
-    //   getMySummaryMockReportDetails(subjectData[0].subjectId);
-    //   setSelectedSubject(subjectData[0]);
-    // }
-  }, [subjectId]);
-
-  useEffect(() => {}, [selectedSubject]);
+  React.useEffect(() => {
+    const showDetails = storage.getString('studentlogindetails');
+    const studentIdDetails = showDetails ? JSON.parse(showDetails) : null;
+    // console.log('udentIdDetails', JSON.stringify(studentIdDetails, 2, 4));
+    setSudentIdDetails(studentIdDetails);
+    console.log('studentIdDetails.subjectList', JSON.stringify(studentIdDetails.subjectList, 2, 4));
+    const subjectData = studentIdDetails.subjectList.sort((a, b) => a.displaySeq - b.displaySeq);
+    console.log('studentIdDetails.subjectList - 2', JSON.stringify(subjectData, 2, 4));
+    setSubjectData(subjectData);
+    const selectedSub = subjectData.find((sd) => sd.subjectId === incomingSubjectId);
+    getSubjectInsightsDetails(selectedSub || subjectData[0].subjectId).catch(notifyMessage);
+    getBookmarkQuestions(selectedSub || subjectData[0].subjectId);
+    setSelectedSubject(selectedSub || subjectData[0]);
+  }, [incomingSubjectId]);
 
   const backToHomeScreen = () => {
     navigation.goBack();
   };
 
-  const handleButtonPress = async (subject, index) => {
-    setGetSubjectDetailsAfterClick(subject);
-    setSelectedSubject(subject);
+  const handleButtonPress = (subject, index) => async () => {
+    // setGetSubjectDetailsAfterClick(subject);
     await getSubjectInsightsDetails(subject?.subjectId);
-    await getBookmarkQuestions(subject?.subjectId);
-    setSubjectCodeForGetBookmarkData(subject?.subjectId);
-    await getMySummaryMockReportDetails(subject?.subjectId);
+    getBookmarkQuestions(subject?.subjectId);
+    setSelectedSubject(subject);
+    // setSubjectCodeForGetBookmarkData(subject?.subjectId);
+    // await getMySummaryMockReportDetails(subject?.subjectId);
     const buttonWidth = 100;
     const scrollX = index * buttonWidth;
     if (scrollViewRef.current) {
@@ -103,7 +76,7 @@ const SubjectInsights = () => {
   const getSubjectInsightsDetails = async (subjectCode) => {
     if (subjectCode) {
       setIsLoading(true);
-      const accessToken = await AsyncStorage.getItem('accessToken');
+      const accessToken = storage.getString('access_token');
       await subjectInsightDetails(accessToken, subjectCode)
         .then((res) => {
           setSelectSubjectInsightDetails(res.data);
@@ -111,12 +84,16 @@ const SubjectInsights = () => {
         })
         .catch((error) => {
           setIsLoading(false);
-          console.log('SubjectInsightserror', error);
+          notifyMessage('Something went wrong', error);
         });
     }
   };
 
   const formattedAccuracy = selectSubjectInsightDetails?.accuracyPercentage.toFixed(2);
+  const formattedTestTaken = selectSubjectInsightDetails?.noOfTestsTaken.toFixed(0);
+  const { noOfChapters, chapterCompletedCount, strongAreaCount, weakAreaCount } =
+    selectSubjectInsightDetails?.summary || {};
+  const formattedChapters = `${chapterCompletedCount}/${noOfChapters}`;
 
   const goToAssessmentInsightsScreen = () => {
     navigation.navigate('NEOInsights');
@@ -147,28 +124,17 @@ const SubjectInsights = () => {
     //   });
   };
 
-  const getBookmarkQuestions = async (subjectCode) => {
+  const getBookmarkQuestions = (subjectCode) => {
     setIsLoading(true);
-    const accessToken = await AsyncStorage.getItem('accessToken');
+    const accessToken = storage.getString('access_token');
     bookMarkedQuestionsList(accessToken, subjectCode)
       .then((res) => {
         setAllBookmarkedQuestionsDetails(res?.data);
         setIsLoading(false);
       })
-      .catch(async (error) => {
+      .catch((error) => {
         setIsLoading(false);
-        if (error.code === 'invalid_grant') {
-          console.log('Bookmark Questions Error', error, error.code);
-          navigation.reset({
-            index: 0,
-            routes: [{ name: 'Login' }],
-          });
-          await AsyncStorage.removeItem('accessToken');
-          notifyMessage('Login required');
-        } else {
-          notifyMessage('Something went wrong while fetching Bookmark Questions');
-        }
-        console.log('errorFromFetchDetails', error);
+        notifyMessage('Something went wrong while fetching Bookmark Questions', error);
       });
   };
 
@@ -178,7 +144,7 @@ const SubjectInsights = () => {
     });
   };
 
-  const getMySummaryMockReportDetails = async (subjectCode) => {
+  /* const getMySummaryMockReportDetails = async (subjectCode) => {
     console.log('subjectCode from mocksummary', subjectCode);
     setIsLoading(true);
     const accessToken = await AsyncStorage.getItem('accessToken');
@@ -202,7 +168,7 @@ const SubjectInsights = () => {
         notifyMessage('Something went wrong while fetching Test Insight Details');
       }
     }
-  };
+  }; */
 
   const findTimePercent = (seconds) => {
     return Math.floor((seconds / maxTime) * 100);
@@ -247,52 +213,53 @@ const SubjectInsights = () => {
       <View style={[Layout.paddingForFullScreen, { paddingBottom: '0%', paddingTop: '2%' }]}>
         <ScrollView ref={scrollViewRef} horizontal={true} showsHorizontalScrollIndicator={false}>
           <View style={[Layout.row]}>
-            {subjectData.map((subject) => {
-              const isSelected = selectedSubject && subject.id === selectedSubject.id;
-              return (
-                <TouchableOpacity
-                  key={subject.id}
-                  style={[
-                    styles.button,
-                    {
-                      borderColor: isSelected ? Colors.buttonBorderColor : null,
-                    },
-                  ]}
-                  onPress={() => {
-                    setSelectedSubject(subject);
-                  }}
-                >
-                  <Text
-                    style={[
-                      styles.buttonText,
-                      Fonts.fontSizeTiny,
-                      Fonts.fontWeightLarge,
-                      isSelected && { color: Colors.buttonBorderColor },
-                    ]}
-                  >
-                    {subject.sub}
-                  </Text>
-                </TouchableOpacity>
-              );
-            })}
+            {subjectData.length > 0 ? (
+              <>
+                {subjectData.map((subject, _ind) => {
+                  const isSelected =
+                    selectedSubject && subject.subjectId === selectedSubject.subjectId;
+                  return (
+                    <TouchableOpacity
+                      key={subject.id}
+                      style={[
+                        styles.button,
+                        {
+                          borderColor: isSelected ? Colors.buttonBorderColor : null,
+                        },
+                      ]}
+                      onPress={() => {
+                        handleButtonPress(subject, _ind);
+                      }}
+                    >
+                      <Text
+                        style={[
+                          styles.buttonText,
+                          Fonts.fontSizeTiny,
+                          Fonts.fontWeightLarge,
+                          isSelected && { color: Colors.buttonBorderColor },
+                        ]}
+                      >
+                        {subject.name}
+                      </Text>
+                    </TouchableOpacity>
+                  );
+                })}
+              </>
+            ) : (
+              <ActivityIndicator />
+            )}
           </View>
         </ScrollView>
       </View>
-      {/* {isLoading ? (
+      {isLoading ? (
         <View style={styles.loader}>
-          <ActivityIndicator
-            size="large"
-            color={Colors.buttonBackgroundColor}
-          />
+          <ActivityIndicator size="large" color={Colors.buttonBackgroundColor} />
         </View>
-      ) : ( */}
-      <ScrollView contentContainerStyle={{ paddingBottom: '10%' }}>
-        <View style={[Layout.paddingForFullScreen]}>
-          {/* <SubjectPreparednessCard
-              item={selectSubjectInsightDetails?.summary}
-            /> */}
-          <TestSubjectPreparednessCard item={mockSummaryData[75]} />
-          {/* <View
+      ) : (
+        <ScrollView contentContainerStyle={{ paddingBottom: '10%' }}>
+          <View style={[Layout.paddingForFullScreen]}>
+            <SubjectPreparednessCard item={selectSubjectInsightDetails?.summary} />
+            {/* <View
               style={[
                 Layout.display,
                 Layout.row,
@@ -323,7 +290,7 @@ const SubjectInsights = () => {
               </TouchableOpacity>
             </View> */}
 
-          {/* <View
+            {/* <View
               style={[
                 styles.totalNoOfChaptersCard,
                 Layout.fullWidth,
@@ -422,358 +389,355 @@ const SubjectInsights = () => {
               </View>
             </View> */}
 
-          <View
-            style={[
-              Layout.display,
-              Layout.row,
-              Layout.justifyContentBetween,
-              Layout.alignItemsCenter,
-              { marginTop: 20 },
-            ]}
-          >
-            <Text
+            <View
               style={[
-                Fonts.fontSizeExtraSmall,
-                Fonts.fontWeightLarge,
-                { color: Colors.white, opacity: Opacity.opacity },
+                Layout.display,
+                Layout.row,
+                Layout.justifyContentBetween,
+                Layout.alignItemsCenter,
+                { marginTop: 20 },
               ]}
-            >
-              HOME WORK INSIGHTS
-            </Text>
-            <TouchableOpacity
-              onPress={() => {
-                goToAssessmentInsightsScreen();
-              }}
             >
               <Text
                 style={[
-                  Fonts.fontWeightTiny,
+                  Fonts.fontSizeExtraSmall,
                   Fonts.fontWeightLarge,
-                  { color: Colors.buttonTextColor },
-                ]}
-              >
-                SEE DETAILS
-              </Text>
-            </TouchableOpacity>
-          </View>
-          <View
-            style={[
-              styles.assessmentInsightCard,
-              Layout.fullWidth,
-              Layout.autoHeight,
-              {
-                backgroundColor: Colors.CardBackgroundColor,
-                padding: '4%',
-              },
-            ]}
-          >
-            <View
-              style={[
-                Layout.display,
-                Layout.row,
-                Layout.justifyContentBetween,
-                Layout.alignItemsCenter,
-                { marginTop: '3%' },
-              ]}
-            >
-              <Text
-                style={[
-                  Fonts.fontSizeTiny,
-                  Fonts.fontWeightSmall,
-                  { color: Colors.white, opacity: Opacity.tinyOpacity },
-                ]}
-              >
-                Number of chapters covered
-              </Text>
-              <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}>
-                8/3
-              </Text>
-            </View>
-            <View style={styles.horizontalLine} />
-            <View
-              style={[
-                Layout.display,
-                Layout.row,
-                Layout.justifyContentBetween,
-                Layout.alignItemsCenter,
-                { marginTop: '3%' },
-              ]}
-            >
-              <Text
-                style={[
-                  Fonts.fontSizeTiny,
-                  Fonts.fontWeightSmall,
-                  { color: Colors.white, opacity: Opacity.tinyOpacity },
-                ]}
-              >
-                Strong areas
-              </Text>
-              <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}>
-                18
-              </Text>
-            </View>
-            <View style={styles.horizontalLine} />
-            <View
-              style={[
-                Layout.display,
-                Layout.row,
-                Layout.justifyContentBetween,
-                Layout.alignItemsCenter,
-                { marginTop: '3%' },
-              ]}
-            >
-              <Text
-                style={[
-                  Fonts.fontSizeTiny,
-                  Fonts.fontWeightSmall,
-                  { color: Colors.white, opacity: Opacity.tinyOpacity },
-                ]}
-              >
-                Weak areas
-              </Text>
-              <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}>
-                06
-              </Text>
-            </View>
-          </View>
-
-          <View
-            style={[
-              styles.timeSpentCard,
-              Layout.fullWidth,
-              Layout.autoHeight,
-              { backgroundColor: Colors.CardBackgroundColor, height: 170 },
-            ]}
-          >
-            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white }]}>
-              Time spent
-            </Text>
-
-            <View
-              style={[Layout.display, Layout.row, Layout.alignItemsCenter, { marginTop: '3%' }]}
-            >
-              <Feather name="arrow-down" color={'#FFAB48'} size={18} />
-              <Text
-                style={[
-                  Fonts.fontSizeSmall,
-                  Fonts.fontWeightSmall,
-                  {
-                    color: Colors.lastWeekProgressBarColor,
-                    top: 2,
-                    marginLeft: '1%',
-                  },
-                ]}
-              >
-                44% down from previous week
-              </Text>
-            </View>
-            <View
-              style={[Layout.display, Layout.row, Layout.alignItemsCenter, { marginTop: '3%' }]}
-            >
-              <Text
-                style={[
-                  Fonts.fontSizeTiny,
-                  Fonts.fontWeightSmall,
                   { color: Colors.white, opacity: Opacity.opacity },
                 ]}
               >
-                This week
+                HOME WORK INSIGHTS
               </Text>
-              <View
-                style={{
-                  marginLeft: '4%',
-                  width: '60%',
-                  flexDirection: 'row',
-                  alignItems: 'center',
+              <TouchableOpacity
+                onPress={() => {
+                  goToAssessmentInsightsScreen();
                 }}
               >
-                <View style={[styles.timeLine1, { width: `${findTimePercent(thisWeek)}%` }]} />
                 <Text
                   style={[
-                    Fonts.fontSizeSmall,
-                    Fonts.fontWeightSmall,
-                    { color: Colors.white, marginLeft: '3%' },
+                    Fonts.fontWeightTiny,
+                    Fonts.fontWeightLarge,
+                    { color: Colors.buttonTextColor },
                   ]}
                 >
-                  {/* {formatSecond2(thisWeek)}  */}
-                  1h 05m
+                  SEE DETAILS
+                </Text>
+              </TouchableOpacity>
+            </View>
+            <View
+              style={[
+                styles.assessmentInsightCard,
+                Layout.fullWidth,
+                Layout.autoHeight,
+                {
+                  backgroundColor: Colors.CardBackgroundColor,
+                  padding: '4%',
+                },
+              ]}
+            >
+              <View
+                style={[
+                  Layout.display,
+                  Layout.row,
+                  Layout.justifyContentBetween,
+                  Layout.alignItemsCenter,
+                  { marginTop: '3%' },
+                ]}
+              >
+                <Text
+                  style={[
+                    Fonts.fontSizeTiny,
+                    Fonts.fontWeightSmall,
+                    { color: Colors.white, opacity: Opacity.tinyOpacity },
+                  ]}
+                >
+                  Number of chapters covered
+                </Text>
+                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}>
+                  {formattedChapters}
+                </Text>
+              </View>
+              <View style={styles.horizontalLine} />
+              <View
+                style={[
+                  Layout.display,
+                  Layout.row,
+                  Layout.justifyContentBetween,
+                  Layout.alignItemsCenter,
+                  { marginTop: '3%' },
+                ]}
+              >
+                <Text
+                  style={[
+                    Fonts.fontSizeTiny,
+                    Fonts.fontWeightSmall,
+                    { color: Colors.white, opacity: Opacity.tinyOpacity },
+                  ]}
+                >
+                  Strong areas
+                </Text>
+                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}>
+                  {strongAreaCount}
+                </Text>
+              </View>
+              <View style={styles.horizontalLine} />
+              <View
+                style={[
+                  Layout.display,
+                  Layout.row,
+                  Layout.justifyContentBetween,
+                  Layout.alignItemsCenter,
+                  { marginTop: '3%' },
+                ]}
+              >
+                <Text
+                  style={[
+                    Fonts.fontSizeTiny,
+                    Fonts.fontWeightSmall,
+                    { color: Colors.white, opacity: Opacity.tinyOpacity },
+                  ]}
+                >
+                  Weak areas
+                </Text>
+                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}>
+                  {weakAreaCount}
                 </Text>
               </View>
             </View>
 
             <View
-              style={[Layout.display, Layout.row, Layout.alignItemsCenter, { marginTop: '3%' }]}
+              style={[
+                styles.timeSpentCard,
+                Layout.fullWidth,
+                Layout.autoHeight,
+                { backgroundColor: Colors.CardBackgroundColor, height: 170 },
+              ]}
             >
-              <Text
-                style={[
-                  Fonts.fontSizeTiny,
-                  Fonts.fontWeightSmall,
-                  { color: Colors.white, opacity: Opacity.opacity },
-                ]}
-              >
-                Last week
+              <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white }]}>
+                Time spent
               </Text>
-              <View
-                style={{
-                  marginLeft: '4%',
-                  width: '60%',
-                  flexDirection: 'row',
-                  alignItems: 'center',
-                }}
-              >
-                <View style={[styles.timeLine2, { width: `${findTimePercent(lastWeek)}%` }]} />
-                <Text
-                  style={[
-                    Fonts.fontSizeSmall,
-                    Fonts.fontWeightSmall,
-                    { color: Colors.white, marginLeft: '3%' },
-                  ]}
-                >
-                  {/* {formatSecond2(lastWeek)} */}
-                  1h 50m
-                </Text>
-              </View>
-            </View>
 
-            <View
-              style={[Layout.display, Layout.row, Layout.alignItemsCenter, { marginTop: '3%' }]}
-            >
-              <Text
-                style={[
-                  Fonts.fontSizeTiny,
-                  Fonts.fontWeightSmall,
-                  { color: Colors.white, opacity: Opacity.opacity },
-                ]}
-              >
-                Peers
-              </Text>
               <View
-                style={{
-                  marginLeft: '13%',
-                  width: '60%',
-                  flexDirection: 'row',
-                  alignItems: 'center',
-                }}
+                style={[Layout.display, Layout.row, Layout.alignItemsCenter, { marginTop: '3%' }]}
               >
-                <View style={[styles.timeLine3, { width: `${findTimePercent(peers)}%` }]} />
+                <Feather name="arrow-down" color={'#FFAB48'} size={18} />
                 <Text
                   style={[
                     Fonts.fontSizeSmall,
                     Fonts.fontWeightSmall,
                     {
-                      color: Colors.white,
-                      marginLeft: '3%',
+                      color: Colors.lastWeekProgressBarColor,
+                      top: 2,
+                      marginLeft: '1%',
                     },
                   ]}
                 >
-                  2h 15m
-                  {/* {formatSecond2(peers)} */}
+                  44% down from previous week
                 </Text>
               </View>
-            </View>
-          </View>
+              <View
+                style={[Layout.display, Layout.row, Layout.alignItemsCenter, { marginTop: '3%' }]}
+              >
+                <Text
+                  style={[
+                    Fonts.fontSizeTiny,
+                    Fonts.fontWeightSmall,
+                    { color: Colors.white, opacity: Opacity.opacity },
+                  ]}
+                >
+                  This week
+                </Text>
+                <View
+                  style={{
+                    marginLeft: '4%',
+                    width: '60%',
+                    flexDirection: 'row',
+                    alignItems: 'center',
+                  }}
+                >
+                  <View style={[styles.timeLine1, { width: `${findTimePercent(thisWeek)}%` }]} />
+                  <Text
+                    style={[
+                      Fonts.fontSizeSmall,
+                      Fonts.fontWeightSmall,
+                      { color: Colors.white, marginLeft: '3%' },
+                    ]}
+                  >
+                    {formatSecond2(thisWeek)}
+                  </Text>
+                </View>
+              </View>
 
-          <View
-            style={[
-              Layout.display,
-              Layout.row,
-              Layout.justifyContentBetween,
-              Layout.alignItemsCenter,
-              { marginTop: 20 },
-            ]}
-          >
-            <Text
+              <View
+                style={[Layout.display, Layout.row, Layout.alignItemsCenter, { marginTop: '3%' }]}
+              >
+                <Text
+                  style={[
+                    Fonts.fontSizeTiny,
+                    Fonts.fontWeightSmall,
+                    { color: Colors.white, opacity: Opacity.opacity },
+                  ]}
+                >
+                  Last week
+                </Text>
+                <View
+                  style={{
+                    marginLeft: '4%',
+                    width: '60%',
+                    flexDirection: 'row',
+                    alignItems: 'center',
+                  }}
+                >
+                  <View style={[styles.timeLine2, { width: `${findTimePercent(lastWeek)}%` }]} />
+                  <Text
+                    style={[
+                      Fonts.fontSizeSmall,
+                      Fonts.fontWeightSmall,
+                      { color: Colors.white, marginLeft: '3%' },
+                    ]}
+                  >
+                    {formatSecond2(lastWeek)}
+                  </Text>
+                </View>
+              </View>
+
+              <View
+                style={[Layout.display, Layout.row, Layout.alignItemsCenter, { marginTop: '3%' }]}
+              >
+                <Text
+                  style={[
+                    Fonts.fontSizeTiny,
+                    Fonts.fontWeightSmall,
+                    { color: Colors.white, opacity: Opacity.opacity },
+                  ]}
+                >
+                  Peers
+                </Text>
+                <View
+                  style={{
+                    marginLeft: '13%',
+                    width: '60%',
+                    flexDirection: 'row',
+                    alignItems: 'center',
+                  }}
+                >
+                  <View style={[styles.timeLine3, { width: `${findTimePercent(peers)}%` }]} />
+                  <Text
+                    style={[
+                      Fonts.fontSizeSmall,
+                      Fonts.fontWeightSmall,
+                      {
+                        color: Colors.white,
+                        marginLeft: '3%',
+                      },
+                    ]}
+                  >
+                    {formatSecond2(peers)}
+                  </Text>
+                </View>
+              </View>
+            </View>
+
+            <View
               style={[
-                Fonts.fontSizeExtraSmall,
-                Fonts.fontWeightLarge,
-                { color: Colors.white, opacity: Opacity.opacity },
+                Layout.display,
+                Layout.row,
+                Layout.justifyContentBetween,
+                Layout.alignItemsCenter,
+                { marginTop: 20 },
               ]}
             >
-              SCHOOL WORK INSIGHTS
-            </Text>
-            <TouchableOpacity onPress={() => navigation.navigate('TestInsights')}>
               <Text
                 style={[
-                  Fonts.fontWeightTiny,
+                  Fonts.fontSizeExtraSmall,
                   Fonts.fontWeightLarge,
-                  { color: Colors.buttonTextColor },
+                  { color: Colors.white, opacity: Opacity.opacity },
                 ]}
               >
-                SEE DETAILS
+                SCHOOL WORK INSIGHTS
               </Text>
-            </TouchableOpacity>
-          </View>
-          <View
-            style={[
-              styles.assessmentInsightCard,
-              Layout.fullWidth,
-              Layout.autoHeight,
-              {
-                backgroundColor: Colors.CardBackgroundColor,
-                padding: '4%',
-              },
-            ]}
-          >
+              <TouchableOpacity onPress={() => navigation.navigate('TestInsights')}>
+                <Text
+                  style={[
+                    Fonts.fontWeightTiny,
+                    Fonts.fontWeightLarge,
+                    { color: Colors.buttonTextColor },
+                  ]}
+                >
+                  SEE DETAILS
+                </Text>
+              </TouchableOpacity>
+            </View>
             <View
               style={[
-                Layout.display,
-                Layout.row,
-                Layout.justifyContentBetween,
-                Layout.alignItemsCenter,
-                { marginTop: '3%' },
+                styles.assessmentInsightCard,
+                Layout.fullWidth,
+                Layout.autoHeight,
+                {
+                  backgroundColor: Colors.CardBackgroundColor,
+                  padding: '4%',
+                },
               ]}
             >
-              <Text
+              <View
                 style={[
-                  Fonts.fontSizeTiny,
-                  Fonts.fontWeightSmall,
-                  { color: Colors.white, opacity: Opacity.tinyOpacity },
+                  Layout.display,
+                  Layout.row,
+                  Layout.justifyContentBetween,
+                  Layout.alignItemsCenter,
+                  { marginTop: '3%' },
                 ]}
               >
-                Number of test taken
-              </Text>
-              <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}>
-                24
-              </Text>
-            </View>
-            <View style={styles.horizontalLine} />
-            <View
-              style={[
-                Layout.display,
-                Layout.row,
-                Layout.justifyContentBetween,
-                Layout.alignItemsCenter,
-                { marginTop: '3%' },
-              ]}
-            >
-              <Text
+                <Text
+                  style={[
+                    Fonts.fontSizeTiny,
+                    Fonts.fontWeightSmall,
+                    { color: Colors.white, opacity: Opacity.tinyOpacity },
+                  ]}
+                >
+                  Number of test taken
+                </Text>
+                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}>
+                  {formattedTestTaken}
+                </Text>
+              </View>
+              <View style={styles.horizontalLine} />
+              <View
                 style={[
-                  Fonts.fontSizeTiny,
-                  Fonts.fontWeightSmall,
-                  { color: Colors.white, opacity: Opacity.tinyOpacity },
+                  Layout.display,
+                  Layout.row,
+                  Layout.justifyContentBetween,
+                  Layout.alignItemsCenter,
+                  { marginTop: '3%' },
                 ]}
               >
-                Accuracy percentage
-              </Text>
-              <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}>
-                55%
-              </Text>
+                <Text
+                  style={[
+                    Fonts.fontSizeTiny,
+                    Fonts.fontWeightSmall,
+                    { color: Colors.white, opacity: Opacity.tinyOpacity },
+                  ]}
+                >
+                  Accuracy percentage
+                </Text>
+                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}>
+                  {formattedAccuracy}
+                </Text>
+              </View>
+              <View style={styles.horizontalLine} />
             </View>
-            <View style={styles.horizontalLine} />
+            <CommonButton
+              title={`See bookmarked questions (${
+                allBookmarkedQuestionsDetails?.totalElements ?? 0
+              })`}
+              // subTitle={ele.subTitle}
+              icon={<AntDesign name="arrowright" color={'#27D4FA'} size={20} />}
+              titleColor={Colors.textGray}
+              onPress={goToBookMarkQuestionscreen}
+              // subTitleColor={Colors.buttonTextColor}
+            />
           </View>
-          <CommonButton
-            title={`See bookmarked questions (${
-              allBookmarkedQuestionsDetails?.totalElements ?? 0
-            })`}
-            // subTitle={ele.subTitle}
-            icon={<AntDesign name="arrowright" color={'#27D4FA'} size={20} />}
-            titleColor={Colors.textGray}
-            onPress={goToBookMarkQuestionscreen}
-            // subTitleColor={Colors.buttonTextColor}
-          />
-        </View>
-      </ScrollView>
-      {/* )} */}
+        </ScrollView>
+      )}
     </View>
   );
 };
