@@ -34,10 +34,10 @@ const SubjectInsights = () => {
   const [mySubjectInsight, setMySubjectInsight] = useState();
   const [subjectCodeForGetBookmarkData, setSubjectCodeForGetBookmarkData] = useState();
   const [mockSummaryData, setMockSummaryData] = useState([]);
-  const [maxTime, setMaxTime] = useState(1000);
+  /* const [maxTime, setMaxTime] = useState(1000);
   const [thisWeek, setThisWeek] = useState(564);
   const [lastWeek, setLastWeek] = useState(675);
-  const [peers, setPeers] = useState(1000);
+  const [peers, setPeers] = useState(1000); */
   const [studentIdDetails, setSudentIdDetails] = useState(null);
   const [selectedSubject, setSelectedSubject] = useState(null);
 
@@ -59,7 +59,7 @@ const SubjectInsights = () => {
     navigation.goBack();
   };
 
-  const handleButtonPress = (subject, index) => async () => {
+  const handleButtonPress = async (subject, index) => {
     // setGetSubjectDetailsAfterClick(subject);
     await getSubjectInsightsDetails(subject?.subjectId);
     getBookmarkQuestions(subject?.subjectId);
@@ -79,6 +79,7 @@ const SubjectInsights = () => {
       const accessToken = storage.getString('access_token');
       await subjectInsightDetails(accessToken, subjectCode)
         .then((res) => {
+          console.log('res', JSON.stringify(res.data, 2, 4));
           setSelectSubjectInsightDetails(res.data);
           setIsLoading(false);
         })
@@ -88,13 +89,6 @@ const SubjectInsights = () => {
         });
     }
   };
-
-  const formattedAccuracy = selectSubjectInsightDetails?.accuracyPercentage.toFixed(2);
-  const formattedTestTaken = selectSubjectInsightDetails?.noOfTestsTaken.toFixed(0);
-  const { noOfChapters, chapterCompletedCount, strongAreaCount, weakAreaCount } =
-    selectSubjectInsightDetails?.summary || {};
-  const formattedChapters = `${chapterCompletedCount}/${noOfChapters}`;
-  const chaptersStatusInfo = selectSubjectInsightDetails?.summary?.chaptersStatusInfo || [];
 
   const goToHomeWorkInsightsScreen = () => {
     navigation.navigate('NEOInsights');
@@ -199,9 +193,24 @@ const SubjectInsights = () => {
     }
   }; */
 
-  const findTimePercent = (seconds) => {
-    return Math.floor((seconds / maxTime) * 100);
+  const findTimePercent = (seconds, _maxTime) => {
+    if (!_maxTime || !seconds) return 0.1;
+    return Math.floor((seconds / _maxTime) * 100);
   };
+  const formattedAccuracy = selectSubjectInsightDetails?.accuracyPercentage.toFixed(2);
+  const formattedTestTaken = selectSubjectInsightDetails?.noOfTestsTaken.toFixed(0);
+  const {
+    noOfChapters,
+    chapterCompletedCount,
+    strongAreaCount,
+    weakAreaCount,
+    currentWeekTimeSpent: thisWeek,
+    previousWeekTimeSpent: lastWeek,
+    peersTimeSpent: peers,
+  } = selectSubjectInsightDetails?.summary || {};
+  const formattedChapters = `${chapterCompletedCount}/${noOfChapters}`;
+  const chaptersStatusInfo = selectSubjectInsightDetails?.summary?.chaptersStatusInfo || [];
+  const maxTime = Math.max(thisWeek || 0, lastWeek || 0, peers || 0);
 
   return (
     <View style={[Layout.container]}>
@@ -257,7 +266,7 @@ const SubjectInsights = () => {
                         },
                       ]}
                       onPress={() => {
-                        handleButtonPress(subject, _ind);
+                        handleButtonPress(subject, _ind).catch(notifyMessage);
                       }}
                     >
                       <Text
@@ -290,6 +299,7 @@ const SubjectInsights = () => {
             <SubjectPreparednessCard item={selectSubjectInsightDetails?.summary} />
             <ChapterInsightBarCard
               data={[chaptersStatusInfo.map((cs) => cs.diagnosticWeakAreaCount)]}
+              labels={chaptersStatusInfo.map((cs, idx) => `C${idx + 1}`)}
               colors={[['#7af4fc', '#27d4fa']]}
               width={300}
               height={200}
@@ -458,7 +468,9 @@ const SubjectInsights = () => {
                     alignItems: 'center',
                   }}
                 >
-                  <View style={[styles.timeLine1, { width: `${findTimePercent(thisWeek)}%` }]} />
+                  <View
+                    style={[styles.timeLine1, { width: `${findTimePercent(thisWeek, maxTime)}%` }]}
+                  />
                   <Text
                     style={[
                       Fonts.fontSizeSmall,
@@ -466,7 +478,7 @@ const SubjectInsights = () => {
                       { color: Colors.white, marginLeft: '3%' },
                     ]}
                   >
-                    {formatSecond2(thisWeek)}
+                    {formatSecond2(thisWeek || 0)}
                   </Text>
                 </View>
               </View>
@@ -491,7 +503,9 @@ const SubjectInsights = () => {
                     alignItems: 'center',
                   }}
                 >
-                  <View style={[styles.timeLine2, { width: `${findTimePercent(lastWeek)}%` }]} />
+                  <View
+                    style={[styles.timeLine2, { width: `${findTimePercent(lastWeek, maxTime)}%` }]}
+                  />
                   <Text
                     style={[
                       Fonts.fontSizeSmall,
@@ -499,7 +513,7 @@ const SubjectInsights = () => {
                       { color: Colors.white, marginLeft: '3%' },
                     ]}
                   >
-                    {formatSecond2(lastWeek)}
+                    {formatSecond2(lastWeek || 0)}
                   </Text>
                 </View>
               </View>
@@ -524,7 +538,9 @@ const SubjectInsights = () => {
                     alignItems: 'center',
                   }}
                 >
-                  <View style={[styles.timeLine3, { width: `${findTimePercent(peers)}%` }]} />
+                  <View
+                    style={[styles.timeLine3, { width: `${findTimePercent(peers, maxTime)}%` }]}
+                  />
                   <Text
                     style={[
                       Fonts.fontSizeSmall,
@@ -535,7 +551,7 @@ const SubjectInsights = () => {
                       },
                     ]}
                   >
-                    {formatSecond2(peers)}
+                    {formatSecond2(peers || 0)}
                   </Text>
                 </View>
               </View>
