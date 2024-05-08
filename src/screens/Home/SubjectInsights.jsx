@@ -15,6 +15,7 @@ import { notifyMessage } from '../../utils/error-toast-API';
 import { MMKV } from 'react-native-mmkv';
 import { ActivityIndicator } from 'react-native-paper';
 import { formatSecond2 } from '../../utils/date-time-utility';
+import ChapterInsightBarCard from '../../components/Card/ChapterInsightBarCard';
 
 const storage = new MMKV();
 
@@ -45,9 +46,7 @@ const SubjectInsights = () => {
     const studentIdDetails = showDetails ? JSON.parse(showDetails) : null;
     // console.log('udentIdDetails', JSON.stringify(studentIdDetails, 2, 4));
     setSudentIdDetails(studentIdDetails);
-    console.log('studentIdDetails.subjectList', JSON.stringify(studentIdDetails.subjectList, 2, 4));
     const subjectData = studentIdDetails.subjectList.sort((a, b) => a.displaySeq - b.displaySeq);
-    console.log('studentIdDetails.subjectList - 2', JSON.stringify(subjectData, 2, 4));
     setSubjectData(subjectData);
     const selectedSub = subjectData.find((sd) => sd.subjectId === incomingSubjectId);
     getSubjectInsightsDetails(selectedSub || subjectData[0].subjectId).catch(notifyMessage);
@@ -94,6 +93,7 @@ const SubjectInsights = () => {
   const { noOfChapters, chapterCompletedCount, strongAreaCount, weakAreaCount } =
     selectSubjectInsightDetails?.summary || {};
   const formattedChapters = `${chapterCompletedCount}/${noOfChapters}`;
+  const chaptersStatusInfo = selectSubjectInsightDetails?.summary?.chaptersStatusInfo || [];
 
   const goToAssessmentInsightsScreen = () => {
     navigation.navigate('NEOInsights');
@@ -259,136 +259,15 @@ const SubjectInsights = () => {
         <ScrollView contentContainerStyle={{ paddingBottom: '10%' }}>
           <View style={[Layout.paddingForFullScreen]}>
             <SubjectPreparednessCard item={selectSubjectInsightDetails?.summary} />
-            {/* <View
-              style={[
-                Layout.display,
-                Layout.row,
-                Layout.justifyContentBetween,
-                Layout.alignItemsCenter,
-                { marginTop: 20 },
-              ]}
-            >
-              <Text
-                style={[
-                  Fonts.fontSizeExtraSmall,
-                  Fonts.fontWeightLarge,
-                  { color: Colors.white, opacity: Opacity.opacity },
-                ]}
-              >
-                CHAPTER INSIGHTS
-              </Text>
-              <TouchableOpacity>
-                <Text
-                  style={[
-                    Fonts.fontWeightTiny,
-                    Fonts.fontWeightLarge,
-                    { color: Colors.buttonTextColor },
-                  ]}
-                >
-                  SEE DETAILS
-                </Text>
-              </TouchableOpacity>
-            </View> */}
-
-            {/* <View
-              style={[
-                styles.totalNoOfChaptersCard,
-                Layout.fullWidth,
-                Layout.autoHeight,
-                {
-                  backgroundColor: Colors.CardBackgroundColor,
-                  padding: "4%",
-                },
-              ]}
-            >
-              <View
-                style={[
-                  Layout.display,
-                  Layout.row,
-                  Layout.justifyContentBetween,
-                  Layout.alignItemsCenter,
-                  {},
-                ]}
-              >
-                <Text
-                  style={[
-                    Fonts.fontSizeTiny,
-                    Fonts.fontWeightSmall,
-                    { color: Colors.white, opacity: Opacity.tinyOpacity },
-                  ]}
-                >
-                  Number of chapters covered
-                </Text>
-                <Text
-                  style={[
-                    Fonts.fontSizeTiny,
-                    Fonts.fontWeightSmall,
-                    { color: Colors.white },
-                  ]}
-                >
-                  -
-                </Text>
-              </View>
-              <View style={styles.horizontalLine} />
-              <View
-                style={[
-                  Layout.display,
-                  Layout.row,
-                  Layout.justifyContentBetween,
-                  Layout.alignItemsCenter,
-                  { marginTop: "3%" },
-                ]}
-              >
-                <Text
-                  style={[
-                    Fonts.fontSizeTiny,
-                    Fonts.fontWeightSmall,
-                    { color: Colors.white, opacity: Opacity.tinyOpacity },
-                  ]}
-                >
-                  Strong areas
-                </Text>
-                <Text
-                  style={[
-                    Fonts.fontSizeTiny,
-                    Fonts.fontWeightSmall,
-                    { color: Colors.white },
-                  ]}
-                >
-                  -
-                </Text>
-              </View>
-              <View style={styles.horizontalLine} />
-              <View
-                style={[
-                  Layout.display,
-                  Layout.row,
-                  Layout.justifyContentBetween,
-                  Layout.alignItemsCenter,
-                  { marginTop: "3%" },
-                ]}
-              >
-                <Text
-                  style={[
-                    Fonts.fontSizeTiny,
-                    Fonts.fontWeightSmall,
-                    { color: Colors.white, opacity: Opacity.tinyOpacity },
-                  ]}
-                >
-                  Weak areas
-                </Text>
-                <Text
-                  style={[
-                    Fonts.fontSizeTiny,
-                    Fonts.fontWeightSmall,
-                    { color: Colors.white },
-                  ]}
-                >
-                  -
-                </Text>
-              </View>
-            </View> */}
-
+            <ChapterInsightBarCard
+              data={[chaptersStatusInfo.map((cs) => cs.diagnosticWeakAreaCount)]}
+              colors={[['#7af4fc', '#27d4fa']]}
+              width={300}
+              height={200}
+              borderRadius={3}
+              xAxisTitle={'Chapters'}
+              yAxisTitle={'Achievable Score %'}
+            />
             <View
               style={[
                 Layout.display,
