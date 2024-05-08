@@ -34,6 +34,10 @@ import chapterDetailsSlice from './chapterDetails';
 import loginAllDetailsSlice from './loginAllDetails';
 import filterHomeWorkSlice from './filterHomeWork';
 import chapterDetailsCompletedSlice from './chapterDetailsComplete';
+import notiChapterDetailsToDoSlice from './notiChapterDetailsToDo';
+import notiChapterDetailsCompletedSlice from './notiChapterDetailsCompleted';
+import notiHomeWorkDataSlice from './notiHomeworkData';
+import loaderSlice from './loader';
 
 const reducers = combineReducers({
   theme,
@@ -56,6 +60,10 @@ const reducers = combineReducers({
   loginAllDetailsSlice,
   filterHomeWorkSlice,
   chapterDetailsCompletedSlice,
+  notiChapterDetailsCompletedSlice,
+  notiChapterDetailsToDoSlice,
+  notiHomeWorkDataSlice,
+  loaderSlice,
   [api.reducerPath]: api.reducer,
 });
 

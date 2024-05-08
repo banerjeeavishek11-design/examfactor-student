@@ -26,8 +26,8 @@ const BookmarkAndReportBottomSheet = (props) => {
   const {
     bookmarkAndReportbottomSheet,
     setbookmarkAndReportBottomSheet,
-    /* visible,
-    setVisible, */
+    // visible,
+    // setVisible,
     questionIdForReportQuestion,
     type,
     assessmentId,
@@ -54,15 +54,15 @@ const BookmarkAndReportBottomSheet = (props) => {
     setbookmarkAndReportBottomSheet(false);
   };
 
-  /* const oepnAssessmentInstructionsBottomSheet = () => {
-    if (type === 'ASSESSMENT') {
-      setAssessmentGeneralInstrucitionsBottomSheetVisible(true);
-    } else {
-      navigation.navigate('ScholarShipTestInstruction', { subjectId: scholarShipTestSubjectId });
-      setscholarShipTestInstructionBottomSheetVisible(true);
-    }
-    setbookmarkAndReportBottomSheet(false);
-  }; */
+  //  const oepnAssessmentInstructionsBottomSheet = () => {
+  //   if (type === 'ASSESSMENT') {
+  //     setAssessmentGeneralInstrucitionsBottomSheetVisible(true);
+  //   } else {
+  //     navigation.navigate('ScholarShipTestInstruction', { subjectId: scholarShipTestSubjectId });
+  //     setscholarShipTestInstructionBottomSheetVisible(true);
+  //   }
+  //   setbookmarkAndReportBottomSheet(false);
+  // };
 
   const [bookmarkQuestionIds, setBookmarkQuestionIds] = useState([]);
 
@@ -76,9 +76,10 @@ const BookmarkAndReportBottomSheet = (props) => {
   }, []);
 
   const questionBookmark = async (quesId) => {
+    // const accessToken = storage.getString('access_token');
     const accessToken = storage.getString('access_token');
     await bookmarkIndividualQuestions(accessToken, quesId)
-      .then(async (/* res */) => {
+      .then(async () => {
         setbookmarkAndReportBottomSheet(false);
         notifyInfoMessage('Successfully bookmarked!');
         await getBookmarkedQuestions();
@@ -89,9 +90,10 @@ const BookmarkAndReportBottomSheet = (props) => {
   };
 
   const questionUnBookmark = async (quesId) => {
+    // const accessToken = storage.getString('access_token');
     const accessToken = storage.getString('access_token');
     await removeBookmarksQuestions(accessToken, quesId)
-      .then(async (/* res */) => {
+      .then(async () => {
         setbookmarkAndReportBottomSheet(false);
         notifyInfoMessage('Successfully unbookmarked!');
         await getBookmarkedQuestions();
@@ -102,6 +104,7 @@ const BookmarkAndReportBottomSheet = (props) => {
   };
 
   const getBookmarkedQuestions = async () => {
+    // const accessToken = storage.getString('access_token');
     const accessToken = storage.getString('access_token');
     await bookMarkedQuestionsList(accessToken, subjectCode)
       .then((res) => {
@@ -187,7 +190,7 @@ const BookmarkAndReportBottomSheet = (props) => {
                   questionBookmark({
                     questionIds: [questionIdForReportQuestion],
                     studentId: studentIdForBookmark,
-                  }).catch(notifyMessage);
+                  }).catch(notifyInfoMessage);
                 } else {
                   questionUnBookmark(questionIdForReportQuestion).catch(notifyInfoMessage);
                 }

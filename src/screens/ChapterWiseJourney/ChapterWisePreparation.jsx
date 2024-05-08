@@ -26,6 +26,7 @@ import { setChapterDetails } from '../../store/chapterDetails';
 import { getHomeWork } from '../../services/homeWorkService';
 import { setFilterHomeWork } from '../../store/filterHomeWork';
 import { setChapterCompletedDetails } from '../../store/chapterDetailsComplete';
+import { setLoader } from '../../store/loader';
 
 const storage = new MMKV();
 var webengage = new WebEngage();
@@ -132,18 +133,21 @@ const ChapterWisePreparation = (props) => {
   //get chapter by subject
   const getChapter = (subjectId) => {
     const accessToken = storage.getString('access_token');
+    dispatch(setLoader(true));
     setLoading(true);
     getChapterDetails(accessToken, subjectId)
       .then((res) => {
         setStoreInitialChapterData(res.data.chapters);
         // dispatch(setChapterDetails(res.data.chapters));
         getHomeWorkDetails(subjectId);
+        dispatch(setLoader(false));
         setLoading(false);
         // storage.set('chapterDetails', JSON.stringify(res.data.chapters));
         // getHomeWorkDetails(subjectId);
       })
       .catch((error) => {
         notifyMessage('Something Went Wrong', error);
+        dispatch(setLoader(false));
       });
   };
 

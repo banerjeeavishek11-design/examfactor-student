@@ -1,19 +1,16 @@
-/* eslint-disable prettier/prettier */
-/* eslint-disable @typescript-eslint/no-unused-vars */
-import React, { useState } from 'react';
+import React from 'react';
 import { View, Modal, StyleSheet, TouchableOpacity, Text } from 'react-native';
 import { Colors } from '../../theme/Variables';
 import { useTheme } from '../../hooks';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import { ScrollView } from 'react-native-gesture-handler';
 import Ionicons from 'react-native-vector-icons/Ionicons';
-import chapters from '../../data/NewChapterData';
 
 const BookmarkQuestionsFilterBottomsheet = (props) => {
   const {
     setBookmarkQuestionsFilterBottomsheetVisible,
     bookmarkQuestionsFilterBottomsheetVisible,
-    // allChapterWithTopics,
+    allChapterWithTopics,
     getBookmarkQuestionsAfterFilter,
     setChapTopicList,
     setSelectedItem,
@@ -25,41 +22,18 @@ const BookmarkQuestionsFilterBottomsheet = (props) => {
     setBookmarkQuestionsFilterBottomsheetVisible(false);
   };
 
-  // const handleToggle = (chapterCode, topicCode) => {
-  //   if (selectedItem.includes(topicCode)) {
-  //     setSelectedItem((prev) => prev.filter((e) => e !== topicCode));
-  //     setChapTopicList((prev) => prev.filter((e) => e !== ${chapterCode}:${topicCode}));
-  //   } else {
-  //     setSelectedItem((prev) => [...prev, topicCode]);
-  //     setChapTopicList((prev) => [...prev, ${chapterCode}:${topicCode}]);
-  //   }
-  // };
-
-  // const handleToggle = (chapterCode, topicCode) => {
-  //   const newSelectedItem = [...selectedItem];
-  //   const index = newSelectedItem.indexOf(topicCode);
-  //   if (index !== -1) {
-  //     newSelectedItem.splice(index, 1);
-  //     setChapTopicList((prev) => prev.filter((e) => e !== `${chapterCode}:${topicCode}`));
-  //   } else {
-  //     newSelectedItem.push(topicCode);
-  //     setChapTopicList((prev) => [...prev, `${chapterCode}:${topicCode}`]);
-  //   }
-  //   setSelectedItem(newSelectedItem);
-  // };
+  const handleToggle = (chapterCode, topicCode) => {
+    if (selectedItem.includes(topicCode)) {
+      setSelectedItem((prev) => prev.filter((e) => e !== topicCode));
+      setChapTopicList((prev) => prev.filter((e) => e !== `${chapterCode}:${topicCode}`));
+    } else {
+      setSelectedItem((prev) => [...prev, topicCode]);
+      setChapTopicList((prev) => [...prev, `${chapterCode}:${topicCode}`]);
+    }
+  };
 
   const handleSearch = () => {
     getBookmarkQuestionsAfterFilter();
-  };
-  const [selectedSubtopics, setSelectedSubtopics] = useState([]);
-
-  const handleToggleNew = (chapterId, subtopicId) => {
-    const isSelected = selectedSubtopics.includes(`${chapterId}-${subtopicId}`);
-    if (isSelected) {
-      setSelectedSubtopics(selectedSubtopics.filter((id) => id !== `${chapterId}-${subtopicId}`));
-    } else {
-      setSelectedSubtopics([...selectedSubtopics, `${chapterId}-${subtopicId}`]);
-    }
   };
 
   return (
@@ -98,10 +72,10 @@ const BookmarkQuestionsFilterBottomsheet = (props) => {
             </View>
             <ScrollView showsVerticalScrollIndicator={false}>
               <View>
-                {chapters?.map((item) => {
+                {allChapterWithTopics?.map((item) => {
                   return (
                     <View
-                      key={item.topic}
+                      key={item.chapterCode}
                       style={[
                         Layout.fullWidth,
                         Layout.paddingForCard,
@@ -116,11 +90,11 @@ const BookmarkQuestionsFilterBottomsheet = (props) => {
                       <Text
                         style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white }]}
                       >
-                        {item?.topic}
+                        {item?.chapterDesc}
                       </Text>
-                      {item.subtopics.map((topic) => (
+                      {item.bookmarkTopics.map((topic) => (
                         <View
-                          key={topic.id}
+                          key={topic.topicCode}
                           style={[
                             Layout.row,
                             Layout.alignItemsCenter,
@@ -136,23 +110,21 @@ const BookmarkQuestionsFilterBottomsheet = (props) => {
                                 { color: Colors.streakTextColor },
                               ]}
                             >
-                              {topic?.sub}
+                              {topic?.topicDesc}
                             </Text>
                           </View>
 
                           <TouchableOpacity
-                            // onPress={() => handleToggle(item.chapterCode, topic.topicCode)}
-                            onPress={() => handleToggleNew(item.id, topic.id)}
+                            onPress={() => handleToggle(item.chapterCode, topic.topicCode)}
                             activeOpacity={0.8}
                           >
                             <View
                               style={[
                                 styles.checkbox,
-                                selectedSubtopics.includes(`${item.id}-${topic.id}`) &&
-                                  styles.checked,
+                                selectedItem.includes(topic.topicCode) && styles.checked,
                               ]}
                             >
-                              {selectedSubtopics.includes(`${item.id}-${topic.id}`) && (
+                              {selectedItem.includes(topic.topicCode) && (
                                 <Ionicons name="checkmark-outline" size={18} color="white" />
                               )}
                             </View>
@@ -202,7 +174,7 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     justifyContent: 'center',
-    alignItems: 'flex-end',
+    alignItems: 'center',
   },
   modalContainer: {
     flex: 1,
@@ -210,7 +182,7 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(0, 0, 0, 0.9)',
   },
   bottomSheetContent: {
-    height: 500,
+    // height: 500,
     borderTopLeftRadius: 10,
     borderTopRightRadius: 10,
     borderTopWidth: 2,
@@ -235,7 +207,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     borderWidth: 1,
-    borderColor: '#96A7AF',
+    borderColor: Colors.white,
     marginTop: 10,
   },
   buttonContainer: {

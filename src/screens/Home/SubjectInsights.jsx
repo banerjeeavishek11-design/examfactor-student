@@ -5,7 +5,7 @@ import React, { useState, useRef } from 'react';
 import { SubjectPreparednessCard } from '../../components';
 import { Colors, Opacity } from '../../theme/Variables';
 import { useTheme } from '../../hooks';
-import { useRoute, useNavigation } from '@react-navigation/native';
+import { useRoute, useNavigation, useFocusEffect } from '@react-navigation/native';
 import { CommonButton } from '../../theme';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import { subjectInsightDetails } from '../../services/subjectPreparednessService';
@@ -41,18 +41,19 @@ const SubjectInsights = () => {
   const [studentIdDetails, setSudentIdDetails] = useState(null);
   const [selectedSubject, setSelectedSubject] = useState(null);
 
-  React.useEffect(() => {
-    const showDetails = storage.getString('studentlogindetails');
-    const studentIdDetails = showDetails ? JSON.parse(showDetails) : null;
-    // console.log('udentIdDetails', JSON.stringify(studentIdDetails, 2, 4));
-    setSudentIdDetails(studentIdDetails);
-    const subjectData = studentIdDetails.subjectList.sort((a, b) => a.displaySeq - b.displaySeq);
-    setSubjectData(subjectData);
-    const selectedSub = subjectData.find((sd) => sd.subjectId === incomingSubjectId);
-    getSubjectInsightsDetails(selectedSub || subjectData[0].subjectId).catch(notifyMessage);
-    getBookmarkQuestions(selectedSub || subjectData[0].subjectId);
-    setSelectedSubject(selectedSub || subjectData[0]);
-  }, [incomingSubjectId]);
+  useFocusEffect(
+    React.useCallback(() => {
+      const showDetails = storage.getString('studentlogindetails');
+      const studentIdDetails = showDetails ? JSON.parse(showDetails) : null;
+      setSudentIdDetails(studentIdDetails);
+      const subjectData = studentIdDetails.subjectList.sort((a, b) => a.displaySeq - b.displaySeq);
+      setSubjectData(subjectData);
+      const selectedSub = subjectData.find((sd) => sd.subjectId === incomingSubjectId);
+      getSubjectInsightsDetails(selectedSub || subjectData[0].subjectId).catch(notifyMessage);
+      getBookmarkQuestions(selectedSub || subjectData[0].subjectId);
+      setSelectedSubject(selectedSub || subjectData[0]);
+    }, [incomingSubjectId])
+  );
 
   const backToHomeScreen = () => {
     navigation.goBack();
@@ -95,10 +96,44 @@ const SubjectInsights = () => {
   const formattedChapters = `${chapterCompletedCount}/${noOfChapters}`;
   const chaptersStatusInfo = selectSubjectInsightDetails?.summary?.chaptersStatusInfo || [];
 
-  const goToAssessmentInsightsScreen = () => {
+  const goToHomeWorkInsightsScreen = () => {
     navigation.navigate('NEOInsights');
     // setIsLoading(true);
-    // const accessToken = await AsyncStorage.getItem('accessToken');
+    // const accessToken = storage.getString('access_token');
+    // let queryParams = {
+    //   sectionId: 'string',
+    //   topicId: 'string',
+    //   gradeId: 'string',
+    //   subjectId: 'string',
+    //   chapterId: 'string',
+    //   duration: 0,
+    // };
+    // await myHomeWorkInsightDetails(accessToken, queryParams)
+    //   .then((res) => {
+    //     // setMySubjectInsight(res.data);
+    //     setIsLoading(false);
+    //     // navigation.navigate('TestInsights', {
+    //     //   mySubjectInsight: res.data,
+    //     // });
+    //   })
+    //   .catch(async (error) => {
+    //     setIsLoading(false);
+    //     if (error.code === 'invalid_grant') {
+    //       navigation.reset({
+    //         index: 0,
+    //         routes: [{ name: 'Login' }],
+    //       });
+    //       notifyMessage('Login required');
+    //     } else {
+    //       notifyMessage('Something went wrong while fetching HomeWork Insight Details');
+    //     }
+    //   });
+  };
+
+  const goToAssessmentInsightsScreen = () => {
+    navigation.navigate('TestInsights');
+    // setIsLoading(true);
+    // const accessToken = storage.getString('access_token');
     // await mySubjectInsightDetails(accessToken, selectedSubject?.subjectId)
     //   .then((res) => {
     //     setMySubjectInsight(res.data);
@@ -110,17 +145,14 @@ const SubjectInsights = () => {
     //   .catch(async (error) => {
     //     setIsLoading(false);
     //     if (error.code === 'invalid_grant') {
-    //       console.log('Test Error', error, error.code);
     //       navigation.reset({
     //         index: 0,
     //         routes: [{ name: 'Login' }],
     //       });
-    //       await AsyncStorage.removeItem('accessToken');
     //       notifyMessage('Login required');
     //     } else {
     //       notifyMessage('Something went wrong while fetching Test Insight Details');
     //     }
-    //     console.log('errorFromFetchDetails', error);
     //   });
   };
 
@@ -145,19 +177,16 @@ const SubjectInsights = () => {
   };
 
   /* const getMySummaryMockReportDetails = async (subjectCode) => {
-    console.log('subjectCode from mocksummary', subjectCode);
     setIsLoading(true);
     const accessToken = await AsyncStorage.getItem('accessToken');
     try {
       let summaryData = await mySumaryMockDetails(accessToken);
       let filterData = summaryData?.data.filter((ele) => ele.subjectCode === subjectCode);
       setMockSummaryData(filterData);
-      console.log('filterData', filterData);
       setIsLoading(false);
     } catch (error) {
       setIsLoading(false);
       if (error.code === 'invalid_grant') {
-        console.log('Test Error', error, error.code);
         navigation.reset({
           index: 0,
           routes: [{ name: 'Login' }],
@@ -220,7 +249,7 @@ const SubjectInsights = () => {
                     selectedSubject && subject.subjectId === selectedSubject.subjectId;
                   return (
                     <TouchableOpacity
-                      key={subject.id}
+                      key={subject._ind}
                       style={[
                         styles.button,
                         {
@@ -286,11 +315,7 @@ const SubjectInsights = () => {
               >
                 HOME WORK INSIGHTS
               </Text>
-              <TouchableOpacity
-                onPress={() => {
-                  goToAssessmentInsightsScreen();
-                }}
-              >
+              <TouchableOpacity onPress={goToHomeWorkInsightsScreen}>
                 <Text
                   style={[
                     Fonts.fontWeightTiny,
@@ -534,7 +559,7 @@ const SubjectInsights = () => {
               >
                 SCHOOL WORK INSIGHTS
               </Text>
-              <TouchableOpacity onPress={() => navigation.navigate('TestInsights')}>
+              <TouchableOpacity onPress={goToAssessmentInsightsScreen}>
                 <Text
                   style={[
                     Fonts.fontWeightTiny,

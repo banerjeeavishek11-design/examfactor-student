@@ -1,4 +1,4 @@
-import { ScrollView, Text, TouchableOpacity, View } from 'react-native';
+import { ActivityIndicator, ScrollView, Text, TouchableOpacity, View } from 'react-native';
 import React, { useEffect, useState } from 'react';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import { useTheme } from '../../hooks';
@@ -19,6 +19,10 @@ const ToDoTab = () => {
 
   const filterHomeWorkDataShow = useSelector((state) => {
     return state?.filterHomeWorkSlice?.filterHomeWorkDetails;
+  });
+
+  const loading = useSelector((state) => {
+    return state?.loaderSlice?.loader;
   });
 
   useEffect(() => {
@@ -78,169 +82,184 @@ const ToDoTab = () => {
         showsVerticalScrollIndicator={false}
         contentContainerStyle={{ paddingBottom: '10%' }}
       >
-        <View>
-          {chapterList && chapterList.length ? (
-            chapterList.map((ele) => (
-              <View
-                key={ele?.displaySeq}
-                style={[
-                  Layout.fullWidth,
-                  Layout.paddingForCard,
-                  {
-                    height: 'auto',
-                    borderRadius: 4,
-                    backgroundColor: Colors.CardBackgroundColor,
-                    marginTop: '2%',
-                    paddingBottom: '4%',
-                    marginBottom: '1%',
-                    // backgroundColor:'red'
-                  },
-                ]}
-              >
-                <View style={[Layout.rowHCenter, Layout.justifyContentBetween, { width: '100%' }]}>
-                  <View style={{ width: '80%' }}>
-                    <Text
-                      style={[
-                        Fonts.fontSizeRegular,
-                        Fonts.fontWeightRegular,
-                        { color: Colors.white },
-                      ]}
-                    >
-                      {`C${ele?.displaySeq}:`} {ele.chapterDesc}
-                    </Text>
-                    <Text
-                      style={[
-                        Fonts.fontSizeSmall,
-                        Fonts.fontWeightSmall,
-                        { color: Colors.streakTextColor },
-                      ]}
-                    >
-                      {/* {`Estimate time:${ele.time}`} */}
-                      {`Estimate time: ${ele.estimatedDuration} hours`}
-                    </Text>
-                  </View>
-
-                  <TouchableOpacity
-                    // onPress={() =>
-                    //   handleChapterSelect(ele.chapterchildren, `C${i + 1}: ${ele.chapter}`)
-                    // }
-                    onPress={() => {
-                      handleChapterSelect(
-                        ele,
-                        ele?.subjectId,
-                        ele?.unitId,
-                        ele?.chapterId,
-                        ele.chapterDesc
-                        // filterHomeWorkList[index]?.isWeak ? filterHomeWorkList[index]?.isWeak : ''
-                      );
-                    }}
+        {loading ? (
+          <View
+            style={{
+              minHeight: '100%',
+              display: 'flex',
+              justifyContent: 'center',
+              alignItems: 'center',
+            }}
+          >
+            <ActivityIndicator size="large" color="white" />
+          </View>
+        ) : (
+          <View>
+            {chapterList && chapterList.length ? (
+              chapterList.map((ele) => (
+                <View
+                  key={ele?.displaySeq}
+                  style={[
+                    Layout.fullWidth,
+                    Layout.paddingForCard,
+                    {
+                      height: 'auto',
+                      borderRadius: 4,
+                      backgroundColor: Colors.CardBackgroundColor,
+                      marginTop: '2%',
+                      paddingBottom: '4%',
+                      marginBottom: '1%',
+                      // backgroundColor:'red'
+                    },
+                  ]}
+                >
+                  <View
+                    style={[Layout.rowHCenter, Layout.justifyContentBetween, { width: '100%' }]}
                   >
-                    <AntDesign name="arrowright" color={'#27D4FA'} size={20} />
-                  </TouchableOpacity>
-                </View>
-
-                {ele.topics &&
-                  ele.topics.map((el, idx) => {
-                    let topicBackgroundColor;
-                    let topicColor;
-
-                    switch (getAssignmentTag(el?.topicId)) {
-                      case 'RECENTLY ACTIVATED':
-                        topicBackgroundColor = '#3DD598';
-                        topicColor = '#09070E';
-                        break;
-                      case 'REMINDED':
-                        topicBackgroundColor = '#D6872A';
-                        topicColor = '#FFFFFF';
-                        break;
-                      case 'PENDING':
-                        topicBackgroundColor = '#EB5E21';
-                        topicColor = '#FFFFFF';
-                        break;
-                      default:
-                        topicBackgroundColor = '#09070E';
-                    }
-
-                    return (
-                      <View
-                        key={idx}
+                    <View style={{ width: '80%' }}>
+                      <Text
                         style={[
-                          Layout.fullWidth,
-                          Layout.paddingForCard,
-                          {
-                            marginTop: '4%',
-                            marginBottom: 8,
-                            height: 'auto',
-                            borderRadius: 4,
-                            backgroundColor: '#09070E',
-                            position: 'relative',
-                          },
+                          Fonts.fontSizeRegular,
+                          Fonts.fontWeightRegular,
+                          { color: Colors.white },
                         ]}
                       >
-                        <Text
+                        {`C${ele?.displaySeq}:`} {ele.chapterDesc}
+                      </Text>
+                      <Text
+                        style={[
+                          Fonts.fontSizeSmall,
+                          Fonts.fontWeightSmall,
+                          { color: Colors.streakTextColor },
+                        ]}
+                      >
+                        {/* {`Estimate time:${ele.time}`} */}
+                        {`Estimate time: ${ele.estimatedDuration} hours`}
+                      </Text>
+                    </View>
+
+                    <TouchableOpacity
+                      // onPress={() =>
+                      //   handleChapterSelect(ele.chapterchildren, `C${i + 1}: ${ele.chapter}`)
+                      // }
+                      onPress={() => {
+                        handleChapterSelect(
+                          ele,
+                          ele?.subjectId,
+                          ele?.unitId,
+                          ele?.chapterId,
+                          ele.chapterDesc
+                          // filterHomeWorkList[index]?.isWeak ? filterHomeWorkList[index]?.isWeak : ''
+                        );
+                      }}
+                    >
+                      <AntDesign name="arrowright" color={'#27D4FA'} size={20} />
+                    </TouchableOpacity>
+                  </View>
+
+                  {ele.topics &&
+                    ele.topics.map((el, idx) => {
+                      let topicBackgroundColor;
+                      let topicColor;
+
+                      switch (getAssignmentTag(el?.topicId)) {
+                        case 'RECENTLY ACTIVATED':
+                          topicBackgroundColor = '#3DD598';
+                          topicColor = '#09070E';
+                          break;
+                        case 'REMINDED':
+                          topicBackgroundColor = '#D6872A';
+                          topicColor = '#FFFFFF';
+                          break;
+                        case 'PENDING':
+                          topicBackgroundColor = '#EB5E21';
+                          topicColor = '#FFFFFF';
+                          break;
+                        default:
+                          topicBackgroundColor = '#09070E';
+                      }
+
+                      return (
+                        <View
+                          key={idx}
                           style={[
-                            Fonts.fontSizeTiny,
-                            Fonts.fontWeightTiny,
-                            { color: Colors.white },
-                          ]}
-                        >
-                          Topic: {el?.topicDesc}
-                        </Text>
-                        <Text
-                          style={[
-                            Fonts.fontSizeSmall,
-                            Fonts.fontWeightSmall,
-                            { color: Colors.streakTextColor },
-                          ]}
-                        >
-                          {/* {el.timestatus} */}
-                          {getAssignmentTag(el?.topicId) === 'RECENTLY ACTIVATED'
-                            ? 'Activated on'
-                            : getAssignmentTag(el?.topicId) === 'PENDING'
-                              ? 'Activated on'
-                              : 'Reminded on'}{' '}
-                          {handleAstimatedTimeFormat(assignData(el?.topicId))}
-                        </Text>
-                        <Text
-                          style={[
-                            Fonts.fontSizeSmall,
-                            Fonts.fontWeightRegular,
+                            Layout.fullWidth,
+                            Layout.paddingForCard,
                             {
-                              marginBottom: 4,
-                              paddingHorizontal: 5,
+                              marginTop: '4%',
+                              marginBottom: 8,
+                              height: 'auto',
                               borderRadius: 4,
-                              backgroundColor: topicBackgroundColor,
-                              color: topicColor,
-                              position: 'absolute',
-                              top: -10,
-                              left: 10,
+                              backgroundColor: '#09070E',
+                              position: 'relative',
                             },
                           ]}
                         >
-                          {/* {el.status} */}
-                          {getAssignmentTag(el?.topicId)}
-                        </Text>
-                      </View>
-                    );
-                  })}
-              </View>
-            ))
-          ) : (
-            <Text
-              style={[
-                {
-                  color: 'white',
-                  marginTop: '60%',
-                  textAlign: 'center',
-                },
-                Fonts.fontSizeTiny,
-                Fonts.fontWeightLarge,
-              ]}
-            >
-              No data available
-            </Text>
-          )}
-        </View>
+                          <Text
+                            style={[
+                              Fonts.fontSizeTiny,
+                              Fonts.fontWeightTiny,
+                              { color: Colors.white },
+                            ]}
+                          >
+                            Topic: {el?.topicDesc}
+                          </Text>
+                          <Text
+                            style={[
+                              Fonts.fontSizeSmall,
+                              Fonts.fontWeightSmall,
+                              { color: Colors.streakTextColor },
+                            ]}
+                          >
+                            {/* {el.timestatus} */}
+                            {getAssignmentTag(el?.topicId) === 'RECENTLY ACTIVATED'
+                              ? 'Activated on'
+                              : getAssignmentTag(el?.topicId) === 'PENDING'
+                                ? 'Activated on'
+                                : 'Reminded on'}{' '}
+                            {handleAstimatedTimeFormat(assignData(el?.topicId))}
+                          </Text>
+                          <Text
+                            style={[
+                              Fonts.fontSizeSmall,
+                              Fonts.fontWeightRegular,
+                              {
+                                marginBottom: 4,
+                                paddingHorizontal: 5,
+                                borderRadius: 4,
+                                backgroundColor: topicBackgroundColor,
+                                color: topicColor,
+                                position: 'absolute',
+                                top: -10,
+                                left: 10,
+                              },
+                            ]}
+                          >
+                            {/* {el.status} */}
+                            {getAssignmentTag(el?.topicId)}
+                          </Text>
+                        </View>
+                      );
+                    })}
+                </View>
+              ))
+            ) : (
+              <Text
+                style={[
+                  {
+                    color: 'white',
+                    marginTop: '60%',
+                    textAlign: 'center',
+                  },
+                  Fonts.fontSizeTiny,
+                  Fonts.fontWeightLarge,
+                ]}
+              >
+                No data available
+              </Text>
+            )}
+          </View>
+        )}
       </ScrollView>
     </View>
   );

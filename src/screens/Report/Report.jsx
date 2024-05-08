@@ -1,4 +1,4 @@
-import { StyleSheet, Text, View, ScrollView, Image } from 'react-native';
+import { StyleSheet, Text, View, ScrollView, Image, ActivityIndicator } from 'react-native';
 import { TouchableOpacity } from 'react-native-gesture-handler';
 import React, { useEffect, useState } from 'react';
 import { Divider } from 'react-native-paper';
@@ -9,6 +9,7 @@ import { useNavigation } from '@react-navigation/native';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import { useRoute } from '@react-navigation/native';
 import { Reportcharts } from '../../components';
+import { formatSecond2 } from '../../utils/date-time-utility';
 import { notifyMessage } from '../../utils/error-toast-API';
 import { MMKV } from 'react-native-mmkv';
 import { getViewReportByStudentClassWorkId } from '../../services/reportQuestionService';
@@ -32,8 +33,6 @@ const Report = () => {
   // const getSubmittedData = useSelector(
   //   (state) => state.assessmentSubmitData.getAssessmentSubmitData
   // );
-
-
   useEffect(() => {
     getReportDetails();
   }, [studentClassWorkId]);
@@ -140,9 +139,9 @@ const Report = () => {
   //   navigation.navigate('SolutionScreen');
   // };
 
-  // const findTimePercent = (seconds) => {
-  //   return Math.floor((seconds / (totalTime * 60)) * 100);
-  // };
+  const findTimePercent = (seconds) => {
+    return Math.floor((seconds / (totalTime * 60)) * 100);
+  };
 
   // const handlePracticeChapterWise = () => {
   //   navigation.navigate('ChapterwiseReport', {
@@ -242,278 +241,63 @@ const Report = () => {
             { paddingTop: '0%', paddingBottom: '30%' },
           ]}
         >
-          <View
-            style={[
-              Layout.fullWidth,
-              Layout.autoHeight,
-              Layout.paddingForCard,
-              {
-                backgroundColor: Colors.CardBackgroundColor,
-                borderRadius: 14,
-                marginTop: '5%',
-              },
-            ]}
-          >
-            <Reportcharts />
-            <Divider style={{ marginTop: '0%' }} />
+          {isLoading ? (
+            <ActivityIndicator
+              size="large"
+              style={styles.loader}
+              color={Colors.buttonBackgroundColor}
+            />
+          ) : (
             <View>
-              <TouchableOpacity
+              <View
                 style={[
-                  Layout.display,
-                  Layout.row,
-                  Layout.alignItemsCenter,
-                  Layout.justifyContentBetween,
-                ]}
-                onPress={() => navigation.navigate('SolutionScreen')}
-              >
-                <Text
-                  style={[
-                    Fonts.fontSizeTiny,
-                    Fonts.fontWeightLarge,
-                    {
-                      color: Colors.buttonTextColor,
-                      paddingLeft: '3%',
-                      marginTop: '3%',
-                    },
-                  ]}
-                >
-                  VIEW SOLUTION
-                </Text>
-                <AntDesign
-                  name="arrowright"
-                  size={20}
-                  style={{
-                    paddingRight: '3%',
-                    color: Colors.buttonBackgroundColor,
-                  }}
-                />
-              </TouchableOpacity>
-            </View>
-          </View>
-
-          <View
-            style={[
-              Layout.fullWidth,
-              Layout.paddingForCard,
-              Layout.autoHeight,
-              {
-                backgroundColor: Colors.CardBackgroundColor,
-                borderRadius: 14,
-                marginTop: '5%',
-              },
-            ]}
-          >
-            <View style={[Layout.display, Layout.row, Layout.alignItemsCenter]}>
-              <Image
-                style={{
-                  width: 20,
-                  height: 20,
-                  marginRight: '5%',
-                  opacity: Opacity.opacity,
-                }}
-                source={Images.report.score}
-                resizeMode={'contain'}
-              />
-              <View
-                style={[Layout.display, Layout.row, Layout.justifyContentBetween, { width: '88%' }]}
-              >
-                <Text
-                  style={[
-                    Fonts.fontSizeTiny,
-                    Fonts.fontWeightSmall,
-                    { color: Colors.white, opacity: Opacity.opacity },
-                  ]}
-                >
-                  Score
-                </Text>
-                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightTiny, { color: Colors.white }]}>
-                  {reportDetailsData?.score || ''}/{reportDetailsData?.fullMark || ''}
-                </Text>
-              </View>
-            </View>
-            <Divider style={{ marginTop: '5%' }} />
-
-            <View
-              style={[Layout.display, Layout.row, Layout.alignItemsCenter, { marginTop: '5%' }]}
-            >
-              <Image
-                style={{ width: 20, height: 20, marginRight: '5%' }}
-                source={Images.report.accuracy}
-                resizeMode={'contain'}
-              />
-              <View
-                style={[Layout.display, Layout.row, Layout.justifyContentBetween, { width: '88%' }]}
-              >
-                <Text
-                  style={[
-                    Fonts.fontSizeTiny,
-                    Fonts.fontWeightSmall,
-                    { color: Colors.white, opacity: Opacity.opacity },
-                  ]}
-                >
-                  Accuracy
-                </Text>
-                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightTiny, { color: Colors.white }]}>
-                  {reportDetailsData?.accuracy || ''}%
-                </Text>
-              </View>
-            </View>
-
-            <Divider style={{ marginTop: '5%' }} />
-
-            <View
-              style={[Layout.display, Layout.row, Layout.alignItemsCenter, { marginTop: '5%' }]}
-            >
-              <Image
-                style={{
-                  width: 20,
-                  height: 20,
-                  marginRight: '5%',
-                  opacity: Opacity.opacity,
-                }}
-                source={Images.report.percentage}
-                resizeMode={'contain'}
-              />
-              <View
-                style={[Layout.display, Layout.row, Layout.justifyContentBetween, { width: '88%' }]}
-              >
-                <Text
-                  style={[
-                    Fonts.fontSizeTiny,
-                    Fonts.fontWeightSmall,
-                    { color: Colors.white, opacity: Opacity.opacity },
-                  ]}
-                >
-                  Percentage
-                </Text>
-                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightTiny, { color: Colors.white }]}>
-                  {reportDetailsData?.percentage || ''}%
-                </Text>
-              </View>
-            </View>
-            <Divider style={{ marginTop: '5%' }} />
-            <View
-              style={[Layout.display, Layout.row, Layout.alignItemsCenter, { marginTop: '5%' }]}
-            >
-              <Image
-                style={{ width: 20, height: 20, marginRight: '5%' }}
-                source={Images.report.percentile}
-                resizeMode={'contain'}
-              />
-              <View
-                style={[Layout.display, Layout.row, Layout.justifyContentBetween, { width: '88%' }]}
-              >
-                <Text
-                  style={[
-                    Fonts.fontSizeTiny,
-                    Fonts.fontWeightSmall,
-                    { color: Colors.white, opacity: Opacity.opacity },
-                  ]}
-                >
-                  Percentile
-                </Text>
-                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightTiny, { color: Colors.white }]}>
-                  {reportDetailsData?.percentile || ''}
-                </Text>
-              </View>
-            </View>
-          </View>
-          <>
-            <View
-              style={[
-                Layout.display,
-                Layout.row,
-                Layout.justifyContentBetween,
-                { marginTop: '5%' },
-              ]}
-            >
-              <Text
-                style={[
-                  Fonts.fontSizeTiny,
-                  Fonts.fontWeightLarge,
-                  Fonts.textUppercase,
-                  { color: Colors.white, opacity: Opacity.opacity },
-                ]}
-              >
-                LEADERBOARD
-              </Text>
-              <TouchableOpacity
-                onPress={() => navigation.navigate('LeaderboardScreen')}
-                style={{ flexDirection: 'row' }}
-              >
-                <Text
-                  style={[
-                    Fonts.fontSizeTiny,
-                    Fonts.fontWeightLarge,
-                    { color: Colors.buttonTextColor, top: 1.5 },
-                  ]}
-                >
-                  SEE ALL
-                </Text>
-                <Image
-                  style={{ width: 10, height: 10, alignSelf: 'center' }}
-                  source={Images.assessment.seeAllArrow}
-                  resizeMode={'contain'}
-                />
-              </TouchableOpacity>
-            </View>
-            <View style={styles.content}>
-              <View>
-                <View style={styles.header}>
-                  <Text
-                    style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white }]}
-                  >
-                    Student Name
-                  </Text>
-                  <Text
-                    style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white }]}
-                  >
-                    (your rank) 20
-                  </Text>
-                </View>
-              </View>
-
-              {demoLeaderBoard?.map((item, index) => (
-                <View
-                  key={index}
-                  style={[
-                    styles.row,
-                    index % 2 === 0 ? styles.evenRow : styles.oddRow,
-                    index === demoLeaderBoard.length - 1 && styles.lastRow,
-                  ]}
-                >
-                  <Text
-                    style={[
-                      Fonts.fontSizeTiny,
-                      Fonts.fontWeightSmall,
-                      { color: Colors.textGray, width: '75%' },
-                    ]}
-                  >
-                    {item?.name}
-                  </Text>
-                  <Text
-                    style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.textGray }]}
-                  >
-                    {item?.rank}
-                  </Text>
-                </View>
-              ))}
-            </View>
-
-            <View>
-              <Text
-                style={[
-                  Fonts.fontSizeTiny,
-                  Fonts.fontWeightSmall,
+                  Layout.fullWidth,
+                  Layout.autoHeight,
+                  Layout.paddingForCard,
                   {
-                    color: Colors.white,
-                    marginTop: '8%',
-                    opacity: Opacity.opacity,
+                    backgroundColor: Colors.CardBackgroundColor,
+                    borderRadius: 14,
+                    marginTop: '5%',
                   },
                 ]}
               >
-                THIS TIME VS LAST TIME
-              </Text>
+                <Reportcharts />
+                <Divider style={{ marginTop: '0%' }} />
+                <View>
+                  <TouchableOpacity
+                    style={[
+                      Layout.display,
+                      Layout.row,
+                      Layout.alignItemsCenter,
+                      Layout.justifyContentBetween,
+                    ]}
+                    onPress={() => navigation.navigate('SolutionScreen')}
+                  >
+                    <Text
+                      style={[
+                        Fonts.fontSizeTiny,
+                        Fonts.fontWeightLarge,
+                        {
+                          color: Colors.buttonTextColor,
+                          paddingLeft: '3%',
+                          marginTop: '3%',
+                        },
+                      ]}
+                    >
+                      VIEW SOLUTION
+                    </Text>
+                    <AntDesign
+                      name="arrowright"
+                      size={20}
+                      style={{
+                        paddingRight: '3%',
+                        color: Colors.buttonBackgroundColor,
+                      }}
+                    />
+                  </TouchableOpacity>
+                </View>
+              </View>
+
               <View
                 style={[
                   Layout.fullWidth,
@@ -522,220 +306,649 @@ const Report = () => {
                   {
                     backgroundColor: Colors.CardBackgroundColor,
                     borderRadius: 14,
-                    marginTop: '3%',
+                    marginTop: '5%',
                   },
                 ]}
               >
-                <View>
-                  <Text
-                    style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white }]}
-                  >
-                    Score
-                  </Text>
-                  <View
+                <View style={[Layout.display, Layout.row, Layout.alignItemsCenter]}>
+                  <Image
                     style={{
-                      marginVertical: 5,
+                      width: 20,
+                      height: 20,
+                      marginRight: '5%',
+                      opacity: Opacity.opacity,
                     }}
+                    source={Images.report.score}
+                    resizeMode={'contain'}
+                  />
+                  <View
+                    style={[
+                      Layout.display,
+                      Layout.row,
+                      Layout.justifyContentBetween,
+                      { width: '88%' },
+                    ]}
                   >
-                    <View
-                      style={{
-                        flexDirection: 'row',
-                        alignItems: 'center',
-                        width: '100%',
-                      }}
+                    <Text
+                      style={[
+                        Fonts.fontSizeTiny,
+                        Fonts.fontWeightSmall,
+                        { color: Colors.white, opacity: Opacity.opacity },
+                      ]}
                     >
-                      <Text
-                        style={[
-                          Fonts.fontSizeSmall,
-                          Fonts.fontWeightSmall,
-                          {
-                            color: Colors.white,
-                            opacity: Opacity.opacity,
-                            marginRight: 10,
-                          },
-                        ]}
-                      >
-                        This Time
-                      </Text>
-                      <View
-                        style={{
-                          width: '65%',
-                          height: 6,
-                          borderRadius: 6,
-                          backgroundColor: Colors.white,
-                        }}
-                      >
-                        {/* <View
-                          style={{
-                            width:
-                              reportDetailsData?.percentage < 0
-                                ? 0
-                                : reportDetailsData?.percentage + '%',
-                            height: 6,
-                            borderRadius: 6,
-                            backgroundColor: Colors.correctAnswerColor,
-                          }}
-                        ></View> */}
-                      </View>
-                      <Text
-                        style={[
-                          Fonts.fontSizeSmall,
-                          Fonts.fontWeightSmall,
-                          {
-                            color: Colors.white,
-                            marginLeft: 5,
-                          },
-                        ]}
-                      >
-                        60/100
-                      </Text>
-                    </View>
+                      Score
+                    </Text>
+                    <Text
+                      style={[Fonts.fontSizeTiny, Fonts.fontWeightTiny, { color: Colors.white }]}
+                    >
+                      {reportDetailsData?.score || ''}/{reportDetailsData?.fullMark || ''}
+                    </Text>
                   </View>
                 </View>
-                <View>
+                <Divider style={{ marginTop: '5%' }} />
+
+                <View
+                  style={[Layout.display, Layout.row, Layout.alignItemsCenter, { marginTop: '5%' }]}
+                >
+                  <Image
+                    style={{ width: 20, height: 20, marginRight: '5%' }}
+                    source={Images.report.accuracy}
+                    resizeMode={'contain'}
+                  />
+                  <View
+                    style={[
+                      Layout.display,
+                      Layout.row,
+                      Layout.justifyContentBetween,
+                      { width: '88%' },
+                    ]}
+                  >
+                    <Text
+                      style={[
+                        Fonts.fontSizeTiny,
+                        Fonts.fontWeightSmall,
+                        { color: Colors.white, opacity: Opacity.opacity },
+                      ]}
+                    >
+                      Accuracy
+                    </Text>
+                    <Text
+                      style={[Fonts.fontSizeTiny, Fonts.fontWeightTiny, { color: Colors.white }]}
+                    >
+                      {reportDetailsData?.accuracy || ''}%
+                    </Text>
+                  </View>
+                </View>
+
+                <Divider style={{ marginTop: '5%' }} />
+
+                <View
+                  style={[Layout.display, Layout.row, Layout.alignItemsCenter, { marginTop: '5%' }]}
+                >
+                  <Image
+                    style={{
+                      width: 20,
+                      height: 20,
+                      marginRight: '5%',
+                      opacity: Opacity.opacity,
+                    }}
+                    source={Images.report.percentage}
+                    resizeMode={'contain'}
+                  />
+                  <View
+                    style={[
+                      Layout.display,
+                      Layout.row,
+                      Layout.justifyContentBetween,
+                      { width: '88%' },
+                    ]}
+                  >
+                    <Text
+                      style={[
+                        Fonts.fontSizeTiny,
+                        Fonts.fontWeightSmall,
+                        { color: Colors.white, opacity: Opacity.opacity },
+                      ]}
+                    >
+                      Percentage
+                    </Text>
+                    <Text
+                      style={[Fonts.fontSizeTiny, Fonts.fontWeightTiny, { color: Colors.white }]}
+                    >
+                      {reportDetailsData?.percentage || ''}%
+                    </Text>
+                  </View>
+                </View>
+                <Divider style={{ marginTop: '5%' }} />
+                <View
+                  style={[Layout.display, Layout.row, Layout.alignItemsCenter, { marginTop: '5%' }]}
+                >
+                  <Image
+                    style={{ width: 20, height: 20, marginRight: '5%' }}
+                    source={Images.report.percentile}
+                    resizeMode={'contain'}
+                  />
+                  <View
+                    style={[
+                      Layout.display,
+                      Layout.row,
+                      Layout.justifyContentBetween,
+                      { width: '88%' },
+                    ]}
+                  >
+                    <Text
+                      style={[
+                        Fonts.fontSizeTiny,
+                        Fonts.fontWeightSmall,
+                        { color: Colors.white, opacity: Opacity.opacity },
+                      ]}
+                    >
+                      Percentile
+                    </Text>
+                    <Text
+                      style={[Fonts.fontSizeTiny, Fonts.fontWeightTiny, { color: Colors.white }]}
+                    >
+                      {reportDetailsData?.percentile || ''}
+                    </Text>
+                  </View>
+                </View>
+              </View>
+              <>
+                <View
+                  style={[
+                    Layout.display,
+                    Layout.row,
+                    Layout.justifyContentBetween,
+                    { marginTop: '5%' },
+                  ]}
+                >
                   <Text
                     style={[
                       Fonts.fontSizeTiny,
                       Fonts.fontWeightLarge,
-                      { color: Colors.white, marginTop: 20 },
+                      Fonts.textUppercase,
+                      { color: Colors.white, opacity: Opacity.opacity },
                     ]}
                   >
-                    Percentage
+                    LEADERBOARD
                   </Text>
-                  <View
-                    style={{
-                      marginVertical: 5,
-                    }}
+                  <TouchableOpacity
+                    onPress={() => navigation.navigate('LeaderboardScreen')}
+                    style={{ flexDirection: 'row' }}
                   >
-                    <View
-                      style={{
-                        flexDirection: 'row',
-                        alignItems: 'center',
-                        width: '100%',
-                      }}
+                    <Text
+                      style={[
+                        Fonts.fontSizeTiny,
+                        Fonts.fontWeightLarge,
+                        { color: Colors.buttonTextColor, top: 1.5 },
+                      ]}
                     >
+                      SEE ALL
+                    </Text>
+                    <Image
+                      style={{ width: 10, height: 10, alignSelf: 'center' }}
+                      source={Images.assessment.seeAllArrow}
+                      resizeMode={'contain'}
+                    />
+                  </TouchableOpacity>
+                </View>
+                <View style={styles.content}>
+                  <View>
+                    <View style={styles.header}>
                       <Text
-                        style={[
-                          Fonts.fontSizeSmall,
-                          Fonts.fontWeightSmall,
-                          {
-                            color: Colors.white,
-                            opacity: Opacity.opacity,
-                            marginRight: 10,
-                          },
-                        ]}
+                        style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white }]}
                       >
-                        This Time
+                        Student Name
                       </Text>
-                      <View
-                        style={{
-                          width: '65%',
-                          height: 6,
-                          borderRadius: 6,
-                          backgroundColor: Colors.white,
-                        }}
-                      >
-                        {/* <View
-                          style={{
-                            width:
-                              reportDetailsData?.percentage < 0
-                                ? 0
-                                : reportDetailsData?.percentage + '%',
-                            height: 6,
-                            borderRadius: 6,
-                            backgroundColor: Colors.correctAnswerColor,
-                          }}
-                        ></View> */}
-                      </View>
                       <Text
-                        style={[
-                          Fonts.fontSizeSmall,
-                          Fonts.fontWeightSmall,
-                          {
-                            color: Colors.white,
-                            marginLeft: 5,
-                          },
-                        ]}
+                        style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white }]}
                       >
-                        50%
+                        (your rank) 20
                       </Text>
                     </View>
                   </View>
-                </View>
-                <View>
-                  <Text
-                    style={[
-                      Fonts.fontSizeTiny,
-                      Fonts.fontWeightLarge,
-                      { color: Colors.white, marginTop: 20 },
-                    ]}
-                  >
-                    Time Spent
-                  </Text>
-                  <View
-                    style={{
-                      marginVertical: 5,
-                    }}
-                  >
+
+                  {demoLeaderBoard?.map((item, index) => (
                     <View
-                      style={{
-                        flexDirection: 'row',
-                        alignItems: 'center',
-                        width: '100%',
-                      }}
+                      key={index}
+                      style={[
+                        styles.row,
+                        index % 2 === 0 ? styles.evenRow : styles.oddRow,
+                        index === demoLeaderBoard.length - 1 && styles.lastRow,
+                      ]}
                     >
                       <Text
                         style={[
-                          Fonts.fontSizeSmall,
+                          Fonts.fontSizeTiny,
                           Fonts.fontWeightSmall,
-                          {
-                            color: Colors.white,
-                            opacity: Opacity.opacity,
-                            marginRight: 10,
-                          },
+                          { color: Colors.textGray, width: '75%' },
                         ]}
                       >
-                        This Time
+                        {item?.name}
+                      </Text>
+                      <Text
+                        style={[
+                          Fonts.fontSizeTiny,
+                          Fonts.fontWeightSmall,
+                          { color: Colors.textGray },
+                        ]}
+                      >
+                        {item?.rank}
+                      </Text>
+                    </View>
+                  ))}
+                </View>
+
+                <View>
+                  <Text
+                    style={[
+                      Fonts.fontSizeExtraSmall,
+                      Fonts.fontWeightLarge,
+                      {
+                        color: Colors.white,
+                        marginTop: '8%',
+                        opacity: Opacity.opacity,
+                      },
+                    ]}
+                  >
+                    THIS TIME VS LAST TIME
+                  </Text>
+                  <View
+                    style={[
+                      Layout.fullWidth,
+                      Layout.paddingForCard,
+                      Layout.autoHeight,
+                      {
+                        backgroundColor: Colors.CardBackgroundColor,
+                        borderRadius: 14,
+                        marginTop: '3%',
+                      },
+                    ]}
+                  >
+                    <View>
+                      <Text
+                        style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white }]}
+                      >
+                        Score
                       </Text>
                       <View
                         style={{
-                          width: '65%',
-                          height: 6,
-                          borderRadius: 6,
-                          backgroundColor: Colors.white,
-                          overflow: 'hidden',
+                          marginVertical: 5,
                         }}
                       >
                         <View
                           style={{
-                            height: 6,
-                            borderRadius: 6,
-                            backgroundColor: Colors.correctAnswerColor,
+                            flexDirection: 'row',
+                            alignItems: 'center',
+                            width: '100%',
                           }}
-                        ></View>
+                        >
+                          <Text
+                            style={[
+                              Fonts.fontSizeSmall,
+                              Fonts.fontWeightSmall,
+                              {
+                                color: Colors.white,
+                                opacity: Opacity.opacity,
+                                marginRight: 10,
+                              },
+                            ]}
+                          >
+                            This Time
+                          </Text>
+                          <View
+                            style={{
+                              width: '65%',
+                              height: 6,
+                              borderRadius: 6,
+                              backgroundColor: Colors.white,
+                            }}
+                          >
+                            <View
+                              style={{
+                                width:
+                                  reportDetailsData?.percentage < 0
+                                    ? 0
+                                    : reportDetailsData?.percentage + '%',
+                                height: 6,
+                                borderRadius: 6,
+                                backgroundColor: Colors.correctAnswerColor,
+                              }}
+                            ></View>
+                          </View>
+                          <Text
+                            style={[
+                              Fonts.fontSizeSmall,
+                              Fonts.fontWeightSmall,
+                              {
+                                color: Colors.white,
+                                marginLeft: 5,
+                              },
+                            ]}
+                          >
+                            {reportDetailsData?.score}/{reportDetailsData?.fullMark}
+                          </Text>
+                        </View>
+                        {reportDetailsData?.previuosAttemptSummary?.score ? (
+                          <View
+                            style={{
+                              flexDirection: 'row',
+                              alignItems: 'center',
+                              width: '100%',
+                              marginTop: 5,
+                            }}
+                          >
+                            <Text
+                              style={[
+                                Fonts.fontSizeSmall,
+                                Fonts.fontWeightSmall,
+                                {
+                                  color: Colors.white,
+                                  opacity: Opacity.opacity,
+                                  marginRight: 10,
+                                },
+                              ]}
+                            >
+                              Last Time
+                            </Text>
+                            <View
+                              style={{
+                                width: '65%',
+                                height: 6,
+                                borderRadius: 6,
+                                backgroundColor: Colors.white,
+                              }}
+                            >
+                              <View
+                                style={{
+                                  width:
+                                    reportDetailsData?.previuosAttemptSummary?.precentage < 0
+                                      ? 0
+                                      : reportDetailsData?.previuosAttemptSummary?.precentage + '%',
+                                  height: 6,
+                                  borderRadius: 6,
+                                  backgroundColor: Colors.correctAnswerColor,
+                                }}
+                              ></View>
+                            </View>
+                            <Text
+                              style={[
+                                Fonts.fontSizeSmall,
+                                Fonts.fontWeightSmall,
+                                {
+                                  color: Colors.white,
+                                  marginLeft: 5,
+                                },
+                              ]}
+                            >
+                              {reportDetailsData?.previuosAttemptSummary?.score}/
+                              {reportDetailsData?.fullMark}
+                            </Text>
+                          </View>
+                        ) : null}
                       </View>
+                    </View>
+                    <View>
                       <Text
                         style={[
-                          Fonts.fontSizeSmall,
-                          Fonts.fontWeightSmall,
-                          {
-                            color: Colors.white,
-                            marginLeft: 5,
-                          },
+                          Fonts.fontSizeTiny,
+                          Fonts.fontWeightLarge,
+                          { color: Colors.white, marginTop: 20 },
                         ]}
                       >
-                        20
+                        Percentage
                       </Text>
+                      <View
+                        style={{
+                          marginVertical: 5,
+                        }}
+                      >
+                        <View
+                          style={{
+                            flexDirection: 'row',
+                            alignItems: 'center',
+                            width: '100%',
+                          }}
+                        >
+                          <Text
+                            style={[
+                              Fonts.fontSizeSmall,
+                              Fonts.fontWeightSmall,
+                              {
+                                color: Colors.white,
+                                opacity: Opacity.opacity,
+                                marginRight: 10,
+                              },
+                            ]}
+                          >
+                            This Time
+                          </Text>
+                          <View
+                            style={{
+                              width: '65%',
+                              height: 6,
+                              borderRadius: 6,
+                              backgroundColor: Colors.white,
+                            }}
+                          >
+                            <View
+                              style={{
+                                width:
+                                  reportDetailsData?.percentage < 0
+                                    ? 0
+                                    : reportDetailsData?.percentage + '%',
+                                height: 6,
+                                borderRadius: 6,
+                                backgroundColor: Colors.correctAnswerColor,
+                              }}
+                            ></View>
+                          </View>
+                          <Text
+                            style={[
+                              Fonts.fontSizeSmall,
+                              Fonts.fontWeightSmall,
+                              {
+                                color: Colors.white,
+                                marginLeft: 5,
+                              },
+                            ]}
+                          >
+                            {Number(reportDetailsData?.percentage).toFixed(2)}%
+                          </Text>
+                        </View>
+                        {reportDetailsData?.previuosAttemptSummary?.precentage ? (
+                          <View
+                            style={{
+                              flexDirection: 'row',
+                              alignItems: 'center',
+                              width: '100%',
+                              marginTop: 5,
+                            }}
+                          >
+                            <Text
+                              style={[
+                                Fonts.fontSizeSmall,
+                                Fonts.fontWeightSmall,
+                                {
+                                  color: Colors.white,
+                                  opacity: Opacity.opacity,
+                                  marginRight: 10,
+                                },
+                              ]}
+                            >
+                              Last Time
+                            </Text>
+                            <View
+                              style={{
+                                width: '65%',
+                                height: 6,
+                                borderRadius: 6,
+                                backgroundColor: Colors.white,
+                              }}
+                            >
+                              <View
+                                style={{
+                                  width:
+                                    reportDetailsData?.previuosAttemptSummary?.precentage < 0
+                                      ? 0
+                                      : reportDetailsData?.previuosAttemptSummary?.precentage + '%',
+                                  height: 6,
+                                  borderRadius: 6,
+                                  backgroundColor: Colors.progresJourneyCardBorderColor,
+                                }}
+                              ></View>
+                            </View>
+                            <Text
+                              style={[
+                                Fonts.fontSizeSmall,
+                                Fonts.fontWeightSmall,
+                                {
+                                  color: Colors.white,
+                                  marginLeft: 5,
+                                },
+                              ]}
+                            >
+                              {Number(
+                                reportDetailsData?.previuosAttemptSummary?.precentage
+                              ).toFixed(2)}
+                              %
+                            </Text>
+                          </View>
+                        ) : null}
+                      </View>
+                    </View>
+                    <View>
+                      <Text
+                        style={[
+                          Fonts.fontSizeTiny,
+                          Fonts.fontWeightLarge,
+                          { color: Colors.white, marginTop: 20 },
+                        ]}
+                      >
+                        Time Spent
+                      </Text>
+                      <View
+                        style={{
+                          marginVertical: 5,
+                        }}
+                      >
+                        <View
+                          style={{
+                            flexDirection: 'row',
+                            alignItems: 'center',
+                            width: '100%',
+                          }}
+                        >
+                          <Text
+                            style={[
+                              Fonts.fontSizeSmall,
+                              Fonts.fontWeightSmall,
+                              {
+                                color: Colors.white,
+                                opacity: Opacity.opacity,
+                                marginRight: 10,
+                              },
+                            ]}
+                          >
+                            This Time
+                          </Text>
+                          <View
+                            style={{
+                              width: '65%',
+                              height: 6,
+                              borderRadius: 6,
+                              backgroundColor: Colors.white,
+                              overflow: 'hidden',
+                            }}
+                          >
+                            <View
+                              style={{
+                                width: findTimePercent(reportDetailsData?.timeSpent) + '%',
+                                height: 6,
+                                borderRadius: 6,
+                                backgroundColor: Colors.correctAnswerColor,
+                              }}
+                            ></View>
+                          </View>
+                          <Text
+                            style={[
+                              Fonts.fontSizeSmall,
+                              Fonts.fontWeightSmall,
+                              {
+                                color: Colors.white,
+                                marginLeft: 5,
+                              },
+                            ]}
+                          >
+                            {formatSecond2(reportDetailsData?.timeSpent)}
+                          </Text>
+                        </View>
+                        {reportDetailsData?.previuosAttemptSummary?.timeSpent ? (
+                          <View
+                            style={{
+                              flexDirection: 'row',
+                              alignItems: 'center',
+                              width: '100%',
+                              marginTop: 5,
+                            }}
+                          >
+                            <Text
+                              style={[
+                                Fonts.fontSizeSmall,
+                                Fonts.fontWeightSmall,
+                                {
+                                  color: Colors.white,
+                                  opacity: Opacity.opacity,
+                                  marginRight: 10,
+                                },
+                              ]}
+                            >
+                              Last Time
+                            </Text>
+                            <View
+                              style={{
+                                width: '65%',
+                                height: 6,
+                                borderRadius: 6,
+                                backgroundColor: Colors.white,
+                              }}
+                            >
+                              <View
+                                style={{
+                                  width:
+                                    findTimePercent(
+                                      reportDetailsData?.previuosAttemptSummary?.timeSpent
+                                    ) + '%',
+                                  height: 6,
+                                  borderRadius: 6,
+                                  backgroundColor: Colors.progresJourneyCardBorderColor,
+                                }}
+                              ></View>
+                            </View>
+                            <Text
+                              style={[
+                                Fonts.fontSizeSmall,
+                                Fonts.fontWeightSmall,
+                                {
+                                  color: Colors.white,
+                                  marginLeft: 5,
+                                },
+                              ]}
+                            >
+                              {formatSecond2(reportDetailsData?.previuosAttemptSummary?.timeSpent)}
+                            </Text>
+                          </View>
+                        ) : null}
+                      </View>
                     </View>
                   </View>
                 </View>
-              </View>
-            </View>
-
-            {/* <TopicWiseTable
+                {/* <TopicWiseTable
               assessmentStats={reportDetailsData?.assessmentTopicWiseReports}
             /> */}
-          </>
+              </>
+            </View>
+          )}
         </ScrollView>
       </View>
     </View>
@@ -745,6 +958,12 @@ const Report = () => {
 export default Report;
 
 const styles = StyleSheet.create({
+  loader: {
+    minHeight: '100%',
+    display: 'flex',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
   button: {
     height: 42,
     borderRadius: 12,

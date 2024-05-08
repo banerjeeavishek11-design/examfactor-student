@@ -9,7 +9,9 @@ import { useNavigation } from '@react-navigation/native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { removeBookmarksQuestions } from '../../services/bookmarkService';
 import { notifyMessage } from '../../utils/error-toast-API';
+import { MMKV } from 'react-native-mmkv';
 
+const storage = new MMKV();
 const RemoveBookmarkQuestionBottomSheet = (props) => {
   const {
     setOpenRemoveBookmarkQuestionBottomSheet,
@@ -27,9 +29,9 @@ const RemoveBookmarkQuestionBottomSheet = (props) => {
 
   const removeBookmarkQuestion = async () => {
     setIsLoading(true);
-    const accessToken = await AsyncStorage.getItem('accessToken');
+    const accessToken = storage.getString('access_token');
     await removeBookmarksQuestions(accessToken, bookmarkQuestionId)
-      .then((res) => {
+      .then(() => {
         getBookmarkQuestions();
         setIsLoading(false);
         setOpenRemoveBookmarkQuestionBottomSheet(false);
@@ -37,17 +39,14 @@ const RemoveBookmarkQuestionBottomSheet = (props) => {
       .catch((error) => {
         setIsLoading(false);
         if (error.code === 'invalid_grant') {
-          console.log('Bookmark Questions Error', error, error.code);
           navigation.reset({
             index: 0,
             routes: [{ name: 'Login' }],
           });
-          AsyncStorage.removeItem('accessToken');
           notifyMessage('Login required');
         } else {
           notifyMessage('Something went wrong while remove Bookmark Questions');
         }
-        console.log('errorFromFetchDetails', error);
       });
   };
 

@@ -475,8 +475,8 @@ const Solution = () => {
               {viewReportDetails.sections[sectionIndex].questions[currentQuestionIndexFromSolution]
                 .solution &&
                 questionsSolutions &&
-                questionsSolutions.map((qcon) => (
-                  <View key={qcon}>
+                questionsSolutions.map((qcon, index) => (
+                  <View key={index}>
                     {qcon.startsWith('https:') ? (
                       <Image
                         source={{ uri: qcon }}

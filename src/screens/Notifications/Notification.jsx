@@ -1,14 +1,22 @@
 import { StyleSheet, Text, View, Image, Pressable } from 'react-native';
 import { TouchableOpacity } from 'react-native-gesture-handler';
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Colors, Opacity } from '../../theme/Variables';
 import { useTheme } from '../../hooks';
 import { useNavigation } from '@react-navigation/native';
 import { ScrollView } from 'react-native-gesture-handler';
-import subjectlistwithAll from '../../data/subjectlistwithAll';
 import NotificationToDoTab from '../../navigators/TabNavigator/NotificationToDoTab';
 import NotificationCompletedTab from '../../navigators/TabNavigator/NotificationCompletedTab';
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs';
+import { MMKV } from 'react-native-mmkv';
+import { notifyMessage } from '../../utils/error-toast-API';
+import { getHomeWork } from '../../services/homeWorkService';
+import { useDispatch } from 'react-redux';
+import { setLoader } from '../../store/loader';
+import { getChapterDetails } from '../../services/getChapterService';
+import { setNotiChapterDetailsToDo } from '../../store/notiChapterDetailsToDo';
+import { setNotiChapterDetailsCompleted } from '../../store/notiChapterDetailsCompleted';
+import { setNotiHomeWorkData } from '../../store/notiHomeworkData';
 
 const Tab = createMaterialTopTabNavigator();
 const S = StyleSheet.create({
@@ -20,22 +28,109 @@ const S = StyleSheet.create({
     width: '100%',
   },
 });
+const storage = new MMKV();
 
 const Notification = (props) => {
-  console.log('first', props);
   const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
   // const [loading, setLoading] = useState(false);
   // const [searchText, setSearchText] = useState('');
 
-  const [selectedSubject, setSelectedSubject] = useState(subjectlistwithAll[0]);
+  const [selectedSubject, setSelectedSubject] = useState();
   // const scrollViewRef = useRef(null);
 
   const [selectedTab, setSelectedTab] = useState('Home Work');
+  const [subjectList, setSubjectList] = useState([]);
+  const dispatch = useDispatch();
+
+  const [storeInitialChapterData, setStoreInitialChapterData] = useState([]);
+  const [homeWorkFilteredData, setFilteredData] = useState([]);
 
   // useEffect(() => {
-  //   if (selectedSubject?.subjectId) 
+  //   if (selectedSubject?.subjectId)
   //  }, [selectedSubject]);
+
+  useEffect(() => {
+    const showDetails = storage.getString('studentlogindetails');
+    const subjectDetails = showDetails ? JSON.parse(showDetails) : null;
+    setSubjectList(subjectDetails?.subjectList);
+    setSelectedSubject(subjectDetails?.subjectList[0]?.name);
+    getChapter(subjectDetails?.subjectList[0]?.subjectId);
+  }, []);
+
+  //filtering the data by subject Id
+  useEffect(() => {
+    const storeChapterIdFilterDataToDo = [];
+    const storeChapterIdFilterDataCompleted = [];
+    storeInitialChapterData.forEach((masterItem) => {
+      const newTopicListForTodo = [];
+      const newTopicListForCompleted = [];
+      homeWorkFilteredData.forEach((hwItem) => {
+        if (masterItem.chapterId === hwItem.chapterId && hwItem.topicId) {
+          const newTopic = masterItem.topics.find((topic) => topic.topicId === hwItem.topicId);
+          if (hwItem?.progressStatus === 'COMPLETED') {
+            newTopicListForCompleted.push(newTopic);
+          } else {
+            newTopicListForTodo.push(newTopic);
+          }
+        }
+      });
+      if (newTopicListForTodo.length > 0) {
+        const newItemChap = { ...masterItem };
+        newItemChap.topics = newTopicListForTodo;
+        storeChapterIdFilterDataToDo.push(newItemChap);
+      }
+
+      if (newTopicListForCompleted.length > 0) {
+        const newItemChap = { ...masterItem };
+        newItemChap.topics = newTopicListForCompleted;
+        storeChapterIdFilterDataCompleted.push(newItemChap);
+      }
+    });
+
+    dispatch(setNotiChapterDetailsToDo(storeChapterIdFilterDataToDo));
+    dispatch(setNotiChapterDetailsCompleted(storeChapterIdFilterDataCompleted));
+    dispatch(setNotiHomeWorkData(homeWorkFilteredData));
+    // setActualFilterData(storeChapterIdFilterDataToDo);
+  }, [homeWorkFilteredData]);
+
+  //get chapter by subject
+  const getChapter = (subjectId) => {
+    const accessToken = storage.getString('access_token');
+    dispatch(setLoader(true));
+    getChapterDetails(accessToken, subjectId)
+      .then((res) => {
+        getHomeWorkDetails();
+        setStoreInitialChapterData(res.data.chapters);
+        // dispatch(setChapterDetails(res.data.chapters));
+        // getHomeWorkDetails(subjectId);
+        dispatch(setLoader(false));
+        // storage.set('chapterDetails', JSON.stringify(res.data.chapters));
+        // getHomeWorkDetails(subjectId);
+      })
+      .catch((error) => {
+        notifyMessage('Something Went Wrong', error);
+      });
+  };
+
+  //get homeWork
+  const getHomeWorkDetails = () => {
+    const params = {
+      // subjectId: subjectId,
+      // status: status,
+      // chapterId: chapterId,
+      // topicId: topicId,
+      notification: true,
+    };
+    const accessToken = storage.getString('access_token');
+    getHomeWork(accessToken, params)
+      .then((res) => {
+        setFilteredData(res.data);
+      })
+      .catch((error) => {
+        notifyMessage('Something Went Wrong', error);
+      });
+  };
 
   return (
     <View>
@@ -85,27 +180,30 @@ const Notification = (props) => {
               flexDirection: 'row',
             }}
           >
-            {subjectlistwithAll.map((subject) => (
+            {subjectList.map((subject) => (
               <TouchableOpacity
                 key={subject.subjectId}
                 style={[
                   styles.button,
                   {
-                    borderColor: selectedSubject === subject ? Colors.buttonBorderColor : null,
-                    borderWidth: selectedSubject === subject ? 1 : 0,
+                    borderColor: selectedSubject === subject.name ? Colors.buttonBorderColor : null,
+                    borderWidth: selectedSubject === subject.name ? 1 : 0,
                   },
                 ]}
-                onPress={() => setSelectedSubject(subject)}
+                onPress={() => {
+                  setSelectedSubject(subject?.name);
+                  getChapter(subject?.subjectId);
+                }}
               >
                 <Text
                   style={[
-                    selectedSubject === subject
+                    selectedSubject === subject.name
                       ? { color: Colors.buttonBorderColor }
                       : styles.buttonText,
                     Fonts.fontWeightLarge,
                   ]}
                 >
-                  {subject.subject}
+                  {subject.name}
                 </Text>
               </TouchableOpacity>
             ))}
@@ -131,7 +229,6 @@ const Notification = (props) => {
               }}
               onPress={() => {
                 setSelectedTab('Home Work');
-                console.log('CHANGED TO HOME WORK');
               }}
             >
               <Text
@@ -154,7 +251,6 @@ const Notification = (props) => {
               }}
               onPress={() => {
                 setSelectedTab('Class Work');
-                console.log('CHANGED TO CLASS WORK');
               }}
             >
               <Text
