@@ -46,15 +46,16 @@ const ClassWork = () => {
   );
 
   const getChapter = (subjectId) => {
-    const accessToken = storage.getString('access_token');
+    // const accessToken = storage.getString('access_token');
     setLoading(true);
     let parameters = {
       subjectId: subjectId,
       gradeId: gradeId,
       sectionId: sectionId,
     };
-    getClassWork(accessToken, parameters)
+    getClassWork(parameters)
       .then((res) => {
+        console.log('resres', res);
         const currentlyLive = res.data.filter((item) => item.groupTag === 'CURRENTLY LIVE');
         const completed = res.data.filter((item) => item.groupTag === 'COMPLETED');
         const missed = res.data.filter(
