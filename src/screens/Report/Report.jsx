@@ -33,6 +33,7 @@ const Report = () => {
   // const getSubmittedData = useSelector(
   //   (state) => state.assessmentSubmitData.getAssessmentSubmitData
   // );
+
   useEffect(() => {
     getReportDetails();
   }, [studentClassWorkId]);

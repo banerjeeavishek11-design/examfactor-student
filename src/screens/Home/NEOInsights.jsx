@@ -1,6 +1,6 @@
 import { StyleSheet, Text, View, Image, ScrollView } from 'react-native';
 import { TouchableOpacity } from 'react-native-gesture-handler';
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import { Colors } from '../../theme/Variables';
 import { useTheme } from '../../hooks';
 import { useRoute, useNavigation } from '@react-navigation/native';
@@ -11,74 +11,28 @@ import { TermsAndConditions } from '../../components';
 const NEOInsights = () => {
   const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
+  const route = useRoute();
+  const scrollViewRef = useRef(null);
+  const { getchaptersStatusInfo, selectedSubject } = route.params;
+  const selectedSubjectName = selectedSubject?.name || '';
   const [modalVisible, setModalVisible] = React.useState(false);
-  const [buttons, setButtons] = useState([
-    { id: 1, text: 'Unit 1', active: true },
-    { id: 2, text: 'Unit 2', active: false },
-    { id: 3, text: 'Unit 3', active: false },
-    { id: 4, text: 'Unit 4', active: false },
-    { id: 5, text: 'Unit 5', active: false },
-  ]);
-
-  const commonButtons = {
-    MOCKS: {
-      name: 'MOCKS',
-      buttonDetails: [
-        {
-          id: 1,
-          title: 'C1: Electric Current',
-          subTitle: '4 strong & 5 weak areas identified with NEO',
-        },
-        {
-          id: 2,
-          title: 'C2: Electric Field',
-          subTitle: '4 strong & 5 weak areas identified with NEO',
-        },
-        {
-          id: 3,
-          title: 'C2: Electric Current',
-          subTitle: '4 strong & 5 weak areas identified with NEO',
-        },
-        {
-          id: 4,
-          title: 'C2: Electric Field',
-          subTitle: '4 strong & 5 weak areas identified with NEO',
-        },
-        {
-          id: 5,
-          title: 'C2: Electric Current',
-          subTitle: '4 strong & 5 weak areas identified with NEO',
-        },
-        {
-          id: 6,
-          title: 'C2: Electric Field',
-          subTitle: '4 strong & 5 weak areas identified with NEO',
-        },
-        {
-          id: 7,
-          title: 'C2: Electric Current',
-          subTitle: '4 strong & 5 weak areas identified with NEO',
-        },
-        {
-          id: 8,
-          title: 'C2: Electric Field',
-          subTitle: '4 strong & 5 weak areas identified with NEO',
-        },
-      ],
-    },
-  };
+  const [selectedIdx, setSelectedIdx] = useState(0);
+  const [selectedUnit, setselectedUnit] = useState(
+    getchaptersStatusInfo.length > 0 ? getchaptersStatusInfo[0].unit : null
+  );
 
   const backToHomeScreen = () => {
     navigation.goBack();
   };
 
-  const handleButtonPress = (id) => {
-    setButtons((prevButtons) =>
-      prevButtons.map((button) => ({
-        ...button,
-        active: button.id === id,
-      }))
-    );
+  const handleButtonPress = (ele, ind) => {
+    setSelectedIdx(ind);
+    setselectedUnit(ele);
+    const buttonWidth = 100;
+    const scrollX = ind * buttonWidth;
+    if (scrollViewRef.current) {
+      scrollViewRef.current.scrollTo({ x: scrollX, y: 0, animated: true });
+    }
   };
 
   return (
@@ -111,7 +65,7 @@ const NEOInsights = () => {
                   { color: Colors.streakTextColor, marginLeft: '5%' },
                 ]}
               >
-                NEO Insights
+                Home Work Insights ({selectedSubjectName})
               </Text>
             </View>
           </TouchableOpacity>
@@ -119,44 +73,49 @@ const NEOInsights = () => {
       </View>
 
       <View style={[Layout.paddingForFullScreen, { paddingBottom: '0%' }]}>
-        <ScrollView horizontal={true} showsHorizontalScrollIndicator={false}>
+        <ScrollView ref={scrollViewRef} horizontal={true} showsHorizontalScrollIndicator={false}>
           <View style={[Layout.row]}>
-            {buttons.map((button) => (
-              <TouchableOpacity
-                key={button.id}
-                style={[styles.button, button.active && styles.activeButton]}
-                onPress={() => {
-                  handleButtonPress(button.id);
-                  // handleAnotherFunction(button.id);
-                }}
-              >
-                <Text style={[styles.buttonText, button.active && styles.activeButtonText]}>
-                  {button.text}
-                </Text>
-              </TouchableOpacity>
-            ))}
+            {getchaptersStatusInfo
+              .filter((ele, index, self) => self.findIndex((t) => t.unit === ele.unit) === index)
+              .map((ele, index) => (
+                <TouchableOpacity
+                  key={index}
+                  style={[styles.button, index === selectedIdx && styles.activeButton]}
+                  onPress={() => {
+                    handleButtonPress(ele.unit, index);
+                  }}
+                >
+                  <Text
+                    style={[styles.buttonText, index === selectedIdx && styles.activeButtonText]}
+                  >
+                    {ele.unit}
+                  </Text>
+                </TouchableOpacity>
+              ))}
           </View>
         </ScrollView>
       </View>
 
       <ScrollView>
         <View style={[Layout.paddingForFullScreen, { paddingTop: '0%' }]}>
-          {commonButtons.MOCKS.buttonDetails.map((ele) => (
-            <View key={ele.id}>
-              <CommonButton
-                title={ele.title}
-                subTitle={ele.subTitle}
-                icon={<AntDesign name="arrowright" color={'#27D4FA'} size={20} />}
-                titleColor={Colors.white}
-                subTitleColor={Colors.mocksSubTitleColor}
-                onPress={() => setModalVisible(true)}
-              />
+          {getchaptersStatusInfo.map((chapterInfo) => (
+            <View key={chapterInfo.chapterId}>
+              {selectedUnit === chapterInfo.unit && (
+                <CommonButton
+                  title={chapterInfo.chapter}
+                  subTitle={`${chapterInfo.strongAreaCount} strong & ${chapterInfo.weakAreaCount} weak areas identified`}
+                  icon={<AntDesign name="arrowright" color={'#27D4FA'} size={20} />}
+                  titleColor={Colors.white}
+                  subTitleColor={Colors.mocksSubTitleColor}
+                  // onPress={() => navigation.navigate('CompletedTab')}
+                />
+              )}
             </View>
           ))}
         </View>
       </ScrollView>
 
-      <TermsAndConditions setModalVisible={setModalVisible} modalVisible={modalVisible} />
+      {/* <TermsAndConditions setModalVisible={setModalVisible} modalVisible={modalVisible} /> */}
     </View>
   );
 };

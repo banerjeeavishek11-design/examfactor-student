@@ -16,6 +16,7 @@ import { MMKV } from 'react-native-mmkv';
 import { ActivityIndicator } from 'react-native-paper';
 import { formatSecond2 } from '../../utils/date-time-utility';
 import ChapterInsightBarCard from '../../components/Card/ChapterInsightBarCard';
+import { mySubjectInsightDetails } from '../../services/mySubjectInsightsService';
 
 const storage = new MMKV();
 
@@ -40,6 +41,7 @@ const SubjectInsights = () => {
   const [peers, setPeers] = useState(1000);
   const [studentIdDetails, setSudentIdDetails] = useState(null);
   const [selectedSubject, setSelectedSubject] = useState(null);
+  const [getchaptersStatusInfo, setgetChaptersStatusInfo] = useState(null);
 
   useFocusEffect(
     React.useCallback(() => {
@@ -79,6 +81,7 @@ const SubjectInsights = () => {
       const accessToken = storage.getString('access_token');
       await subjectInsightDetails(accessToken, subjectCode)
         .then((res) => {
+          setgetChaptersStatusInfo(res.data.summary.chaptersStatusInfo);
           setSelectSubjectInsightDetails(res.data);
           setIsLoading(false);
         })
@@ -96,64 +99,30 @@ const SubjectInsights = () => {
   const formattedChapters = `${chapterCompletedCount}/${noOfChapters}`;
   const chaptersStatusInfo = selectSubjectInsightDetails?.summary?.chaptersStatusInfo || [];
 
-  const goToHomeWorkInsightsScreen = () => {
-    navigation.navigate('NEOInsights');
+  const goToAssessmentInsightsScreen = async () => {
     // setIsLoading(true);
-    // const accessToken = storage.getString('access_token');
-    // let queryParams = {
-    //   sectionId: 'string',
-    //   topicId: 'string',
-    //   gradeId: 'string',
-    //   subjectId: 'string',
-    //   chapterId: 'string',
-    //   duration: 0,
-    // };
-    // await myHomeWorkInsightDetails(accessToken, queryParams)
-    //   .then((res) => {
-    //     // setMySubjectInsight(res.data);
-    //     setIsLoading(false);
-    //     // navigation.navigate('TestInsights', {
-    //     //   mySubjectInsight: res.data,
-    //     // });
-    //   })
-    //   .catch(async (error) => {
-    //     setIsLoading(false);
-    //     if (error.code === 'invalid_grant') {
-    //       navigation.reset({
-    //         index: 0,
-    //         routes: [{ name: 'Login' }],
-    //       });
-    //       notifyMessage('Login required');
-    //     } else {
-    //       notifyMessage('Something went wrong while fetching HomeWork Insight Details');
-    //     }
-    //   });
-  };
-
-  const goToAssessmentInsightsScreen = () => {
-    navigation.navigate('TestInsights');
-    // setIsLoading(true);
-    // const accessToken = storage.getString('access_token');
-    // await mySubjectInsightDetails(accessToken, selectedSubject?.subjectId)
-    //   .then((res) => {
-    //     setMySubjectInsight(res.data);
-    //     setIsLoading(false);
-    //     navigation.navigate('TestInsights', {
-    //       mySubjectInsight: res.data,
-    //     });
-    //   })
-    //   .catch(async (error) => {
-    //     setIsLoading(false);
-    //     if (error.code === 'invalid_grant') {
-    //       navigation.reset({
-    //         index: 0,
-    //         routes: [{ name: 'Login' }],
-    //       });
-    //       notifyMessage('Login required');
-    //     } else {
-    //       notifyMessage('Something went wrong while fetching Test Insight Details');
-    //     }
-    //   });
+    const accessToken = storage.getString('access_token');
+    await mySubjectInsightDetails(accessToken, selectedSubject?.subjectId)
+      .then((res) => {
+        setMySubjectInsight(res.data);
+        setIsLoading(false);
+        navigation.navigate('TestInsights', {
+          mySubjectInsight: res.data,
+          selectedSubject: selectedSubject.name,
+        });
+      })
+      .catch((error) => {
+        // setIsLoading(false);
+        if (error.code === 'invalid_grant') {
+          navigation.reset({
+            index: 0,
+            routes: [{ name: 'Login' }],
+          });
+          notifyMessage('Login required');
+        } else {
+          notifyMessage('Something went wrong while fetching Test Insight Details');
+        }
+      });
   };
 
   const getBookmarkQuestions = (subjectCode) => {
@@ -173,6 +142,13 @@ const SubjectInsights = () => {
   const goToBookMarkQuestionscreen = () => {
     navigation.navigate('BookmarkedQuestions', {
       selectedSubject: selectedSubject,
+    });
+  };
+
+  const goToNEOInsightsScreen = () => {
+    navigation.navigate('NEOInsights', {
+      getchaptersStatusInfo,
+      selectedSubject,
     });
   };
 
@@ -249,7 +225,7 @@ const SubjectInsights = () => {
                     selectedSubject && subject.subjectId === selectedSubject.subjectId;
                   return (
                     <TouchableOpacity
-                      key={subject._ind}
+                      key={_ind}
                       style={[
                         styles.button,
                         {
@@ -315,7 +291,7 @@ const SubjectInsights = () => {
               >
                 HOME WORK INSIGHTS
               </Text>
-              <TouchableOpacity onPress={goToHomeWorkInsightsScreen}>
+              <TouchableOpacity onPress={goToNEOInsightsScreen}>
                 <Text
                   style={[
                     Fonts.fontWeightTiny,
@@ -633,11 +609,9 @@ const SubjectInsights = () => {
               title={`See bookmarked questions (${
                 allBookmarkedQuestionsDetails?.totalElements ?? 0
               })`}
-              // subTitle={ele.subTitle}
               icon={<AntDesign name="arrowright" color={'#27D4FA'} size={20} />}
               titleColor={Colors.textGray}
               onPress={goToBookMarkQuestionscreen}
-              // subTitleColor={Colors.buttonTextColor}
             />
           </View>
         </ScrollView>

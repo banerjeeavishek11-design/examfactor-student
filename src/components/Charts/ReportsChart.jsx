@@ -24,9 +24,9 @@ const ReportsChart = () => {
   }, [viewReportDetails]);
 
   const questionStatus = {
-    correct: correct || '',
-    incorrect: inCorrect || '',
-    unAttemptedCount: unAttemptedCount || '',
+    correct: correct,
+    incorrect: inCorrect,
+    unAttemptedCount: unAttemptedCount,
     notVisited: notVisited || 0.000000000001,
   };
   const totalQuestions = Object.values(questionStatus).reduce((sum, value) => sum + value, 0);
