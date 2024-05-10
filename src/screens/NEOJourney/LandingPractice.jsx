@@ -1,13 +1,12 @@
+import React from 'react';
 import { StyleSheet, Text, View, Image } from 'react-native';
 import { ScrollView, TouchableOpacity } from 'react-native-gesture-handler';
-import React, { useEffect } from 'react';
 import { Header } from '../../components';
 import { Colors, Opacity } from '../../theme/Variables';
 import { useTheme } from '../../hooks';
 import { useNavigation } from '@react-navigation/native';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import LinearGradient from 'react-native-linear-gradient';
-import { ChangeYourCategoryBottomSheet } from '../../components';
 import WebEngage from 'react-native-webengage';
 
 var webengage = new WebEngage();
@@ -15,23 +14,11 @@ var webengage = new WebEngage();
 const LandingPractice = () => {
   const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
-  const [changeYourCategoryBottomsheetVisible, setchangeYourCategoryBottomsheetVisible] =
-    React.useState(false);
-
-  useEffect(() => {
-    // const tabPath = '/post-login/PracticeTab';
-    // userActivity(tabPath);
-  }, []);
-
-  const openCategoryBottomSheet = () => {
-    setchangeYourCategoryBottomsheetVisible(true);
-  };
 
   const handleStartChapterWise = () => {
     // await analytics().logEvent('practice_tools', {
     //   module_name: 'chapter wise',
     // });
-
     webengage.track('practice_tools', { module_name: 'chapter wise' });
     navigation.navigate('ChapterWisePreparation');
   };
@@ -44,7 +31,7 @@ const LandingPractice = () => {
   return (
     <View style={[Layout.container]}>
       <View style={{ backgroundColor: '#0D0D1B' }}>
-        <Header openCategoryBottomSheet={openCategoryBottomSheet} />
+        <Header />
       </View>
       <View style={[Layout.paddingForFullScreen]}>
         <ScrollView>
@@ -150,43 +137,6 @@ const LandingPractice = () => {
                 source={Images.practiceJourney.neoJourney}
                 resizeMode="contain"
               />
-              {/* <View style={{ alignItems: 'flex-end' }}>
-                <View
-                  style={[
-                    {
-                      justifyContent: 'center',
-                      backgroundColor: '#4A4A5A',
-                      width: 120,
-                      height: 25,
-                      borderRadius: 3,
-                    },
-                  ]}
-                >
-                  <Text
-                    style={[
-                      Fonts.fontSizeSmall,
-                      Fonts.fontWeightLarge,
-                      {
-                        color: Colors.white,
-                        textAlign: 'center',
-                        justifyContent: 'center',
-                        top: 1,
-                      },
-                    ]}
-                  >
-                    CRASH COURSE
-                  </Text>
-                </View>
-                <Text
-                  style={[
-                    Fonts.fontSizeSmall,
-                    Fonts.fontWeightLarge,
-                    { color: Colors.progresJourneyCardBorderColor },
-                  ]}
-                >
-                  Customized for exam due in May'23
-                </Text>
-              </View> */}
             </View>
             <View style={{ marginTop: '3%', paddingLeft: '4%', paddingRight: '4%' }}>
               <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge, { color: Colors.white }]}>
@@ -227,10 +177,6 @@ const LandingPractice = () => {
           </LinearGradient>
         </ScrollView>
       </View>
-      <ChangeYourCategoryBottomSheet
-        setchangeYourCategoryBottomsheetVisible={setchangeYourCategoryBottomsheetVisible}
-        changeYourCategoryBottomsheetVisible={changeYourCategoryBottomsheetVisible}
-      />
     </View>
   );
 };

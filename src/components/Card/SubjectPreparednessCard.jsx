@@ -6,7 +6,7 @@ import { useNavigation } from '@react-navigation/native';
 import Concentrix from '../Concentrix/Concentrix';
 import Progressbar from '../Progressbar/Progressbar';
 
-const SubjectPreparednessCard = ({ item }) => {
+const SubjectPreparednessCard = ({ item, hideAttemptHomework }) => {
   const navigation = useNavigation();
   const { Fonts } = useTheme();
 
@@ -40,13 +40,15 @@ const SubjectPreparednessCard = ({ item }) => {
         <Concentrix scorePercentage={item ? item?.achievableScore.toFixed(2) : null} />
       </View>
       <Progressbar percentage={item?.completionPercentage || 0} />
-      <TouchableOpacity style={{ top: '-20%' }} onPress={handleImproveScore}>
-        <Text
-          style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.buttonTextColor }]}
-        >
-          ATTEMPT HOMEWORK
-        </Text>
-      </TouchableOpacity>
+      {hideAttemptHomework ? null : (
+        <TouchableOpacity style={{ top: '-20%' }} onPress={handleImproveScore}>
+          <Text
+            style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.buttonTextColor }]}
+          >
+            ATTEMPT HOMEWORK
+          </Text>
+        </TouchableOpacity>
+      )}
     </View>
   );
 };

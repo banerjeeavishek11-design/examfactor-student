@@ -14,7 +14,8 @@ const ChapterInsightBarCard = ({
   xAxisTitle,
   yAxisTitle,
   labels,
-  /* legends, */
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  legends,
 }) => {
   if (!data || !data[0] || data[0].length === 0) {
     return <>No data</>;

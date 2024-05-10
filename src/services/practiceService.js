@@ -113,15 +113,14 @@ export const questionList = async (
   unitCode,
   chapterCode,
   selectedTopicCodes,
-  examCode
+  gradeCode
 ) => {
   return await api.post(
     `${studentService}/v1/practices`,
     {
       // practiceType: "ADDAPTIVE",
       categoryCode,
-      examCode,
-      gradeCode: 'CBSE_CLASS_12',
+      gradeCode,
       subjectCode,
       unitCode,
       chapterCode,
@@ -171,7 +170,7 @@ export const verifyAnswer = async (token, practiceId, action, update) => {
         Host: host,
       },
       params: {
-        action,
+        action: action || undefined,
         active: true,
       },
     }

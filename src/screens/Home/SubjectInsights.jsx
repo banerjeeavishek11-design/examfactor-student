@@ -51,8 +51,12 @@ const SubjectInsights = () => {
       const subjectData = studentIdDetails.subjectList.sort((a, b) => a.displaySeq - b.displaySeq);
       setSubjectData(subjectData);
       const selectedSub = subjectData.find((sd) => sd.subjectId === incomingSubjectId);
-      getSubjectInsightsDetails(selectedSub || subjectData[0].subjectId).catch(notifyMessage);
-      getBookmarkQuestions(selectedSub || subjectData[0].subjectId);
+
+      /* console.log('incomingSubjectId', subjectData, incomingSubjectId); */
+      getSubjectInsightsDetails(selectedSub?.subjectId || subjectData[0].subjectId).catch(
+        notifyMessage
+      );
+      getBookmarkQuestions(selectedSub?.subjectId || subjectData[0].subjectId);
       setSelectedSubject(selectedSub || subjectData[0]);
     }, [incomingSubjectId])
   );
@@ -81,7 +85,7 @@ const SubjectInsights = () => {
       const accessToken = storage.getString('access_token');
       await subjectInsightDetails(accessToken, subjectCode)
         .then((res) => {
-          setgetChaptersStatusInfo(res.data.summary.chaptersStatusInfo);
+          setgetChaptersStatusInfo(res.data?.summary?.chaptersStatusInfo || null);
           setSelectSubjectInsightDetails(res.data);
           setIsLoading(false);
         })
@@ -99,10 +103,10 @@ const SubjectInsights = () => {
   const formattedChapters = `${chapterCompletedCount}/${noOfChapters}`;
   const chaptersStatusInfo = selectSubjectInsightDetails?.summary?.chaptersStatusInfo || [];
 
-  const goToAssessmentInsightsScreen = async () => {
+  const goToAssessmentInsightsScreen = () => {
     // setIsLoading(true);
     const accessToken = storage.getString('access_token');
-    await mySubjectInsightDetails(accessToken, selectedSubject?.subjectId)
+    mySubjectInsightDetails(accessToken, selectedSubject?.subjectId)
       .then((res) => {
         setMySubjectInsight(res.data);
         setIsLoading(false);
@@ -112,16 +116,8 @@ const SubjectInsights = () => {
         });
       })
       .catch((error) => {
-        // setIsLoading(false);
-        if (error.code === 'invalid_grant') {
-          navigation.reset({
-            index: 0,
-            routes: [{ name: 'Login' }],
-          });
-          notifyMessage('Login required');
-        } else {
-          notifyMessage('Something went wrong while fetching Test Insight Details');
-        }
+        setIsLoading(false);
+        notifyMessage('Something went wrong while fetching Test Insight Details', error);
       });
   };
 

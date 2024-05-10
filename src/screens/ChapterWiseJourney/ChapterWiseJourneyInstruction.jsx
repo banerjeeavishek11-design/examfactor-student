@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 import { StyleSheet, Text, View, StatusBar, Image, Dimensions } from 'react-native';
 import React from 'react';
 import { Colors, Opacity } from '../../theme/Variables';
@@ -5,27 +6,24 @@ import { useTheme } from '../../hooks';
 import { ScrollView, TouchableOpacity } from 'react-native-gesture-handler';
 import { useNavigation, useRoute } from '@react-navigation/native';
 
-// const data = [
-//   { id: 1, text: 'This assessment consists of 50 questions and 5 sections.' },
-//   {
-//     id: 2,
-//     text: 'Each of 4 section consists of total of questions reSpectively. ',
-//   },
-//   {
-//     id: 3,
-//     text: 'Your clock will be set at the server. The countdown timer at the top right corner of screen will display the remaining time available for you to complete the examination.',
-//   },
-//   { id: 4, text: 'No Negative marking' },
-//   { id: 5, text: 'All questions are of different type' },
-//   { id: 6, text: 'All answers will be autosaved' },
-// ];
-
 const windowWidth = Dimensions.get('window').width;
 
 const ChapterWiseJourneyInstruction = () => {
   const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
-  const { subjectId, unitId, chapterId, practiceId, selectedTopics } = useRoute().params;
+  const {
+    categoryId,
+    subjectId,
+    unitId,
+    chapterId,
+    gradeId,
+    practiceId,
+    selectedTopics,
+    practiceProgress,
+    btnText,
+    duration,
+    practiceState,
+  } = useRoute().params;
 
   return (
     <View style={styles.container}>
@@ -156,7 +154,7 @@ const ChapterWiseJourneyInstruction = () => {
                       { color: '#FFFFFF' },
                     ]}
                   >
-                    30-50 minutes
+                    {duration} minutes
                   </Text>
                 </View>
 
@@ -224,11 +222,14 @@ const ChapterWiseJourneyInstruction = () => {
           <TouchableOpacity
             onPress={() =>
               navigation.navigate('Practice', {
-                subjectId: subjectId,
-                unitId: unitId,
-                chapterId: chapterId,
-                practiceId: practiceId,
-                selectedTopics: selectedTopics,
+                subjectId,
+                unitId,
+                chapterId,
+                gradeId,
+                practiceId,
+                selectedTopics,
+                categoryId,
+                practiceState,
               })
             }
             style={[
@@ -248,7 +249,7 @@ const ChapterWiseJourneyInstruction = () => {
                 { color: Colors.homeScreenSmallBtnText },
               ]}
             >
-              START PRACTICE
+              {btnText}
             </Text>
           </TouchableOpacity>
         </View>

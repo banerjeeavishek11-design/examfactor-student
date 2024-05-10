@@ -13,7 +13,7 @@ import { useNavigation } from '@react-navigation/native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { practiceById, verifyAnswer } from '../../services/practiceService';
 import { notifyMessage } from '../../utils/error-toast-API';
-import ExperienceBottomSheet from './ExperienceBottomSheet';
+/* import ExperienceBottomSheet from './ExperienceBottomSheet'; */
 import { MMKV } from 'react-native-mmkv';
 
 const storage = new MMKV();
@@ -41,10 +41,6 @@ const ReferandearnBottomsheet = (props) => {
     skippedCount: 0,
   });
   const [rateUsBottomSheet, setRateUsBottomsheet] = useState(false);
-  // const handleSlideDown = () => {
-  //   setfinishNEOJourneyBottomSheetVisible(false);
-  // };
-
   useEffect(() => {
     if (finishNEOJourneyBottomSheetVisible && status !== 'COMPLETED')
       finishStats().catch(notifyMessage);
@@ -97,35 +93,23 @@ const ReferandearnBottomsheet = (props) => {
   const finishPractice = async () => {
     setBtnLoader(true);
     const accessToken = storage.getString('access_token');
-    // const accessToken = await AsyncStorage.getItem('accessToken');
     try {
       const res = await verifyAnswer(accessToken, practiceId, 'finish', {
         duration: 0,
       });
 
-      // navigation.navigate("ChapterWiseFinish", { subjectId });
+      navigation.replace('ChapterWiseFinish', { subjectId });
       setfinishNEOJourneyBottomSheetVisible(false);
       // setRateUsBottomsheet(true);
       setBtnLoader(false);
-      navigation.replace('FinishTestSuccess', {
+      /* navigation.replace('FinishTestSuccess', {
         // totalTime,
         // timeSpentForEachQuestion,
         // scholarShipTestName,
-      });
+      }); */
     } catch (error) {
-      // console.log('finished', error);
-      if (error?.response?.status === 401 || error.code === 'invalid_grant') {
-        navigation.reset({
-          index: 0,
-          routes: [{ name: 'Login' }],
-        });
-        await AsyncStorage.removeItem('accessToken');
-        setBtnLoader(false);
-        notifyMessage('Login required');
-      } else {
-        notifyMessage(error.response.data.message);
-        navigation.goBack();
-      }
+      notifyMessage(error.response.data.message);
+      navigation.goBack();
     }
   };
 
@@ -337,25 +321,27 @@ const ReferandearnBottomsheet = (props) => {
                       </Text>
                     </TouchableOpacity>
                   )}
-                  <TouchableOpacity
-                    style={[
-                      styles.previousAndNextBtn,
-                      { backgroundColor: Colors.CardBackgroundColor },
-                    ]}
-                    onPress={handleResume}
-                  >
-                    <Text
+                  {!stats.reattemptedAllowed && (
+                    <TouchableOpacity
                       style={[
-                        Fonts.fontSizeTiny,
-                        Fonts.fontWeightRegular,
-                        {
-                          color: Colors.buttonBackgroundColor,
-                        },
+                        styles.previousAndNextBtn,
+                        { backgroundColor: Colors.CardBackgroundColor },
                       ]}
+                      onPress={handleResume}
                     >
-                      Resume
-                    </Text>
-                  </TouchableOpacity>
+                      <Text
+                        style={[
+                          Fonts.fontSizeTiny,
+                          Fonts.fontWeightRegular,
+                          {
+                            color: Colors.buttonBackgroundColor,
+                          },
+                        ]}
+                      >
+                        Resume
+                      </Text>
+                    </TouchableOpacity>
+                  )}
                   <TouchableOpacity
                     // style={[
                     //   styles.previousAndNextBtn,
@@ -396,13 +382,13 @@ const ReferandearnBottomsheet = (props) => {
           </View>
         </GestureHandlerRootView>
       </Modal>
-      <ExperienceBottomSheet
+      {/* <ExperienceBottomSheet
         setRateUsBottomsheet={setRateUsBottomsheet}
         rateUsBottomSheet={rateUsBottomSheet}
         assessmentId={practiceId}
         type={'PRACTICE'}
         subjectId={subjectId}
-      />
+      /> */}
     </View>
   );
 };
@@ -456,50 +442,6 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     width: '48%',
   },
-  // progresJourneyView: {
-  //     marginTop: '8%',
-  //     borderWidth: 2,
-  //     borderColor: Colors.earnAdisCountCOuponText,
-  //     borderRadius: 16,
-  //     backgroundColor: 'rgba(255, 171, 72, 0.2)',
-  //     position: 'relative',
-  // },
-  // calloutArrow: {
-  //     width: 0,
-  //     height: 0,
-  //     backgroundColor: 'transparent',
-  //     borderStyle: 'solid',
-  //     borderTopWidth: 0,
-  //     borderRightWidth: 10,
-  //     borderBottomWidth: 10,
-  //     borderLeftWidth: 10,
-  //     borderTopColor: 'transparent',
-  //     borderRightColor: 'transparent',
-  //     borderBottomColor: '#3E2906',
-  //     borderLeftColor: 'transparent',
-  //     position: 'absolute',
-  //     top: -10,
-  //     left: '55%',
-  //     transform: [{ translateX: -5 }],
-  // },
-  // calloutArrow2: {
-  //     width: 0,
-  //     height: 0,
-  //     backgroundColor: 'transparent',
-  //     borderStyle: 'solid',
-  //     borderTopWidth: 0,
-  //     borderRightWidth: 10,
-  //     borderBottomWidth: 10,i
-  //     borderLeftWidth: 10,
-  //     borderTopColor: 'transparent',
-  //     borderRightColor: 'transparent',
-  //     borderBottomColor: Colors.earnAdisCountCOuponText,
-  //     borderLeftColor: 'transparent',
-  //     position: 'absolute',
-  //     top: -12,
-  //     left: '55%',
-  //     transform: [{ translateX: -5 }],
-  // },
 
   progresJourneyView: {
     marginTop: '8%',
