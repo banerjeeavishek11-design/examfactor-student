@@ -239,7 +239,7 @@ const ClassWork = () => {
                             },
                           ]}
                         >
-                          Completed on {moment(item.endDate).format('MMM D, YYYY')}
+                          Completed on {moment(item.endTestDateTime).format('MMM D, YYYY')}
                         </Text>
                         <TouchableOpacity
                           // onPress={() => goToViewReportScreen(item?.studentClassWorkId)}
@@ -315,7 +315,7 @@ const ClassWork = () => {
                             },
                           ]}
                         >
-                          Completed on {moment(item.endDate).format('MMM D, YYYY')}
+                          Completed on {moment(item.endTestDateTime).format('MMM D, YYYY')}
                         </Text>
                         {/* <TouchableOpacity
                       onPress={() =>

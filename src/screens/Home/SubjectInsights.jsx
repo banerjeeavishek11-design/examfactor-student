@@ -179,19 +179,19 @@ const SubjectInsights = () => {
     if (!_maxTime || !seconds) return 0.1;
     return Math.floor((seconds / _maxTime) * 100);
   };
-  const formattedAccuracy = selectSubjectInsightDetails?.accuracyPercentage.toFixed(2);
-  const formattedTestTaken = selectSubjectInsightDetails?.noOfTestsTaken.toFixed(0);
+  // const formattedAccuracy = selectSubjectInsightDetails?.accuracyPercentage.toFixed(2);
+  // const formattedTestTaken = selectSubjectInsightDetails?.noOfTestsTaken.toFixed(0);
   const {
-    noOfChapters,
-    chapterCompletedCount,
-    strongAreaCount,
-    weakAreaCount,
+    // noOfChapters,
+    // chapterCompletedCount,
+    // strongAreaCount,
+    // weakAreaCount,
     currentWeekTimeSpent: thisWeek,
     previousWeekTimeSpent: lastWeek,
     peersTimeSpent: peers,
   } = selectSubjectInsightDetails?.summary || {};
-  const formattedChapters = `${chapterCompletedCount}/${noOfChapters}`;
-  const chaptersStatusInfo = selectSubjectInsightDetails?.summary?.chaptersStatusInfo || [];
+  // const formattedChapters = `${chapterCompletedCount}/${noOfChapters}`;
+  // const chaptersStatusInfo = selectSubjectInsightDetails?.summary?.chaptersStatusInfo || [];
   const maxTime = Math.max(thisWeek || 0, lastWeek || 0, peers || 0);
 
   return (

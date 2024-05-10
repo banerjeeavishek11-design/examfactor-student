@@ -6,7 +6,7 @@ import { useTheme } from '../../hooks';
 import { useRoute, useNavigation } from '@react-navigation/native';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import { CommonButton } from '../../theme';
-import { TermsAndConditions } from '../../components';
+// import { TermsAndConditions } from '../../components';
 
 const NEOInsights = () => {
   const { Layout, Images, Fonts } = useTheme();
@@ -15,7 +15,7 @@ const NEOInsights = () => {
   const scrollViewRef = useRef(null);
   const { getchaptersStatusInfo, selectedSubject } = route.params;
   const selectedSubjectName = selectedSubject?.name || '';
-  const [modalVisible, setModalVisible] = React.useState(false);
+  // const [modalVisible, setModalVisible] = React.useState(false);
   const [selectedIdx, setSelectedIdx] = useState(0);
   const [selectedUnit, setselectedUnit] = useState(
     getchaptersStatusInfo.length > 0 ? getchaptersStatusInfo[0].unit : null
@@ -107,7 +107,11 @@ const NEOInsights = () => {
                   icon={<AntDesign name="arrowright" color={'#27D4FA'} size={20} />}
                   titleColor={Colors.white}
                   subTitleColor={Colors.mocksSubTitleColor}
-                  // onPress={() => navigation.navigate('CompletedTab')}
+                  onPress={() =>
+                    navigation.navigate('ChapterWisePreparation', {
+                      screen: 'CompletedTab',
+                    })
+                  }
                 />
               )}
             </View>

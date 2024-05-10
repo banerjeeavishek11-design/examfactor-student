@@ -14,7 +14,7 @@ import {
 import { Colors } from '../../theme/Variables';
 import React, { useState } from 'react';
 import { useTheme } from '../../hooks';
-import { Controller, useForm } from 'react-hook-form';
+import { Controller, useForm, useWatch } from 'react-hook-form';
 import { PrimaryGradient } from '../../components';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import { MMKV } from 'react-native-mmkv';
@@ -23,6 +23,8 @@ import { resetPassword } from '../../services/loginService';
 import { notifyMessage } from '../../utils/error-toast-API';
 import { jwtDecode } from 'jwt-decode';
 import { getStudentDetailsById } from '../../services/getStudentDetailsService';
+import Toast from 'react-native-toast-message';
+import { toastConfig } from '../../utils/toast.config';
 
 const storage = new MMKV();
 const SetNewPasswordBottomSheet = ({
@@ -35,6 +37,7 @@ const SetNewPasswordBottomSheet = ({
     control,
     handleSubmit,
     formState: { errors },
+    watch,
   } = useForm();
   const [textInputValues, setTextInputValues] = useState({
     newPassword: '',
@@ -45,7 +48,15 @@ const SetNewPasswordBottomSheet = ({
     Keyboard.dismiss();
   };
 
+  const comparePassword = () => {
+    return watch('newPassword') === watch('retypenewPassword');
+  };
+
   const handleSetNewPassword = (data) => {
+    if (!comparePassword()) {
+      notifyMessage('Password does not match');
+      return;
+    }
     const accessToken = storage.getString('access_token');
     const oldPassword = storage.getString('oldPassword');
     let requiredBody = {
@@ -56,12 +67,10 @@ const SetNewPasswordBottomSheet = ({
       .then(() => {
         const accessToken = storage.getString('access_token');
         const decodedPayload = jwtDecode(accessToken);
-        console.log('decodedPayload', decodedPayload);
         getTeacheDetails(decodedPayload.preferred_username);
         setOpensetNewPasswordBottomSheet(false);
       })
       .catch((error) => {
-        console.log('error', error);
         if (error?.response?.status === 400 || error.code === 'ERR_BAD_REQUEST') {
           notifyMessage('Invalid UserName Or Passowrd');
         }
@@ -268,6 +277,8 @@ const SetNewPasswordBottomSheet = ({
             </View>
           </TouchableWithoutFeedback>
         </KeyboardAvoidingView>
+        {/*  Here Toast is used directly because using global Toast notifyMessage is hidden. */}
+        <Toast config={toastConfig} />
       </Modal>
     </View>
   );

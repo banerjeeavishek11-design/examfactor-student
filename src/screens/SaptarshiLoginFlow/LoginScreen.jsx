@@ -81,7 +81,6 @@ const LoginScreen = () => {
     const accessToken = storage.getString('access_token');
     getStudentDetailsById(accessToken, userName)
       .then((res) => {
-        // console.log('getStudentDetailsById ressssss ', res.data);
         storage.set('studentDetails', JSON.stringify(res.data.subjectList));
         storage.set('studentlogindetails', JSON.stringify(res.data));
         navigation.reset({
@@ -107,7 +106,7 @@ const LoginScreen = () => {
   };
 
   return (
-    <View style={[Layout.paddingForFullScreen]}>
+    <KeyboardAvoidingView style={[Layout.paddingForFullScreen]}>
       <TouchableWithoutFeedback onPress={handleOutsideTap}>
         <View
           style={{
@@ -371,7 +370,7 @@ const LoginScreen = () => {
         visible={showForgotPassword}
         closeModal={() => setShowForgotPassword(false)}
       />
-    </View>
+    </KeyboardAvoidingView>
   );
 };
 
