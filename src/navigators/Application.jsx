@@ -1,10 +1,10 @@
-import React from 'react';
+import React, { useRef, useEffect } from 'react';
 import { SafeAreaView, StatusBar } from 'react-native';
 import { createStackNavigator } from '@react-navigation/stack';
 import {
   DarkTheme,
   NavigationContainer,
-  useNavigationContainerRef,
+  // useNavigationContainerRef,
 } from '@react-navigation/native';
 import { Colors } from '../theme/Variables';
 import {
@@ -55,13 +55,14 @@ import {
   // LoginScreen
 } from '../screens';
 import { useTheme } from '../hooks';
-import { useFlipper } from '@react-navigation/devtools';
+// import { useFlipper } from '@react-navigation/devtools';
 import UnauthorizedStack from './UnauthorizedStack';
 import AuthorizecStack from './AuthorizecStack';
 import { Assessment, NewStory, SubjectDetailsCarousel } from '../components';
 import DiagnosTicsAssessment from '../screens/NEOJourney/DiagnosTicsAssessment';
 import PaymentFailure from '../screens/SaptarshiLoginFlow/PaymentFailure';
 import Notification from '../screens/Notifications/Notification';
+import { setNavigationReference } from '../utils/axios.config';
 
 const Stack = createStackNavigator();
 // const Stack = createStackNavigator<ApplicationStackParamList>();
@@ -72,17 +73,22 @@ const ApplicationNavigator = () => {
   const { Layout, darkMode } = useTheme();
   // const { colors } = NavigationTheme;
 
-  const navigationRef = useNavigationContainerRef();
+  const navigationRef = useRef();
+  // const navigationRef = useNavigationContainerRef();
 
-  useFlipper(navigationRef);
+  useEffect(() => {
+    setNavigationReference(navigationRef.current);
+  }, []);
 
-  const linking = {
-    prefixes: ['examfactor://'],
-  };
+  // useFlipper(navigationRef);
+
+  // const linking = {
+  //   prefixes: ['examfactor://'],
+  // };
 
   return (
     <SafeAreaView style={[Layout.fill, { backgroundColor: Colors.screenBackgroundColor }]}>
-      <NavigationContainer linking={linking} theme={DarkTheme} ref={navigationRef}>
+      <NavigationContainer ref={navigationRef} theme={DarkTheme}>
         <StatusBar barStyle={darkMode ? 'light-content' : 'dark-content'} />
         <Stack.Navigator screenOptions={{ headerShown: false }}>
           <Stack.Screen name="Startup" component={Startup} />
