@@ -612,6 +612,7 @@ const Practice = () => {
         ansStats={ansStats}
         status={status}
         subjectId={subjectId}
+        duration={questionTimeSpent}
       />
       {/* <ViewSolutionBottomSheet
         visible={viewSolution}
