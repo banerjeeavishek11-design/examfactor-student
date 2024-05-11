@@ -1,7 +1,6 @@
-import { getUserActivity } from '../services/studentService';
-import AsyncStorage from '@react-native-async-storage/async-storage';
+// eslint-disable-next-line @typescript-eslint/require-await
 export const userActivity = async (pageUrl) => {
-  const storedStudentId = await AsyncStorage.getItem('studentId');
+  /* const storedStudentId = await AsyncStorage.getItem('studentId');
   const accessToken = await AsyncStorage.getItem('accessToken');
   let activityInfo = {
     studentId: storedStudentId,
@@ -13,5 +12,6 @@ export const userActivity = async (pageUrl) => {
     })
     .catch((error) => {
       console.log('user activity error', error);
-    });
+    }); */
+  console.log('user activity', pageUrl);
 };

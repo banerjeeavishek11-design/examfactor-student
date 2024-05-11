@@ -33,22 +33,6 @@ const ToDoTab = () => {
     setFilterHomeWorkList(filterHomeWorkDataShow);
   }, [filterHomeWorkDataShow]);
 
-  // const handleChapterSelect = (chaperDetails, chapterName) => {
-  //   // navigation.navigate("CurrentChapters");
-  //   navigation.navigate('CurrentChapters', {
-  //     // chapterId: chapter.chapterid,
-  //     chaperDetails,
-  //     chapterName,
-  //     // Add any other data you want to pass
-  //   });
-  //   //   webengage.track("assessment_initiated", {
-  //   //     chapter_name: chapterName,
-  //   //     course_name: chapter.subjectId,
-  //   //     course_url: "",
-  //   //     time: new Date(),
-  //   //   });
-  // };
-
   const handleChapterSelect = (chaperDetails, subjectId, unitId, chapterId, chapterName) => {
     navigation.navigate('CurrentChapters', {
       // chapterId: chapter.chapterid,

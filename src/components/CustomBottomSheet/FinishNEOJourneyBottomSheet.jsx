@@ -67,26 +67,13 @@ const ReferandearnBottomsheet = (props) => {
   const finishStats = async () => {
     setLoader(true);
     const accessToken = storage.getString('access_token');
-    // const accessToken = await AsyncStorage.getItem('accessToken');
     try {
       const res = await practiceById(accessToken, practiceId);
-      // console.log('finish data', res.data);
       setStats(res.data);
       setLoader(false);
     } catch (error) {
-      // console.log('finish answer error', error);
-      if (error?.response?.status === 401 || error.code === 'invalid_grant') {
-        navigation.reset({
-          index: 0,
-          routes: [{ name: 'Login' }],
-        });
-        await AsyncStorage.removeItem('accessToken');
-        setLoader(false);
-        notifyMessage('Login required');
-      } else {
-        notifyMessage(error.response.data.message);
-        navigation.goBack();
-      }
+      notifyMessage('Cannot get data', error);
+      navigation.goBack();
     }
   };
 

@@ -1,4 +1,12 @@
-import { StyleSheet, Text, View, Image, ScrollView, TouchableOpacity } from 'react-native';
+import {
+  StyleSheet,
+  Text,
+  View,
+  Image,
+  ScrollView,
+  TouchableOpacity,
+  ActivityIndicator,
+} from 'react-native';
 import React, { useRef, useState } from 'react';
 import { useTheme } from '../../hooks';
 import { Colors, Opacity } from '../../theme/Variables';
@@ -8,8 +16,6 @@ import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import { MMKV } from 'react-native-mmkv';
 import { notifyMessage } from '../../utils/error-toast-API';
 import { getClassWork } from '../../services/getClassWorkService';
-import { ActivityIndicator } from 'react-native';
-
 import moment from 'moment';
 
 const storage = new MMKV();
@@ -55,7 +61,6 @@ const ClassWork = () => {
     };
     getClassWork(parameters)
       .then((res) => {
-        console.log('resres', res);
         const currentlyLive = res.data.filter((item) => item.groupTag === 'CURRENTLY LIVE');
         const completed = res.data.filter((item) => item.groupTag === 'COMPLETED');
         const missed = res.data.filter(
@@ -96,9 +101,6 @@ const ClassWork = () => {
                       borderWidth: ele.name === selectedSubject ? 1 : 0,
                     },
                   ]}
-                  // onPress={() => {
-                  //   handleButtonPress(ele, i);
-                  // }}
                   onPress={() => {
                     getChapter(ele?.subjectId);
                     setSelectedSubject(ele?.name);

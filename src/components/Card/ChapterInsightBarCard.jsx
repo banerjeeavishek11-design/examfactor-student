@@ -180,7 +180,6 @@ const ChapterInsightBarCard = ({
               : null}
 
             {data.map((series, oIndex) => {
-              // if(oIndex == 0 ) return null;
               return (
                 <View style={{ position: 'absolute', height, width }} key={oIndex}>
                   {series.map((value, index) => {
@@ -240,28 +239,25 @@ const ChapterInsightBarCard = ({
 
             {/* Draw bars */}
             {data.map((series, oIndex) => {
-              // if(oIndex == 0 ) return null;
               return series.map((value, index) => (
-                <>
-                  <Rect
-                    key={index}
-                    x={
-                      index * barWidth +
-                      yAxisWidth +
-                      barWidth / 2 +
-                      oIndex * singleBarWidth +
-                      oIndex * spacing -
-                      (singleBarWidth * data.length) / 2 -
-                      (data.length - 1) * spacing
-                    }
-                    y={height - (value / maxValue) * (height - xAxisHeight) - xAxisHeight - 1}
-                    width={singleBarWidth}
-                    height={(value / maxValue) * (height - xAxisHeight)}
-                    fill={`url(#gradient-${oIndex})`}
-                    rx={borderRadius}
-                    ry={borderRadius}
-                  />
-                </>
+                <Rect
+                  key={index}
+                  x={
+                    index * barWidth +
+                    yAxisWidth +
+                    barWidth / 2 +
+                    oIndex * singleBarWidth +
+                    oIndex * spacing -
+                    (singleBarWidth * data.length) / 2 -
+                    (data.length - 1) * spacing
+                  }
+                  y={height - (value / maxValue) * (height - xAxisHeight) - xAxisHeight - 1}
+                  width={singleBarWidth}
+                  height={(value / maxValue) * (height - xAxisHeight)}
+                  fill={`url(#gradient-${oIndex})`}
+                  rx={borderRadius}
+                  ry={borderRadius}
+                />
               ));
             })}
             {/* data.map((_value, index) => {

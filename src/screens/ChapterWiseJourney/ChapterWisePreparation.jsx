@@ -8,7 +8,6 @@ import { useTheme } from '../../hooks';
 import { useNavigation, useRoute } from '@react-navigation/native';
 import { Searchbar } from 'react-native-paper';
 import { ScrollView } from 'react-native-gesture-handler';
-import { MakepaymentBottomSheet } from '../../components';
 import { useDispatch, useSelector } from 'react-redux';
 import Toast from 'react-native-toast-message';
 import Cross from 'react-native-vector-icons/AntDesign';

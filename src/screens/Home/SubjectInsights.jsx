@@ -35,10 +35,6 @@ const SubjectInsights = () => {
   const [mySubjectInsight, setMySubjectInsight] = useState();
   const [subjectCodeForGetBookmarkData, setSubjectCodeForGetBookmarkData] = useState();
   const [mockSummaryData, setMockSummaryData] = useState([]);
-  /* const [maxTime, setMaxTime] = useState(1000);
-  const [thisWeek, setThisWeek] = useState(564);
-  const [lastWeek, setLastWeek] = useState(675);
-  const [peers, setPeers] = useState(1000); */
   const [studentIdDetails, setSudentIdDetails] = useState(null);
   const [selectedSubject, setSelectedSubject] = useState(null);
   const [getchaptersStatusInfo, setgetChaptersStatusInfo] = useState(null);
@@ -147,29 +143,6 @@ const SubjectInsights = () => {
       selectedSubject,
     });
   };
-
-  /* const getMySummaryMockReportDetails = async (subjectCode) => {
-    setIsLoading(true);
-    const accessToken = await AsyncStorage.getItem('accessToken');
-    try {
-      let summaryData = await mySumaryMockDetails(accessToken);
-      let filterData = summaryData?.data.filter((ele) => ele.subjectCode === subjectCode);
-      setMockSummaryData(filterData);
-      setIsLoading(false);
-    } catch (error) {
-      setIsLoading(false);
-      if (error.code === 'invalid_grant') {
-        navigation.reset({
-          index: 0,
-          routes: [{ name: 'Login' }],
-        });
-        await AsyncStorage.removeItem('accessToken');
-        notifyMessage('Login required');
-      } else {
-        notifyMessage('Something went wrong while fetching Test Insight Details');
-      }
-    }
-  }; */
 
   const findTimePercent = (seconds, _maxTime) => {
     if (!_maxTime || !seconds) return 0.1;

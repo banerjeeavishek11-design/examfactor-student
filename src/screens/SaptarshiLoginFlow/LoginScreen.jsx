@@ -62,13 +62,13 @@ const LoginScreen = () => {
       .then((res) => {
         storage.set('username', data.userName);
         storage.set('access_token', res.data.access_token);
+        storage.set('refresh_token', res.data.refresh_token);
         if (res.data?.temporary) {
           setOpensetNewPasswordBottomSheet(true);
         } else {
           const decodedPayload = jwtDecode(res.data.access_token);
           getStudentDetails(decodedPayload.preferred_username);
         }
-        setIsLoading(false);
       })
       .catch((error) => {
         if (error?.response?.status === 400 || error.code === 'ERR_BAD_REQUEST') {
@@ -88,9 +88,11 @@ const LoginScreen = () => {
           index: 0,
           routes: [{ name: 'AuthorizecStack' }],
         });
+        setIsLoading(false);
       })
       .catch((error) => {
         notifyMessage('Something Went Wrong', error);
+        setIsLoading(false);
       });
   };
 
@@ -175,13 +177,13 @@ const LoginScreen = () => {
                             placeholderTextColor="#94939B"
                             onBlur={onBlur}
                             onChangeText={(value) => {
-                              onChange(value);
+                              onChange(value.replaceAll(' ', ''));
                               setTextInputValues((prevState) => ({
                                 ...prevState,
-                                userName: value,
+                                userName: value.trim(),
                               }));
                             }}
-                            value={textInputValues.username}
+                            value={textInputValues.userName}
                           />
                         </View>
                       )}
