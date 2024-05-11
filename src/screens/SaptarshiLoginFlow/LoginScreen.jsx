@@ -423,10 +423,11 @@ const styles = StyleSheet.create({
   termsAndConditions: {
     marginTop: '5%',
     // marginLeft: "5%",
-    marginRight: '4%',
-    width: '80%',
+    /* marginRight: '4%', */
     height: 18,
-    alignSelf: 'center',
+    alignItems: 'center',
+    width: '100%',
+    paddingLeft: '3%',
   },
 
   loginButton: {

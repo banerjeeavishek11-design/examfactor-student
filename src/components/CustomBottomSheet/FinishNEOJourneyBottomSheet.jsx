@@ -10,7 +10,6 @@ import { useTheme } from '../../hooks';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import { Divider } from 'react-native-paper';
 import { useNavigation } from '@react-navigation/native';
-import AsyncStorage from '@react-native-async-storage/async-storage';
 import { practiceById, verifyAnswer } from '../../services/practiceService';
 import { notifyMessage } from '../../utils/error-toast-API';
 /* import ExperienceBottomSheet from './ExperienceBottomSheet'; */
@@ -27,6 +26,7 @@ const ReferandearnBottomsheet = (props) => {
     practiceId,
     status,
     subjectId,
+    duration,
   } = props;
 
   const { Layout, Images, Fonts } = useTheme();
@@ -82,7 +82,7 @@ const ReferandearnBottomsheet = (props) => {
     const accessToken = storage.getString('access_token');
     try {
       const res = await verifyAnswer(accessToken, practiceId, 'finish', {
-        duration: 0,
+        duration,
       });
 
       navigation.replace('ChapterWiseFinish', { subjectId });
