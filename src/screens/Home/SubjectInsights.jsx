@@ -16,7 +16,10 @@ import { MMKV } from 'react-native-mmkv';
 import { ActivityIndicator } from 'react-native-paper';
 import { formatSecond2 } from '../../utils/date-time-utility';
 import ChapterInsightBarCard from '../../components/Card/ChapterInsightBarCard';
-import { mySubjectInsightDetails } from '../../services/mySubjectInsightsService';
+import {
+  mySubjectInsightDetails,
+  mySubjectInsightScores,
+} from '../../services/mySubjectInsightsService';
 
 const storage = new MMKV();
 
@@ -38,6 +41,7 @@ const SubjectInsights = () => {
   const [studentIdDetails, setSudentIdDetails] = useState(null);
   const [selectedSubject, setSelectedSubject] = useState(null);
   const [getchaptersStatusInfo, setgetChaptersStatusInfo] = useState(null);
+  const [chapterScoreMap, setChapterScoreMap] = useState({});
 
   useFocusEffect(
     React.useCallback(() => {
@@ -54,6 +58,12 @@ const SubjectInsights = () => {
       );
       getBookmarkQuestions(selectedSub?.subjectId || subjectData[0].subjectId);
       setSelectedSubject(selectedSub || subjectData[0]);
+      mySubjectInsightScores(selectedSub?.subjectId || subjectData[0].subjectId)
+        .then((res) => {
+          const chapterScoreMap = res.data.reduce((ac, ch) => ({ ...ac, [ch.chapterId]: ch }), {});
+          setChapterScoreMap(chapterScoreMap);
+        })
+        .catch(notifyMessage);
     }, [incomingSubjectId])
   );
 
@@ -96,7 +106,7 @@ const SubjectInsights = () => {
   const formattedTestTaken = selectSubjectInsightDetails?.noOfTestsTaken.toFixed(0);
   const { noOfChapters, chapterCompletedCount, strongAreaCount, weakAreaCount } =
     selectSubjectInsightDetails?.summary || {};
-  const formattedChapters = `${chapterCompletedCount}/${noOfChapters}`;
+  const formattedChapters = `${chapterCompletedCount ?? '-'}/${noOfChapters ?? '-'}`;
   const chaptersStatusInfo = selectSubjectInsightDetails?.summary?.chaptersStatusInfo || [];
 
   const goToAssessmentInsightsScreen = () => {
@@ -249,7 +259,14 @@ const SubjectInsights = () => {
           <View style={[Layout.paddingForFullScreen]}>
             <SubjectPreparednessCard item={selectSubjectInsightDetails?.summary} />
             <ChapterInsightBarCard
-              data={[chaptersStatusInfo.map((cs) => cs.diagnosticWeakAreaCount)]}
+              data={[
+                chaptersStatusInfo.map((cs) => {
+                  if (chapterScoreMap[cs.chapterId]) {
+                    return chapterScoreMap[cs.chapterId].score;
+                  }
+                  return 0;
+                }),
+              ]}
               labels={chaptersStatusInfo.map((cs, idx) => `C${idx + 1}`)}
               colors={[['#7af4fc', '#27d4fa']]}
               width={300}

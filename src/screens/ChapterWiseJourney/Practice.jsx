@@ -87,6 +87,8 @@ const Practice = () => {
       let quizData;
       if (practiceId && practiceState !== 'COMPLETED') {
         quizData = await resumeQuestion(accessToken, practiceId, selectedTopics, 'resume');
+      } else if (practiceId && practiceState === 'COMPLETED') {
+        quizData = await resumeQuestion(accessToken, practiceId, selectedTopics, 'resume');
       } else {
         quizData = await questionList(
           accessToken,
@@ -124,6 +126,7 @@ const Practice = () => {
       const res = await verifyAnswer(accessToken, pracId, '', {
         answers: [...ansIds],
         duration: questionTimeSpent,
+        timeSpent: questionTimeSpent,
       });
 
       // console.log('res.fdata', JSON.stringify(res.data, 1, 2));

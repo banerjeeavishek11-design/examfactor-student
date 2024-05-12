@@ -58,7 +58,7 @@ api.interceptors.response.use(
   },
   async (error) => {
     console.log('error :::: ', error?.response);
-    if (error?.response /* && error.response?.status === 401 */) {
+    if (error?.response && error.response?.status === 401) {
       const { refresh } = getAccessToken();
       try {
         console.log('refresh token will be utilized :::: ', refresh);
@@ -69,12 +69,14 @@ api.interceptors.response.use(
           storage.set('access_token', rfData.data.access_token);
           storage.set('refresh_token', rfData.data.refresh_token);
 
-          const res = await api.request(error.config);
+          error.config.headers.Authorization = `Bearer ${rfData.data.access_token}`;
+          const res = await axios.request(error.config);
           return res;
         }
 
         throw new Error('Refresh token error');
       } catch (ex) {
+        console.log('ex :::: ', ex);
         storage.clearAll();
         notifyMessage('Token Expired, Login required');
         setTimeout(() => {

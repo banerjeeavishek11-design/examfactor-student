@@ -83,6 +83,7 @@ const ReferandearnBottomsheet = (props) => {
     try {
       const res = await verifyAnswer(accessToken, practiceId, 'finish', {
         duration,
+        timeSpent: duration,
       });
 
       navigation.replace('ChapterWiseFinish', { subjectId });

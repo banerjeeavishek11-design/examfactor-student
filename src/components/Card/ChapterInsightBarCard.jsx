@@ -18,7 +18,7 @@ const ChapterInsightBarCard = ({
   legends,
 }) => {
   if (!data || !data[0] || data[0].length === 0) {
-    return <>No data</>;
+    return <Text>No data</Text>;
   }
   const maxValue = Math.max(...data.flat()) * 1.05;
   const xAxisHeight = 40; // Height of the x-axis
