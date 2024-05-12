@@ -17,8 +17,6 @@ export const chaptersList = async (token, subjectId) => {
 };
 
 export const neoChaptersList = async (token, subjectId) => {
-  // console.log('tokennn', token);
-  // console.log('subjectId', subjectId);
   return await api.get(`${masterDataService}/v1/subjects/${subjectId}`, {
     headers: {
       'Content-Type': 'application/json',
@@ -141,7 +139,6 @@ export const questionList = async (
 };
 
 export const resumeQuestion = async (token, practiceId, ids, action) => {
-  /* console.log(token, practiceId, ids, action, 'sending api calling'); */
   return await api.patch(
     `${studentService}/v1/practices/${practiceId}`,
     { selectedTopicIds: ids },
@@ -160,7 +157,6 @@ export const resumeQuestion = async (token, practiceId, ids, action) => {
 };
 
 export const verifyAnswer = async (token, practiceId, action, update) => {
-  console.log(token, practiceId, action, update, 'sending api calling');
   return await api.patch(
     `${studentService}/v1/practices/${practiceId}`,
     { ...update },

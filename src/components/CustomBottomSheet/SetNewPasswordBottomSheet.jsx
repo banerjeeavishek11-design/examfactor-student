@@ -302,7 +302,8 @@ const styles = StyleSheet.create({
     borderTopRightRadius: 24,
     borderTopWidth: 2,
     borderColor: '#8F8F94',
-    height: 350,
+    // height: 380,
+    height: 'auto',
   },
   center: {
     display: 'flex',

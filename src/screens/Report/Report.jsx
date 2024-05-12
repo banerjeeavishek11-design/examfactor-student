@@ -21,7 +21,7 @@ const Report = () => {
   const navigation = useNavigation();
   const route = useRoute();
   const dispatch = useDispatch();
-  const { sessionId, assessmentId, totalTime, studentClassWorkId } = route.params || {};
+  const { sessionId, assessmentId, studentClassWorkId, totalTime } = route.params || {};
   const [isLoading, setIsLoading] = useState(true);
   const [reportDetailsData, setReportDetailsData] = useState([]);
   // const [leaderBoardDetails, setLeaderBoardDetails] = useState([]);
@@ -33,7 +33,6 @@ const Report = () => {
   // const getSubmittedData = useSelector(
   //   (state) => state.assessmentSubmitData.getAssessmentSubmitData
   // );
-
   useEffect(() => {
     getReportDetails();
   }, [studentClassWorkId]);

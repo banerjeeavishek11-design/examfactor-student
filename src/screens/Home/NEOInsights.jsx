@@ -18,7 +18,7 @@ const NEOInsights = () => {
   // const [modalVisible, setModalVisible] = React.useState(false);
   const [selectedIdx, setSelectedIdx] = useState(0);
   const [selectedUnit, setselectedUnit] = useState(
-    getchaptersStatusInfo.length > 0 ? getchaptersStatusInfo[0].unit : null
+    getchaptersStatusInfo?.length > 0 ? getchaptersStatusInfo[0]?.unit : null
   );
 
   const backToHomeScreen = () => {
@@ -72,54 +72,73 @@ const NEOInsights = () => {
         </View>
       </View>
 
-      <View style={[Layout.paddingForFullScreen, { paddingBottom: '0%' }]}>
-        <ScrollView ref={scrollViewRef} horizontal={true} showsHorizontalScrollIndicator={false}>
-          <View style={[Layout.row]}>
-            {getchaptersStatusInfo
-              .filter((ele, index, self) => self.findIndex((t) => t.unit === ele.unit) === index)
-              .map((ele, index) => (
-                <TouchableOpacity
-                  key={index}
-                  style={[styles.button, index === selectedIdx && styles.activeButton]}
-                  onPress={() => {
-                    handleButtonPress(ele.unit, index);
-                  }}
-                >
-                  <Text
-                    style={[styles.buttonText, index === selectedIdx && styles.activeButtonText]}
-                  >
-                    {ele.unit}
-                  </Text>
-                </TouchableOpacity>
-              ))}
-          </View>
-        </ScrollView>
-      </View>
-
-      <ScrollView>
-        <View style={[Layout.paddingForFullScreen, { paddingTop: '0%' }]}>
-          {getchaptersStatusInfo.map((chapterInfo) => (
-            <View key={chapterInfo.chapterId}>
-              {selectedUnit === chapterInfo.unit && (
-                <CommonButton
-                  title={chapterInfo.chapter}
-                  subTitle={`${chapterInfo.strongAreaCount} strong & ${chapterInfo.weakAreaCount} weak areas identified`}
-                  icon={<AntDesign name="arrowright" color={'#27D4FA'} size={20} />}
-                  titleColor={Colors.white}
-                  subTitleColor={Colors.mocksSubTitleColor}
-                  onPress={() =>
-                    navigation.navigate('ChapterWisePreparation', {
-                      screen: 'CompletedTab',
-                    })
-                  }
-                />
-              )}
-            </View>
-          ))}
+      {getchaptersStatusInfo === null ? (
+        <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
+          <Text style={{ textAlign: 'center', color: 'white', fontSize: 16 }}>
+            No Data Available
+          </Text>
         </View>
-      </ScrollView>
+      ) : (
+        <View>
+          <View style={[Layout.paddingForFullScreen, { paddingBottom: '0%' }]}>
+            <ScrollView
+              ref={scrollViewRef}
+              horizontal={true}
+              showsHorizontalScrollIndicator={false}
+            >
+              <View style={[Layout.row]}>
+                {getchaptersStatusInfo &&
+                  getchaptersStatusInfo
+                    .filter(
+                      (ele, index, self) => self.findIndex((t) => t.unit === ele.unit) === index
+                    )
+                    .map((ele, index) => (
+                      <TouchableOpacity
+                        key={index}
+                        style={[styles.button, index === selectedIdx && styles.activeButton]}
+                        onPress={() => {
+                          handleButtonPress(ele.unit, index);
+                        }}
+                      >
+                        <Text
+                          style={[
+                            styles.buttonText,
+                            index === selectedIdx && styles.activeButtonText,
+                          ]}
+                        >
+                          {ele.unit}
+                        </Text>
+                      </TouchableOpacity>
+                    ))}
+              </View>
+            </ScrollView>
+          </View>
 
-      {/* <TermsAndConditions setModalVisible={setModalVisible} modalVisible={modalVisible} /> */}
+          <ScrollView>
+            <View style={[Layout.paddingForFullScreen, { paddingTop: '0%' }]}>
+              {getchaptersStatusInfo &&
+                getchaptersStatusInfo.map((chapterInfo) => (
+                  <View key={chapterInfo.chapterId}>
+                    {selectedUnit === chapterInfo.unit && (
+                      <CommonButton
+                        title={chapterInfo.chapter}
+                        subTitle={`${chapterInfo.strongAreaCount} strong & ${chapterInfo.weakAreaCount} weak areas identified`}
+                        icon={<AntDesign name="arrowright" color={'#27D4FA'} size={20} />}
+                        titleColor={Colors.white}
+                        subTitleColor={Colors.mocksSubTitleColor}
+                        onPress={() =>
+                          navigation.navigate('ChapterWisePreparation', {
+                            screen: 'CompletedTab',
+                          })
+                        }
+                      />
+                    )}
+                  </View>
+                ))}
+            </View>
+          </ScrollView>
+        </View>
+      )}
     </View>
   );
 };

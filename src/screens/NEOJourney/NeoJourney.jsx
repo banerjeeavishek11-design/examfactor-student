@@ -43,6 +43,7 @@ const NeoJourney = () => {
   const [makePaymentBottomSheetVisible, setmakePaymentBottomSheetVisible] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [chapLoading, setChapLoading] = useState(false);
+  const [payLoading, setPayLoading] = useState(false);
   const [topicList, setTopicList] = useState([]);
   const [roadChapList, setRoadChapList] = useState([]);
   const [selectedTopic, setSelectedTopic] = useState();
@@ -69,6 +70,7 @@ const NeoJourney = () => {
   useFocusEffect(
     React.useCallback(() => {
       // getChapterList();
+      setFilterUnits('')
       if (selectedSubject) {
         handlediagnosticapicall();
       }
@@ -114,19 +116,9 @@ const NeoJourney = () => {
   };
 
   const handleStartNeoJourney = () => {
-    // if (selectedTopic.state!= 'INPROGRESS' && isProgress) {
-    //   Toast.show({
-    //     type: 'info',
-    //     text1: '',
-    //     text2: 'Please complete the started chapter',
-    //     position: 'bottom',
-    //   });
-    //   return;
-    // }
     selectedTopic.resumeId = selectedTopic.id;
     if (selectedTopic?.resumeId) {
       navigation.navigate('DiagnosTicsAssessment', {
-        // subjectId: selectedSubject.subjectId,
         subjectId: selectedSubject,
         chapterId: selectedTopic.chapterId,
         unitId: unitList[chapListIndex].unitId,
@@ -138,14 +130,12 @@ const NeoJourney = () => {
         topic: selectedTopic?.displayNames[0]?.name,
         minCountDiagnostic: selectedTopic?.minCountDiagnostic,
         maxCountDiagnostic: selectedTopic?.maxCountDiagnostic,
-        // subjectId: selectedSubject.subjectId,
         subjectId: selectedSubject,
         chapterId: selectedTopic.chapterId,
         unitId: unitList[chapListIndex].unitId,
         resumeId: selectedTopic.resumeId ?? '',
       });
     }
-    // }
   };
 
   useEffect(() => {
@@ -165,7 +155,7 @@ const NeoJourney = () => {
 
       setFilterUnits(_filteredUnits);
 
-      const tpList = _filteredUnits[0]?.chapters?.map((val) => {
+      const tpList = _filteredUnits[chapListIndex]?.chapters?.map((val) => {
         return {
           ...val,
           status: '',
@@ -196,7 +186,6 @@ const NeoJourney = () => {
     neoChaptersList(accessToken, selectedSubject)
       .then((res) => {
         res.data.units.sort((a, b) => a.displaySeq - b.displaySeq);
-        // console.log('chaplist', JSON.stringify(res.data?.units, 2, 4));
         setUnitList(res.data?.units || []);
         setIsLoading(false);
       })
@@ -206,7 +195,6 @@ const NeoJourney = () => {
             index: 0,
             routes: [{ name: 'Login' }],
           });
-          // AsyncStorage.removeItem('accessToken');
           setIsLoading(false);
           notifyMessage('Login required');
         } else {
@@ -217,7 +205,7 @@ const NeoJourney = () => {
   };
 
   const handlediagnosticapicall = () => {
-    // setIsLoading(true)
+    setPayLoading(true)
     const accessToken = storage.getString('access_token');
 
     diagnosticworks(accessToken, selectedSubject)
@@ -225,30 +213,26 @@ const NeoJourney = () => {
         const data = res.data;
         setDiagnosticworksData(res.data);
         const unitids = data.map((val) => val.unitId);
-        // const subids = data.map(val => val.subjectId);
         setDiagnosticworksUnitIdData(unitids);
-        // setIsLoading(false);
+        setPayLoading(false);
       })
-      .catch(() => {
-        // console.log('diagnosticworks error', error)
-        // if (error?.response?.status === 401 || error.code === 'invalid_grant') {
-        //   navigation.reset({
-        //     index: 0,
-        //     routes: [{ name: 'Login' }],
-        //   });
-        //   // AsyncStorage.removeItem('accessToken');
-        //   setIsLoading(false);
-        //   notifyMessage('Login required');
-        // } else {
-        //   notifyMessage('Something went wrong while fetching diagnosticworks');
-        // // navigation.goBack();
-        // }
-        // setIsLoading(false)
+      .catch((error) => {
+        if (error?.response?.status === 401 || error.code === 'invalid_grant') {
+          navigation.reset({
+            index: 0,
+            routes: [{ name: 'Login' }],
+          });
+          setPayLoading(false);
+          notifyMessage('Login required');
+        } else {
+          notifyMessage('Something went wrong while fetching diagnosticworks');
+          navigation.goBack();
+        }
       });
   };
 
   const getDiagnosticsDetailsByUnitId = async (tpList) => {
-    // setChapLoading(true);
+    setChapLoading(true);
     const accessToken = storage.getString('access_token');
 
     let queryParams = {
@@ -269,7 +253,6 @@ const NeoJourney = () => {
         setChapLoading(false);
       })
       .catch(async (error) => {
-        // console.log('error From Diagnostics', error);
         if (error?.response?.status === 401 || error.code === 'invalid_grant') {
           navigation.reset({
             index: 0,
@@ -345,7 +328,6 @@ const NeoJourney = () => {
       setSelectedTopic(temp);
     }
   };
-
   return (
     <View style={[Layout.container]}>
       <View style={{ backgroundColor: '#0D0D1B' }}>
@@ -374,7 +356,6 @@ const NeoJourney = () => {
                 </Text>
               </View>
             </TouchableOpacity>
-            {/* <HeaderCoin /> */}
           </View>
           <ScrollView ref={scrollViewRef} horizontal={true} showsHorizontalScrollIndicator={false}>
             <View style={[Layout.row, { marginTop: '2%', marginBottom: '2%' }]}>
@@ -408,291 +389,252 @@ const NeoJourney = () => {
                 ))}
             </View>
           </ScrollView>
-
-          {filteredUnits.length === 0 ? null : ( // <Text style={{ color: 'white', textAlign: 'center' }}>No data found</Text>
-            <View style={[Layout.rowHCenter, Layout.justifyContentBetween]}>
-              <TouchableOpacity
-                onPress={() => handleChapterChangePress('left')}
-                disabled={chapListIndex === 0}
-                style={{ opacity: chapListIndex === 0 ? 0.5 : 1 }}
-              >
-                <AntDesign name="arrowleft" color={'#27D4FA'} size={20} />
-              </TouchableOpacity>
-              <Text
-                style={[
-                  Fonts.fontSizeExtraSmall,
-                  Fonts.fontWeightLarge,
-                  Layout.textAlignCenter,
-                  { color: Colors.white, width: '80%' },
-                ]}
-              >
-                Unit {chapListIndex + 1}: {filteredUnits[chapListIndex]?.displayNames[0]?.name}
-              </Text>
-              <TouchableOpacity
-                onPress={() => handleChapterChangePress('right')}
-                style={{ opacity: chapListIndex === filteredUnits.length - 1 ? 0.5 : 1 }}
-                disabled={chapListIndex === filteredUnits.length - 1}
-              >
-                <AntDesign name="arrowright" color={'#27D4FA'} size={20} />
-              </TouchableOpacity>
-            </View>
+          {isLoading ? null : (
+            filteredUnits.length ? (
+              <View style={[Layout.rowHCenter, Layout.justifyContentBetween,]}>
+                <TouchableOpacity
+                  onPress={() => handleChapterChangePress('left')}
+                  disabled={chapListIndex === 0}
+                  style={{ opacity: chapListIndex === 0 ? 0.5 : 1 }}
+                >
+                  <AntDesign name="arrowleft" color={'#27D4FA'} size={20} />
+                </TouchableOpacity>
+                <Text
+                  style={[
+                    Fonts.fontSizeExtraSmall,
+                    Fonts.fontWeightLarge,
+                    Layout.textAlignCenter,
+                    { color: Colors.white, width: '80%' },
+                  ]}
+                >
+                  Unit {chapListIndex + 1}: {filteredUnits[chapListIndex]?.displayNames[0]?.name}
+                </Text>
+                <TouchableOpacity
+                  onPress={() => handleChapterChangePress('right')}
+                  style={{ opacity: chapListIndex === filteredUnits.length - 1 ? 0.5 : 1 }}
+                  disabled={chapListIndex === filteredUnits.length - 1}
+                >
+                  <AntDesign name="arrowright" color={'#27D4FA'} size={20} />
+                </TouchableOpacity>
+              </View>
+            ) : (
+             null
+            )
           )}
+
         </View>
       </View>
 
-      {isLoading ? (
+      {chapLoading ? (
         <View style={styles.loader}>
           <ActivityIndicator size="large" color={Colors.buttonBackgroundColor} />
         </View>
-      ) : filteredUnits.length > 0 ? (
-        <ScrollView>
-          <View style={[Layout.paddingForFullScreen]}>
-            <View
-              style={[
-                Layout.fullWidth,
-                {
-                  height: 160,
-                  backgroundColor: Colors.CardBackgroundColor,
-                  borderRadius: 14,
-                  paddingBottom: '5%',
-                },
-              ]}
-            >
+      ) : (
+        (filteredUnits == null || filteredUnits.length === 0) ? (
+          <View style={{ flex: 1, alignItems: 'center' }}>
+          <Text style={{ color: 'white', fontSize: 16 }}>Data Not Available</Text>
+        </View>
+        ) : (
+          <ScrollView style={{ marginTop: '4%' }}>
+            <View style={[Layout.paddingForFullScreen]}>
               <View
                 style={[
-                  Layout.row,
-                  Layout.justifyContentBetween,
+                  Layout.fullWidth,
                   {
-                    padding: '4%',
+                    height: 160,
+                    backgroundColor: Colors.CardBackgroundColor,
+                    borderRadius: 14,
+                    paddingBottom: '5%',
                   },
                 ]}
               >
-                <View style={{ width: '65%' }}>
-                  <Text
-                    numberOfLines={1}
-                    style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white }]}
-                  >
-                    Ch {selectedTopic?.displaySeq}: {selectedTopic?.displayNames?.[0]?.name}
-                  </Text>
-                  <Text
-                    numberOfLines={2}
-                    style={[
-                      Fonts.fontSizeSmall,
-                      Fonts.fontSizeSmall,
-                      {
-                        color: Colors.white,
-                        marginTop: '3%',
-                        opacity: Opacity.opacity,
-                      },
-                    ]}
-                  >
-                    {selectedTopic?.chapterDesc}
-                  </Text>
-                </View>
-                <View>
-                  <Circularprogressbar
-                    progress={Math.round(selectedTopic?.completionPercentage ?? 0)}
-                  />
-                </View>
-              </View>
-              <View style={styles.divider} />
-              <View
-                style={[
-                  Layout.row,
-                  Layout.alignItemsCenter,
-                  Layout.justifyContentBetween,
-                  {
-                    paddingTop: '3%',
-                    paddingRight: '4%',
-                    paddingLeft: '4%',
-                    // backgroundColor:'red',
-                  },
-                ]}
-              >
-                <View style={{ width: isSubscribe ? '100%' : 'auto' }}>
-                  <TouchableOpacity
-                    disabled={selectedTopic?.status === 'COMPLETED'}
-                    onPress={handleStartNeoJourney}
-                    style={{
-                      opacity: selectedTopic?.status === 'COMPLETED' ? 0.5 : 1,
-                      marginTop: 5,
-                    }}
-                  >
-                    {/* <PrimaryGradient
-                      styleProp={[
-                        styles.enrollBtn,
-                        Layout.alignItemsCenter,
-                        Layout.justifyContentCenter,
-                      ]}
-                    >
-                    </PrimaryGradient> */}
+                <View
+                  style={[
+                    Layout.row,
+                    Layout.justifyContentBetween,
+                    {
+                      padding: '4%',
+                    },
+                  ]}
+                >
+                  <View style={{ width: '65%' }}>
                     <Text
-                      style={[
-                        Fonts.fontSizeTiny,
-                        Fonts.fontWeightLarge,
-                        {
-                          color: Colors.buttonBorderColor,
-                        },
-                      ]}
+                      numberOfLines={1}
+                      style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white }]}
                     >
-                      {/* {attemptCount === 3 && !isSubscribe
-                        ? 'Buy Now'
-                        : selectedTopic?.resumeId
-                        ? 'RESUME JOURNEY'
-                        : 'START YOUR JOURNEY'} */}
-                      START YOUR JOURNEY
-                    </Text>
-                  </TouchableOpacity>
-                </View>
-                {/* {isSubscribe ? null : (
-                  <View>
-                    <Text
-                      style={[
-                        Fonts.fontSizeSmall,
-                        Fonts.fontWeightLarge,
-                        {
-                          color: '#49E1FB',
-                          textAlign: 'right',
-                        },
-                      ]}
-                    >
-                      {attemptCount}/3
+                      Ch {selectedTopic?.displaySeq}: {selectedTopic?.displayNames?.[0]?.name}
                     </Text>
                     <Text
+                      numberOfLines={2}
                       style={[
                         Fonts.fontSizeSmall,
-                        Fonts.fontWeightSmall,
+                        Fonts.fontSizeSmall,
                         {
                           color: Colors.white,
-                          textAlign: 'right',
+                          marginTop: '3%',
                           opacity: Opacity.opacity,
                         },
                       ]}
                     >
-                      attempts remaining
+                      {selectedTopic?.chapterDesc}
                     </Text>
                   </View>
-                )} */}
+                  <View>
+                    <Circularprogressbar
+                      progress={Math.round(selectedTopic?.completionPercentage ?? 0)}
+                    />
+                  </View>
+                </View>
+                <View style={styles.divider} />
+                <View
+                  style={[
+                    Layout.row,
+                    Layout.alignItemsCenter,
+                    Layout.justifyContentBetween,
+                    {
+                      paddingTop: '3%',
+                      paddingRight: '4%',
+                      paddingLeft: '4%',
+                    },
+                  ]}
+                >
+                  <View style={{ width: isSubscribe ? '100%' : 'auto' }}>
+                    <TouchableOpacity
+                      disabled={selectedTopic?.status === 'COMPLETED'}
+                      onPress={handleStartNeoJourney}
+                      style={{
+                        opacity: selectedTopic?.status === 'COMPLETED' ? 0.5 : 1,
+                        marginTop: 5,
+                      }}
+                    >
+
+                      <Text
+                        style={[
+                          Fonts.fontSizeTiny,
+                          Fonts.fontWeightLarge,
+                          {
+                            color: Colors.buttonBorderColor,
+                          },
+                        ]}
+                      >
+
+                        START YOUR JOURNEY
+                      </Text>
+                    </TouchableOpacity>
+                  </View>
+
+                </View>
               </View>
-            </View>
 
-            <View style={styles.unitProgressCard}>
-              <View
-                style={[
-                  Layout.row,
-                  Layout.alignItemsCenter,
-                  Layout.justifyContentBetween,
-                  Layout.paddingForCard,
-                ]}
-              >
+              <View style={styles.unitProgressCard}>
+                <View
+                  style={[
+                    Layout.row,
+                    Layout.alignItemsCenter,
+                    Layout.justifyContentBetween,
+                    Layout.paddingForCard,
+                  ]}
+                >
+                  <View>
+                    <Text
+                      style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white }]}
+                    >
+                      Unit Progress
+                    </Text>
+                    <Text
+                      style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.textGray }]}
+                    >
+                      Estimated time:{' '}
+                    </Text>
+
+                    {selectedTopic?.minCountDiagnostic === selectedTopic?.maxCountDiagnostic ||
+                      selectedTopic?.minCountDiagnostic === 0 ? (
+                      <Text
+                        style={[
+                          Fonts.fontSizeSmall,
+                          Fonts.fontWeightSmall,
+                          { color: Colors.textGray },
+                        ]}
+                      >
+                        {selectedTopic?.maxCountDiagnostic} mins per chapter{' '}
+                      </Text>
+                    ) : (
+                      <Text
+                        style={[
+                          Fonts.fontSizeSmall,
+                          Fonts.fontWeightSmall,
+                          { color: Colors.textGray },
+                        ]}
+                      >
+                        {selectedTopic?.minCountDiagnostic}-{selectedTopic?.maxCountDiagnostic} mins
+                        per chapter{' '}
+                      </Text>
+                    )}
+                  </View>
+                  <View style={[Layout.row]}>
+                    <TouchableOpacity
+                      onPress={() => handleButtonClick('button1')}
+                      style={[styles.button1, activeButton === 'button1' && styles.activeButton1]}
+                    >
+                      <Image
+                        source={Images.practiceJourney.roadStepper}
+                        style={[
+                          styles.buttonImage,
+                          { width: 25, height: 25 },
+                          activeButton === 'button1' && { tintColor: '#27D4FA' },
+                          activeButton === 'button2' && { tintColor: 'white' },
+                        ]}
+                      />
+                    </TouchableOpacity>
+                    <TouchableOpacity
+                      onPress={() => handleButtonClick('button2')}
+                      style={[styles.button1, activeButton === 'button2' && styles.activeButton1]}
+                    >
+                      <Image
+                        source={Images.practiceJourney.menuStepper}
+                        style={[
+                          styles.buttonImage,
+                          { width: 25, height: 25 },
+                          activeButton === 'button2' && { tintColor: '#27D4FA' },
+                        ]}
+                      />
+                    </TouchableOpacity>
+                  </View>
+                </View>
                 <View>
-                  <Text
-                    style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white }]}
-                  >
-                    Unit Progress
-                  </Text>
-                  <Text
-                    style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.textGray }]}
-                  >
-                    Estimated time:{' '}
-                  </Text>
-
-                  {selectedTopic?.minCountDiagnostic === selectedTopic?.maxCountDiagnostic ||
-                  selectedTopic?.minCountDiagnostic === 0 ? (
-                    <Text
-                      style={[
-                        Fonts.fontSizeSmall,
-                        Fonts.fontWeightSmall,
-                        { color: Colors.textGray },
-                      ]}
+                  {activeButton === 'button1' && (
+                    <View
+                      style={{
+                        color: 'white',
+                      }}
                     >
-                      {selectedTopic?.maxCountDiagnostic} mins per chapter{' '}
-                    </Text>
-                  ) : (
-                    <Text
-                      style={[
-                        Fonts.fontSizeSmall,
-                        Fonts.fontWeightSmall,
-                        { color: Colors.textGray },
-                      ]}
-                    >
-                      {selectedTopic?.minCountDiagnostic}-{selectedTopic?.maxCountDiagnostic} mins
-                      per chapter{' '}
-                    </Text>
+                      {roadChapList?.length ? <ProgressGamify chaptersList={roadChapList} /> : null}
+                    </View>
+                  )}
+                  {activeButton === 'button2' && (
+                    <View>
+                      <UnitProgressChapterStepper
+                        list={topicList?.map((ele) => {
+                          return {
+                            id: ele.chapterId,
+                            name: ele.displayNames[0].name,
+                            description: ele.chapterDesc,
+                            completedStatus: ele.status === 'COMPLETED' ? 1 : 0,
+                            topics: ele.topics,
+                            status: ele.status,
+                          };
+                        })}
+                        handlePress={showSelectedTopic}
+                      />
+                    </View>
                   )}
                 </View>
-                <View style={[Layout.row]}>
-                  <TouchableOpacity
-                    onPress={() => handleButtonClick('button1')}
-                    style={[styles.button1, activeButton === 'button1' && styles.activeButton1]}
-                  >
-                    <Image
-                      source={Images.practiceJourney.roadStepper}
-                      style={[
-                        styles.buttonImage,
-                        { width: 25, height: 25 },
-                        activeButton === 'button1' && { tintColor: '#27D4FA' },
-                        activeButton === 'button2' && { tintColor: 'white' },
-                      ]}
-                    />
-                  </TouchableOpacity>
-                  <TouchableOpacity
-                    onPress={() => handleButtonClick('button2')}
-                    style={[styles.button1, activeButton === 'button2' && styles.activeButton1]}
-                  >
-                    <Image
-                      source={Images.practiceJourney.menuStepper}
-                      style={[
-                        styles.buttonImage,
-                        { width: 25, height: 25 },
-                        activeButton === 'button2' && { tintColor: '#27D4FA' },
-                      ]}
-                    />
-                  </TouchableOpacity>
-                </View>
-              </View>
-              <View>
-                {activeButton === 'button1' && (
-                  <View
-                    style={{
-                      color: 'white',
-                    }}
-                  >
-                    {roadChapList?.length ? <ProgressGamify chaptersList={roadChapList} /> : null}
-                  </View>
-                )}
-                {activeButton === 'button2' && (
-                  <View>
-                    <UnitProgressChapterStepper
-                      list={topicList?.map((ele) => {
-                        return {
-                          id: ele.chapterId,
-                          name: ele.displayNames[0].name,
-                          description: ele.chapterDesc,
-                          completedStatus: ele.status === 'COMPLETED' ? 1 : 0,
-                          topics: ele.topics,
-                          status: ele.status,
-                        };
-                      })}
-                      handlePress={showSelectedTopic}
-                    />
-                  </View>
-                )}
               </View>
             </View>
-          </View>
-        </ScrollView>
-      ) : (
-        <View style={[Layout.paddingForFullScreen, Layout.center]}>
-          <Text style={{ color: Colors.textGray, fontSize: 20 }}>No data found</Text>
-        </View>
+          </ScrollView>
+        )
       )}
 
-      <MakepaymentBottomSheet
-        setmakePaymentBottomSheetVisible={setmakePaymentBottomSheetVisible}
-        makePaymentBottomSheetVisible={makePaymentBottomSheetVisible}
-        keyFeature={'PRACTICE'}
-      />
     </View>
   );
 };
@@ -774,96 +716,3 @@ const styles = StyleSheet.create({
     opacity: Opacity.opacity,
   },
 });
-
-// const chaptersList1 = [
-//   {
-//     id: 1,
-//     name: 'Electric flux',
-//     completed: false,
-//     isStarted: false,
-//   },
-//   {
-//     id: 2,
-//     name: 'Electric field',
-//     completed: false,
-//     isStarted: false,
-//   },
-//   {
-//     id: 3,
-//     name: 'Electric charges and their conservation',
-//     completed: false,
-//     isStarted: false,
-//   },
-//   {
-//     id: 4,
-//     name: 'Electric potential',
-//     completed: false,
-//     isStarted: false,
-//   },
-// ];
-// const chaptersList2 = [
-//   {
-//     id: 1,
-//     name: 'Electric flux',
-//     completed: true,
-//     isStarted: false,
-//   },
-//   {
-//     id: 2,
-//     name: 'Electric field',
-//     completed: true,
-//     isStarted: false,
-//   },
-//   {
-//     id: 3,
-//     name: 'Electric charges and their conservation',
-//     completed: false,
-//     isStarted: true,
-//   },
-//   {
-//     id: 4,
-//     name: 'Electric potential',
-//     completed: false,
-//     isStarted: false,
-//   },
-// ];
-// const chaptersList3 = [
-//   {
-//     id: 1,
-//     name: 'Electric flux',
-//     completed: true,
-//     isStarted: false,
-//   },
-//   {
-//     id: 2,
-//     name: 'Electric field',
-//     completed: true,
-//     isStarted: false,
-//   },
-//   {
-//     id: 3,
-//     name: 'Electric charges and their conservation',
-//     completed: true,
-//     isStarted: false,
-//   },
-//   {
-//     id: 4,
-//     name: 'Electric potential',
-//     completed: true,
-//     isStarted: false,
-//   },
-// ];
-// const chaptersList4 = [
-//   {
-//     id: 1,
-//     name: 'Electric flux',
-//     completed: true,
-//     isStarted: false,
-//   },
-//   {
-//     id: 2,
-//     name: 'Electric field',
-//     completed: true,
-//     isStarted: false,
-//   },
-// ];

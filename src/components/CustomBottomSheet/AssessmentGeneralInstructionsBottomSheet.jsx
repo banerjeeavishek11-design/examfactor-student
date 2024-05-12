@@ -53,9 +53,9 @@ const AssessmentGeneralInstructions = (props) => {
     setAssessmentGeneralInstrucitionsBottomSheetVisible(false);
   };
 
-  useEffect(() => {
-    getAssessmentInstructionById();
-  }, []);
+  // useEffect(() => {
+  //   getAssessmentInstructionById();
+  // }, []);
 
   const getAssessmentInstructionById = async () => {
     let queryParams = {
@@ -81,7 +81,6 @@ const AssessmentGeneralInstructions = (props) => {
       });
   };
 
-  // console.log("assessmentInstruction",assessmentInstruction)
 
   return (
     <View style={styles.container}>

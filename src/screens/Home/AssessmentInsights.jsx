@@ -56,7 +56,6 @@ const AssessmentInsights = () => {
       });
     }
   };
-
   return (
     <View style={[Layout.container]}>
       <View style={[Layout.paddingForFullScreen, { paddingBottom: '0%' }]}>

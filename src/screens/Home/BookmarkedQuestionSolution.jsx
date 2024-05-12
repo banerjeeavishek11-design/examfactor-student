@@ -13,7 +13,6 @@ const BookmarkedQuestionSolution = () => {
   const navigation = useNavigation();
   const route = useRoute();
   const { questions } = route.params;
-
   const mmlOptions = {
     styles: {
       '#formula': {
@@ -293,7 +292,7 @@ const BookmarkedQuestionSolution = () => {
                   { color: Colors.white, opacity: Opacity.opacity },
                 ]}
               >
-                --
+                {questions?.totalAttemptCount}
               </Text>
             </View>
             <Divider style={{ marginTop: '4%' }} />
@@ -322,7 +321,7 @@ const BookmarkedQuestionSolution = () => {
                   { color: Colors.white, opacity: Opacity.opacity },
                 ]}
               >
-                --
+                {questions?.correctCount}
               </Text>
             </View>
             <Divider style={{ marginTop: '4%' }} />

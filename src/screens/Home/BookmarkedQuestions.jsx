@@ -4,7 +4,7 @@ import {
   View,
   // TouchableOpacity,
   Image,
-  ActivityIndicator
+  ActivityIndicator,
 } from 'react-native';
 import React, { useState, useEffect } from 'react';
 import { Colors } from '../../theme/Variables';
@@ -15,7 +15,8 @@ import Tripledot from 'react-native-vector-icons/Entypo';
 import { ScrollView, TouchableOpacity } from 'react-native-gesture-handler';
 import {
   BookmarkQuestionsFilterBottomsheet,
-  MathJax, RemoveBookmarkQuestionBottomSheet
+  MathJax,
+  RemoveBookmarkQuestionBottomSheet,
 } from '../../components';
 import {
   getChaptersWithTopics,

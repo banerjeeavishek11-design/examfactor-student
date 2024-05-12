@@ -164,9 +164,9 @@ const CategoryScreen = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [getIndex, setGetIndex] = useState();
 
-  useEffect(() => {
-    getChooseYourGoal().catch(notifyMessage);
-  }, []);
+  // useEffect(() => {
+  //   getChooseYourGoal().catch(notifyMessage);
+  // }, []);
 
   const getChooseYourGoal = async () => {
     const accessToken = await AsyncStorage.getItem('accessToken');
@@ -176,7 +176,6 @@ const CategoryScreen = () => {
         setCategory(sortedCategory);
       })
       .catch(async (error) => {
-        console.log('consolefromCategoryforallgoal', error);
         if (error?.response?.status === 401 || error.code === 'invalid_grant') {
           navigation.reset({
             index: 0,

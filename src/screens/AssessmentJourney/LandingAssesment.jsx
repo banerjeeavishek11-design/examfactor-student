@@ -29,6 +29,7 @@ const ClassWork = () => {
   const [completedData, setCompletedData] = useState([]);
   const [missedData, setMissedData] = useState([]);
 
+
   useFocusEffect(
     React.useCallback(() => {
       const showDetails = storage.getString('studentlogindetails');
@@ -71,8 +72,8 @@ const ClassWork = () => {
       });
   };
 
-  const goToViewReportScreen = (studentClassWorkId) => {
-    navigation.navigate('ReportScreen', { studentClassWorkId });
+  const goToViewReportScreen = (studentClassWorkId, totalTime) => {
+    navigation.navigate('ReportScreen', { studentClassWorkId, totalTime });
   };
 
   return (
@@ -245,7 +246,7 @@ const ClassWork = () => {
                           // onPress={() => goToViewReportScreen(item?.studentClassWorkId)}
                           onPress={() =>
                             item?.studentClassWorkId
-                              ? goToViewReportScreen(item?.studentClassWorkId)
+                              ? goToViewReportScreen(item?.studentClassWorkId, item?.totalTime)
                               : notifyMessage('Not found!')
                           }
                           style={[Layout.rowHCenter, { gap: 6 }]}
