@@ -49,7 +49,6 @@ export { default as ProgressGamify } from './Stepper/ProgressGamify';
 export { default as PrimaryGradient } from './LinearGradient/PrimaryGradient';
 export { default as TimeSpentTimer } from './Timer/TimeSpentTimer';
 export { default as SubjectPreparednessCarousel } from './Carousel/SubjectPreparednessCarousel';
-export { default as TestSubjectPreparednessCarousel } from './Carousel/TestSubjectPreparednessCarousel';
 export { default as SubjectPreparednessCard } from './Card/SubjectPreparednessCard';
 export { default as TestSubjectPreparednessCard } from './Card/TestSubjectPreparednessCard';
 export { default as CoinRedemptionBottomSheet } from './CustomBottomSheet/CoinRedemptionBottomSheet';

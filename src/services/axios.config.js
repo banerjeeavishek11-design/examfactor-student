@@ -1,97 +1,92 @@
+/* eslint-disable prettier/prettier */
 import axios from 'axios';
-import AsyncStorage from '@react-native-async-storage/async-storage';
-// import { refresh } from 'react-native-app-auth';
-import { config } from '../utils/auth.config';
+import { MMKV } from 'react-native-mmkv';
+import { notifyMessage } from '../utils/error-toast-API';
+import { host } from '../environment/Environment';
 import { refreshToken } from './loginService';
-// Create an instance of Axios with custom configuration (optional)
-//
-const api = axios.create({
-  timeout: 200000, // Request timeout in milliseconds
-});
+import { CommonActions } from '@react-navigation/native';
 
-// Add a request interceptor
-// api.interceptors.request.use(
-//   (config) => {
-//     // You can modify the request config here, such as adding headers
-//     // For example, adding an authentication token if you have one:
-//     const accessToken = AsyncStorage.getItem("accessToken");
-//     if (accessToken) {
-//       config.headers.Authorization = `Bearer ${accessToken}`;
-//     }
-//     config.headers["Content-Type"] = "application/json";
-//     return config;
-//   },
-//   (error) => {
-//     // Handle request errors here
-//     return Promise.reject(error);
-//   }
-// );
+const storage = new MMKV();
+const api = axios.create();
 
-// Add a response interceptor
-let isRefreshing = false;
-let refreshPromise = null;
+const getAccessToken = () => {
+  const accessToken = storage.getString('access_token');
+  const refresh = storage.getString('refresh_token');
+
+  /* console.log('accessToken',accessToken);
+  console.log('refresh', refresh); */
+  return { accessToken, refresh };
+};
+
+let navigationRef;
+
+export const setNavigationReference = (ref) => {
+  navigationRef = ref;
+};
+
+export const resetToLogin = () => {
+  if (navigationRef) {
+    navigationRef.dispatch(
+      CommonActions.reset({
+        index: 0,
+        routes: [{ name: 'Login' }],
+      })
+    );
+  }
+};
+
+api.interceptors.request.use(
+  (config) => {
+    const { accessToken } = getAccessToken();
+
+    if (accessToken) {
+      config.headers.Authorization = `Bearer ${accessToken}`;
+      config.headers['Content-Type'] = 'application/json';
+      config.headers.Host = host;
+    }
+
+    return config;
+  },
+  (error) => {
+    return Promise.reject(error);
+  }
+);
 
 api.interceptors.response.use(
   (response) => {
     return response;
   },
   async (error) => {
-    const originalRequest = error.config;
-    // console.log("original req: ",originalRequest);
-    // console.log('token error', error);
-    if (error?.response?.status === 401 && !originalRequest.retry) {
-      originalRequest.retry = true;
-      // Check if there's already a refreshPromise ongoing
-      if (!isRefreshing) {
-        isRefreshing = true;
-        try {
-          const rt = await AsyncStorage.getItem('refreshToken');
-          const accessToken = await AsyncStorage.getItem('accessToken');
+    console.log('error :::: ', error?.response);
+    if (error?.response && error.response?.status === 401) {
+      const { refresh } = getAccessToken();
+      try {
+        console.log('refresh token will be utilized :::: ', refresh);
+        const rfData = await refreshToken({ refreshToken: refresh });
+        console.log('rfData :::: ', rfData);
+        if (rfData && rfData?.status === 200 && rfData?.data) {
+          console.log('rfData :::: ', rfData.data);
+          storage.set('access_token', rfData.data.access_token);
+          storage.set('refresh_token', rfData.data.refresh_token);
 
-          const result = await refreshToken(rt, accessToken);
-          console.log('refresh: ', result);
-          await AsyncStorage.setItem('accessToken', result.data.access_token);
-          await AsyncStorage.setItem('refreshToken', result.data.refresh_token);
-
-          // Set the new token in the originalRequest header
-          originalRequest.headers.Authorization = `Bearer ${result.data.access_token}`;
-          // Retry the original request with the new token
-          return axios(originalRequest);
-        } catch (err) {
-          // Handle refresh token error or redirect to login
-          // console.log('refresh token error', err);
-          return Promise.reject(err);
-        } finally {
-          // Reset the refreshing state and resolve the promise
-          isRefreshing = false;
-          refreshPromise = null;
-        }
-      } else {
-        // If there's an ongoing refresh, wait for it to finish
-        if (!refreshPromise) {
-          refreshPromise = new Promise((resolve) => {
-            const interval = setInterval(() => {
-              if (!isRefreshing) {
-                clearInterval(interval);
-                resolve();
-              }
-            }, 100);
-          });
+          error.config.headers.Authorization = `Bearer ${rfData.data.access_token}`;
+          const res = await axios.request(error.config);
+          return res;
         }
 
-        await refreshPromise;
-
-        // Set the new token in the originalRequest header
-        originalRequest.headers.Authorization = `Bearer ${await AsyncStorage.getItem(
-          'accessToken'
-        )}`;
-
-        // Retry the original request with the new token after waiting
-        return axios(originalRequest);
+        throw new Error('Refresh token error');
+      } catch (ex) {
+        console.log('ex :::: ', ex);
+        storage.clearAll();
+        notifyMessage('Token Expired, Login required');
+        setTimeout(() => {
+          resetToLogin();
+        }, 100);
+        return Promise.reject(error);
       }
+    } else {
+      return Promise.reject(error);
     }
-
-    return Promise.reject(error);
   }
 );
 

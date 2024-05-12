@@ -16,7 +16,10 @@ import { MMKV } from 'react-native-mmkv';
 import { ActivityIndicator } from 'react-native-paper';
 import { formatSecond2 } from '../../utils/date-time-utility';
 import ChapterInsightBarCard from '../../components/Card/ChapterInsightBarCard';
-import { mySubjectInsightDetails } from '../../services/mySubjectInsightsService';
+import {
+  mySubjectInsightDetails,
+  mySubjectInsightScores,
+} from '../../services/mySubjectInsightsService';
 
 const storage = new MMKV();
 
@@ -35,13 +38,10 @@ const SubjectInsights = () => {
   const [mySubjectInsight, setMySubjectInsight] = useState();
   const [subjectCodeForGetBookmarkData, setSubjectCodeForGetBookmarkData] = useState();
   const [mockSummaryData, setMockSummaryData] = useState([]);
-  /* const [maxTime, setMaxTime] = useState(1000);
-  const [thisWeek, setThisWeek] = useState(564);
-  const [lastWeek, setLastWeek] = useState(675);
-  const [peers, setPeers] = useState(1000); */
   const [studentIdDetails, setSudentIdDetails] = useState(null);
   const [selectedSubject, setSelectedSubject] = useState(null);
   const [getchaptersStatusInfo, setgetChaptersStatusInfo] = useState(null);
+  const [chapterScoreMap, setChapterScoreMap] = useState({});
 
   useFocusEffect(
     React.useCallback(() => {
@@ -51,9 +51,19 @@ const SubjectInsights = () => {
       const subjectData = studentIdDetails.subjectList.sort((a, b) => a.displaySeq - b.displaySeq);
       setSubjectData(subjectData);
       const selectedSub = subjectData.find((sd) => sd.subjectId === incomingSubjectId);
-      getSubjectInsightsDetails(selectedSub || subjectData[0].subjectId).catch(notifyMessage);
-      getBookmarkQuestions(selectedSub || subjectData[0].subjectId);
+
+      /* console.log('incomingSubjectId', subjectData, incomingSubjectId); */
+      getSubjectInsightsDetails(selectedSub?.subjectId || subjectData[0].subjectId).catch(
+        notifyMessage
+      );
+      getBookmarkQuestions(selectedSub?.subjectId || subjectData[0].subjectId);
       setSelectedSubject(selectedSub || subjectData[0]);
+      mySubjectInsightScores(selectedSub?.subjectId || subjectData[0].subjectId)
+        .then((res) => {
+          const chapterScoreMap = res.data.reduce((ac, ch) => ({ ...ac, [ch.chapterId]: ch }), {});
+          setChapterScoreMap(chapterScoreMap);
+        })
+        .catch(notifyMessage);
     }, [incomingSubjectId])
   );
 
@@ -81,7 +91,7 @@ const SubjectInsights = () => {
       const accessToken = storage.getString('access_token');
       await subjectInsightDetails(accessToken, subjectCode)
         .then((res) => {
-          setgetChaptersStatusInfo(res.data.summary.chaptersStatusInfo);
+          setgetChaptersStatusInfo(res.data?.summary?.chaptersStatusInfo || null);
           setSelectSubjectInsightDetails(res.data);
           setIsLoading(false);
         })
@@ -96,13 +106,13 @@ const SubjectInsights = () => {
   const formattedTestTaken = selectSubjectInsightDetails?.noOfTestsTaken.toFixed(0);
   const { noOfChapters, chapterCompletedCount, strongAreaCount, weakAreaCount } =
     selectSubjectInsightDetails?.summary || {};
-  const formattedChapters = `${chapterCompletedCount}/${noOfChapters}`;
+  const formattedChapters = `${chapterCompletedCount ?? '-'}/${noOfChapters ?? '-'}`;
   const chaptersStatusInfo = selectSubjectInsightDetails?.summary?.chaptersStatusInfo || [];
 
-  const goToAssessmentInsightsScreen = async () => {
+  const goToAssessmentInsightsScreen = () => {
     // setIsLoading(true);
     const accessToken = storage.getString('access_token');
-    await mySubjectInsightDetails(accessToken, selectedSubject?.subjectId)
+    mySubjectInsightDetails(accessToken, selectedSubject?.subjectId)
       .then((res) => {
         setMySubjectInsight(res.data);
         setIsLoading(false);
@@ -112,16 +122,8 @@ const SubjectInsights = () => {
         });
       })
       .catch((error) => {
-        // setIsLoading(false);
-        if (error.code === 'invalid_grant') {
-          navigation.reset({
-            index: 0,
-            routes: [{ name: 'Login' }],
-          });
-          notifyMessage('Login required');
-        } else {
-          notifyMessage('Something went wrong while fetching Test Insight Details');
-        }
+        setIsLoading(false);
+        notifyMessage('Something went wrong while fetching Test Insight Details', error);
       });
   };
 
@@ -151,29 +153,6 @@ const SubjectInsights = () => {
       selectedSubject,
     });
   };
-
-  /* const getMySummaryMockReportDetails = async (subjectCode) => {
-    setIsLoading(true);
-    const accessToken = await AsyncStorage.getItem('accessToken');
-    try {
-      let summaryData = await mySumaryMockDetails(accessToken);
-      let filterData = summaryData?.data.filter((ele) => ele.subjectCode === subjectCode);
-      setMockSummaryData(filterData);
-      setIsLoading(false);
-    } catch (error) {
-      setIsLoading(false);
-      if (error.code === 'invalid_grant') {
-        navigation.reset({
-          index: 0,
-          routes: [{ name: 'Login' }],
-        });
-        await AsyncStorage.removeItem('accessToken');
-        notifyMessage('Login required');
-      } else {
-        notifyMessage('Something went wrong while fetching Test Insight Details');
-      }
-    }
-  }; */
 
   const findTimePercent = (seconds, _maxTime) => {
     if (!_maxTime || !seconds) return 0.1;
@@ -280,7 +259,14 @@ const SubjectInsights = () => {
           <View style={[Layout.paddingForFullScreen]}>
             <SubjectPreparednessCard item={selectSubjectInsightDetails?.summary} />
             <ChapterInsightBarCard
-              data={[chaptersStatusInfo.map((cs) => cs.diagnosticWeakAreaCount)]}
+              data={[
+                chaptersStatusInfo.map((cs) => {
+                  if (chapterScoreMap[cs.chapterId]) {
+                    return chapterScoreMap[cs.chapterId].score;
+                  }
+                  return 0;
+                }),
+              ]}
               labels={chaptersStatusInfo.map((cs, idx) => `C${idx + 1}`)}
               colors={[['#7af4fc', '#27d4fa']]}
               width={300}

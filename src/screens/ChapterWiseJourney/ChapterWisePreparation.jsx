@@ -8,13 +8,11 @@ import { useTheme } from '../../hooks';
 import { useNavigation, useRoute } from '@react-navigation/native';
 import { Searchbar } from 'react-native-paper';
 import { ScrollView } from 'react-native-gesture-handler';
-import { MakepaymentBottomSheet } from '../../components';
 import { useDispatch, useSelector } from 'react-redux';
 import Toast from 'react-native-toast-message';
 import Cross from 'react-native-vector-icons/AntDesign';
 import WebEngage from 'react-native-webengage';
 
-// import subjectList from '../../data/subjectList';
 import todo from '../../data/todo';
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs';
 import ToDoTab from '../../navigators/TabNavigator/ToDoTab';
@@ -73,7 +71,7 @@ const ChapterWisePreparation = (props) => {
     const showDetails = storage.getString('studentlogindetails');
     const subjectDetails = showDetails ? JSON.parse(showDetails) : null;
     setSubjectList(subjectDetails?.subjectList);
-    setSelectedSubject(subjectDetails?.subjectList[0]?.name);
+    setSelectedSubject(subjectDetails?.subjectList[0]);
     getChapter(subjectDetails?.subjectList[0]?.subjectId);
   }, []);
 
@@ -125,8 +123,11 @@ const ChapterWisePreparation = (props) => {
       setMainChapList([]);
       setMainLockedChapList([]);
       setLockedChapList([]);
-      // eslint-disable-next-line no-undef
-      void getChapterList().catch();
+      dispatch(setChapterDetails([]));
+      dispatch(setChapterCompletedDetails([]));
+      dispatch(setFilterHomeWork([]));
+      setActualFilterData([]);
+      getChapter(selectedSubject?.subjectId);
     }
   }, [selectedSubject]);
 
@@ -137,13 +138,10 @@ const ChapterWisePreparation = (props) => {
     setLoading(true);
     getChapterDetails(accessToken, subjectId)
       .then((res) => {
-        setStoreInitialChapterData(res.data.chapters);
+        setStoreInitialChapterData(res.data?.chapters || []);
         // dispatch(setChapterDetails(res.data.chapters));
         getHomeWorkDetails(subjectId);
-        dispatch(setLoader(false));
         setLoading(false);
-        // storage.set('chapterDetails', JSON.stringify(res.data.chapters));
-        // getHomeWorkDetails(subjectId);
       })
       .catch((error) => {
         notifyMessage('Something Went Wrong', error);
@@ -163,13 +161,15 @@ const ChapterWisePreparation = (props) => {
     getHomeWork(accessToken, params)
       .then((res) => {
         setFilteredData(res.data);
+        dispatch(setLoader(false));
       })
       .catch((error) => {
         notifyMessage('Something Went Wrong', error);
+        dispatch(setLoader(false));
       });
   };
 
-  const manageSelectedSubject = () => {
+  /* const manageSelectedSubject = () => {
     if (routeParams?.subjectCode) {
       const subject = selectedGoals[0].exams[0].subjects.filter(
         (val) => val.subjectId === routeParams.subjectCode
@@ -178,11 +178,7 @@ const ChapterWisePreparation = (props) => {
     } else {
       setSelectedSubject(selectedGoals[0].exams[0].subjects[0]);
     }
-  };
-
-  const goToCoinScreen = () => {
-    navigation.navigate('Coins');
-  };
+  }; */
 
   const handleButtonPress = (subject, index) => {
     webengage.track('course_selected', {
@@ -235,11 +231,6 @@ const ChapterWisePreparation = (props) => {
   //     time: new Date(),
   //   });
 
-  //call this method to show the payment bottom sheet
-  const showPaymentModal = () => {
-    setmakePaymentBottomSheetVisible(true);
-  };
-
   const openToast = () => {
     Toast.show({
       type: 'error',
@@ -289,34 +280,35 @@ const ChapterWisePreparation = (props) => {
               flexDirection: 'row',
             }}
           >
-            {subjectList.map((subject) => (
-              <TouchableOpacity
-                key={subject.subjectId}
-                style={[
-                  styles.button,
-                  {
-                    borderColor:
-                      selectedSubject === subject?.name ? Colors.buttonBorderColor : null,
-                    borderWidth: selectedSubject === subject?.name ? 1 : 0,
-                  },
-                ]}
-                onPress={() => {
-                  getChapter(subject?.subjectId);
-                  setSelectedSubject(subject?.name);
-                }}
-              >
-                <Text
+            {subjectList.map((subject, sli) => {
+              const isSelected = selectedSubject && subject.subjectId === selectedSubject.subjectId;
+              return (
+                <TouchableOpacity
+                  key={subject.subjectId}
                   style={[
-                    selectedSubject === subject?.name
-                      ? { color: Colors.buttonBorderColor }
-                      : styles.buttonText,
-                    Fonts.fontWeightLarge,
+                    styles.button,
+                    {
+                      borderColor: isSelected ? Colors.buttonBorderColor : null,
+                      borderWidth: isSelected ? 1 : 0,
+                    },
                   ]}
+                  onPress={() => {
+                    handleButtonPress(subject, sli);
+                  }}
                 >
-                  {subject?.name}
-                </Text>
-              </TouchableOpacity>
-            ))}
+                  <Text
+                    style={[
+                      selectedSubject === subject?.name
+                        ? { color: Colors.buttonBorderColor }
+                        : styles.buttonText,
+                      Fonts.fontWeightLarge,
+                    ]}
+                  >
+                    {subject?.name}
+                  </Text>
+                </TouchableOpacity>
+              );
+            })}
           </View>
         </ScrollView>
         <View

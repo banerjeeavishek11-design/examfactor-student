@@ -104,14 +104,11 @@ const DiagnosTicsAssessment = () => {
     try {
       let quizData;
       if (resumeId) {
-        console.log(resumeId);
         quizData = await resumeNeoJourney(accessToken, resumeId, 'resume');
       } else {
-        console.log('requiredBody', requiredBody);
         quizData = await neoQuestionList(accessToken, requiredBody);
       }
       if (quizData?.data) {
-        console.log('quiz data:', quizData.data.question.id);
         setQuestion(quizData.data.question);
         createOptionStructure(quizData.data.question);
         setPracId(resumeId ? resumeId : quizData.data.diagnosticId);
@@ -119,19 +116,8 @@ const DiagnosTicsAssessment = () => {
         startTimer();
       }
     } catch (error) {
-      console.log('neoQuestion list error', error);
-      if (error?.response?.status === 401 || error.code === 'invalid_grant') {
-        navigation.reset({
-          index: 0,
-          routes: [{ name: 'Login' }],
-        });
-        await AsyncStorage.removeItem('accessToken');
-        setLoading(false);
-        notifyMessage('Login required');
-      } else {
-        notifyMessage(error?.response?.data?.message);
-        navigation.goBack();
-      }
+      notifyMessage('Cannot fetch question', error);
+      navigation.goBack();
     }
   };
 
@@ -148,7 +134,6 @@ const DiagnosTicsAssessment = () => {
         answers: [...ansIds],
         timeSpent: timeSpent,
       });
-      console.log('res.data', res.data.timeSpent);
       setNextQuestion(res.data.question);
       setSolution(res.data.lastQuestion.solution);
       setStatus(res.data.status);
@@ -169,24 +154,14 @@ const DiagnosTicsAssessment = () => {
         setDiagnosticChapterCompleteBottomSheet(true);
       }
     } catch (error) {
-      console.log('check answer error', error);
-      if (error?.response?.status === 401 || error.code === 'invalid_grant') {
-        navigation.reset({
-          index: 0,
-          routes: [{ name: 'Login' }],
-        });
-        await AsyncStorage.removeItem('accessToken');
-        setBtnLoader(false);
-        notifyMessage('Login required');
-      } else {
-        notifyMessage(error.response.data.message);
-        navigation.goBack();
-      }
+      notifyMessage('Cannot finish NEO Journey', error);
+      navigation.goBack();
     }
   };
 
   // console.log('ansStatsdfdfdf', ansStats);
 
+  // eslint-disable-next-line @typescript-eslint/require-await
   const handleReattempt = async () => {
     setLoading(true);
     handleClearResponse();
@@ -201,19 +176,8 @@ const DiagnosTicsAssessment = () => {
       // setLoading(false);
       // setTimeSpent(0);
     } catch (error) {
-      console.log('reattempt error', error);
-      setLoading(false);
-      if (error?.response?.status === 401 || error.code === 'invalid_grant') {
-        navigation.reset({
-          index: 0,
-          routes: [{ name: 'Login' }],
-        });
-        await AsyncStorage.removeItem('accessToken');
-        notifyMessage('Login required');
-      } else {
-        notifyMessage(error.response.data.message);
-        navigation.goBack();
-      }
+      notifyMessage('Cannot varify answer', error);
+      navigation.goBack();
     }
   };
 

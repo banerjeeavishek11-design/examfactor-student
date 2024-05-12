@@ -2,7 +2,7 @@ import { StyleSheet, Text, View, Image, TouchableOpacity } from 'react-native';
 import React from 'react';
 import { useTheme } from '../../hooks';
 import { Colors, Opacity } from '../../theme/Variables';
-import { Progressbar, Concentrix, PrimaryGradient } from '../../components';
+import { Progressbar, Concentrix } from '../../components';
 import { Divider } from 'react-native-paper';
 import { ScrollView } from 'react-native-gesture-handler';
 import { useNavigation } from '@react-navigation/native';
@@ -178,7 +178,7 @@ const FinishNEOTestSuccess = () => {
                 Layout.alignItemsCenter,
                 Layout.row,
                 Layout.justifyContentCenter,
-                { backgroundColor:  Colors.buttonBackgroundColor  },
+                { backgroundColor: Colors.buttonBackgroundColor },
               ]}
               onPress={() => navigation.navigate('ChapterWisePreparation')}
             >

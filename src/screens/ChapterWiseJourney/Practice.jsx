@@ -1,5 +1,4 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
-/* eslint-disable @typescript-eslint/no-floating-promises */
 import { StyleSheet, Text, View, Image, ActivityIndicator, TouchableOpacity } from 'react-native';
 import React, { useEffect, useRef, useState } from 'react';
 import { Colors, Opacity } from '../../theme/Variables';
@@ -15,12 +14,10 @@ import { ScrollView } from 'react-native-gesture-handler';
 import { FinishNEOJourneyBottomSheet } from '../../components';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { questionList, resumeQuestion, verifyAnswer } from '../../services/practiceService';
-// import MathJax from "react-native-mathjax";
 import { formatSeconds } from '../../utils/date-time-utility';
 import { notifyMessage } from '../../utils/error-toast-API';
 import RadioOptions from './RadioOptions';
 import CheckBoxOptions from './CheckBoxOptions';
-import { practiceOptions } from '../../data';
 import Tripledot from 'react-native-vector-icons/Entypo';
 import { MMKV } from 'react-native-mmkv';
 
@@ -36,8 +33,8 @@ const Practice = () => {
   const [question, setQuestion] = useState();
   const [options, setOptions] = useState();
   const [loading, setLoading] = useState(false);
-  const [pauseTime, setPauseTime] = useState(false);
-  const [timeSpent, setTimeSpent] = useState(0);
+  const [pauseGlobalTimer, setPauseGlobalTimer] = useState(false);
+  const [questionTimeSpent, setQuestionTimeSpent] = useState(0);
   const [btnLoader, setBtnLoader] = useState(false);
   const [nextQuestion, setNextQuestion] = useState();
   const [solution, setSolution] = useState('');
@@ -52,77 +49,55 @@ const Practice = () => {
   const [chapterNameShow, setChapterName] = useState('');
 
   const {
-    categoryId,
-    examId,
     subjectId,
     unitId,
     chapterId,
-    chapterName,
+    gradeId,
     practiceId,
     selectedTopics,
+    categoryId,
+    practiceState,
   } = useRoute().params;
-
-  // const mmlOptions = {
-  //   styles: {
-  //     '#formula': {
-  //       color: 'white',
-  //       'font-family': 'Poppins-SemiBold',
-  //     },
-  //   },
-  //   jax: ['input/MathML'],
-  // };
-  // const mathjaxStyles = {
-  //   mathjaxContainer: {
-  //     backgroundColor: 'transparent',
-  //   },
-  // };
-
-  // useEffect(() => {
-  //   if (question) {
-  //     createOptionStructure(question);
-  //   }
-  // }, [question]);
 
   useEffect(() => {
     const fetchData = async () => {
       try {
         await getQuestionsList();
       } catch (error) {
-        console.error('Error fetching data:', error);
+        notifyMessage('Error fetching data:', error);
       }
     };
-
-    void fetchData();
+    fetchData().catch(notifyMessage);
   }, []);
 
-  // useEffect(() => {
-  //   getQuestionsList();
-  // }, []);
-
-  // useEffect(() => {
-  //   if (viewSolution && sView.current) {
-  //     setTimeout(() => {
-  //       sView.current.scrollToEnd();
-  //     }, 200);
-  //   }
-  // }, [viewSolution]);
+  useEffect(() => {
+    if (viewSolution && sView.current) {
+      setTimeout(() => {
+        if (sView?.current) {
+          sView.current.scrollToEnd();
+        }
+      }, 200);
+    }
+  }, [viewSolution]);
 
   const getQuestionsList = async () => {
     setLoading(true);
-    // const accessToken = await AsyncStorage.getItem('accessToken');
     const accessToken = storage.getString('access_token');
     try {
       let quizData;
-      if (practiceId) {
+      if (practiceId && practiceState !== 'COMPLETED') {
+        quizData = await resumeQuestion(accessToken, practiceId, selectedTopics, 'resume');
+      } else if (practiceId && practiceState === 'COMPLETED') {
         quizData = await resumeQuestion(accessToken, practiceId, selectedTopics, 'resume');
       } else {
         quizData = await questionList(
           accessToken,
-          'CUET',
+          categoryId,
           subjectId,
           unitId,
           chapterId,
-          selectedTopics
+          selectedTopics,
+          gradeId
         );
       }
 
@@ -132,44 +107,38 @@ const Practice = () => {
         createOptionStructure(quizData.data.question);
         setPracId(practiceId ? practiceId : '');
         setLoading(false);
-        startTimer();
+        startQuestionTimer();
       }
     } catch (error) {
       setLoading(false);
-      if (error?.response?.status === 401 || error.code === 'invalid_grant') {
-        navigation.reset({
-          index: 0,
-          routes: [{ name: 'Login' }],
-        });
-        AsyncStorage.removeItem('accessToken');
-        setLoading(false);
-        notifyMessage('Login required');
-      } else {
-        notifyMessage(error.response.data.message);
-        navigation.goBack();
-      }
+      notifyMessage(error.response.data.message);
+      navigation.goBack();
     }
   };
 
   const handleCheckAnswer = async (ansId) => {
     setBtnLoader(true);
-    setPauseTime(true);
-    stopTimer();
+    setPauseGlobalTimer(true);
+    stopQuestionTimer();
     const accessToken = storage.getString('access_token');
     const ansIds = options.filter((option) => option.isSelected).map((option) => option.ansId);
     try {
       const res = await verifyAnswer(accessToken, pracId, '', {
         answers: [...ansIds],
-        duration: timeSpent,
+        duration: questionTimeSpent,
+        timeSpent: questionTimeSpent,
       });
 
+      // console.log('res.fdata', JSON.stringify(res.data, 1, 2));
       setNextQuestion(res.data.question);
       setSolution(res.data.lastQuestion.solution);
       setStatus(res.data.status);
       setBtnLoader(false);
-      setPauseTime(false);
+      setPauseGlobalTimer(false);
       setCheckedAnswer(true);
-      setInsight(getInsights());
+      const { lastQuestionTimeSpent, totalAttemptCount, correctCount, difficultyLevel } =
+        res.data.question;
+      setInsight(getInsights(difficultyLevel, totalAttemptCount, correctCount));
       setAnsStatus({
         answered: res.data.answered,
         correctCount: res.data.correctCount,
@@ -178,45 +147,26 @@ const Practice = () => {
         skippedCount: res.data.skippedCount,
       });
     } catch (error) {
-      if (error?.response?.status === 401 || error.code === 'invalid_grant') {
-        navigation.reset({
-          index: 0,
-          routes: [{ name: 'Login' }],
-        });
-        await AsyncStorage.removeItem('accessToken');
-        setBtnLoader(false);
-        notifyMessage('Login required');
-      } else {
-        notifyMessage(error.response.data.message);
-        navigation.goBack();
-      }
+      notifyMessage(error.response.data.message);
+      navigation.goBack();
     }
   };
 
   const handleReattempt = async () => {
     setLoading(true);
     handleClearResponse();
-    const accessToken = await AsyncStorage.getItem('accessToken');
+    const accessToken = storage.getString('access_token');
     try {
       const res = await verifyAnswer(accessToken, pracId, 'reattempt', {
         duration: 0,
       });
 
       setLoading(false);
-      setTimeSpent(0);
+      setQuestionTimeSpent(0);
     } catch (error) {
       setLoading(false);
-      if (error?.response?.status === 401 || error.code === 'invalid_grant') {
-        navigation.reset({
-          index: 0,
-          routes: [{ name: 'Login' }],
-        });
-        await AsyncStorage.removeItem('accessToken');
-        notifyMessage('Login required');
-      } else {
-        notifyMessage(error.response.data.message);
-        navigation.goBack();
-      }
+      notifyMessage(error.response.data.message);
+      navigation.goBack();
     }
   };
 
@@ -238,15 +188,15 @@ const Practice = () => {
   };
 
   // to start the timer
-  const startTimer = () => {
+  const startQuestionTimer = () => {
     interval = setInterval(() => {
-      setTimeSpent((prev) => prev + 1);
+      setQuestionTimeSpent((prev) => prev + 1);
     }, 1000);
   };
 
   // to stop the timer
-  const stopTimer = () => {
-    setTimeSpent(0);
+  const stopQuestionTimer = () => {
+    setQuestionTimeSpent(0);
     clearInterval(interval);
   };
 
@@ -275,7 +225,7 @@ const Practice = () => {
     if (status === 'COMPLETED') {
       setfinishNEOJourneyBottomSheetVisible(true);
     } else {
-      startTimer();
+      startQuestionTimer();
       setQuestion({ ...nextQuestion });
       createOptionStructure(nextQuestion);
       setCheckedAnswer(false);
@@ -287,20 +237,20 @@ const Practice = () => {
     setViewSolution(true);
   };
 
-  const getInsights = () => {
+  const getInsights = (difficultyLevel, totalAttemptCount, correctCount) => {
     return [
       {
         id: 1,
         title: 'Difficulty Level',
-        value: question?.difficultyLevel ? question.difficultyLevel : 'Easy',
+        value: difficultyLevel ? difficultyLevel : 'Easy',
       },
       {
         id: 2,
         title: 'Total user attempts',
-        value: 45,
+        value: totalAttemptCount,
       },
-      { id: 3, title: 'Got it right', value: '67%' },
-      { id: 4, title: 'Time spent', value: formatSeconds(timeSpent) },
+      { id: 3, title: 'Got it right', value: correctCount },
+      { id: 4, title: 'Time spent', value: formatSeconds(questionTimeSpent) },
     ];
   };
 
@@ -359,10 +309,10 @@ const Practice = () => {
                   },
                 ]}
               >
-                <TimeSpentTimer pauseTime={pauseTime} />
+                <TimeSpentTimer pauseTime={pauseGlobalTimer} />
                 <View>
-                  <TouchableOpacity onPress={() => setfinishNEOJourneyBottomSheetVisible(true)}>
-                    <PrimaryGradient styleProp={[styles.button]}>
+                  <PrimaryGradient styleProp={[styles.button]}>
+                    <TouchableOpacity onPress={() => setfinishNEOJourneyBottomSheetVisible(true)}>
                       <Text
                         style={[
                           Fonts.fontSizeTiny,
@@ -372,8 +322,8 @@ const Practice = () => {
                       >
                         FINISH
                       </Text>
-                    </PrimaryGradient>
-                  </TouchableOpacity>
+                    </TouchableOpacity>
+                  </PrimaryGradient>
                 </View>
               </View>
             </View>
@@ -514,11 +464,6 @@ const Practice = () => {
                     </Text>
                   </View>
                   <View style={[styles.cardContainer, styles.solutionContainer]}>
-                    {/* <MathJax
-                      mathJaxOptions={mmlOptions}
-                      html={solution}
-                      style={[mathjaxStyles.mathjaxContainer]}
-                    /> */}
                     <ContentParser content={solution} />
                   </View>
                 </View>
@@ -657,6 +602,10 @@ const Practice = () => {
       <BookmarkAndReportBottomSheet
         bookmarkAndReportbottomSheet={bookmarkAndReportbottomSheet}
         setbookmarkAndReportBottomSheet={setbookmarkAndReportBottomSheet}
+        questionIdForReportQuestion={question?.id}
+        type="PRACTICE"
+        assessmentId={practiceId}
+        subjectCode={subjectId}
       />
       <FinishNEOJourneyBottomSheet
         setfinishNEOJourneyBottomSheetVisible={setfinishNEOJourneyBottomSheetVisible}
@@ -665,6 +614,8 @@ const Practice = () => {
         practiceId={pracId}
         ansStats={ansStats}
         status={status}
+        subjectId={subjectId}
+        duration={questionTimeSpent}
       />
       {/* <ViewSolutionBottomSheet
         visible={viewSolution}

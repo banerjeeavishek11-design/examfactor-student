@@ -23,13 +23,6 @@ const ScholarShipTestInstructionScreen = () => {
   const parts = chapterId.split('-');
   const lastElement = parts[parts.length - 1];
 
-  console.log('subjectId', subjectId);
-  console.log('unitId', unitId);
-  console.log('subjectId', subjectId);
-
-
-  // const coinCount = useSelector((state) => state.coinStore.coinContainer);
-
   const handleStart = () => {
     navigation.replace('DiagnosTicsAssessment', {
       subjectId: subjectId,

@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 import React, { useEffect, useState } from 'react';
 import {
   View,
@@ -14,8 +15,6 @@ import { useTheme } from '../../hooks';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import { Divider } from 'react-native-paper';
 import { useNavigation } from '@react-navigation/native';
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import { practiceById, verifyAnswer } from '../../services/practiceService';
 import { notifyMessage } from '../../utils/error-toast-API';
 import ExperienceBottomSheet from './ExperienceBottomSheet';
 import { getDiagnosticsResult } from '../../services/neoJourneyService';
@@ -44,9 +43,6 @@ const FinishDiagnosticsTestBottomSheet = (props) => {
   const [rateUsBottomSheet, setRateUsBottomsheet] = useState(false);
   const [showDiagnosticsResult, setShowDiagnosticsResult] = useState();
   // const [isFinishClicked, setIsFinishClicked]= useState(true);
-  const handleSlideDown = () => {
-    setfinishNEOJourneyBottomSheetVisible(false);
-  };
 
   //   useEffect(() => {
   //     if (finishNEOJourneyBottomSheetVisible && status !== 'COMPLETED')
@@ -62,15 +58,11 @@ const FinishDiagnosticsTestBottomSheet = (props) => {
   //   setfinishNEOJourneyBottomSheetVisible(false);
   // };
 
-  const handleReAttempt = () => {
-    setfinishNEOJourneyBottomSheetVisible(false);
-    reAttempt();
-  };
   //   console.log('diagnosticsId',diagnosticsId)
   useEffect(() => {
     // console.log('chapterId', chapterId);
     if (diagnosticsId && finishDiagnosticsTestBottomSheet) {
-      getDiagnosticsResultById();
+      getDiagnosticsResultById().catch(notifyMessage);
     }
   }, [diagnosticsId, finishDiagnosticsTestBottomSheet]);
 
@@ -78,65 +70,22 @@ const FinishDiagnosticsTestBottomSheet = (props) => {
     setFinishDiagnosticsTestBottomSheet(false);
   };
 
-  const finishStats = async () => {
-    setLoader(true);
-    // const accessToken = await AsyncStorage.getItem('accessToken');
-    const accessToken = storage.getString('access_token');
-    try {
-      const res = await practiceById(accessToken, practiceId);
-      // console.log('finish data', res.data);
-      setStats(res.data);
-      setLoader(false);
-    } catch (error) {
-      // console.log('finish answer error', error);
-      if (error?.response?.status === 401 || error.code === 'invalid_grant') {
-        navigation.reset({
-          index: 0,
-          routes: [{ name: 'Login' }],
-        });
-        AsyncStorage.removeItem('accessToken');
-        setLoader(false);
-        notifyMessage('Login required');
-      } else {
-        notifyMessage(error.response.data.message);
-        navigation.goBack();
-      }
-    }
-  };
-
-  const finishPractice = async () => {
+  const finishPractice = () => {
     navigation.navigate('FinishNEOTestSuccess');
     setFinishDiagnosticsTestBottomSheet(false);
   };
 
   const getDiagnosticsResultById = async () => {
     setLoader(true);
-    // const accessToken = await AsyncStorage.getItem('accessToken');
     const accessToken = storage.getString('access_token');
     try {
       let diagnosticsResult = await getDiagnosticsResult(accessToken, diagnosticsId);
       setShowDiagnosticsResult(
         diagnosticsResult.data.chapterDetailsDtos.find((chapId) => chapId.chapterId === chapterId)
       );
-      console.log(
-        'diagnosticsResult',
-        diagnosticsResult.data.chapterDetailsDtos.find((chapId) => chapId.chapterId === chapterId)
-      );
       setBtnLoader(false);
     } catch (error) {
-      // console.log('finished', error);
-      if (error?.response?.status === 401 || error.code === 'invalid_grant') {
-        navigation.reset({
-          index: 0,
-          routes: [{ name: 'Login' }],
-        });
-        AsyncStorage.removeItem('accessToken');
-        setBtnLoader(false);
-        notifyMessage('Login required');
-      } else {
-        notifyMessage(error.response.data.message);
-        // navigation.goBack();
-      }
+      notifyMessage('Cannot get data', error);
     }
   };
 
@@ -384,7 +333,7 @@ const FinishDiagnosticsTestBottomSheet = (props) => {
                       width: 176,
                     },
                   ]}
-                  onPress={finishPractice}
+                  onPress={{ finishPractice }}
                   disabled={btnLoader}
                 >
                   {btnLoader ? (

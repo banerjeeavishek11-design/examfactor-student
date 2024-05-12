@@ -4,9 +4,9 @@ import React, { useEffect } from 'react';
 import { Colors, Opacity } from '../../theme/Variables';
 import { useTheme } from '../../hooks';
 import { useRoute, useNavigation } from '@react-navigation/native';
-import { assessmentInsights } from './AssessmentInsightsDetails';
 import { ScrollView } from 'react-native-gesture-handler';
 import { userActivity } from '../../utils/userActivity';
+import { notifyMessage } from '../../utils/error-toast-API';
 
 const AssessmentInsights = () => {
   const { Layout, Images, Fonts } = useTheme();
@@ -18,7 +18,7 @@ const AssessmentInsights = () => {
 
   useEffect(() => {
     const tabPath = '/post-login/HomeTab/SubjectInsights/TestInsights';
-    userActivity(tabPath);
+    userActivity(tabPath).catch(notifyMessage);
   }, []);
 
   const newData = uniqueAssessmentType.map((val) => {
@@ -123,9 +123,9 @@ const AssessmentInsights = () => {
                   }).format(date);
 
                   // Extract time components separately
-                  const hour = date.getHours();
+                  /* const hour = date.getHours();
                   const minute = date.getMinutes();
-                  const second = date.getSeconds();
+                  const second = date.getSeconds(); */
 
                   return (
                     <View

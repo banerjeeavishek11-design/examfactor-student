@@ -14,8 +14,6 @@ const DiagnosticChapterCompleteBottomSheet = (props) => {
     ansStats,
   } = props;
 
-  console.log('ansStats', ansStats);
-
   const { Layout, Images, Fonts } = useTheme();
 
   const handleSlideDown = () => {

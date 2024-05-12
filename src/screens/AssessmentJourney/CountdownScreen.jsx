@@ -30,7 +30,6 @@ const CountdownModal = ({ navigation }) => {
     }, 3500);
   };
 
-  // console.log('assessmentDetails', JSON.stringify(assessmentDetails, 2, 4));
   const renderCountdown = () => {
     return (
       <Animatable.Text animation="zoomInDown" duration={5000} style={styles.countdownText}>

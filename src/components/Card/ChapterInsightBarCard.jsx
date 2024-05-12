@@ -14,10 +14,11 @@ const ChapterInsightBarCard = ({
   xAxisTitle,
   yAxisTitle,
   labels,
-  /* legends, */
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  legends,
 }) => {
   if (!data || !data[0] || data[0].length === 0) {
-    return <>No data</>;
+    return <Text>No data</Text>;
   }
   const maxValue = Math.max(...data.flat()) * 1.05;
   const xAxisHeight = 40; // Height of the x-axis
@@ -179,7 +180,6 @@ const ChapterInsightBarCard = ({
               : null}
 
             {data.map((series, oIndex) => {
-              // if(oIndex == 0 ) return null;
               return (
                 <View style={{ position: 'absolute', height, width }} key={oIndex}>
                   {series.map((value, index) => {
@@ -239,28 +239,25 @@ const ChapterInsightBarCard = ({
 
             {/* Draw bars */}
             {data.map((series, oIndex) => {
-              // if(oIndex == 0 ) return null;
               return series.map((value, index) => (
-                <>
-                  <Rect
-                    key={index}
-                    x={
-                      index * barWidth +
-                      yAxisWidth +
-                      barWidth / 2 +
-                      oIndex * singleBarWidth +
-                      oIndex * spacing -
-                      (singleBarWidth * data.length) / 2 -
-                      (data.length - 1) * spacing
-                    }
-                    y={height - (value / maxValue) * (height - xAxisHeight) - xAxisHeight - 1}
-                    width={singleBarWidth}
-                    height={(value / maxValue) * (height - xAxisHeight)}
-                    fill={`url(#gradient-${oIndex})`}
-                    rx={borderRadius}
-                    ry={borderRadius}
-                  />
-                </>
+                <Rect
+                  key={index}
+                  x={
+                    index * barWidth +
+                    yAxisWidth +
+                    barWidth / 2 +
+                    oIndex * singleBarWidth +
+                    oIndex * spacing -
+                    (singleBarWidth * data.length) / 2 -
+                    (data.length - 1) * spacing
+                  }
+                  y={height - (value / maxValue) * (height - xAxisHeight) - xAxisHeight - 1}
+                  width={singleBarWidth}
+                  height={(value / maxValue) * (height - xAxisHeight)}
+                  fill={`url(#gradient-${oIndex})`}
+                  rx={borderRadius}
+                  ry={borderRadius}
+                />
               ));
             })}
             {/* data.map((_value, index) => {

@@ -39,7 +39,7 @@ const SubjectPreparednessCarousel = ({ refresh, setSelectedSubjectCode }) => {
       const accessToken = storage.getString('access_token');
       const res = await subjectPreparednessList(accessToken, null, _subjectDetails?.gradeId);
       const modData = addDisplaySeq(res.data, _subjectDetails);
-      modData.sort((a, b) => a.displaySequence - b.displaySequence);
+      modData.sort((a, b) => a.displaySeq - b.displaySeq);
       setSubjectData(modData);
       setLoader(false);
     } catch (error) {
@@ -57,8 +57,10 @@ const SubjectPreparednessCarousel = ({ refresh, setSelectedSubjectCode }) => {
     for (let i = 0; i < subjects.length; i++) {
       for (let j = 0; j < temp.length; j++) {
         if (temp[j].subjectCode === subjects[i].subjectId) {
-          temp[j].displaySequence = subjects[i].displaySequence;
+          temp[j].displaySeq = subjects[i].displaySeq;
           temp[j].subject = subjects[i].name;
+          temp[j].subjectWiseSubTopicInfos = null; // junk data made garbage collected
+          temp[j].chaptersStatusInfo = null; // junk data made garbage collected
         }
       }
     }

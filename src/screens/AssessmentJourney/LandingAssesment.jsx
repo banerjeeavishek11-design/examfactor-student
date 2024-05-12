@@ -1,4 +1,12 @@
-import { StyleSheet, Text, View, Image, ScrollView, TouchableOpacity } from 'react-native';
+import {
+  StyleSheet,
+  Text,
+  View,
+  Image,
+  ScrollView,
+  TouchableOpacity,
+  ActivityIndicator,
+} from 'react-native';
 import React, { useRef, useState } from 'react';
 import { useTheme } from '../../hooks';
 import { Colors, Opacity } from '../../theme/Variables';
@@ -8,8 +16,6 @@ import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import { MMKV } from 'react-native-mmkv';
 import { notifyMessage } from '../../utils/error-toast-API';
 import { getClassWork } from '../../services/getClassWorkService';
-import { ActivityIndicator } from 'react-native';
-
 import moment from 'moment';
 
 const storage = new MMKV();
@@ -47,14 +53,14 @@ const ClassWork = () => {
   );
 
   const getChapter = (subjectId) => {
-    const accessToken = storage.getString('access_token');
+    // const accessToken = storage.getString('access_token');
     setLoading(true);
     let parameters = {
       subjectId: subjectId,
       gradeId: gradeId,
       sectionId: sectionId,
     };
-    getClassWork(accessToken, parameters)
+    getClassWork(parameters)
       .then((res) => {
         const currentlyLive = res.data.filter((item) => item.groupTag === 'CURRENTLY LIVE');
         const completed = res.data.filter((item) => item.groupTag === 'COMPLETED');
@@ -96,9 +102,6 @@ const ClassWork = () => {
                       borderWidth: ele.name === selectedSubject ? 1 : 0,
                     },
                   ]}
-                  // onPress={() => {
-                  //   handleButtonPress(ele, i);
-                  // }}
                   onPress={() => {
                     getChapter(ele?.subjectId);
                     setSelectedSubject(ele?.name);

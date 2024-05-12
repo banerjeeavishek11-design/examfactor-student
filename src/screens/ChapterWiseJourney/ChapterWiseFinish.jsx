@@ -1,104 +1,94 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 import { StyleSheet, Text, View, Image, TouchableOpacity, ActivityIndicator } from 'react-native';
 import React, { useEffect, useState } from 'react';
 import { useTheme } from '../../hooks';
 import { Colors, Opacity } from '../../theme/Variables';
-import { Progressbar, Concentrix } from '../../components';
+import { SubjectPreparednessCard } from '../../components';
 import { Divider } from 'react-native-paper';
 import { ScrollView } from 'react-native-gesture-handler';
 import { useNavigation, useRoute } from '@react-navigation/native';
-// import { notifyMessage } from '../../utils/error-toast-API';
-// import AsyncStorage from '@react-native-async-storage/async-storage';
-// import { summaryReport } from '../../services/practiceService';
-// import { MMKV } from 'react-native-mmkv';
+import { MMKV } from 'react-native-mmkv';
+import { notifyMessage } from '../../utils/error-toast-API';
+import { summaryReport } from '../../services/practiceService';
 
-// const storage = new MMKV();
+const storage = new MMKV();
 
 const ChapterWiseFinish = () => {
   const { Images, Fonts, Layout } = useTheme();
   const navigation = useNavigation();
   const { subjectId } = useRoute().params;
-  const [scoreStats] = useState({
+  const [scoreStats, setScoreStats] = useState({
     subjectName: '',
     achievableScore: 0,
     completionPercentage: 0,
   });
-  const [weak] = useState(0);
-  const [strong] = useState(0);
-  const [imageText] = useState({
+  const [weak, setWeak] = useState(0);
+  const [strong, setStrong] = useState(0);
+  const [imageText, setImageText] = useState({
     image: Images.practiceJourney.practiceYellow,
     title: 'Keep working!',
     subText: 'You need to answer more questions to know your updated score',
     color: Colors.mocksSubTitleColor,
   });
-  const [loading] = useState(false);
-  console.log(scoreStats, weak, strong, subjectId);
+  const [loading, setLoading] = useState(true);
+  const [subjectList, setSubjectList] = useState(true);
 
   useEffect(() => {
-    // summaryReportGenerate().catch(notifyMessage);
+    const showDetails = storage.getString('studentlogindetails');
+    const studentIdDetails = showDetails ? JSON.parse(showDetails) : null;
+    setSubjectList(studentIdDetails.subjectList);
+    summaryReportGenerate(studentIdDetails.subjectList).catch(notifyMessage);
   }, []);
 
-  // const summaryReportGenerate = async () => {
-  //   setLoading(true);
-  //   // const accessToken = await AsyncStorage.getItem('accessToken');
-  //   const accessToken = storage.getString('access_token');
-  //   try {
-  //     const res = await summaryReport(accessToken);
+  const summaryReportGenerate = async (_subjectList) => {
+    setLoading(true);
+    const accessToken = storage.getString('access_token');
+    try {
+      const res = await summaryReport(accessToken);
+      const subjectSummary = res.data.find((val) => val.subjectCode === subjectId);
+      if (subjectSummary) {
+        setSummaryImage(subjectSummary);
+        // setWeakStrong(subjectSummary.subjectWiseSubTopicInfos);
+        setScoreStats({
+          subject:
+            _subjectList.find((sl) => sl.subjectId === subjectSummary.subjectCode)?.name || '',
+          achievableScore: subjectSummary.achievableScore,
+          completionPercentage: subjectSummary.completionPercentage,
+        });
+        setLoading(false);
+      }
+    } catch (error) {
+      setLoading(false);
+      notifyMessage('Something went wrong!', error);
+    }
+  };
 
-  //     console.log('practice summary ', res.data);
-  //     const subjectSummary = res.data.find((val) => val.subjectCode === subjectId);
-  //     if (subjectSummary) {
-  //       setSummaryImage(subjectSummary);
-  //       setWeakStrong(subjectSummary.subjectWiseSubTopicInfos);
-  //       setScoreStats({
-  //         subjectName: subjectSummary.subject,
-  //         achievableScore: subjectSummary.achievableScore,
-  //         completionPercentage: subjectSummary.completionPercentage,
-  //       });
-  //       setLoading(false);
-  //     }
-  //   } catch (error) {
-  //     console.log('practice summary', error);
-  //     if (error?.response?.status === 401 || error.code === 'invalid_grant') {
-  //       navigation.reset({
-  //         index: 0,
-  //         routes: [{ name: 'Login' }],
-  //       });
-  //       await AsyncStorage.removeItem('accessToken');
-  //       setLoading(false);
-  //       notifyMessage('Login required');
-  //     } else {
-  //       notifyMessage(error.response.data.message);
-  //       navigation.goBack();
-  //     }
-  //   }
-  // };
+  const setSummaryImage = (summaryReport) => {
+    if (summaryReport.achievableScore >= summaryReport.previousAchievableScore) {
+      setImageText({
+        image: Images.practiceJourney.practiceGreen,
+        title: 'Well done!',
+        subText: 'You have improved your score. Keep up the good work!',
+        color: Colors.correctAnswerColor,
+      });
+    }
+  };
 
-  // const setSummaryImage = (summaryReport) => {
-  //   if (summaryReport.achievableScore >= summaryReport.previousAchievableScore) {
-  //     setImageText({
-  //       image: Images.practiceJourney.practiceGreen,
-  //       title: 'Well done!',
-  //       subText: 'You have improved your score. Keep up the good work!',
-  //       color: Colors.correctAnswerColor,
-  //     });
-  //   }
-  // };
-
-  // const setWeakStrong = (topicsInfo) => {
-  //   let w = 0;
-  //   let s = 0;
-  //   topicsInfo.forEach((val) => {
-  //     if (val.completed) {
-  //       if (val.practicePassed) s++;
-  //       else w++;
-  //     }
-  //   });
-  //   setWeak(w);
-  //   setStrong(s);
-  // };
+  const setWeakStrong = (topicsInfo) => {
+    let w = 0;
+    let s = 0;
+    topicsInfo.forEach((val) => {
+      if (val.completed) {
+        if (val.practicePassed) s++;
+        else w++;
+      }
+    });
+    setWeak(w);
+    setStrong(s);
+  };
 
   const handleSubjectInsight = () => {
-    // navigation.navigate('SubjectInsights', { subjectId });
+    navigation.navigate('SubjectInsights', { subjectId });
   };
 
   return (
@@ -126,8 +116,7 @@ const ChapterWiseFinish = () => {
                   { color: imageText.color, marginTop: '2%' },
                 ]}
               >
-                {/* {imageText.title} */}
-                Image Title
+                {imageText.title}
               </Text>
               <View
                 style={[
@@ -147,12 +136,12 @@ const ChapterWiseFinish = () => {
                       { color: Colors.white, opacity: Opacity.opacity },
                     ]}
                   >
-                    {/* {imageText.subText} */}
-                    Subtext
+                    {imageText.subText}
                   </Text>
                 </View>
               </View>
-              <View style={[styles.subjectAchiveScoreView, Layout.fullWidth, { height: 280 }]}>
+
+              {/* <View style={[styles.subjectAchiveScoreView, Layout.fullWidth, { height: 280 }]}>
                 <Text
                   style={[
                     Fonts.fontSizeLarge,
@@ -160,14 +149,16 @@ const ChapterWiseFinish = () => {
                     { color: Colors.white, marginTop: '5%' },
                   ]}
                 >
-                  {/* {scoreStats.subjectName} */}
+                  {scoreStats.subjectName}
                   Subject
                 </Text>
                 <View style={{ marginTop: '3%' }}>
                   <Concentrix scorePercentage={22} />
                 </View>
                 <Progressbar percentage={25} />
-              </View>
+              </View> */}
+
+              <SubjectPreparednessCard item={scoreStats} hideAttemptHomework={true} />
 
               <Text
                 style={[
@@ -215,7 +206,7 @@ const ChapterWiseFinish = () => {
                   <Text
                     style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}
                   >
-                    {/* {weak} */}7
+                    {weak}
                   </Text>
                 </View>
                 <Divider style={{ marginTop: '4%' }} />
@@ -240,7 +231,7 @@ const ChapterWiseFinish = () => {
                   <Text
                     style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}
                   >
-                    {/* {strong} */}2
+                    {strong}
                   </Text>
                 </View>
               </View>

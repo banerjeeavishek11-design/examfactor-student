@@ -14,7 +14,7 @@ import {
 import { Colors } from '../../theme/Variables';
 import React, { useState } from 'react';
 import { useTheme } from '../../hooks';
-import { Controller, useForm, useWatch } from 'react-hook-form';
+import { Controller, useForm } from 'react-hook-form';
 import { PrimaryGradient } from '../../components';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import { MMKV } from 'react-native-mmkv';

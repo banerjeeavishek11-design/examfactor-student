@@ -21,16 +21,12 @@ import {
 } from '../../components';
 import { Colors, Opacity } from '../../theme/Variables';
 import AntDesign from 'react-native-vector-icons/AntDesign';
-// import { useSelector } from 'react-redux';
 import {
   neoChaptersList,
   getDiagnosticsDetails,
   diagnosticworks,
 } from '../../services/practiceService';
-// import AsyncStorage from '@react-native-async-storage/async-storage';
 import { notifyMessage } from '../../utils/error-toast-API';
-// import { subjectList, roadData, stepperData } from '../../data';
-// import {selectedSubName} from '../../store/studentDetails'
 import { MMKV } from 'react-native-mmkv';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 

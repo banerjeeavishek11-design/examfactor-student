@@ -195,7 +195,7 @@
 import { StyleSheet, Text, View } from 'react-native';
 import React, { useEffect, useState } from 'react';
 import SimpleLineIcons from 'react-native-vector-icons/SimpleLineIcons';
-import AntDesign from 'react-native-vector-icons/AntDesign';
+import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import { useTheme } from '../../hooks';
 import { TouchableOpacity } from 'react-native-gesture-handler';
 import { Colors } from '../../theme/Variables';
@@ -332,6 +332,7 @@ const ChapterWiseStepper = (props) => {
             height: 'auto',
             flexDirection: 'row',
             alignItems: 'center',
+            marginBottom: 20,
           },
         ]}
       >
@@ -343,13 +344,18 @@ const ChapterWiseStepper = (props) => {
                   onPress={() => handleCheckbox(topicDetails?.topicId)}
                   style={[topicDetails.isSelected ? styles.checkBox : styles.uncheckBox]}
                 >
-                  <AntDesign name="check" color={'black'} size={15} />
+                  <MaterialIcons
+                    name="check"
+                    color={topicDetails.isSelected ? 'black' : 'transparent'}
+                    size={15}
+                  />
                 </TouchableOpacity>
               </View>
 
-              <View style={[Layout.row, Layout.justifyContentBetween, { width: '100%' }]}>
+              <View style={[Layout.row, Layout.justifyContentBetween, { width: '90%' }]}>
                 <TouchableOpacity
-                  activeOpacity={1}
+                  /* activeOpacity={1} */
+                  onPress={() => handleCheckbox(topicDetails?.topicId)}
                   style={{
                     marginLeft: '5%',
                     flexDirection: 'row',
@@ -369,7 +375,7 @@ const ChapterWiseStepper = (props) => {
                   </Text>
                 </TouchableOpacity>
 
-                <TouchableOpacity style={{}}>
+                <TouchableOpacity style={{ display: 'none' }}>
                   <SimpleLineIcons
                     name="reload"
                     color={Colors.textGray}
@@ -503,23 +509,27 @@ const styles = StyleSheet.create({
   },
 
   checkBox: {
-    width: 16,
-    height: 16,
+    width: 20,
+    height: 20,
     borderRadius: 4,
     borderWidth: 1,
     borderColor: '#7AF4FC',
     backgroundColor: '#7AF4FC',
     justifyContent: 'center',
     alignItems: 'center',
+    marginLeft: -3,
+    marginBottom: 6,
   },
 
   uncheckBox: {
-    width: 16,
-    height: 16,
+    width: 20,
+    height: 20,
     borderRadius: 4,
     borderWidth: 1,
     borderColor: '#4E4E58',
     justifyContent: 'center',
     alignItems: 'center',
+    marginLeft: -3,
+    marginBottom: 6,
   },
 });
