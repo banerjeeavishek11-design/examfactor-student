@@ -21,7 +21,7 @@ const Report = () => {
   const navigation = useNavigation();
   const route = useRoute();
   const dispatch = useDispatch();
-  const { sessionId, assessmentId, totalTime, studentClassWorkId } = route.params || {};
+  const { /* sessionId, assessmentId, */ totalTime, studentClassWorkId } = route.params || {};
   const [isLoading, setIsLoading] = useState(true);
   const [reportDetailsData, setReportDetailsData] = useState([]);
   // const [leaderBoardDetails, setLeaderBoardDetails] = useState([]);
@@ -220,19 +220,21 @@ const Report = () => {
             </TouchableOpacity>
           </View>
 
-          <Text
-            style={[
-              Fonts.fontSizeRegular,
-              Fonts.fontWeightLarge,
-              {
-                color: Colors.white,
-                marginTop: '2%',
-                opacity: Opacity.opacity,
-              },
-            ]}
-          >
-            Report: {reportDetailsData?.assessmentName || ''}
-          </Text>
+          {!isLoading && (
+            <Text
+              style={[
+                Fonts.fontSizeRegular,
+                Fonts.fontWeightLarge,
+                {
+                  color: Colors.white,
+                  marginTop: '2%',
+                  opacity: Opacity.opacity,
+                },
+              ]}
+            >
+              Report: {reportDetailsData?.assessmentName || ''}
+            </Text>
+          )}
         </View>
         <ScrollView
           showsVerticalScrollIndicator={false}
@@ -958,12 +960,6 @@ const Report = () => {
 export default Report;
 
 const styles = StyleSheet.create({
-  loader: {
-    minHeight: '100%',
-    display: 'flex',
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
   button: {
     height: 42,
     borderRadius: 12,

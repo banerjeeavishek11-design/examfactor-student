@@ -336,17 +336,8 @@ const Assessment = () => {
         setIsTestSubmitted(true);
       } catch (error) {
         setSubmitting(false);
-        if (error?.response?.status === 401 || error.code === 'invalid_grant') {
-          navigation.reset({
-            index: 0,
-            routes: [{ name: 'Login' }],
-          });
-          await AsyncStorage.removeItem('accessToken');
-          notifyMessage('Login required');
-        } else {
-          notifyMessage('Something went wrong while finishing');
-          navigation.goBack();
-        }
+        notifyMessage('Something went wrong while finishing', error);
+        navigation.goBack();
         allSectionAnswers = [];
       }
     }

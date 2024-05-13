@@ -87,7 +87,17 @@ const Logoscreen = ({ navigation }) => {
             { color: Colors.white, marginTop: '5%' },
           ]}
         >
-          ExamFactor Learner App
+          ExamFactor
+        </Text>
+        <Text
+          style={[
+            Fonts.fontSizeLarge,
+            Fonts.fontWeightRegular,
+            Layout.textAlignCenter,
+            { color: Colors.white, marginTop: '1%' },
+          ]}
+        >
+          Learner
         </Text>
       </View>
     </View>

@@ -62,7 +62,7 @@ import { Assessment, NewStory, SubjectDetailsCarousel } from '../components';
 import DiagnosTicsAssessment from '../screens/NEOJourney/DiagnosTicsAssessment';
 import PaymentFailure from '../screens/SaptarshiLoginFlow/PaymentFailure';
 import Notification from '../screens/Notifications/Notification';
-import { setNavigationReference } from '../utils/axios.config';
+import { setNavigationReference } from '../services/axios.config';
 
 const Stack = createStackNavigator();
 // const Stack = createStackNavigator<ApplicationStackParamList>();

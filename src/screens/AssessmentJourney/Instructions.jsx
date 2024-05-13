@@ -5,40 +5,12 @@ import { Colors, Opacity } from '../../theme/Variables';
 import { useTheme } from '../../hooks';
 import { useNavigation } from '@react-navigation/native';
 import { ScrollView, TouchableOpacity } from 'react-native-gesture-handler';
-// import HTMLView from 'react-native-htmlview';
 import { MMKV } from 'react-native-mmkv';
 import { getAssessmentsByAssessmentIdB2b } from '../../services/assessmentService';
 import { useRoute } from '@react-navigation/native';
 import { notifyMessage } from '../../utils/error-toast-API';
 
 const storage = new MMKV();
-
-// const customStyles = {
-//   p: {
-//     // Add your custom styles for the span tag here
-//     fontSize: 14,
-//     fontWeight: '400',
-//     color: 'white',
-//     marginTop: '2%',
-//     textAlign: 'left',
-//     // marginTop: 0,
-//   },
-//   li: {
-//     color: 'white',
-//   },
-//   ul: {
-//     color: 'white',
-//   },
-//   ol: {
-//     color: 'white',
-//   },
-//   'img[src="https://lh4.googleusercontent.com/OqmT1i0fdOvt0sBMdhW3N6FpI_FRY-4RZSaEycgInNgw-ASoArpxpdHdStkXmHFFOuyEBCJyqd6JqVMaBpmDFO7-CHxvCO24o43HLV8mEH0kujUDnJu4X06MLK056WgWtunCJmPM9EAuPPtNmiTXMKY"]':
-//   {
-//     maxWidth: 20,
-//     height: 20,
-//   },
-// };
-
 const windowWidth = Dimensions.get('window').width;
 
 const Instructions = () => {
@@ -80,56 +52,6 @@ const Instructions = () => {
       assessmentName: assessmentName,
     });
   };
-
-  // useEffect(() => {
-  //   getAssessmentInstructionById();
-  //   const tabPath = /post-login/AssessmentTab/ProductInfositeBeforeEnroll/${productId}/Instructions/${assessmentId};
-  //   userActivity(tabPath);
-  // }, []);
-
-  // const getAssessmentInstructionById = async () => {
-  //   let queryParams = {
-  //     mode: 'INSTRUCTION',
-  //   };
-  //   const accessToken = await AsyncStorage.getItem('accessToken');
-  //   await getAssessmentsByAssessmentId(accessToken, queryParams, assessmentId)
-  //     .then((res) => {
-  //       setAssessmentInstruction(res.data.instructions);
-  //       setIsLoading(false);
-  //     })
-  //     .catch((error) => {
-  //       console.log('assessmentInstruction', error);
-  //       if (error?.response?.status === 401 || error.code === 'invalid_grant') {
-  //         navigation.reset({
-  //           index: 0,
-  //           routes: [{ name: 'Login' }],
-  //         });
-  //         AsyncStorage.removeItem('accessToken');
-  //         notifyMessage('Login required');
-  //       } else {
-  //         notifyMessage('Something went wrong while fetching instruction');
-  //       }
-  //     });
-  // };
-
-  // const goToAssessmentScreen = async () => {
-  //   // const accessToken = await AsyncStorage.getItem('accessToken');
-  //   const accessToken = storage.getString('access_token');
-  //   console.log('accessToken', accessToken);
-  //   try {
-  //     const apiParams = { assessmentId: '1231950091320918016' };
-  //     const res = await getAssessmentsByAssessmentIdB2b(accessToken, apiParams);
-  //     // console.log('res', res.data);
-  //     navigation.replace('CountdownScreen', {
-  //       assessmentDetails: res?.data,
-  //     });
-  //   } catch (error) {
-  //     if (error?.response?.status === 400) {
-  //       notifyMessage('Assessment already submitted');
-  //     }
-  //     console.error('Error from Instruction', error);
-  //   }
-  // };
 
   return (
     <View style={styles.container}>
@@ -354,7 +276,7 @@ const Instructions = () => {
           </View>
         ) : ( */}
         <View style={[styles.footerContainer]}>
-          {assessmentDetails  && (
+          {assessmentDetails && (
             <TouchableOpacity
               style={[
                 styles.enrollBtn,

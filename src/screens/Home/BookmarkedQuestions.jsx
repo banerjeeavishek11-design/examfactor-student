@@ -1,10 +1,11 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 import {
   StyleSheet,
   Text,
   View,
   // TouchableOpacity,
   Image,
-  ActivityIndicator
+  ActivityIndicator,
 } from 'react-native';
 import React, { useState, useEffect } from 'react';
 import { Colors } from '../../theme/Variables';
@@ -15,7 +16,8 @@ import Tripledot from 'react-native-vector-icons/Entypo';
 import { ScrollView, TouchableOpacity } from 'react-native-gesture-handler';
 import {
   BookmarkQuestionsFilterBottomsheet,
-  MathJax, RemoveBookmarkQuestionBottomSheet
+  MathJax,
+  RemoveBookmarkQuestionBottomSheet,
 } from '../../components';
 import {
   getChaptersWithTopics,
@@ -53,7 +55,7 @@ const BookmarkedQuestions = () => {
 
   useEffect(() => {
     const tabPath = '/post-login/HomeTab/SubjectInsights/BookmarkedQuestionsc';
-    userActivity(tabPath);
+    userActivity(tabPath).catch(notifyMessage);
     const delay = setTimeout(() => {
       setIsLoading(false);
     }, 2000);
@@ -62,7 +64,7 @@ const BookmarkedQuestions = () => {
 
   useEffect(() => {
     if (selectedSubject) {
-      getBookmarkQuestions();
+      getBookmarkQuestions().catch(notifyMessage);
     }
   }, [selectedSubject]);
 
@@ -134,7 +136,7 @@ const BookmarkedQuestions = () => {
       });
   };
 
-  const removeFromBookmark = async (questionId) => {
+  const removeFromBookmark = (questionId) => {
     setBookmarkQuestionId(questionId);
     setOpenRemoveBookmarkQuestionBottomSheet(true);
   };
@@ -293,7 +295,11 @@ const BookmarkedQuestions = () => {
             </View>
           </TouchableOpacity>
           {allBookmarkedQuestionsDetails?.length === 0 ? null : (
-            <TouchableOpacity onPress={goToFilterScreen}>
+            <TouchableOpacity
+              onPress={() => {
+                goToFilterScreen().catch(notifyMessage);
+              }}
+            >
               <FontAwesome name="sliders" color={'#fff'} size={20} />
             </TouchableOpacity>
           )}

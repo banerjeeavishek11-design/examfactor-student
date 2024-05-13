@@ -47,7 +47,7 @@ const ReferandearnBottomsheet = (props) => {
   // ] = useState(false);
 
   useEffect(() => {
-    getChooseYourGoal().catch(notifyMessage);
+    // getChooseYourGoal().catch(notifyMessage);
     return () => {
       setSelectedGoalAfterConfirmation(null);
     };
@@ -82,7 +82,6 @@ const ReferandearnBottomsheet = (props) => {
         setCategory(sortedCategory);
       })
       .catch(async (error) => {
-        console.log('consolefromCategoryforallgoal', error);
         // Alert.alert('Network Error', error.message);
         if (error?.response?.status === 401 || error.code === 'invalid_grant') {
           navigation.reset({
@@ -125,9 +124,7 @@ const ReferandearnBottomsheet = (props) => {
         dispatch(showStudentSelectedGoalData(response.data.selectedGoals));
         await AsyncStorage.setItem('selectedGoals', JSON.stringify(response.data.selectedGoals));
       })
-      .catch((error) => {
-        console.log('finalselectedgoalbystudent', error);
-      });
+      .catch(() => {});
   };
 
   const changeGoalAfterConfirmation = async (isChangedGoal) => {
@@ -146,7 +143,6 @@ const ReferandearnBottomsheet = (props) => {
         });
         // SetGoalChangeConfirmationBottomSheetVisible(false);
       } catch (error) {
-        console.log('consolefromChangeYourGoalBottomSheetForGoalPost', error);
         if (error?.response?.status === 401 || error.code === 'invalid_grant') {
           navigation.reset({
             index: 0,

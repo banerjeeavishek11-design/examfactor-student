@@ -1,4 +1,12 @@
-import { StyleSheet, Text, View, Image, ScrollView, TouchableOpacity } from 'react-native';
+import {
+  StyleSheet,
+  Text,
+  View,
+  Image,
+  ScrollView,
+  TouchableOpacity,
+  ActivityIndicator,
+} from 'react-native';
 import React, { useRef, useState } from 'react';
 import { useTheme } from '../../hooks';
 import { Colors, Opacity } from '../../theme/Variables';
@@ -8,8 +16,6 @@ import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import { MMKV } from 'react-native-mmkv';
 import { notifyMessage } from '../../utils/error-toast-API';
 import { getClassWork } from '../../services/getClassWorkService';
-import { ActivityIndicator } from 'react-native';
-
 import moment from 'moment';
 
 const storage = new MMKV();
@@ -28,6 +34,7 @@ const ClassWork = () => {
   const [currentlyLiveData, setCurrentlyLiveData] = useState([]);
   const [completedData, setCompletedData] = useState([]);
   const [missedData, setMissedData] = useState([]);
+
 
   useFocusEffect(
     React.useCallback(() => {
@@ -55,7 +62,6 @@ const ClassWork = () => {
     };
     getClassWork(parameters)
       .then((res) => {
-        console.log('resres', res);
         const currentlyLive = res.data.filter((item) => item.groupTag === 'CURRENTLY LIVE');
         const completed = res.data.filter((item) => item.groupTag === 'COMPLETED');
         const missed = res.data.filter(
@@ -72,8 +78,8 @@ const ClassWork = () => {
       });
   };
 
-  const goToViewReportScreen = (studentClassWorkId) => {
-    navigation.navigate('ReportScreen', { studentClassWorkId });
+  const goToViewReportScreen = (studentClassWorkId, totalTime) => {
+    navigation.navigate('ReportScreen', { studentClassWorkId, totalTime });
   };
 
   return (
@@ -96,9 +102,6 @@ const ClassWork = () => {
                       borderWidth: ele.name === selectedSubject ? 1 : 0,
                     },
                   ]}
-                  // onPress={() => {
-                  //   handleButtonPress(ele, i);
-                  // }}
                   onPress={() => {
                     getChapter(ele?.subjectId);
                     setSelectedSubject(ele?.name);
@@ -240,13 +243,13 @@ const ClassWork = () => {
                             },
                           ]}
                         >
-                          Completed on {moment(item.endDate).format('MMM D, YYYY')}
+                          Completed on {moment(item.endTestDateTime).format('MMM D, YYYY')}
                         </Text>
                         <TouchableOpacity
                           // onPress={() => goToViewReportScreen(item?.studentClassWorkId)}
                           onPress={() =>
                             item?.studentClassWorkId
-                              ? goToViewReportScreen(item?.studentClassWorkId)
+                              ? goToViewReportScreen(item?.studentClassWorkId, item?.totalTime)
                               : notifyMessage('Not found!')
                           }
                           style={[Layout.rowHCenter, { gap: 6 }]}
@@ -316,7 +319,7 @@ const ClassWork = () => {
                             },
                           ]}
                         >
-                          Completed on {moment(item.endDate).format('MMM D, YYYY')}
+                          Completed on {moment(item.endTestDateTime).format('MMM D, YYYY')}
                         </Text>
                         {/* <TouchableOpacity
                       onPress={() =>

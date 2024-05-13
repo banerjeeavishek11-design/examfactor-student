@@ -1,15 +1,13 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 import React, { useState, useEffect } from 'react';
-import { View, Button, Modal, StyleSheet, TouchableOpacity, Text, Image } from 'react-native';
-import { Colors, Opacity } from '../../theme/Variables';
+import { View, Modal, StyleSheet, TouchableOpacity, Text } from 'react-native';
+import { Colors } from '../../theme/Variables';
 import { useTheme } from '../../hooks';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import { ScrollView } from 'react-native-gesture-handler';
 import HTMLView from 'react-native-htmlview';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import {
-  getAssessmentsByAssessmentId,
-  getAssessmentsByAssessmentIdAndProductId,
-} from '../../services/assessmentService';
+import { getAssessmentsByAssessmentId } from '../../services/assessmentService';
 import { notifyMessage } from '../../utils/error-toast-API';
 
 const AssessmentGeneralInstructions = (props) => {
@@ -53,9 +51,9 @@ const AssessmentGeneralInstructions = (props) => {
     setAssessmentGeneralInstrucitionsBottomSheetVisible(false);
   };
 
-  useEffect(() => {
-    getAssessmentInstructionById();
-  }, []);
+  // useEffect(() => {
+  //   getAssessmentInstructionById();
+  // }, []);
 
   const getAssessmentInstructionById = async () => {
     let queryParams = {
@@ -68,20 +66,9 @@ const AssessmentGeneralInstructions = (props) => {
         setIsLoading(false);
       })
       .catch((error) => {
-        if (error?.response?.status === 401 || error.code === 'invalid_grant') {
-          navigation.reset({
-            index: 0,
-            routes: [{ name: 'Login' }],
-          });
-          AsyncStorage.removeItem('accessToken');
-          notifyMessage('Login required');
-        } else {
-          notifyMessage('Something went wrong while fetching instruction');
-        }
+        notifyMessage('Something went wrong while fetching instruction', error);
       });
   };
-
-  // console.log("assessmentInstruction",assessmentInstruction)
 
   return (
     <View style={styles.container}>

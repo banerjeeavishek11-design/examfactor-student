@@ -1,14 +1,8 @@
-/* eslint-disable prettier/prettier */
-import axios from 'axios';
-import { host, studentService } from '../environment/Environment';
+import { studentService } from '../environment/Environment';
+import api from './axios.config';
 
 export const getHomeWork = async (token, params) => {
-  return await axios.get(`${studentService}/v1/homeworks`, {
-    headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${token}`,
-      Host: host,
-    },
+  return await api.get(`${studentService}/v1/homeworks`, {
     params: params,
   });
 };

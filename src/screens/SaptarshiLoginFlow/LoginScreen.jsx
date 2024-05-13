@@ -62,13 +62,13 @@ const LoginScreen = () => {
       .then((res) => {
         storage.set('username', data.userName);
         storage.set('access_token', res.data.access_token);
+        storage.set('refresh_token', res.data.refresh_token);
         if (res.data?.temporary) {
           setOpensetNewPasswordBottomSheet(true);
         } else {
           const decodedPayload = jwtDecode(res.data.access_token);
           getStudentDetails(decodedPayload.preferred_username);
         }
-        setIsLoading(false);
       })
       .catch((error) => {
         if (error?.response?.status === 400 || error.code === 'ERR_BAD_REQUEST') {
@@ -82,16 +82,17 @@ const LoginScreen = () => {
     const accessToken = storage.getString('access_token');
     getStudentDetailsById(accessToken, userName)
       .then((res) => {
-        // console.log('getStudentDetailsById ressssss ', res.data);
         storage.set('studentDetails', JSON.stringify(res.data.subjectList));
         storage.set('studentlogindetails', JSON.stringify(res.data));
         navigation.reset({
           index: 0,
           routes: [{ name: 'AuthorizecStack' }],
         });
+        setIsLoading(false);
       })
       .catch((error) => {
         notifyMessage('Something Went Wrong', error);
+        setIsLoading(false);
       });
   };
 
@@ -176,13 +177,13 @@ const LoginScreen = () => {
                             placeholderTextColor="#94939B"
                             onBlur={onBlur}
                             onChangeText={(value) => {
-                              onChange(value);
+                              onChange(value.replaceAll(' ', ''));
                               setTextInputValues((prevState) => ({
                                 ...prevState,
-                                userName: value,
+                                userName: value.trim(),
                               }));
                             }}
-                            value={textInputValues.username}
+                            value={textInputValues.userName}
                           />
                         </View>
                       )}
@@ -422,10 +423,11 @@ const styles = StyleSheet.create({
   termsAndConditions: {
     marginTop: '5%',
     // marginLeft: "5%",
-    marginRight: '4%',
-    width: '80%',
+    /* marginRight: '4%', */
     height: 18,
-    alignSelf: 'center',
+    alignItems: 'center',
+    width: '100%',
+    paddingLeft: '3%',
   },
 
   loginButton: {

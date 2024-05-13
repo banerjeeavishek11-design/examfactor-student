@@ -33,22 +33,6 @@ const ToDoTab = () => {
     setFilterHomeWorkList(filterHomeWorkDataShow);
   }, [filterHomeWorkDataShow]);
 
-  // const handleChapterSelect = (chaperDetails, chapterName) => {
-  //   // navigation.navigate("CurrentChapters");
-  //   navigation.navigate('CurrentChapters', {
-  //     // chapterId: chapter.chapterid,
-  //     chaperDetails,
-  //     chapterName,
-  //     // Add any other data you want to pass
-  //   });
-  //   //   webengage.track("assessment_initiated", {
-  //   //     chapter_name: chapterName,
-  //   //     course_name: chapter.subjectId,
-  //   //     course_url: "",
-  //   //     time: new Date(),
-  //   //   });
-  // };
-
   const handleChapterSelect = (chaperDetails, subjectId, unitId, chapterId, chapterName) => {
     navigation.navigate('CurrentChapters', {
       // chapterId: chapter.chapterid,
@@ -96,9 +80,9 @@ const ToDoTab = () => {
         ) : (
           <View>
             {chapterList && chapterList.length ? (
-              chapterList.map((ele) => (
+              chapterList.map((chap) => (
                 <View
-                  key={ele?.displaySeq}
+                  key={chap?.displaySeq}
                   style={[
                     Layout.fullWidth,
                     Layout.paddingForCard,
@@ -113,8 +97,17 @@ const ToDoTab = () => {
                     },
                   ]}
                 >
-                  <View
+                  <TouchableOpacity
                     style={[Layout.rowHCenter, Layout.justifyContentBetween, { width: '100%' }]}
+                    onPress={() => {
+                      handleChapterSelect(
+                        chap,
+                        chap?.subjectId,
+                        chap?.unitId,
+                        chap?.chapterId,
+                        chap.chapterDesc
+                      );
+                    }}
                   >
                     <View style={{ width: '80%' }}>
                       <Text
@@ -124,7 +117,7 @@ const ToDoTab = () => {
                           { color: Colors.white },
                         ]}
                       >
-                        {`C${ele?.displaySeq}:`} {ele.chapterDesc}
+                        {`C${chap?.displaySeq}:`} {chap.chapterDesc}
                       </Text>
                       <Text
                         style={[
@@ -134,7 +127,7 @@ const ToDoTab = () => {
                         ]}
                       >
                         {/* {`Estimate time:${ele.time}`} */}
-                        {`Estimate time: ${ele.estimatedDuration} hours`}
+                        {`Estimate time: ${chap.estimatedDuration} min`}
                       </Text>
                     </View>
 
@@ -144,21 +137,20 @@ const ToDoTab = () => {
                       // }
                       onPress={() => {
                         handleChapterSelect(
-                          ele,
-                          ele?.subjectId,
-                          ele?.unitId,
-                          ele?.chapterId,
-                          ele.chapterDesc
-                          // filterHomeWorkList[index]?.isWeak ? filterHomeWorkList[index]?.isWeak : ''
+                          chap,
+                          chap?.subjectId,
+                          chap?.unitId,
+                          chap?.chapterId,
+                          chap.chapterDesc
                         );
                       }}
                     >
                       <AntDesign name="arrowright" color={'#27D4FA'} size={20} />
                     </TouchableOpacity>
-                  </View>
+                  </TouchableOpacity>
 
-                  {ele.topics &&
-                    ele.topics.map((el, idx) => {
+                  {chap.topics &&
+                    chap.topics.map((el, idx) => {
                       let topicBackgroundColor;
                       let topicColor;
 
