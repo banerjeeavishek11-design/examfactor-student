@@ -58,9 +58,7 @@ const FinishDiagnosticsTestBottomSheet = (props) => {
   //   setfinishNEOJourneyBottomSheetVisible(false);
   // };
 
-  //   console.log('diagnosticsId',diagnosticsId)
   useEffect(() => {
-    // console.log('chapterId', chapterId);
     if (diagnosticsId && finishDiagnosticsTestBottomSheet) {
       getDiagnosticsResultById().catch(notifyMessage);
     }
@@ -333,7 +331,7 @@ const FinishDiagnosticsTestBottomSheet = (props) => {
                       width: 176,
                     },
                   ]}
-                  onPress={{ finishPractice }}
+                  onPress={finishPractice}
                   disabled={btnLoader}
                 >
                   {btnLoader ? (

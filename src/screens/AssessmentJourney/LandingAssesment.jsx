@@ -31,10 +31,10 @@ const ClassWork = () => {
   const [isLoading, setLoading] = useState(false);
   const [gradeId, setGradeId] = useState('');
   const [sectionId, setSectionId] = useState('');
+  const [alldata, setAllData] = useState([]);
   const [currentlyLiveData, setCurrentlyLiveData] = useState([]);
   const [completedData, setCompletedData] = useState([]);
   const [missedData, setMissedData] = useState([]);
-
 
   useFocusEffect(
     React.useCallback(() => {
@@ -62,6 +62,7 @@ const ClassWork = () => {
     };
     getClassWork(parameters)
       .then((res) => {
+        setAllData(res.data);
         const currentlyLive = res.data.filter((item) => item.groupTag === 'CURRENTLY LIVE');
         const completed = res.data.filter((item) => item.groupTag === 'COMPLETED');
         const missed = res.data.filter(
@@ -127,7 +128,13 @@ const ClassWork = () => {
             style={styles.loader}
             color={Colors.buttonBackgroundColor}
           />
+        ) : alldata == null || alldata.length === 0 ? (
+          // <View style={{ alignItems: 'center', justifyContent: 'center', backgroundColor: 'red' }}>
+          <Text style={{ color: 'white', fontSize: 16, textAlign: 'center', marginTop: '50%' }}>
+            Data Not Available
+          </Text>
         ) : (
+          // </View>
           <View>
             {currentlyLiveData?.length > 0 && (
               <View>
