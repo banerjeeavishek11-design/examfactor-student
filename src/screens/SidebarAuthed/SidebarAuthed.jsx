@@ -1,11 +1,11 @@
-import { StyleSheet, Text, View, Image, ImageBackground, Platform } from 'react-native';
+/* eslint-disable @typescript-eslint/no-unused-vars */
+import { StyleSheet, Text, View, Image, Platform } from 'react-native';
 import { Linking } from 'react-native';
 import React, { useState, useEffect } from 'react';
 import { DrawerContentScrollView, useDrawerStatus } from '@react-navigation/drawer';
 import { DrawerActions } from '@react-navigation/native';
 import { useTheme } from '../../hooks';
 import { Colors, Opacity } from '../../theme/Variables';
-import LinearGradient from 'react-native-linear-gradient';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import { TouchableOpacity } from 'react-native-gesture-handler';
 import { useNavigation } from '@react-navigation/native';
@@ -17,9 +17,7 @@ import appVersion from '../../../package.json';
 import { MMKV } from 'react-native-mmkv';
 
 import {
-  ReferandearnBottomsheet,
   RateUsBotttomSheet,
-  PrimaryGradient,
   CoinRedemptionBottomSheet,
   TermsAndConditions,
   SelectOptionBeforeMakePaymentBottomSheet,
@@ -28,44 +26,54 @@ import { getMyProfile } from '../../services/myProfileService';
 import { useSelector } from 'react-redux';
 import { getProductsData, getPurchasedProductList } from '../../services/productService';
 import { notifyMessage } from '../../utils/error-toast-API';
-import WebEngage from 'react-native-webengage';
 import { getMyPurchasedProducts } from '../../services/studentService';
-import { userLogOut } from '../../services/loginService';
-import moment from 'moment';
+// import { userLogOut } from '../../services/loginService';
 import { host, studentService } from '../../environment/Environment';
 import RNFetchBlob from 'rn-fetch-blob';
 import { generateUniqueFilename } from '../../utils/utility-methods';
 import Toast from 'react-native-toast-message';
 
-var webengage = new WebEngage();
+// var webengage = new WebEngage();
 
 const SidebarUnAuthed = (props) => {
   const { Fonts, Layout, Images } = useTheme();
   const navigation = useNavigation();
   const storage = new MMKV();
-  const userName = storage.getString('username');
-  const [referAndEarnBottomsheetVisible, setreferAndEarnBottomsheetVisible] = React.useState(false);
+  // const userName = storage.getString('username');
+  // const [referAndEarnBottomsheetVisible, setreferAndEarnBottomsheetVisible] = React.useState(false);
   const [coinRedemptionBottomSheetVisible, setCoinRedemptionBottomSheetVisible] = useState(false);
   const [rateUsBottomSheet, setRateUsBottomsheet] = useState(false);
   const [profile, setprofile] = useState();
-  const [planOptions, setPlansOptions] = useState([]);
-  const [loading, setLoading] = useState(false);
-  const [isLoading, setIsLoading] = useState(false);
-  const [makePaymentBottomSheetVisible, setmakePaymentBottomSheetVisible] = useState(false);
+  // const [planOptions, setPlansOptions] = useState([]);
+  // const [loading, setLoading] = useState(false);
+  // const [isLoading, setIsLoading] = useState(false);
+  // const [makePaymentBottomSheetVisible, setmakePaymentBottomSheetVisible] = useState(false);
   const [modalVisible, setModalVisible] = React.useState(false);
 
   const [productsPurchased, setProductsPurchased] = useState([]);
-  const [productList, setProductList] = React.useState([]);
+  // const [productList, setProductList] = React.useState([]);
   const [
     selectOptionBeforeMakePaymentBottomSheetVisible,
     setselectOptionBeforeMakePaymentBottomSheetVisibleVisible,
   ] = useState(false);
   const [studentId, setStudentId] = useState(null);
 
-  const getCoinFromRedux = useSelector((state) => state.coinStore.coinContainer);
+  // const getCoinFromRedux = useSelector((state) => state.coinStore.coinContainer);
+  const [firstname, setFirstName] = useState('');
+  const [lastName, setLastName] = useState('');
+  const [mobileNum, setMobileNum] = useState('');
+
   const selectedGoals = useSelector((state) => state.myGoalData.chooseMyGoalDataContainer);
 
   const isDrawerOpen = useDrawerStatus() === 'open';
+
+  useEffect(() => {
+    const showDetails = storage.getString('studentlogindetails');
+    const studentDetails = showDetails ? JSON.parse(showDetails) : null;
+    setFirstName(studentDetails?.firstName);
+    setLastName(studentDetails?.lastName);
+    setMobileNum(studentDetails?.mobileNumber);
+  }, []);
 
   useEffect(() => {
     if (isDrawerOpen) {
@@ -83,25 +91,25 @@ const SidebarUnAuthed = (props) => {
     navigation.navigate('ProfileDetails', { profile });
   };
 
-  const getMyProfileDetails = async () => {
-    const accessToken = await AsyncStorage.getItem('accessToken');
-    getMyProfile(accessToken)
-      .then((res) => {
-        setprofile(res.data);
-      })
-      .catch(async (error) => {
-        if (error.code === 'invalid_grant') {
-          navigation.reset({
-            index: 0,
-            routes: [{ name: 'Login' }],
-          });
-          await AsyncStorage.removeItem('accessToken');
-          notifyMessage('Login required');
-        } else {
-          notifyMessage('Something went wrong while fetching profile details');
-        }
-      });
-  };
+  // const getMyProfileDetails = async () => {
+  //   const accessToken = await AsyncStorage.getItem('accessToken');
+  //   getMyProfile(accessToken)
+  //     .then((res) => {
+  //       setprofile(res.data);
+  //     })
+  //     .catch(async (error) => {
+  //       if (error.code === 'invalid_grant') {
+  //         navigation.reset({
+  //           index: 0,
+  //           routes: [{ name: 'Login' }],
+  //         });
+  //         await AsyncStorage.removeItem('accessToken');
+  //         notifyMessage('Login required');
+  //       } else {
+  //         notifyMessage('Something went wrong while fetching profile details');
+  //       }
+  //     });
+  // };
 
   const getProductDetails = async () => {
     try {
@@ -110,9 +118,9 @@ const SidebarUnAuthed = (props) => {
       const productIds = purchasedProduct.data.map((val) => val.productId);
       if (productIds?.length) {
         const purchasedProductDetails = await getPurchasedProductList(accessToken, productIds);
-        setProductList(purchasedProductDetails.data.content);
+        // setProductList(purchasedProductDetails.data.content);
       } else {
-        setProductList([]);
+        // setProductList([]);
       }
       setProductsPurchased(purchasedProduct.data);
     } catch (error) {
@@ -123,7 +131,7 @@ const SidebarUnAuthed = (props) => {
           routes: [{ name: 'Login' }],
         });
         await AsyncStorage.removeItem('accessToken');
-        setLoading(false);
+        // setLoading(false);
         notifyMessage('Login required');
       } else {
         notifyMessage('Something went wrong while fetching product');
@@ -132,7 +140,7 @@ const SidebarUnAuthed = (props) => {
   };
 
   const loadPlans = async () => {
-    setLoading(true);
+    // setLoading(true);
     const accessToken = await AsyncStorage.getItem('accessToken');
     try {
       const res = await getProductsData(accessToken, {
@@ -151,11 +159,11 @@ const SidebarUnAuthed = (props) => {
           };
         })
         .filter((ele) => ele.productVisibility === 'YES');
-      setPlansOptions(plan);
-      setLoading(false);
+      // setPlansOptions(plan);
+      // setLoading(false);
     } catch (error) {
       console.log('product list error', error);
-      setLoading(false);
+      // setLoading(false);
       if (error?.response?.status === 401 || error.code === 'invalid_grant') {
         navigation.reset({
           index: 0,
@@ -165,7 +173,7 @@ const SidebarUnAuthed = (props) => {
         notifyMessage('Login required');
       } else {
         notifyMessage('Something went wrong while fetching prices');
-        setmakePaymentBottomSheetVisible(false);
+        // setmakePaymentBottomSheetVisible(false);
       }
     }
   };
@@ -227,6 +235,7 @@ const SidebarUnAuthed = (props) => {
     const fetchData = async () => {
       const id = await AsyncStorage.getItem('studentId');
       setStudentId(id);
+      console.log(studentId);
     };
 
     fetchData().catch(notifyMessage);
@@ -398,7 +407,7 @@ const SidebarUnAuthed = (props) => {
                     <Text
                       style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white }]}
                     >
-                    {userName}
+                      {firstname} {lastName}
                     </Text>
 
                     <Text
@@ -411,7 +420,7 @@ const SidebarUnAuthed = (props) => {
                     >
                       {/* {isPhoneNumber(studentId) ? "+91" : ""} {studentId} */}
                       {/* {profile?.email} */}
-                      +91 9876543210
+                      {'+91'} {mobileNum}
                     </Text>
                   </View>
                   <AntDesign name="right" size={20} style={{ marginLeft: '2%', color: 'white' }} />
@@ -1095,10 +1104,7 @@ const SidebarUnAuthed = (props) => {
             </TouchableOpacity>
           </View>
           <View>
-            <TouchableOpacity
-              style={{ marginVertical: 40 }}
-              onPress={() => logOut()}
-            >
+            <TouchableOpacity style={{ marginVertical: 40 }} onPress={() => logOut()}>
               <Text
                 style={[
                   Fonts.fontSizeLarge,
