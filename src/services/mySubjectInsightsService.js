@@ -15,3 +15,7 @@ export const mySubjectInsightScores = async (subjectId) => {
 export const mySumaryMockDetails = async () => {
   return await api.get(`${studentService}/v1/my-summary-report/mock`, {});
 };
+
+export const mySubjectInsightTimeSpent = async (subjectId) => {
+  return await api.get(`${studentService}/v1/my-subject-insight/time/spend/${subjectId}`, {});
+};

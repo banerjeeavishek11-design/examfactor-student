@@ -19,6 +19,7 @@ import ChapterInsightBarCard from '../../components/Card/ChapterInsightBarCard';
 import {
   mySubjectInsightDetails,
   mySubjectInsightScores,
+  mySubjectInsightTimeSpent,
 } from '../../services/mySubjectInsightsService';
 
 const storage = new MMKV();
@@ -33,11 +34,12 @@ const SubjectInsights = () => {
   const [getSubjectDetailsAfterClick, setGetSubjectDetailsAfterClick] = useState();
 
   const [selectSubjectInsightDetails, setSelectSubjectInsightDetails] = useState();
+  const [timeSpentData, setTimespentData] = useState();
   const [allBookmarkedQuestionsDetails, setAllBookmarkedQuestionsDetails] = useState();
   const [isLoading, setIsLoading] = useState(true);
   const [mySubjectInsight, setMySubjectInsight] = useState();
-  const [subjectCodeForGetBookmarkData, setSubjectCodeForGetBookmarkData] = useState();
-  const [mockSummaryData, setMockSummaryData] = useState([]);
+  /* const [subjectCodeForGetBookmarkData, setSubjectCodeForGetBookmarkData] = useState();
+  const [mockSummaryData, setMockSummaryData] = useState([]); */
   const [studentIdDetails, setSudentIdDetails] = useState(null);
   const [selectedSubject, setSelectedSubject] = useState(null);
   const [getchaptersStatusInfo, setgetChaptersStatusInfo] = useState(null);
@@ -54,9 +56,8 @@ const SubjectInsights = () => {
       const selectedSub = subjectData.find((sd) => sd.subjectId === incomingSubjectId);
 
       /* console.log('incomingSubjectId', subjectData, incomingSubjectId); */
-      getSubjectInsightsDetails(selectedSub?.subjectId || subjectData[0].subjectId).catch(
-        notifyMessage
-      );
+      getSubjectInsightsDetails(selectedSub?.subjectId || subjectData[0].subjectId);
+      getSubjectInsightsTimeSpent(selectedSub?.subjectId || subjectData[0].subjectId);
       getBookmarkQuestions(selectedSub?.subjectId || subjectData[0].subjectId);
       setSelectedSubject(selectedSub || subjectData[0]);
       mySubjectInsightScores(selectedSub?.subjectId || subjectData[0].subjectId)
@@ -72,9 +73,10 @@ const SubjectInsights = () => {
     navigation.goBack();
   };
 
-  const handleButtonPress = async (subject, index) => {
+  const handleButtonPress = (subject, index) => {
     // setGetSubjectDetailsAfterClick(subject);
-    await getSubjectInsightsDetails(subject?.subjectId);
+    getSubjectInsightsDetails(subject?.subjectId);
+    getSubjectInsightsTimeSpent(subject?.subjectId);
     getBookmarkQuestions(subject?.subjectId);
     setSelectedSubject(subject);
     // setSubjectCodeForGetBookmarkData(subject?.subjectId);
@@ -86,11 +88,11 @@ const SubjectInsights = () => {
     }
   };
 
-  const getSubjectInsightsDetails = async (subjectCode) => {
+  const getSubjectInsightsDetails = (subjectCode) => {
     if (subjectCode) {
       setIsLoading(true);
       const accessToken = storage.getString('access_token');
-      await subjectInsightDetails(accessToken, subjectCode)
+      subjectInsightDetails(accessToken, subjectCode)
         .then((res) => {
           setgetChaptersStatusInfo(res.data?.summary?.chaptersStatusInfo || null);
           setSelectSubjectInsightDetails(res.data);
@@ -98,6 +100,22 @@ const SubjectInsights = () => {
         })
         .catch((error) => {
           setIsLoading(false);
+          notifyMessage('Something went wrong', error);
+        });
+    }
+  };
+
+  const getSubjectInsightsTimeSpent = (subjectCode) => {
+    if (subjectCode) {
+      setIsLoading(true);
+      mySubjectInsightTimeSpent(subjectCode)
+        .then((res) => {
+          setTimespentData(res.data || null);
+          setIsLoading(false);
+        })
+        .catch((error) => {
+          setIsLoading(false);
+          setTimespentData(null);
           notifyMessage('Something went wrong', error);
         });
     }
@@ -161,15 +179,18 @@ const SubjectInsights = () => {
   };
   // const formattedAccuracy = selectSubjectInsightDetails?.accuracyPercentage.toFixed(2);
   // const formattedTestTaken = selectSubjectInsightDetails?.noOfTestsTaken.toFixed(0);
-  const {
-    // noOfChapters,
-    // chapterCompletedCount,
-    // strongAreaCount,
-    // weakAreaCount,
-    currentWeekTimeSpent: thisWeek,
+  /* const { */
+  // noOfChapters,
+  // chapterCompletedCount,
+  // strongAreaCount,
+  // weakAreaCount,
+  /* currentWeekTimeSpent: thisWeek,
     previousWeekTimeSpent: lastWeek,
     peersTimeSpent: peers,
-  } = selectSubjectInsightDetails?.summary || {};
+  } = selectSubjectInsightDetails?.summary || {}; */
+  const thisWeek = timeSpentData?.thisWeek?.timeSpent;
+  const lastWeek = timeSpentData?.lastWeek?.timeSpent;
+  const peers = timeSpentData?.peers?.timeSpent;
   // const formattedChapters = `${chapterCompletedCount}/${noOfChapters}`;
   // const chaptersStatusInfo = selectSubjectInsightDetails?.summary?.chaptersStatusInfo || [];
   const maxTime = Math.max(thisWeek || 0, lastWeek || 0, peers || 0);

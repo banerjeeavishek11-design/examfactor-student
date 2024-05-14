@@ -4,7 +4,7 @@ import React, { useEffect, useState } from 'react';
 import { Divider } from 'react-native-paper';
 import { Colors, Opacity } from '../../theme/Variables';
 import { useTheme } from '../../hooks';
-import { useDispatch, useSelector } from 'react-redux';
+import { useDispatch } from 'react-redux';
 import { useNavigation } from '@react-navigation/native';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import { useRoute } from '@react-navigation/native';
@@ -385,7 +385,7 @@ const Report = () => {
                     <Text
                       style={[Fonts.fontSizeTiny, Fonts.fontWeightTiny, { color: Colors.white }]}
                     >
-                      {reportDetailsData?.percentile || ''}
+                      {reportDetailsData?.percentile || '-'}
                     </Text>
                   </View>
                 </View>

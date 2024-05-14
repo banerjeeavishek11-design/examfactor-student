@@ -35,6 +35,7 @@ const AssessmentInsights = () => {
           id: res.id,
           assessmentId: res.assessmentId,
           testEndTimeStamp: res.testEndTimeStamp,
+          accuracy: res.accuracy,
         };
       });
     return {
@@ -195,7 +196,7 @@ const AssessmentInsights = () => {
                               { color: Colors.white },
                             ]}
                           >
-                            {Math.round(item?.percentage * 100) / 100 || '0.00'}%
+                            {Math.round(item?.accuracy * 100) / 100 || '0.00'}%
                           </Text>
                         </View>
                         <View style={styles.line} />
