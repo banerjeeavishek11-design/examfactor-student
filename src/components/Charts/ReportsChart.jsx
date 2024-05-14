@@ -26,7 +26,8 @@ const ReportsChart = () => {
   const questionStatus = {
     correct: correct,
     incorrect: inCorrect,
-    unAttemptedCount: unAttemptedCount,
+    // unAttemptedCount: unAttemptedCount,
+    unAttemptedCount: 0,
     notVisited: notVisited || 0.000000000001,
   };
   const totalQuestions = Object.values(questionStatus).reduce((sum, value) => sum + value, 0);
@@ -197,7 +198,8 @@ const ReportsChart = () => {
               },
             ]}
           >
-            Unattempted ({viewReportDetails?.unAttemptedCount || 0})
+            {/* Unattempted ({viewReportDetails?.unAttemptedCount || 0}) */}
+            Unattempted (0)
           </Text>
         </View>
 
@@ -224,7 +226,7 @@ const ReportsChart = () => {
               },
             ]}
           >
-            Not visited {notVisited || 0}
+            Not visited ({notVisited || 0})
           </Text>
         </View>
       </View>
