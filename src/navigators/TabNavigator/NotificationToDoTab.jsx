@@ -5,6 +5,7 @@ import AntDesign from 'react-native-vector-icons/AntDesign';
 import { Colors } from '../../theme/Variables';
 import { useSelector } from 'react-redux';
 import { ActivityIndicator } from 'react-native';
+import { useNavigation } from '@react-navigation/native';
 
 const NotificationToDoTab = () => {
   const { Layout, Fonts } = useTheme();
@@ -14,6 +15,8 @@ const NotificationToDoTab = () => {
   const [todayData, setTodayData] = useState([]);
   const [yesterdayData, setYesterdayData] = useState([]);
   const [earlierData, setEarlierData] = useState([]);
+
+  const navigation = useNavigation();
 
   const chapterToDoData = useSelector((state) => {
     return state?.notiChapterDetailsToDoSlice?.notiChapterDetailsToDo;
@@ -33,6 +36,7 @@ const NotificationToDoTab = () => {
     const storeTodayData = [];
     const storeYesData = [];
     const storeEarData = [];
+
     if (chapterToDoData?.length > 0) {
       chapterToDoData.forEach((masterItem) => {
         const newTopicListForToday = [];
@@ -40,14 +44,17 @@ const NotificationToDoTab = () => {
         const newTopicListForEarlier = [];
 
         notiFilterHomeWorkData.forEach((hwItem) => {
-          const newTopic = masterItem.topics.find((topic) => topic.topicId === hwItem.topicId);
-
-          if (hwItem?.notificationLevel === 'TODAY') {
-            newTopicListForToday.push(newTopic);
-          } else if (hwItem?.notificationLevel === 'YESTERDAY') {
-            newTopicListForYes.push(newTopic);
-          } else {
-            newTopicListForEarlier.push(newTopic);
+          if (masterItem.chapterId === hwItem.chapterId && hwItem.topicId) {
+            const newTopic = masterItem?.topics?.find(
+              (topic) => topic?.topicId === hwItem?.topicId
+            );
+            if (hwItem?.notificationLevel === 'TODAY') {
+              newTopicListForToday.push(newTopic);
+            } else if (hwItem?.notificationLevel === 'YESTERDAY') {
+              newTopicListForYes.push(newTopic);
+            } else {
+              newTopicListForEarlier.push(newTopic);
+            }
           }
         });
 
@@ -83,6 +90,17 @@ const NotificationToDoTab = () => {
   const getAssignmentTag = (targetId) => {
     const foundItem = filterHomeWorkList.find((item) => item.topicId === targetId);
     return foundItem ? foundItem.assignmentTag : 'Assignment tag not found';
+  };
+
+  const handleChapterSelect = (chaperDetails, subjectId, unitId, chapterId, chapterName) => {
+    navigation.navigate('CurrentChapters', {
+      // chapterId: chapter.chapterid,
+      chaperDetails,
+      subjectId,
+      unitId,
+      chapterId,
+      chapterName,
+    });
   };
 
   return (
@@ -184,7 +202,17 @@ const NotificationToDoTab = () => {
                                 </Text>
                               </View>
 
-                              <TouchableOpacity>
+                              <TouchableOpacity
+                                onPress={() => {
+                                  handleChapterSelect(
+                                    ele,
+                                    ele?.subjectId,
+                                    ele?.unitId,
+                                    ele?.chapterId,
+                                    ele.chapterDesc
+                                  );
+                                }}
+                              >
                                 <AntDesign name="arrowright" color={'#27D4FA'} size={20} />
                               </TouchableOpacity>
 

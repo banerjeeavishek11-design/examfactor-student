@@ -64,7 +64,7 @@ const EditProfileDetailsBottomSheet = (props) => {
       const formattedDate = profile.dob ? moment(profile.dob).format('DD-MM-YYYY') : '';
       setSelectedDate(formattedDate);
       setFormValues({
-        fullName: profile.firstName + profile?.lastName || '',
+        fullName: profile.firstName || '' + profile?.lastName || '',
         dob: formattedDate || '',
         gender: profile.gender || '',
         email: profile.emailId || '',

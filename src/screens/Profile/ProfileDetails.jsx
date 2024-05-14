@@ -848,7 +848,7 @@ const ProfileDetails = () => {
                       ]}
                     >
                       {/* {profile?.academic?.school || '--'} */}
-                      DAV Centenary Public School, Rohtak
+                      ---
                     </Text>
                   </View>
                 </View>
@@ -875,7 +875,7 @@ const ProfileDetails = () => {
                     style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}
                   >
                     {/* {profile?.academic?.coachingClass || '--'} */}
-                    Aakash Institute
+                    ---
                   </Text>
                 </View>
                 <Divider style={{ marginTop: '4%' }} />
@@ -901,7 +901,7 @@ const ProfileDetails = () => {
                     style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}
                   >
                     {/* {profile?.academic?.targetYear || '--'} */}
-                    2023
+                    ---
                   </Text>
                 </View>
                 <Divider style={{ marginTop: '4%' }} />
@@ -927,7 +927,7 @@ const ProfileDetails = () => {
                     style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}
                   >
                     {/* {profile?.academic?.currentGrade || '--'} */}
-                    12th
+                    ---
                   </Text>
                 </View>
               </View>
