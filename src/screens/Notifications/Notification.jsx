@@ -17,17 +17,19 @@ import { getChapterDetails } from '../../services/getChapterService';
 import { setNotiChapterDetailsToDo } from '../../store/notiChapterDetailsToDo';
 import { setNotiChapterDetailsCompleted } from '../../store/notiChapterDetailsCompleted';
 import { setNotiHomeWorkData } from '../../store/notiHomeworkData';
+import { getNotificationApi } from '../../services/notificationService';
+import { getClassWork } from '../../services/getClassWorkService';
 
 const Tab = createMaterialTopTabNavigator();
-const S = StyleSheet.create({
-  container: {
-    flexDirection: 'row',
-    backgroundColor: 'black',
-    alignItems: 'center',
-    marginTop: '5%',
-    width: '100%',
-  },
-});
+// const S = StyleSheet.create({
+//   container: {
+//     flexDirection: 'row',
+//     backgroundColor: 'black',
+//     alignItems: 'center',
+//     marginTop: '5%',
+//     width: '100%',
+//   },
+// });
 const storage = new MMKV();
 
 const Notification = (props) => {
@@ -45,6 +47,9 @@ const Notification = (props) => {
 
   const [storeInitialChapterData, setStoreInitialChapterData] = useState([]);
   const [homeWorkFilteredData, setFilteredData] = useState([]);
+  const [gradeId, setGradeId] = useState('');
+  const [sectionId, setSectionId] = useState('');
+  const [subjectIdIni, setSubjectIdIni] = useState('');
 
   // useEffect(() => {
   //   if (selectedSubject?.subjectId)
@@ -53,9 +58,19 @@ const Notification = (props) => {
   useEffect(() => {
     const showDetails = storage.getString('studentlogindetails');
     const subjectDetails = showDetails ? JSON.parse(showDetails) : null;
-    setSubjectList(subjectDetails?.subjectList);
+    // setSubjectList([
+    //   { displaySeq: '0', active: true, name: 'All', subjectId: '' },
+    //   ...(subjectDetails && subjectDetails.subjectList ? subjectDetails.subjectList : []),
+    // ]);
+    setSubjectList(subjectDetails.subjectList);
     setSelectedSubject(subjectDetails?.subjectList[0]?.name);
     getChapter(subjectDetails?.subjectList[0]?.subjectId);
+    setSubjectIdIni(subjectDetails?.subjectList[0]?.subjectId);
+    // getClassWorkDetails(subjectDetails?.subjectList[0]?.subjectId);
+
+    setGradeId(subjectDetails?.gradeId);
+    setSectionId(subjectDetails?.partnerSectionId);
+    getNotification();
   }, []);
 
   //filtering the data by subject Id
@@ -89,10 +104,9 @@ const Notification = (props) => {
     });
 
     dispatch(setNotiChapterDetailsToDo(storeChapterIdFilterDataToDo));
-    dispatch(setNotiChapterDetailsCompleted(storeChapterIdFilterDataCompleted));
     dispatch(setNotiHomeWorkData(homeWorkFilteredData));
     // setActualFilterData(storeChapterIdFilterDataToDo);
-  }, [homeWorkFilteredData]);
+  }, [homeWorkFilteredData, storeInitialChapterData]);
 
   //get chapter by subject
   const getChapter = (subjectId) => {
@@ -100,13 +114,11 @@ const Notification = (props) => {
     dispatch(setLoader(true));
     getChapterDetails(accessToken, subjectId)
       .then((res) => {
-        getHomeWorkDetails();
+        getHomeWorkDetails(subjectId);
         setStoreInitialChapterData(res.data.chapters);
         // dispatch(setChapterDetails(res.data.chapters));
-        // getHomeWorkDetails(subjectId);
         dispatch(setLoader(false));
         // storage.set('chapterDetails', JSON.stringify(res.data.chapters));
-        // getHomeWorkDetails(subjectId);
       })
       .catch((error) => {
         notifyMessage('Something Went Wrong', error);
@@ -120,12 +132,46 @@ const Notification = (props) => {
       // status: status,
       // chapterId: chapterId,
       // topicId: topicId,
-      notification: true,
+      // notification: true,
     };
     const accessToken = storage.getString('access_token');
     getHomeWork(accessToken, params)
       .then((res) => {
         setFilteredData(res.data);
+      })
+      .catch((error) => {
+        notifyMessage('Something Went Wrong', error);
+      });
+  };
+
+  //notification
+  const getNotification = () => {
+    const accessToken = storage.getString('access_token');
+    getNotificationApi(accessToken)
+      .then((res) => {
+        console.log('noti 55 ', res.data);
+      })
+      .catch((error) => {
+        notifyMessage('Something Went Wrong', error);
+      });
+  };
+
+  const getClassWorkDetails = (subjectId) => {
+    const params = {
+      subjectId: subjectId,
+      // status: status,
+      // chapterId: chapterId,
+      // topicId: topicId,
+      // notification: true,
+      // status: 'INPROGRESS',
+      gradeId: gradeId,
+      sectionId: sectionId,
+    };
+    getClassWork(params)
+      .then((res) => {
+        // console.log('classwork', res.data);
+        // dispatch(setNotiChapterDetailsToDo(res.data));
+        dispatch(setNotiChapterDetailsCompleted(res.data));
       })
       .catch((error) => {
         notifyMessage('Something Went Wrong', error);
@@ -193,6 +239,7 @@ const Notification = (props) => {
                 onPress={() => {
                   setSelectedSubject(subject?.name);
                   getChapter(subject?.subjectId);
+                  getClassWorkDetails(subject?.subjectId);
                 }}
               >
                 <Text
@@ -229,6 +276,7 @@ const Notification = (props) => {
               }}
               onPress={() => {
                 setSelectedTab('Home Work');
+                props.navigation.jumpTo('NotificationToDoTab');
               }}
             >
               <Text
@@ -251,6 +299,8 @@ const Notification = (props) => {
               }}
               onPress={() => {
                 setSelectedTab('Class Work');
+                getClassWorkDetails(subjectIdIni);
+                props.navigation.jumpTo('NotificationCompletedTab');
               }}
             >
               <Text
@@ -269,7 +319,7 @@ const Notification = (props) => {
         </View>
 
         {/* TopTabNavigatorCode */}
-        <View
+        {/* <View
           style={{
             alignItems: 'center',
           }}
@@ -340,7 +390,7 @@ const Notification = (props) => {
               </Text>
             </Pressable>
           </View>
-        </View>
+        </View> */}
         {/* TopTabNavigatorCode */}
       </View>
     </View>
