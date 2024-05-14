@@ -153,7 +153,7 @@ const ChapterInsightBarCard = ({
                         fontSize: axisLabelFontSize,
                       }}
                     >
-                      {maxValue > 1 ? label.toFixed(1) : label.toFixed(0)}
+                      {maxValue < 2 ? label.toFixed(1) : label.toFixed(0)}
                     </Text>
                   </View>
                 );
