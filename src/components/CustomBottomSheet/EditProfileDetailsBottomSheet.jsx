@@ -64,7 +64,7 @@ const EditProfileDetailsBottomSheet = (props) => {
       const formattedDate = profile.dob ? moment(profile.dob).format('DD-MM-YYYY') : '';
       setSelectedDate(formattedDate);
       setFormValues({
-        fullName: profile.firstName + profile?.lastName || '',
+        fullName: profile.firstName || '' + profile?.lastName || '',
         dob: formattedDate || '',
         gender: profile.gender || '',
         email: profile.emailId || '',
@@ -83,6 +83,7 @@ const EditProfileDetailsBottomSheet = (props) => {
     };
     const accessToken = storage.getString('access_token');
     // const accessToken = await AsyncStorage.getItem('accessToken');
+    console.log(dataToSend, 'dataToSend');
     await editMyProfile(accessToken, dataToSend)
       .then((res) => {
         console.log('submit res', res.data);
