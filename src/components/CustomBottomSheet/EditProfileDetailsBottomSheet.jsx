@@ -83,7 +83,6 @@ const EditProfileDetailsBottomSheet = (props) => {
     };
     const accessToken = storage.getString('access_token');
     // const accessToken = await AsyncStorage.getItem('accessToken');
-    console.log(dataToSend, 'dataToSend');
     await editMyProfile(accessToken, dataToSend)
       .then((res) => {
         console.log('submit res', res.data);
