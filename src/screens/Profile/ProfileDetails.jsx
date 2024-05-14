@@ -39,6 +39,7 @@ const ProfileDetails = () => {
     const showDetails = storage.getString('studentlogindetails');
     const subjectDetails = showDetails ? JSON.parse(showDetails) : null;
     setStudentDetails(subjectDetails);
+    setprofile(subjectDetails);
   }, []);
 
   const goToProfileScreen = () => {
