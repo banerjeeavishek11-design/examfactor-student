@@ -43,6 +43,7 @@ const SubjectInsights = () => {
   const [getchaptersStatusInfo, setgetChaptersStatusInfo] = useState(null);
   const [chapterScoreMap, setChapterScoreMap] = useState({});
 
+  // console.log("chapterScoreMap", chapterScoreMap);
   useFocusEffect(
     React.useCallback(() => {
       const showDetails = storage.getString('studentlogindetails');
