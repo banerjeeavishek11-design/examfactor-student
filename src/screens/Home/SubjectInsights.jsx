@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
-import { StyleSheet, Text, View, Image, ScrollView } from 'react-native';
+import { StyleSheet, Text, View, Image, ScrollView, Platform, Dimensions } from 'react-native';
 import { TouchableOpacity } from 'react-native-gesture-handler';
 import React, { useState, useRef } from 'react';
 import { SubjectPreparednessCard } from '../../components';
@@ -249,7 +249,7 @@ const SubjectInsights = () => {
                         },
                       ]}
                       onPress={() => {
-                        handleButtonPress(subject, _ind).catch(notifyMessage);
+                        handleButtonPress(subject, _ind);
                       }}
                     >
                       <Text
@@ -291,9 +291,10 @@ const SubjectInsights = () => {
               ]}
               labels={chaptersStatusInfo.map((cs, idx) => `C${idx + 1}`)}
               colors={[['#7af4fc', '#27d4fa']]}
-              width={300}
-              height={200}
-              borderRadius={3}
+              width={Dimensions.get('window').width - 30}
+              otherStyles={{ borderRadius: 6, marginTop: '4%', paddingTop: 30 }}
+              barBorderRadius={3}
+              height={220}
               xAxisTitle={'Chapters'}
               yAxisTitle={'Achievable Score %'}
             />
