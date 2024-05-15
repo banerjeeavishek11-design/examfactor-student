@@ -20,9 +20,9 @@ const NotificationCompletedTab = () => {
 
   // const [filterHomeWorkList, setFilterHomeWorkList] = useState([]);
 
-  const [currentlyLiveData, setCurrentlyLiveData] = useState([]);
-  const [completedData, setCompletedData] = useState([]);
-  const [missedData, setMissedData] = useState([]);
+  const [yesterdayData, setYesterdayData] = useState([]);
+  const [todayData, setTodayData] = useState([]);
+  const [tomorrowData, setTomorrowData] = useState([]);
   const [allData, setAllData] = useState([]);
 
   const navigation = useNavigation();
@@ -45,15 +45,14 @@ const NotificationCompletedTab = () => {
 
   useEffect(() => {
     setAllData(classWorkData);
+    console.log('getting classwork data', classWorkData);
 
-    const currentlyLive = classWorkData.filter((item) => item.groupTag === 'CURRENTLY LIVE');
-    const completed = classWorkData.filter((item) => item.groupTag === 'COMPLETED');
-    const missed = classWorkData.filter(
-      (item) => item.groupTag !== 'CURRENTLY LIVE' && item.groupTag !== 'COMPLETED'
-    );
-    setCurrentlyLiveData(currentlyLive);
-    setCompletedData(completed);
-    setMissedData(missed);
+    const yesterData = classWorkData.filter((item) => item.notificationLevel === 'YESTERDAY');
+    const todayData = classWorkData.filter((item) => item.groupTag === 'TODAY');
+    const tomorrowData = classWorkData.filter((item) => item.groupTag === 'TOMORROW');
+    setYesterdayData(yesterData);
+    setTodayData(todayData);
+    setTomorrowData(tomorrowData);
   }, [classWorkData]);
 
   useEffect(() => {
@@ -126,7 +125,7 @@ const NotificationCompletedTab = () => {
           </View>
         ) : (
           <View>
-            {currentlyLiveData?.length > 0 && (
+            {yesterdayData?.length > 0 && (
               <View>
                 <Text
                   style={[
@@ -135,10 +134,10 @@ const NotificationCompletedTab = () => {
                     { color: Colors.streakTextColor },
                   ]}
                 >
-                  CURRENTLY LIVE
+                  Yesterday
                 </Text>
                 <View>
-                  {currentlyLiveData.map((item, index) => {
+                  {yesterdayData.map((item, index) => {
                     return (
                       <TouchableOpacity
                         key={index}
@@ -152,6 +151,7 @@ const NotificationCompletedTab = () => {
                             borderRadius: 14,
                             marginTop: '3%',
                             marginBottom: '2%',
+                            paddingRight: '2%',
                           },
                         ]}
                         onPress={() =>
@@ -193,7 +193,7 @@ const NotificationCompletedTab = () => {
               </View>
             )}
 
-            {completedData?.length > 0 && (
+            {todayData?.length > 0 && (
               <View style={{ marginTop: '5%' }}>
                 <Text
                   style={[
@@ -202,10 +202,10 @@ const NotificationCompletedTab = () => {
                     { color: Colors.streakTextColor },
                   ]}
                 >
-                  COMPLETED
+                  Today
                 </Text>
                 <View>
-                  {completedData.map((item, index) => {
+                  {todayData.map((item, index) => {
                     return (
                       <View
                         key={index}
@@ -269,7 +269,7 @@ const NotificationCompletedTab = () => {
               </View>
             )}
 
-            {missedData?.length > 0 && (
+            {tomorrowData?.length > 0 && (
               <View style={{ marginTop: '5%' }}>
                 <Text
                   style={[
@@ -278,10 +278,10 @@ const NotificationCompletedTab = () => {
                     { color: Colors.streakTextColor },
                   ]}
                 >
-                  MISSED CLASS WORK
+                  Tomorrow
                 </Text>
                 <View>
-                  {missedData.map((item, index) => {
+                  {tomorrowData.map((item, index) => {
                     return (
                       <View
                         key={index}
