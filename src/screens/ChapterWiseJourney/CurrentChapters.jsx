@@ -76,7 +76,7 @@ const CurrentChapters = () => {
   const [strongAreaData, setStrongAreaData] = useState([]);
   const [categoryId, setCategoryId] = useState(null);
   const [gradeId, setGradeID] = useState(null);
-  const [practiceProgress, setPracticeProgress] = useState([]);
+  const [practiceProgress, setPracticeProgress] = useState({});
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const [practiceState, setPracticeState] = useState('');
 
@@ -153,7 +153,13 @@ const CurrentChapters = () => {
         if (progressData.data.content[0]?.state === 'COMPLETED') {
           setBtnText('RESTART PRACTICE');
         }
-        setPracticeProgress(progressData.data.content[0]?.practiceSubTopics || []);
+        const pst = progressData.data.content[0]?.practiceSubTopics || [];
+        const subTopicMap = pst.reduce((acc, cur) => {
+          acc[cur.subTopicId] = { completed: cur.completed, passed: cur.passed };
+          return acc;
+        }, {});
+
+        setPracticeProgress(subTopicMap || {});
         setSelectedTopics(progressData.data.content[0]?.selectedTopicIds || []);
       }
       setLoading(false);
@@ -528,6 +534,7 @@ const CurrentChapters = () => {
                             handleCheckbox={handleCheckbox}
                             handleReset={handleReset}
                             filterWeakCheck={filterWeakCheck}
+                            practiceProgress={practiceProgress}
                           />
                         </View>
                       );

@@ -30,7 +30,6 @@ const FinishAssessmentBottomSheet = (props) => {
     setFinishAssessmentBottomSheet(false);
   };
   const [loading, setLoading] = useState(true);
-
   useEffect(() => {
     if (finishAssessmentBottomSheet && sectionQustions) {
       setTimeout(() => {

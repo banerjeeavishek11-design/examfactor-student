@@ -1,3 +1,4 @@
+/* eslint-disable indent */
 import React, { useEffect, useState } from 'react';
 import { View, Text } from 'react-native';
 import { Svg, Path } from 'react-native-svg';
@@ -6,10 +7,11 @@ import { useTheme } from '../../hooks';
 import { useSelector } from 'react-redux';
 
 const ReportsChart = () => {
-  const { Layout, Images, Fonts } = useTheme();
+  const { Layout, /*  Images, */ Fonts } = useTheme();
   const viewReportDetails = useSelector((state) => state.viewReportData.viewReportContainer);
   const [correct, setCorrect] = useState('');
   const [inCorrect, setIncorrect] = useState('');
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const [unAttemptedCount, setUnAttemptedCount] = useState('');
   const [notVisited, setNotVisited] = useState('');
 
@@ -26,7 +28,8 @@ const ReportsChart = () => {
   const questionStatus = {
     correct: correct,
     incorrect: inCorrect,
-    unAttemptedCount: unAttemptedCount,
+    // unAttemptedCount: unAttemptedCount,
+    unAttemptedCount: 0,
     notVisited: notVisited || 0.000000000001,
   };
   const totalQuestions = Object.values(questionStatus).reduce((sum, value) => sum + value, 0);
@@ -71,11 +74,11 @@ const ReportsChart = () => {
             M ${startX} ${startY}
             A ${radius} ${radius} 0 ${largeArcFlag} 1 ${endX} ${endY}
             L ${centerX + Math.cos(endAngle) * (radius - strokeWidth)} ${
-  centerY + Math.sin(endAngle) * (radius - strokeWidth)
-}
+              centerY + Math.sin(endAngle) * (radius - strokeWidth)
+            }
             A ${radius - strokeWidth} ${radius - strokeWidth} 0 ${largeArcFlag} 0 ${
-  centerX + Math.cos(startAngle) * (radius - strokeWidth)
-} ${centerY + Math.sin(startAngle) * (radius - strokeWidth)}
+              centerX + Math.cos(startAngle) * (radius - strokeWidth)
+            } ${centerY + Math.sin(startAngle) * (radius - strokeWidth)}
             Z
           `;
 
@@ -197,7 +200,8 @@ const ReportsChart = () => {
               },
             ]}
           >
-            Unattempted ({viewReportDetails?.unAttemptedCount || 0})
+            {/* Unattempted ({viewReportDetails?.unAttemptedCount || 0}) */}
+            Unattempted (0)
           </Text>
         </View>
 
@@ -224,7 +228,7 @@ const ReportsChart = () => {
               },
             ]}
           >
-            Not visited {notVisited || 0}
+            Not visited ({notVisited || 0})
           </Text>
         </View>
       </View>

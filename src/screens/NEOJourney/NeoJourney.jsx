@@ -354,7 +354,7 @@ const NeoJourney = () => {
             </TouchableOpacity>
           </View>
           <ScrollView ref={scrollViewRef} horizontal={true} showsHorizontalScrollIndicator={false}>
-            <View style={[Layout.row, { marginTop: '2%', marginBottom: '2%' }]}>
+            <View style={[Layout.row, { marginTop: '3%', marginBottom: '3%' }]}>
               {subjectDetails &&
                 subjectDetails.map((subject, index) => (
                   <TouchableOpacity
@@ -414,7 +414,7 @@ const NeoJourney = () => {
                 </TouchableOpacity>
               </View>
             ) : (
-             null
+              null
             )
           )}
 
@@ -428,10 +428,12 @@ const NeoJourney = () => {
       ) : (
         (filteredUnits == null || filteredUnits.length === 0) ? (
           <View style={{ flex: 1, alignItems: 'center' }}>
-          <Text style={{ color: 'white', fontSize: 16 }}>Data Not Available</Text>
-        </View>
+            <Text style={[
+              Fonts.fontSizeTiny,
+              Fonts.fontWeightLarge,{color:'white',marginTop:'55%'}]}>Data Not Available</Text>
+          </View>
         ) : (
-          <ScrollView style={{ marginTop: '4%' }}>
+          <ScrollView>
             <View style={[Layout.paddingForFullScreen]}>
               <View
                 style={[

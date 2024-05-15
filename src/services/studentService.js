@@ -30,14 +30,14 @@ export const getReferralDetails = async () => {
 };
 
 export const getLeaderBoardDetails = async (
-  token,
+  accessToken,
   studentId,
-  studentScrore,
+  score,
   topLimit,
-  assessmentId
+  assessmentIdForLeaderBoard
 ) => {
   return await api.get(
-    `${studentService}/v1/my-assessments/leaderboard/${studentId}/${studentScrore}/${topLimit}/${assessmentId}`,
+    `${studentService}/v1/my-classWork/leaderboard/${studentId}/${score}/${topLimit}/${assessmentIdForLeaderBoard}`,
     {}
   );
 };

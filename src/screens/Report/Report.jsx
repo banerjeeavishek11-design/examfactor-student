@@ -14,25 +14,29 @@ import { notifyMessage } from '../../utils/error-toast-API';
 import { MMKV } from 'react-native-mmkv';
 import { getViewReportByStudentClassWorkId } from '../../services/reportQuestionService';
 import { showViewReport } from '../../store/viewReportData';
+import { getLeaderBoardDetails } from '../../services/studentService';
 const storage = new MMKV();
 
 const Report = () => {
   const { Layout, Images, Fonts } = useTheme();
+  const studentloginAlldetails = storage.getString('studentlogindetails');
+  const studentAllDetails = studentloginAlldetails ? JSON.parse(studentloginAlldetails) : '';
   const navigation = useNavigation();
   const route = useRoute();
   const dispatch = useDispatch();
   const { /* sessionId, assessmentId, */ totalTime, studentClassWorkId } = route.params || {};
   const [isLoading, setIsLoading] = useState(true);
   const [reportDetailsData, setReportDetailsData] = useState([]);
-  // const [leaderBoardDetails, setLeaderBoardDetails] = useState([]);
+  const [leaderBoardDetails, setLeaderBoardDetails] = useState([]);
   // const [studentId, setStudentId] = useState(null);
   // const [scoreFromProduct, setScoreFromProduct] = useState();
   // const [studentIdIndex, setStudentIdIndex] = useState();
-  // const [specificStudentId, setSpecificStudentId] = useState();
+  const [specificStudentId, setSpecificStudentId] = useState();
 
   // const getSubmittedData = useSelector(
   //   (state) => state.assessmentSubmitData.getAssessmentSubmitData
   // );
+
   useEffect(() => {
     getReportDetails();
   }, [studentClassWorkId]);
@@ -44,6 +48,11 @@ const Report = () => {
       .then((res) => {
         dispatch(showViewReport(res.data));
         setReportDetailsData(res.data);
+        getLeaderBoardDetailsByAssessmentId(
+          res?.data?.score,
+          res?.data?.fullMark,
+          res?.data?.assessmentId
+        ).catch(notifyMessage);
         setIsLoading(false);
       })
       .catch((error) => {
@@ -53,92 +62,51 @@ const Report = () => {
             index: 0,
             routes: [{ name: 'Login' }],
           });
-          // AsyncStorage.removeItem('accessToken');
           notifyMessage('Login required');
         } else {
           notifyMessage('Something went wrong while Featching ReportDetails');
         }
       });
   };
+  const getLeaderBoardDetailsByAssessmentId = async (studentscore, fullMarks, assessmentId) => {
+    setIsLoading(true);
+    const accessToken = storage.getString('access_token');
+    const studentId = studentAllDetails?.id;
+    const score = studentscore;
+    const topLimit = fullMarks;
+    const assessmentIdForLeaderBoard = assessmentId;
+    await getLeaderBoardDetails(accessToken, studentId, score, topLimit, assessmentIdForLeaderBoard)
+      .then((res) => {
+        const temp = [...res.data];
+        const student = temp.find((ele) => ele.studentId === studentId);
+        if (student) {
+          setSpecificStudentId(student);
+        }
+        setLeaderBoardDetails(res.data);
+        setIsLoading(false);
+      })
+      .catch((error) => {
+        setIsLoading(false);
+        if (error?.response?.status === 401 || error.code === 'invalid_grant') {
+          navigation.reset({
+            index: 0,
+            routes: [{ name: 'Login' }],
+          });
+          notifyMessage('Login required');
+        } else {
+          notifyMessage('Something went wrong while fetching Leader Board Details');
+        }
+      });
+  };
 
-  // const getReportDetails = async () => {
-  //   setIsLoading(true);
-  //   const accessToken = await AsyncStorage.getItem('accessToken');
-  //   let sumbmitId = sessionId || getSubmittedData?.id;
-  //   getViewReportByAssessmentSubmitId(accessToken, sumbmitId)
-  //     .then((res) => {
-  //       console.log('res.data1', res.data);
-  //       dispatch(showViewReport(res.data));
-  //       setReportDetailsData(res.data);
-  //       setScoreFromProduct(res.data?.score);
-  //       getLeaderBoardDetailsByAssessmentId(res.data?.score);
-  //       setIsLoading(false);
-  //     })
-  //     .catch((error) => {
-  //       setIsLoading(false);
-  //       console.log('errorgetingfromReport', error);
-  //       if (error?.response?.status === 401 || error.code === 'invalid_grant') {
-  //         navigation.reset({
-  //           index: 0,
-  //           routes: [{ name: 'Login' }],
-  //         });
-  //         AsyncStorage.removeItem('accessToken');
-  //         notifyMessage('Login required');
-  //       } else {
-  //         notifyMessage('Something went wrong while Featching ReportDetails');
-  //       }
-  //     });
-  // };
+  const displayedData = leaderBoardDetails.slice(0, 5);
 
-  // const getLeaderBoardDetailsByAssessmentId = async (score) => {
-  //   setIsLoading(true);
-  //   const accessToken = await AsyncStorage.getItem('accessToken');
-  //   const studentId = await AsyncStorage.getItem('studentId');
-  //   const assessmentIdForLeaderBoard =
-  //     assessmentId || getSubmittedData?.assessmentId;
-  //   setStudentId(studentId);
-  //   let topLimit = 5;
-  //   getLeaderBoardDetails(
-  //     accessToken,
-  //     studentId,
-  //     score,
-  //     topLimit,
-  //     assessmentIdForLeaderBoard
-  //   )
-  //     .then((res) => {
-  //       const temp = [...res.data];
-  //       const student = temp.find((ele) => ele.studentId === studentId);
-  //       if (student) {
-  //         setSpecificStudentId(student);
-  //       }
-  //       setLeaderBoardDetails(res.data);
-  //       console.log('res.data', res.data);
-  //       setIsLoading(false);
-  //     })
-  //     .catch((error) => {
-  //       setIsLoading(false);
-  //       console.log('errorgetingfromLeaderboard', error);
-  //       if (error?.response?.status === 401 || error.code === 'invalid_grant') {
-  //         navigation.reset({
-  //           index: 0,
-  //           routes: [{ name: 'Login' }],
-  //         });
-  //         AsyncStorage.removeItem('accessToken');
-  //         notifyMessage('Login required');
-  //       } else {
-  //         notifyMessage(
-  //           'Something went wrong while fetching Leader Board Details'
-  //         );
-  //       }
-  //     });
-  // };
-
-  // const displayedData = leaderBoardDetails.slice(0, 5);
-
-  // const goToSolutionScreen = () => {
-  //   navigation.navigate('SolutionScreen');
-  // };
-
+  const goToLeaderboardScreen = () => {
+    navigation.navigate('LeaderboardScreen', {
+      specificStudentId,
+      displayedData,
+    });
+  };
   const findTimePercent = (seconds) => {
     return Math.floor((seconds / (totalTime * 60)) * 100);
   };
@@ -149,39 +117,6 @@ const Report = () => {
   //     topicList: reportDetailsData?.weakChapterList,
   //   });
   // };
-
-  const demoLeaderBoard = [
-    {
-      id: 1,
-      name: 'Jann',
-      rank: 1,
-    },
-    {
-      id: 1,
-      name: 'Shyam',
-      rank: 2,
-    },
-    {
-      id: 1,
-      name: 'Rakesh',
-      rank: 3,
-    },
-    {
-      id: 1,
-      name: 'Madhu',
-      rank: 3,
-    },
-    {
-      id: 1,
-      name: 'Ritu',
-      rank: 4,
-    },
-    {
-      id: 1,
-      name: 'Riuyan',
-      rank: 5,
-    },
-  ];
 
   return (
     <View style={[Layout.container]}>
@@ -450,7 +385,7 @@ const Report = () => {
                     <Text
                       style={[Fonts.fontSizeTiny, Fonts.fontWeightTiny, { color: Colors.white }]}
                     >
-                      {reportDetailsData?.percentile || ''}
+                      {reportDetailsData?.percentile || '-'}
                     </Text>
                   </View>
                 </View>
@@ -475,7 +410,7 @@ const Report = () => {
                     LEADERBOARD
                   </Text>
                   <TouchableOpacity
-                    onPress={() => navigation.navigate('LeaderboardScreen')}
+                    onPress={goToLeaderboardScreen}
                     style={{ flexDirection: 'row' }}
                   >
                     <Text
@@ -500,45 +435,46 @@ const Report = () => {
                       <Text
                         style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white }]}
                       >
-                        Student Name
+                        {specificStudentId?.studentName || '-'}
                       </Text>
                       <Text
                         style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white }]}
                       >
-                        (your rank) 20
+                        (Your rank) {specificStudentId?.percentile || '-'}
                       </Text>
                     </View>
                   </View>
 
-                  {demoLeaderBoard?.map((item, index) => (
-                    <View
-                      key={index}
-                      style={[
-                        styles.row,
-                        index % 2 === 0 ? styles.evenRow : styles.oddRow,
-                        index === demoLeaderBoard.length - 1 && styles.lastRow,
-                      ]}
-                    >
-                      <Text
+                  {displayedData &&
+                    displayedData?.map((item, index) => (
+                      <View
+                        key={index}
                         style={[
-                          Fonts.fontSizeTiny,
-                          Fonts.fontWeightSmall,
-                          { color: Colors.textGray, width: '75%' },
+                          styles.row,
+                          index % 2 === 0 ? styles.evenRow : styles.oddRow,
+                          index === displayedData.length - 1 && styles.lastRow,
                         ]}
                       >
-                        {item?.name}
-                      </Text>
-                      <Text
-                        style={[
-                          Fonts.fontSizeTiny,
-                          Fonts.fontWeightSmall,
-                          { color: Colors.textGray },
-                        ]}
-                      >
-                        {item?.rank}
-                      </Text>
-                    </View>
-                  ))}
+                        <Text
+                          style={[
+                            Fonts.fontSizeTiny,
+                            Fonts.fontWeightSmall,
+                            { color: Colors.textGray, width: '75%' },
+                          ]}
+                        >
+                          {item?.studentName || '-'}
+                        </Text>
+                        <Text
+                          style={[
+                            Fonts.fontSizeTiny,
+                            Fonts.fontWeightSmall,
+                            { color: Colors.textGray },
+                          ]}
+                        >
+                          {item?.percentile || '-'}
+                        </Text>
+                      </View>
+                    ))}
                 </View>
 
                 <View>
@@ -606,12 +542,24 @@ const Report = () => {
                               backgroundColor: Colors.white,
                             }}
                           >
+                            {/* <View
+                              style={{
+                                width:
+                                  reportDetailsData?.score < 0
+                                    ? 0
+                                    : reportDetailsData?.percentage + '%',
+                                height: 6,
+                                borderRadius: 6,
+                                backgroundColor: Colors.correctAnswerColor,
+                              }}
+                            ></View> */}
                             <View
                               style={{
                                 width:
-                                  reportDetailsData?.percentage < 0
-                                    ? 0
-                                    : reportDetailsData?.percentage + '%',
+                                  Math.max(
+                                    (reportDetailsData?.score / reportDetailsData?.fullMark) * 100,
+                                    0
+                                  ) + '%',
                                 height: 6,
                                 borderRadius: 6,
                                 backgroundColor: Colors.correctAnswerColor,
@@ -664,12 +612,16 @@ const Report = () => {
                               <View
                                 style={{
                                   width:
-                                    reportDetailsData?.previuosAttemptSummary?.precentage < 0
-                                      ? 0
-                                      : reportDetailsData?.previuosAttemptSummary?.precentage + '%',
+                                    Math.max(
+                                      (reportDetailsData?.previuosAttemptSummary?.score /
+                                        reportDetailsData?.previuosAttemptSummary?.fullMark) *
+                                        100,
+                                      0
+                                    ) + '%',
+
                                   height: 6,
                                   borderRadius: 6,
-                                  backgroundColor: Colors.correctAnswerColor,
+                                  backgroundColor: Colors.progresJourneyCardBorderColor,
                                 }}
                               ></View>
                             </View>
@@ -683,8 +635,8 @@ const Report = () => {
                                 },
                               ]}
                             >
-                              {reportDetailsData?.previuosAttemptSummary?.score}/
-                              {reportDetailsData?.fullMark}
+                              {Math.max(reportDetailsData?.previuosAttemptSummary?.score, 0)}/
+                              {reportDetailsData?.previuosAttemptSummary?.fullMark}
                             </Text>
                           </View>
                         ) : null}
