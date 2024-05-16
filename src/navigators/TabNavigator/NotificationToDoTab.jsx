@@ -32,8 +32,7 @@ const NotificationToDoTab = () => {
 
   useEffect(() => {
     setChapterList(chapterToDoData);
-    console.log('chapterToDoData', chapterToDoData);
-    console.log('notiFilterHomeWorkData', notiFilterHomeWorkData);
+
     const storeTodayData = [];
     const storeYesData = [];
     const storeEarData = [];
@@ -130,7 +129,9 @@ const NotificationToDoTab = () => {
             <ActivityIndicator size="large" color="white" />
           </View>
         ) : chapterList?.length === 0 ? (
-          <Text style={{ fontSize: 16, textAlign: 'center' }}>No Data Found</Text>
+          <Text style={{ fontSize: 16, textAlign: 'center', color: Colors?.white }}>
+            No Data Found
+          </Text>
         ) : (
           <View>
             {todayData && todayData.length > 0 && (
