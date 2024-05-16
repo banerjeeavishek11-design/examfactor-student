@@ -10,7 +10,6 @@ const notiChapterDetailsCompletedSlice = createSlice({
   initialState,
   reducers: {
     setNotiChapterDetailsCompleted(state, action) {
-      console.log('action.payload', action.payload);
       state.notiChapterDetailsCompleted = action.payload;
     },
   },

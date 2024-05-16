@@ -13,16 +13,15 @@ import { useSelector } from 'react-redux';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import moment from 'moment';
 import { useNavigation } from '@react-navigation/native';
-import { notifyMessage } from '../../utils/error-toast-API';
 
 const NotificationCompletedTab = () => {
   const { Layout, Fonts } = useTheme();
 
   // const [filterHomeWorkList, setFilterHomeWorkList] = useState([]);
 
-  const [currentlyLiveData, setCurrentlyLiveData] = useState([]);
-  const [completedData, setCompletedData] = useState([]);
-  const [missedData, setMissedData] = useState([]);
+  const [yesterdayData, setYesterdayData] = useState([]);
+  const [todayData, setTodayData] = useState([]);
+  const [tomorrowData, setTomorrowData] = useState([]);
   const [allData, setAllData] = useState([]);
 
   const navigation = useNavigation();
@@ -46,14 +45,12 @@ const NotificationCompletedTab = () => {
   useEffect(() => {
     setAllData(classWorkData);
 
-    const currentlyLive = classWorkData.filter((item) => item.groupTag === 'CURRENTLY LIVE');
-    const completed = classWorkData.filter((item) => item.groupTag === 'COMPLETED');
-    const missed = classWorkData.filter(
-      (item) => item.groupTag !== 'CURRENTLY LIVE' && item.groupTag !== 'COMPLETED'
-    );
-    setCurrentlyLiveData(currentlyLive);
-    setCompletedData(completed);
-    setMissedData(missed);
+    const yesterData = classWorkData.filter((item) => item.notificationLevel === 'YESTERDAY');
+    const todayData = classWorkData.filter((item) => item.notificationLevel === 'TODAY');
+    const tomorrowData = classWorkData.filter((item) => item.notificationLevel === 'EARLIER');
+    setYesterdayData(yesterData);
+    setTodayData(todayData);
+    setTomorrowData(tomorrowData);
   }, [classWorkData]);
 
   useEffect(() => {
@@ -105,10 +102,6 @@ const NotificationCompletedTab = () => {
     }
   }, [chapterToDoData, notiFilterHomeWorkData]);
 
-  const goToViewReportScreen = (studentClassWorkId, totalTime) => {
-    navigation.navigate('ReportScreen', { studentClassWorkId, totalTime });
-  };
-
   return (
     <View style={[Layout.paddingForFullScreen, { paddingTop: '0%' }]}>
       <ScrollView showsVerticalScrollIndicator={false}>
@@ -126,7 +119,7 @@ const NotificationCompletedTab = () => {
           </View>
         ) : (
           <View>
-            {currentlyLiveData?.length > 0 && (
+            {todayData?.length > 0 && (
               <View>
                 <Text
                   style={[
@@ -135,10 +128,10 @@ const NotificationCompletedTab = () => {
                     { color: Colors.streakTextColor },
                   ]}
                 >
-                  CURRENTLY LIVE
+                  Today
                 </Text>
                 <View>
-                  {currentlyLiveData.map((item, index) => {
+                  {todayData.map((item, index) => {
                     return (
                       <TouchableOpacity
                         key={index}
@@ -152,6 +145,7 @@ const NotificationCompletedTab = () => {
                             borderRadius: 14,
                             marginTop: '3%',
                             marginBottom: '2%',
+                            paddingRight: '2%',
                           },
                         ]}
                         onPress={() =>
@@ -193,8 +187,8 @@ const NotificationCompletedTab = () => {
               </View>
             )}
 
-            {completedData?.length > 0 && (
-              <View style={{ marginTop: '5%' }}>
+            {yesterdayData?.length > 0 && (
+              <View>
                 <Text
                   style={[
                     Fonts.fontSizeTiny,
@@ -202,74 +196,66 @@ const NotificationCompletedTab = () => {
                     { color: Colors.streakTextColor },
                   ]}
                 >
-                  COMPLETED
+                  Yesterday
                 </Text>
                 <View>
-                  {completedData.map((item, index) => {
+                  {yesterdayData.map((item, index) => {
                     return (
-                      <View
+                      <TouchableOpacity
                         key={index}
                         style={[
                           Layout.fullWidth,
                           Layout.paddingForCard,
+                          Layout.rowHCenter,
+                          Layout.justifyContentBetween,
                           {
                             backgroundColor: Colors.CardBackgroundColor,
                             borderRadius: 14,
                             marginTop: '3%',
                             marginBottom: '2%',
+                            paddingRight: '2%',
                           },
                         ]}
+                        onPress={() =>
+                          navigation.navigate('Instructions', {
+                            assessmentId: item?.assessmentId,
+                            assessmentName: item?.assessmentName,
+                          })
+                        }
                       >
-                        <Text
-                          style={[
-                            Fonts.fontWeightLarge,
-                            Fonts.fontSizeTiny,
-                            { color: Colors.white },
-                          ]}
-                        >
-                          {item.assessmentName}
-                        </Text>
-                        <Text
-                          style={[
-                            Fonts.fontSizeSmall,
-                            Fonts.fontWeightSmall,
-                            {
-                              color: Colors.streakTextColor,
-                              marginVertical: '3%',
-                              fontStyle: 'italic',
-                            },
-                          ]}
-                        >
-                          Completed on {moment(item.endTestDateTime).format('MMM D, YYYY')}
-                        </Text>
-                        <TouchableOpacity
-                          // onPress={() => goToViewReportScreen(item?.studentClassWorkId)}
-                          onPress={() =>
-                            item?.studentClassWorkId
-                              ? goToViewReportScreen(item?.studentClassWorkId, item?.totalTime)
-                              : notifyMessage('Not found!')
-                          }
-                          style={[Layout.rowHCenter, { gap: 6 }]}
-                        >
+                        <View>
                           <Text
                             style={[
-                              Fonts.fontWeightSmall,
-                              Fonts.fontWeightSmall,
-                              { color: Colors.buttonBackgroundColor },
+                              Fonts.fontWeightLarge,
+                              Fonts.fontSizeTiny,
+                              { color: Colors.white },
                             ]}
                           >
-                            View Report
+                            {item.assessmentName}
                           </Text>
-                          <AntDesign name="right" color={'#27D4FA'} size={12} />
-                        </TouchableOpacity>
-                      </View>
+                          <Text
+                            style={[
+                              Fonts.fontSizeSmall,
+                              Fonts.fontWeightSmall,
+                              {
+                                color: Colors.white,
+                                // opacity: Opacity.opacity,
+                                marginTop: '2%',
+                              },
+                            ]}
+                          >
+                            {item.totalQuestions} Questions {item.totalTime} mins
+                          </Text>
+                        </View>
+                        <AntDesign name="arrowright" color={'#27D4FA'} size={20} />
+                      </TouchableOpacity>
                     );
                   })}
                 </View>
               </View>
             )}
 
-            {missedData?.length > 0 && (
+            {tomorrowData?.length > 0 && (
               <View style={{ marginTop: '5%' }}>
                 <Text
                   style={[
@@ -278,10 +264,10 @@ const NotificationCompletedTab = () => {
                     { color: Colors.streakTextColor },
                   ]}
                 >
-                  MISSED CLASS WORK
+                  Tomorrow
                 </Text>
                 <View>
-                  {missedData.map((item, index) => {
+                  {tomorrowData.map((item, index) => {
                     return (
                       <View
                         key={index}

@@ -52,7 +52,7 @@ const NotificationToDoTab = () => {
               newTopicListForToday.push(newTopic);
             } else if (hwItem?.notificationLevel === 'YESTERDAY') {
               newTopicListForYes.push(newTopic);
-            } else {
+            } else if (hwItem?.notificationLevel === 'EARLIER') {
               newTopicListForEarlier.push(newTopic);
             }
           }
@@ -103,6 +103,17 @@ const NotificationToDoTab = () => {
     });
   };
 
+  const handleAstimatedTimeFormat = (time) => {
+    const date = new Date(time);
+    const dateString = date.toDateString();
+    return dateString;
+  };
+
+  const assignData = (tId) => {
+    const foundItem = filterHomeWorkList.find((item) => item.topicId === tId);
+    return foundItem ? foundItem.assignDate : 'not found';
+  };
+
   return (
     <View style={[Layout.paddingForFullScreen, { paddingTop: '0%' }]}>
       <ScrollView showsVerticalScrollIndicator={false}>
@@ -117,9 +128,13 @@ const NotificationToDoTab = () => {
           >
             <ActivityIndicator size="large" color="white" />
           </View>
+        ) : chapterList?.length === 0 ? (
+          <Text style={{ fontSize: 16, textAlign: 'center', color: Colors?.white }}>
+            No Data Found
+          </Text>
         ) : (
           <View>
-            {todayData?.length > 0 && (
+            {todayData && todayData.length > 0 && (
               <View>
                 <Text
                   style={[
@@ -131,8 +146,8 @@ const NotificationToDoTab = () => {
                   TODAY
                 </Text>
 
-                {chapterList && chapterList.length ? (
-                  chapterList.map((ele) => (
+                {todayData && todayData.length ? (
+                  todayData.map((ele) => (
                     <View
                       key={ele?.displaySeq}
                       style={[
@@ -141,7 +156,7 @@ const NotificationToDoTab = () => {
                         {
                           borderRadius: 4,
                           backgroundColor: Colors.CardBackgroundColor,
-                          marginTop: '5%',
+                          // marginTop: '5%',
                         },
                       ]}
                     >
@@ -173,7 +188,12 @@ const NotificationToDoTab = () => {
                               style={[
                                 Layout.rowHCenter,
                                 Layout.justifyContentBetween,
-                                { width: '100%', paddingRight: 12, paddingBottom: 8 },
+                                {
+                                  width: '100%',
+                                  paddingRight: 12,
+                                  paddingBottom: 8,
+                                  marginTop: '6%',
+                                },
                               ]}
                             >
                               <View style={{ width: '80%' }}>
@@ -198,7 +218,7 @@ const NotificationToDoTab = () => {
                                     : getAssignmentTag(el?.topicId) === 'PENDING'
                                       ? 'Activated on'
                                       : 'Reminded on'}{' '}
-                                  Aug 28, 2023
+                                  {handleAstimatedTimeFormat(assignData(el?.topicId))}
                                 </Text>
                               </View>
 
@@ -375,8 +395,8 @@ const NotificationToDoTab = () => {
                   YESTERDAY
                 </Text>
 
-                {chapterList && chapterList.length ? (
-                  chapterList.map((ele) => (
+                {yesterdayData && yesterdayData.length ? (
+                  yesterdayData.map((ele) => (
                     <View
                       key={ele?.displaySeq}
                       style={[
@@ -517,7 +537,7 @@ const NotificationToDoTab = () => {
             )}
 
             {earlierData?.length > 0 && (
-              <View>
+              <View style={{ marginTop: '2%' }}>
                 <Text
                   style={[
                     Fonts.fontSizeTiny,
@@ -528,8 +548,8 @@ const NotificationToDoTab = () => {
                   EARLIER
                 </Text>
 
-                {chapterList && chapterList.length ? (
-                  chapterList.map((ele) => (
+                {earlierData && earlierData.length ? (
+                  earlierData.map((ele) => (
                     <View
                       key={ele?.displaySeq}
                       style={[
@@ -668,469 +688,6 @@ const NotificationToDoTab = () => {
                 )}
               </View>
             )}
-
-            {/* <View>
-            <Text
-              style={[
-                Fonts.fontSizeTiny,
-                Fonts.fontWeightLarge,
-                { paddingTop: 12, color: Colors.streakTextColor },
-              ]}
-            >
-              YESTERDAY
-            </Text>
-
-            <View
-              style={[
-                Layout.fullWidth,
-                Layout.paddingForCard,
-                {
-                  borderRadius: 4,
-                  backgroundColor: Colors.CardBackgroundColor,
-                  marginTop: '5%',
-                },
-              ]}
-            >
-              <View
-                style={[
-                  Layout.rowHCenter,
-                  Layout.justifyContentBetween,
-                  { width: '100%', paddingRight: 12, paddingBottom: 8 },
-                ]}
-              >
-                <View style={{ width: '80%' }}>
-                  <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightTiny, { color: Colors.white }]}>
-                    Topic: Introduction to Real Numbers
-                  </Text>
-                  <Text
-                    style={[
-                      Fonts.fontSizeTooSmall,
-                      Fonts.fontWeightSmall,
-                      { color: Colors.streakTextColor },
-                    ]}
-                  >
-                    Reminded on Aug 24, 2023
-                  </Text>
-                </View>
-
-                <TouchableOpacity>
-                  <AntDesign name="arrowright" color={'#27D4FA'} size={20} />
-                </TouchableOpacity>
-              </View>
-              <View style={styles.divider} />
-
-              <View
-                style={[
-                  {
-                    width: '100%',
-                    paddingTop: 8,
-                    paddingRight: 12,
-                    paddingVertical: '1%',
-                  },
-                ]}
-              >
-                <Text
-                  style={[
-                    Fonts.fontSizeTiny,
-                    Fonts.fontWeightLarge,
-                    { color: Colors.streakTextColor },
-                  ]}
-                >
-                  C2: Number Systems
-                </Text>
-              </View>
-              <Text
-                style={[
-                  Fonts.fontSizeSmall,
-                  Fonts.fontWeightRegular,
-                  {
-                    marginBottom: 4,
-                    paddingHorizontal: 5,
-                    borderRadius: 4,
-                    backgroundColor: '#D6872A',
-                    color: '#FFFFFF',
-                    position: 'absolute',
-                    top: -10,
-                    left: 10,
-                  },
-                ]}
-              >
-                Reminded
-              </Text>
-            </View>
-
-            <View
-              style={[
-                Layout.fullWidth,
-                Layout.paddingForCard,
-                {
-                  borderRadius: 4,
-                  backgroundColor: Colors.CardBackgroundColor,
-                  marginTop: '5%',
-                },
-              ]}
-            >
-              <View
-                style={[
-                  Layout.rowHCenter,
-                  Layout.justifyContentBetween,
-                  { width: '100%', paddingRight: 12, paddingBottom: 8 },
-                ]}
-              >
-                <View style={{ width: '80%' }}>
-                  <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightTiny, { color: Colors.white }]}>
-                    Topic: Operations on Irrational Numbers
-                  </Text>
-                  <Text
-                    style={[
-                      Fonts.fontSizeTooSmall,
-                      Fonts.fontWeightSmall,
-                      { color: Colors.streakTextColor },
-                    ]}
-                  >
-                    Activated on Aug 24, 2023
-                  </Text>
-                </View>
-
-                <TouchableOpacity>
-                  <AntDesign name="arrowright" color={'#27D4FA'} size={20} />
-                </TouchableOpacity>
-              </View>
-              <View style={styles.divider} />
-
-              <View
-                style={[
-                  {
-                    width: '100%',
-                    // borderTopWidth: 2,
-                    // borderTopColor: "black",
-                    paddingTop: 8,
-                    paddingRight: 12,
-                    paddingVertical: '1%',
-                  },
-                ]}
-              >
-                <Text
-                  style={[
-                    Fonts.fontSizeTiny,
-                    Fonts.fontWeightLarge,
-                    { color: Colors.streakTextColor },
-                  ]}
-                >
-                  C1: Number Systems
-                </Text>
-              </View>
-              <Text
-                style={[
-                  Fonts.fontSizeSmall,
-                  Fonts.fontWeightRegular,
-                  {
-                    marginBottom: 4,
-                    paddingHorizontal: 5,
-                    borderRadius: 4,
-                    backgroundColor: '#3DD598',
-                    color: '#09070E',
-                    position: 'absolute',
-                    top: -10,
-                    left: 10,
-                  },
-                ]}
-              >
-                Recently Activated
-              </Text>
-            </View>
-
-            <View
-              style={[
-                Layout.fullWidth,
-                Layout.paddingForCard,
-                {
-                  borderRadius: 4,
-                  backgroundColor: Colors.CardBackgroundColor,
-                  marginTop: '5%',
-                },
-              ]}
-            >
-              <View
-                style={[
-                  Layout.rowHCenter,
-                  Layout.justifyContentBetween,
-                  { width: '100%', paddingRight: 12, paddingBottom: 8 },
-                ]}
-              >
-                <View style={{ width: '80%' }}>
-                  <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightTiny, { color: Colors.white }]}>
-                    Topic: Operations on Irrational Numbers
-                  </Text>
-                  <Text
-                    style={[
-                      Fonts.fontSizeTooSmall,
-                      Fonts.fontWeightSmall,
-                      { color: Colors.streakTextColor },
-                    ]}
-                  >
-                    Activated on Aug 24, 2023
-                  </Text>
-                </View>
-
-                <TouchableOpacity>
-                  <AntDesign name="arrowright" color={'#27D4FA'} size={20} />
-                </TouchableOpacity>
-              </View>
-              <View style={styles.divider} />
-
-              <Text
-                style={[
-                  Fonts.fontSizeSmall,
-                  Fonts.fontWeightRegular,
-                  {
-                    marginBottom: 4,
-                    paddingHorizontal: 5,
-                    borderRadius: 4,
-                    backgroundColor: '#EB5E21',
-                    color: '#09070E',
-                    position: 'absolute',
-                    top: -10,
-                    left: 10,
-                  },
-                ]}
-              >
-                Pending
-              </Text>
-            </View>
-          </View> */}
-
-            {/* <View>
-            <Text
-              style={[
-                Fonts.fontSizeTiny,
-                Fonts.fontWeightLarge,
-                { paddingTop: 12, color: Colors.streakTextColor },
-              ]}
-            >
-              EARLIER
-            </Text>
-
-            <View
-              style={[
-                Layout.fullWidth,
-                Layout.paddingForCard,
-                {
-                  borderRadius: 4,
-                  backgroundColor: Colors.CardBackgroundColor,
-                  marginTop: '5%',
-                },
-              ]}
-            >
-              <View
-                style={[
-                  Layout.rowHCenter,
-                  Layout.justifyContentBetween,
-                  { width: '100%', paddingRight: 12, paddingBottom: 8 },
-                ]}
-              >
-                <View style={{ width: '80%' }}>
-                  <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightTiny, { color: Colors.white }]}>
-                    Topic: Introduction to Real Numbers
-                  </Text>
-                  <Text
-                    style={[
-                      Fonts.fontSizeTooSmall,
-                      Fonts.fontWeightSmall,
-                      { color: Colors.streakTextColor },
-                    ]}
-                  >
-                    Reminded on Aug 24, 2023
-                  </Text>
-                </View>
-
-                <TouchableOpacity>
-                  <AntDesign name="arrowright" color={'#27D4FA'} size={20} />
-                </TouchableOpacity>
-              </View>
-              <View style={styles.divider} />
-
-              <View
-                style={[
-                  {
-                    width: '100%',
-                    paddingTop: 8,
-                    paddingRight: 12,
-                    paddingVertical: '1%',
-                  },
-                ]}
-              >
-                <Text
-                  style={[
-                    Fonts.fontSizeTiny,
-                    Fonts.fontWeightLarge,
-                    { color: Colors.streakTextColor },
-                  ]}
-                >
-                  C2: Number Systems
-                </Text>
-              </View>
-              <Text
-                style={[
-                  Fonts.fontSizeSmall,
-                  Fonts.fontWeightRegular,
-                  {
-                    marginBottom: 4,
-                    paddingHorizontal: 5,
-                    borderRadius: 4,
-                    backgroundColor: '#3DD598',
-                    color: '#09070E',
-                    position: 'absolute',
-                    top: -10,
-                    left: 10,
-                  },
-                ]}
-              >
-                Recently Activated
-              </Text>
-            </View>
-
-            <View
-              style={[
-                Layout.fullWidth,
-                Layout.paddingForCard,
-                {
-                  borderRadius: 4,
-                  backgroundColor: Colors.CardBackgroundColor,
-                  marginTop: '5%',
-                },
-              ]}
-            >
-              <View
-                style={[
-                  Layout.rowHCenter,
-                  Layout.justifyContentBetween,
-                  { width: '100%', paddingRight: 12, paddingBottom: 8 },
-                ]}
-              >
-                <View style={{ width: '80%' }}>
-                  <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightTiny, { color: Colors.white }]}>
-                    Topic: Operations on Irrational Numbers
-                  </Text>
-                  <Text
-                    style={[
-                      Fonts.fontSizeTooSmall,
-                      Fonts.fontWeightSmall,
-                      { color: Colors.streakTextColor },
-                    ]}
-                  >
-                    Activated on Aug 24, 2023
-                  </Text>
-                </View>
-
-                <TouchableOpacity>
-                  <AntDesign name="arrowright" color={'#27D4FA'} size={20} />
-                </TouchableOpacity>
-              </View>
-              <View style={styles.divider} />
-
-              <View
-                style={[
-                  {
-                    width: '100%',
-                    // borderTopWidth: 2,
-                    // borderTopColor: "black",
-                    paddingTop: 8,
-                    paddingRight: 12,
-                    // paddingBottom: 0,
-                    paddingVertical: '1%',
-                  },
-                ]}
-              >
-                <Text
-                  style={[
-                    Fonts.fontSizeTiny,
-                    Fonts.fontWeightLarge,
-                    { color: Colors.streakTextColor },
-                  ]}
-                >
-                  C1: Number Systems
-                </Text>
-              </View>
-              <Text
-                style={[
-                  Fonts.fontSizeSmall,
-                  Fonts.fontWeightRegular,
-                  {
-                    marginBottom: 4,
-                    paddingHorizontal: 5,
-                    borderRadius: 4,
-                    backgroundColor: '#D6872A',
-                    color: '#FFFFFF',
-                    position: 'absolute',
-                    top: -10,
-                    left: 10,
-                  },
-                ]}
-              >
-                Reminded
-              </Text>
-            </View>
-
-            <View
-              style={[
-                Layout.fullWidth,
-                Layout.paddingForCard,
-                {
-                  borderRadius: 4,
-                  backgroundColor: Colors.CardBackgroundColor,
-                  marginTop: '5%',
-                },
-              ]}
-            >
-              <View
-                style={[
-                  Layout.rowHCenter,
-                  Layout.justifyContentBetween,
-                  { width: '100%', paddingRight: 12, paddingBottom: 8 },
-                ]}
-              >
-                <View style={{ width: '80%' }}>
-                  <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightTiny, { color: Colors.white }]}>
-                    Topic: Operations on Irrational Numbers
-                  </Text>
-                  <Text
-                    style={[
-                      Fonts.fontSizeTooSmall,
-                      Fonts.fontWeightSmall,
-                      { color: Colors.streakTextColor },
-                    ]}
-                  >
-                    Activated on Aug 24, 2023
-                  </Text>
-                </View>
-
-                <TouchableOpacity>
-                  <AntDesign name="arrowright" color={'#27D4FA'} size={20} />
-                </TouchableOpacity>
-              </View>
-              <View style={styles.divider} />
-
-              <Text
-                style={[
-                  Fonts.fontSizeSmall,
-                  Fonts.fontWeightRegular,
-                  {
-                    marginBottom: 4,
-                    paddingHorizontal: 5,
-                    borderRadius: 4,
-                    backgroundColor: '#3DD598',
-                    color: '#09070E',
-                    position: 'absolute',
-                    top: -10,
-                    left: 10,
-                  },
-                ]}
-              >
-                Recently Activated
-              </Text>
-            </View>
-          </View> */}
           </View>
         )}
       </ScrollView>
