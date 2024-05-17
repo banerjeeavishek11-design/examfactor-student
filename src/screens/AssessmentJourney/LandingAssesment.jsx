@@ -394,7 +394,7 @@ const ClassWork = () => {
                             },
                           ]}
                         >
-                          Expired at {moment(item.endTestDateTime).format('MMM D, YYYY')}
+                          Expired on {moment(item.endTestDateTime).format('MMM D, YYYY')}
                         </Text>
                         {/* <TouchableOpacity
                       onPress={() =>
