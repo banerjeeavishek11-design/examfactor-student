@@ -146,6 +146,9 @@ const Notification = (props) => {
     const params = {
       subjectId: subjectId,
       notification: true,
+      status: 'INPROGRESS',
+      gradeId: gradeId,
+      sectionId: sectionId,
     };
     const accessToken = storage.getString('access_token');
     getHomeWork(accessToken, params)
@@ -162,6 +165,7 @@ const Notification = (props) => {
     const params = {
       // subjectId: subjectId,
       notification: true,
+      status: 'INPROGRESS',
     };
     const accessToken = storage.getString('access_token');
     getHomeWork(accessToken, params)

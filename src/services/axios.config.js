@@ -54,6 +54,8 @@ api.interceptors.request.use(
 
 api.interceptors.response.use(
   (response) => {
+    /* console.log('response :::: ', response.config.url);
+    console.log(JSON.stringify(response?.data,1,1)); */
     return response;
   },
   async (error) => {
