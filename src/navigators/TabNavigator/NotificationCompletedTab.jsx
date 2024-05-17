@@ -13,7 +13,6 @@ import { useSelector } from 'react-redux';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import moment from 'moment';
 import { useNavigation } from '@react-navigation/native';
-import { notifyMessage } from '../../utils/error-toast-API';
 
 const NotificationCompletedTab = () => {
   const { Layout, Fonts } = useTheme();
@@ -103,10 +102,6 @@ const NotificationCompletedTab = () => {
       });
     }
   }, [chapterToDoData, notiFilterHomeWorkData]);
-
-  const goToViewReportScreen = (studentClassWorkId, totalTime) => {
-    navigation.navigate('ReportScreen', { studentClassWorkId, totalTime });
-  };
 
   return (
     <View style={[Layout.paddingForFullScreen, { paddingTop: '0%' }]}>
@@ -207,62 +202,54 @@ const NotificationCompletedTab = () => {
                 <View>
                   {todayData.map((item, index) => {
                     return (
-                      <View
+                      <TouchableOpacity
                         key={index}
                         style={[
                           Layout.fullWidth,
                           Layout.paddingForCard,
+                          Layout.rowHCenter,
+                          Layout.justifyContentBetween,
                           {
                             backgroundColor: Colors.CardBackgroundColor,
                             borderRadius: 14,
                             marginTop: '3%',
                             marginBottom: '2%',
+                            paddingRight: '2%',
                           },
                         ]}
+                        onPress={() =>
+                          navigation.navigate('Instructions', {
+                            assessmentId: item?.assessmentId,
+                            assessmentName: item?.assessmentName,
+                          })
+                        }
                       >
-                        <Text
-                          style={[
-                            Fonts.fontWeightLarge,
-                            Fonts.fontSizeTiny,
-                            { color: Colors.white },
-                          ]}
-                        >
-                          {item.assessmentName}
-                        </Text>
-                        <Text
-                          style={[
-                            Fonts.fontSizeSmall,
-                            Fonts.fontWeightSmall,
-                            {
-                              color: Colors.streakTextColor,
-                              marginVertical: '3%',
-                              fontStyle: 'italic',
-                            },
-                          ]}
-                        >
-                          Completed on {moment(item.endTestDateTime).format('MMM D, YYYY')}
-                        </Text>
-                        <TouchableOpacity
-                          // onPress={() => goToViewReportScreen(item?.studentClassWorkId)}
-                          onPress={() =>
-                            item?.studentClassWorkId
-                              ? goToViewReportScreen(item?.studentClassWorkId, item?.totalTime)
-                              : notifyMessage('Not found!')
-                          }
-                          style={[Layout.rowHCenter, { gap: 6 }]}
-                        >
+                        <View>
                           <Text
                             style={[
-                              Fonts.fontWeightSmall,
-                              Fonts.fontWeightSmall,
-                              { color: Colors.buttonBackgroundColor },
+                              Fonts.fontWeightLarge,
+                              Fonts.fontSizeTiny,
+                              { color: Colors.white },
                             ]}
                           >
-                            View Report
+                            {item.assessmentName}
                           </Text>
-                          <AntDesign name="right" color={'#27D4FA'} size={12} />
-                        </TouchableOpacity>
-                      </View>
+                          <Text
+                            style={[
+                              Fonts.fontSizeSmall,
+                              Fonts.fontWeightSmall,
+                              {
+                                color: Colors.white,
+                                // opacity: Opacity.opacity,
+                                marginTop: '2%',
+                              },
+                            ]}
+                          >
+                            {item.totalQuestions} Questions {item.totalTime} mins
+                          </Text>
+                        </View>
+                        <AntDesign name="arrowright" color={'#27D4FA'} size={20} />
+                      </TouchableOpacity>
                     );
                   })}
                 </View>

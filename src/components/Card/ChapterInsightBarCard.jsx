@@ -10,8 +10,8 @@ const ChapterInsightBarCard = ({
   colors,
   width,
   height,
-  barBorderRadius,
   otherStyles,
+  barBorderRadius,
   xAxisTitle,
   yAxisTitle,
   labels,
@@ -26,8 +26,8 @@ const ChapterInsightBarCard = ({
   const innerWidth = width - 30;
 
   const maxValue = (Math.max(...data.flat()) || 1) * 1.05;
-  const xAxisHeight = 40; // Height of the x-axis
-  const yAxisWidth = 35; // Width of the y-axis
+  const xAxisHeight = 40;
+  const yAxisWidth = 35;
   const barWidth = (innerWidth - yAxisWidth) / data[0].length;
   const tickSize = 5;
   const singleBarWidth = 11;

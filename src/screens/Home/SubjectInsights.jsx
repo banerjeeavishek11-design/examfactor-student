@@ -21,7 +21,9 @@ import {
   mySubjectInsightScores,
   mySubjectInsightTimeSpent,
 } from '../../services/mySubjectInsightsService';
-
+// import ChapterInsightCarousel from 'ef-mobile-b2b-student/src/components/Carousel/ChapterInsightCarousel';
+// import { ChapterInsightCarousel } from '../../components';
+import ChapterInsightCarousel from '../../components/Carousel/ChapterInsightCarousel';
 const storage = new MMKV();
 
 const SubjectInsights = () => {
@@ -127,6 +129,19 @@ const SubjectInsights = () => {
     selectSubjectInsightDetails?.summary || {};
   const formattedChapters = `${chapterCompletedCount ?? '-'}/${noOfChapters ?? '-'}`;
   const chaptersStatusInfo = selectSubjectInsightDetails?.summary?.chaptersStatusInfo || [];
+
+  let data = [];
+  const scoreArray = [];
+  const timeSpentArray = [];
+
+  chaptersStatusInfo.forEach((cs) => {
+    const score = chapterScoreMap[cs.chapterId]?.score || 0;
+    const timespent = chapterScoreMap[cs.chapterId]?.timeSpent || 0;
+    scoreArray.push(score);
+    timeSpentArray.push(timespent);
+  });
+
+  data.push(scoreArray, timeSpentArray);
 
   const goToAssessmentInsightsScreen = () => {
     // setIsLoading(true);
@@ -280,24 +295,28 @@ const SubjectInsights = () => {
         <ScrollView contentContainerStyle={{ paddingBottom: '10%' }}>
           <View style={[Layout.paddingForFullScreen]}>
             <SubjectPreparednessCard item={selectSubjectInsightDetails?.summary} />
-            <ChapterInsightBarCard
-              data={[
-                chaptersStatusInfo.map((cs) => {
-                  if (chapterScoreMap[cs.chapterId]) {
-                    return chapterScoreMap[cs.chapterId].score;
-                  }
-                  return 0;
-                }),
-              ]}
-              labels={chaptersStatusInfo.map((cs, idx) => `C${idx + 1}`)}
-              colors={[['#7af4fc', '#27d4fa']]}
-              width={Dimensions.get('window').width - 30}
-              otherStyles={{ borderRadius: 6, marginTop: '4%', paddingTop: 30 }}
-              barBorderRadius={3}
-              height={220}
-              xAxisTitle={'Chapters'}
-              yAxisTitle={'Achievable Score %'}
-            />
+            <View style={{ marginVertical: '2%' }}>
+              <ChapterInsightCarousel
+                // data={[
+                //   chaptersStatusInfo.map((cs) => {
+                //     if (chapterScoreMap[cs.chapterId]) {
+                //       return chapterScoreMap[cs.chapterId].score;
+                //     }
+                //     return 0;
+                //   }),
+                // ]}
+                data={data}
+                labels={chaptersStatusInfo.map((cs, idx) => `C${idx + 1}`)}
+                colors={[['#7af4fc', '#27d4fa']]}
+                width={Dimensions.get('window').width - 30}
+                otherStyles={{ borderRadius: 6, marginTop: '4%', paddingTop: 30 }}
+                barBorderRadius={3}
+                height={220}
+                xAxisTitle={'Chapters'}
+                yAxisTitle={'Achievable Score %'}
+              />
+            </View>
+
             <View
               style={[
                 Layout.display,

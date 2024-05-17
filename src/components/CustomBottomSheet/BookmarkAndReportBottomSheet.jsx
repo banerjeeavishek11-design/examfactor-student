@@ -6,7 +6,6 @@ import { useTheme } from '../../hooks';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
-import AsyncStorage from '@react-native-async-storage/async-storage';
 import AssessmentGeneralInstructions from './AssessmentGeneralInstructionsBottomSheet';
 import ScholarShipTestInstructionBottomSheet from './ScholarShipTestInstructionBottomSheet';
 import ReportQuestionBottomSheet from './ReportQuestionBottomSheet';
@@ -35,7 +34,8 @@ const BookmarkAndReportBottomSheet = (props) => {
     scholarShipTestSubjectId,
     subjectCode,
   } = props;
-
+  const studentloginAlldetails = storage.getString('studentlogindetails');
+  const studentAllDetails = studentloginAlldetails ? JSON.parse(studentloginAlldetails) : null;
   const { Layout, Images, Fonts } = useTheme();
 
   const [
@@ -68,7 +68,7 @@ const BookmarkAndReportBottomSheet = (props) => {
 
   useEffect(() => {
     const fetchData = async () => {
-      const id = await AsyncStorage.getItem('studentId');
+      const id = await studentAllDetails?.id;
       setStudentIdForBookmark(id);
     };
     fetchData().catch(notifyMessage);
@@ -89,10 +89,10 @@ const BookmarkAndReportBottomSheet = (props) => {
       });
   };
 
-  const questionUnBookmark = async (quesId) => {
+  const questionUnBookmark = async (quesId, activity_Type) => {
     // const accessToken = storage.getString('access_token');
     const accessToken = storage.getString('access_token');
-    await removeBookmarksQuestions(accessToken, quesId)
+    await removeBookmarksQuestions(accessToken, quesId, activity_Type)
       .then(async () => {
         setbookmarkAndReportBottomSheet(false);
         notifyInfoMessage('Successfully unbookmarked!');
@@ -190,9 +190,10 @@ const BookmarkAndReportBottomSheet = (props) => {
                   questionBookmark({
                     questionIds: [questionIdForReportQuestion],
                     studentId: studentIdForBookmark,
+                    activityType: type,
                   }).catch(notifyInfoMessage);
                 } else {
-                  questionUnBookmark(questionIdForReportQuestion).catch(notifyInfoMessage);
+                  questionUnBookmark(questionIdForReportQuestion, type).catch(notifyInfoMessage);
                 }
               }}
             >

@@ -4,10 +4,9 @@ import AntDesign from 'react-native-vector-icons/AntDesign';
 import { useTheme } from '../../hooks';
 import { TouchableOpacity } from 'react-native-gesture-handler';
 import DiagonisticTopicAndSubtopicBottomSheet from '../CustomBottomSheet/DiagonisticTopicAndSubtopicBottomSheet';
-import { Colors, Opacity } from '../../theme/Variables';
+import { Colors } from '../../theme/Variables';
 
 const ChapterStepper = ({ list, handlePress }) => {
-  console.log('List', list);
   const { Layout, Images, Fonts } = useTheme();
   const [
     diagonisticTopicAndSubTopicBottomSheetVisible,
@@ -64,13 +63,14 @@ const ChapterStepper = ({ list, handlePress }) => {
 
   return (
     <View style={[{ display: 'flex', marginTop: '8%' }, Layout.col]}>
-      {list?.map((ele, index) => (
+      {list?.map((ele /* , index */) => (
         <View
           key={ele.id}
           style={[
             {
               display: 'flex',
-              // backgroundColor: selectedId === ele.id ? "#445356" : null,
+              backgroundColor: selectedId === ele.id ? '#445356' : null,
+              paddingTop: '5%',
             },
             Layout.row,
             Layout.justifyContentBetween,
@@ -83,7 +83,6 @@ const ChapterStepper = ({ list, handlePress }) => {
                 width: '70%',
                 paddingLeft: '4%',
                 paddingRight: '4%',
-                // backgroundColor: 'grey',
                 alignItems: 'center',
               },
               Layout.row,
@@ -92,16 +91,13 @@ const ChapterStepper = ({ list, handlePress }) => {
             <View
               style={{
                 alignItems: 'center',
-                // backgroundColor: 'red'
               }}
             >
               <View
                 style={[
                   styles.stepperBox,
                   {
-                    // borderColor:
-                    //   ele.completedStatus === 0 ? "#4E4E58" : "#3DD598",
-                    borderColor: '#3DD598',
+                    borderColor: ele.completedStatus === 0 ? '#4E4E58' : '#3DD598',
                     borderWidth: 2,
                     backgroundColor: ele.completedStatus === 1 ? '#3DD598' : '',
                   },
@@ -141,7 +137,7 @@ const ChapterStepper = ({ list, handlePress }) => {
               </View>
             </View>
 
-            <View style={{ alignItems: 'center', top: '-15%' }}>
+            <View style={{ alignItems: 'center', top: '-12%' }}>
               <Pressable style={{ marginLeft: '10%' }} onPress={() => handleChapterPress(ele.id)}>
                 <Text
                   style={[
@@ -154,27 +150,26 @@ const ChapterStepper = ({ list, handlePress }) => {
                           : selectedId === ele.id
                             ? Colors.buttonBorderColor
                             : '#FFFFFF',
-                      // backgroundColor:"red"
                       marginRight: 'auto',
                     },
                   ]}
                 >
                   {ele?.name}
                 </Text>
-                {/* {ele?.description ? (
-                <Text
-                  numberOfLines={1}
-                  style={[
-                    Fonts.fontSizeSmall,
-                    Fonts.fontWeightSmall,
-                    {
-                      color: Colors.white,
-                    },
-                  ]}
-                >
-                  {ele.description}
-                </Text>
-              ) : null} */}
+                {ele?.description ? (
+                  <Text
+                    numberOfLines={1}
+                    style={[
+                      Fonts.fontSizeSmall,
+                      Fonts.fontWeightSmall,
+                      {
+                        color: Colors.white,
+                      },
+                    ]}
+                  >
+                    {ele.description}
+                  </Text>
+                ) : null}
               </Pressable>
             </View>
           </View>
@@ -214,8 +209,8 @@ export default ChapterStepper;
 
 const styles = StyleSheet.create({
   stepperBox: {
-    width: 20,
-    height: 20,
+    width: 25,
+    height: 25,
     borderRadius: 15,
     borderWidth: 1,
     justifyContent: 'center',

@@ -747,7 +747,7 @@ const Assessment = () => {
           visible={visible}
           setVisible={setVisible}
           questionIdForReportQuestion={questionIdForReportQuestion}
-          type={type}
+          type={'ASSESSMENT'}
           assessmentId={assessmentId}
           scholarShipTestName={scholarShipTestName}
           scholarShipTestSubjectId={scholarShipTestSubjectId}

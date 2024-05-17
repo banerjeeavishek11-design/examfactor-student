@@ -40,7 +40,6 @@ const ClassWork = () => {
     React.useCallback(() => {
       const showDetails = storage.getString('studentlogindetails');
       const subjectDetails = showDetails ? JSON.parse(showDetails) : null;
-      console.log('subjectDetails', subjectDetails);
       setGradeId(subjectDetails?.gradeId);
       setSectionId(subjectDetails?.partnerSectionId);
 

@@ -124,10 +124,43 @@ const Notification = (props) => {
       });
   };
 
-  //get homeWork
+  //get chapter for all
+  const getChapterAll = () => {
+    const accessToken = storage.getString('access_token');
+    dispatch(setLoader(true));
+    getChapterDetails(accessToken)
+      .then((res) => {
+        getHomeWorkDetailsAll();
+        setStoreInitialChapterData(res.data.chapters);
+        // dispatch(setChapterDetails(res.data.chapters));
+        dispatch(setLoader(false));
+        // storage.set('chapterDetails', JSON.stringify(res.data.chapters));
+      })
+      .catch((error) => {
+        notifyMessage('Something Went Wrong', error);
+      });
+  };
+
+  //get homeWork for subject
   const getHomeWorkDetails = (subjectId) => {
     const params = {
       subjectId: subjectId,
+      notification: true,
+    };
+    const accessToken = storage.getString('access_token');
+    getHomeWork(accessToken, params)
+      .then((res) => {
+        setFilteredData(res.data);
+      })
+      .catch((error) => {
+        notifyMessage('Something Went Wrong', error);
+      });
+  };
+
+  //get homeWork for all
+  const getHomeWorkDetailsAll = () => {
+    const params = {
+      // subjectId: subjectId,
       notification: true,
     };
     const accessToken = storage.getString('access_token');
@@ -230,7 +263,11 @@ const Notification = (props) => {
                 ]}
                 onPress={() => {
                   setSelectedSubject(subject?.name);
-                  getChapter(subject?.subjectId);
+                  if (subject?.subjectId === 'All') {
+                    getChapterAll();
+                  } else {
+                    getChapter(subject?.subjectId);
+                  }
                   getClassWorkDetails(subject?.subjectId);
                 }}
               >
