@@ -21,7 +21,7 @@ export const diagnosticworks = async (token, _subjectId) => {
   return await api.get(`${studentService}/v1/diagnosticworks`, {
     params: {
       query: 'mapped_diagnostic_subtopic',
-      ..._subjectId,
+      subjectId: _subjectId,
     },
   });
 };

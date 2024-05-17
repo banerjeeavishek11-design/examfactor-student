@@ -105,7 +105,7 @@ const Practice = () => {
         setChapterName(quizData?.data?.question?.topic);
         setQuestion(quizData.data.question);
         createOptionStructure(quizData.data.question);
-        setPracId(practiceId ? practiceId : '');
+        setPracId(practiceId ? practiceId : quizData?.data?.practiceId || '');
         setLoading(false);
         startQuestionTimer();
       }
