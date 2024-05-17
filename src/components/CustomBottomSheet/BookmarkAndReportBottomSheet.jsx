@@ -35,7 +35,8 @@ const BookmarkAndReportBottomSheet = (props) => {
     scholarShipTestSubjectId,
     subjectCode,
   } = props;
-
+  const studentloginAlldetails = storage.getString('studentlogindetails');
+  const studentAllDetails = studentloginAlldetails ? JSON.parse(studentloginAlldetails) : null;
   const { Layout, Images, Fonts } = useTheme();
 
   const [
@@ -68,7 +69,7 @@ const BookmarkAndReportBottomSheet = (props) => {
 
   useEffect(() => {
     const fetchData = async () => {
-      const id = await AsyncStorage.getItem('studentId');
+      const id = await studentAllDetails?.id;
       setStudentIdForBookmark(id);
     };
     fetchData().catch(notifyMessage);
@@ -89,10 +90,10 @@ const BookmarkAndReportBottomSheet = (props) => {
       });
   };
 
-  const questionUnBookmark = async (quesId) => {
+  const questionUnBookmark = async (quesId, activity_Type) => {
     // const accessToken = storage.getString('access_token');
     const accessToken = storage.getString('access_token');
-    await removeBookmarksQuestions(accessToken, quesId)
+    await removeBookmarksQuestions(accessToken, quesId, activity_Type)
       .then(async () => {
         setbookmarkAndReportBottomSheet(false);
         notifyInfoMessage('Successfully unbookmarked!');
@@ -190,9 +191,10 @@ const BookmarkAndReportBottomSheet = (props) => {
                   questionBookmark({
                     questionIds: [questionIdForReportQuestion],
                     studentId: studentIdForBookmark,
+                    activityType: type,
                   }).catch(notifyInfoMessage);
                 } else {
-                  questionUnBookmark(questionIdForReportQuestion).catch(notifyInfoMessage);
+                  questionUnBookmark(questionIdForReportQuestion, type).catch(notifyInfoMessage);
                 }
               }}
             >

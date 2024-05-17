@@ -10,7 +10,6 @@ const SubjectPreparednessCard = ({ item, hideAttemptHomework }) => {
   const navigation = useNavigation();
   const { Fonts } = useTheme();
 
-  // console.log("item",item)
   const handleImproveScore = () => {
     navigation.navigate('ChapterWisePreparation', {
       // subjectCode: item.subjectCode,
@@ -19,13 +18,7 @@ const SubjectPreparednessCard = ({ item, hideAttemptHomework }) => {
   };
 
   return (
-    <View
-      style={[
-        styles.subjectAchieveScoreView,
-        // Layout.fullWidth,
-        { height: 275, width: '100%' },
-      ]}
-    >
+    <View style={[styles.subjectAchieveScoreView, { height: 275, width: '100%' }]}>
       <Text
         style={[
           Fonts.fontSizeLarge,

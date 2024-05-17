@@ -9,7 +9,7 @@ import {
 import React, { useState, useEffect } from 'react';
 import { useTheme } from '../../hooks';
 import { Colors, Opacity } from '../../theme/Variables';
-import { useNavigation } from '@react-navigation/native';
+import { useNavigation, useRoute } from '@react-navigation/native';
 import { Divider } from 'react-native-paper';
 import { TouchableOpacity } from 'react-native-gesture-handler';
 import { useSelector } from 'react-redux';
@@ -20,7 +20,7 @@ const FinishTestSuccess = () => {
   const { width } = useWindowDimensions();
   const [isLoading, setIsLoading] = useState(true);
   const navigation = useNavigation();
-  // const { totalTime, timeSpentForEachQuestion, scholarShipTestName } = useRoute().params;
+  const { totalTime } = useRoute().params;
 
   useEffect(() => {
     setTimeout(() => {
@@ -35,7 +35,7 @@ const FinishTestSuccess = () => {
 
   const goToViewReportScreen = () => {
     if (getSubmittedData) {
-      navigation.navigate('ReportScreen', { studentClassWorkId });
+      navigation.navigate('ReportScreen', { totalTime, studentClassWorkId });
     } else {
       notifyMessage('studentClassWorkId is not found');
     }
@@ -180,7 +180,7 @@ const FinishTestSuccess = () => {
               </Text>
             </View>
           </View>
-          {positiveValue > 0 && correctCount > incorrectCount && (
+          {/* {positiveValue > 0 && correctCount > incorrectCount && (
             <View>
               <View style={{ alignItems: 'center' }}>
                 <View style={[Layout.row, Layout.alignItemsCenter, { marginTop: '5%' }]}>
@@ -219,7 +219,7 @@ const FinishTestSuccess = () => {
                 </View>
               </View>
             </View>
-          )}
+          )} */}
 
           <View style={{ flex: 1, justifyContent: 'flex-end' }}>
             <View style={[Layout.rowVCenter, { justifyContent: 'space-between' }]}>

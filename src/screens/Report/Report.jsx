@@ -710,7 +710,7 @@ const Report = () => {
                             {Number(reportDetailsData?.percentage).toFixed(2)}%
                           </Text>
                         </View>
-                        {reportDetailsData?.previuosAttemptSummary?.precentage ? (
+                        {reportDetailsData?.previuosAttemptSummary?.percentage ? (
                           <View
                             style={{
                               flexDirection: 'row',
@@ -743,9 +743,9 @@ const Report = () => {
                               <View
                                 style={{
                                   width:
-                                    reportDetailsData?.previuosAttemptSummary?.precentage < 0
+                                    reportDetailsData?.previuosAttemptSummary?.percentage < 0
                                       ? 0
-                                      : reportDetailsData?.previuosAttemptSummary?.precentage + '%',
+                                      : reportDetailsData?.previuosAttemptSummary?.percentage + '%',
                                   height: 6,
                                   borderRadius: 6,
                                   backgroundColor: Colors.progresJourneyCardBorderColor,
@@ -763,7 +763,7 @@ const Report = () => {
                               ]}
                             >
                               {Number(
-                                reportDetailsData?.previuosAttemptSummary?.precentage
+                                reportDetailsData?.previuosAttemptSummary?.percentage
                               ).toFixed(2)}
                               %
                             </Text>

@@ -613,7 +613,7 @@ const DiagnosTicsAssessment = () => {
         setbookmarkAndReportBottomSheet={setbookmarkAndReportBottomSheet}
         questionIdForReportQuestion={questionId}
         assessmentId={pracId}
-        type={'PRACTICE'}
+        type={'DIAGNOSTIC'}
       />
       {/* <FinishNEOJourneyBottomSheet
         setfinishNEOJourneyBottomSheetVisible={

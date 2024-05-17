@@ -14,10 +14,9 @@ export const bookmarkIndividualQuestions = async (token, quesId) => {
   return await api.post(`${studentService}/v1/my-bookmark`, quesId, {});
 };
 
-export const removeBookmarksQuestions = async (token, questionId) => {
+export const removeBookmarksQuestions = async (token, questionId, activity_Type) => {
   return await api.patch(
-    `${studentService}/v1/my-bookmark/${questionId}?action=undoBookmark`,
-    null,
-    {}
+    `${studentService}/v1/my-bookmark/${questionId}?activityType=${activity_Type}&action=undoBookmark`,
+    null
   );
 };
