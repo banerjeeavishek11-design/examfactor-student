@@ -31,7 +31,7 @@ const ChapterInsightCarousel = ({
       <FlatList
         data={data}
         renderItem={({ item, index }) => {
-          const dynamicYAxisTitle = index === 0 ? 'Achievable Score %' : 'Achievable Time Spent %';
+          const dynamicYAxisTitle = index === 0 ? 'Achievable Score %' : 'Time Spent (min)';
           return (
             <View
               key={index}

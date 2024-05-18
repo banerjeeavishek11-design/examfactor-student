@@ -83,7 +83,6 @@ const CurrentChapters = () => {
 
   React.useEffect(() => {
     const _studentIdDetails = storage.getString('studentlogindetails');
-    console.log('_studentIdDetails', _studentIdDetails);
     const {
       categoryId: _categoryId,
       gradeId: _gradeId,
