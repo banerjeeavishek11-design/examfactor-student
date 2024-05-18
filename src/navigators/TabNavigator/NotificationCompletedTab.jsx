@@ -44,11 +44,9 @@ const NotificationCompletedTab = () => {
 
   useEffect(() => {
     setAllData(classWorkData);
-    console.log('getting classwork data', classWorkData);
-
     const yesterData = classWorkData.filter((item) => item.notificationLevel === 'YESTERDAY');
-    const todayData = classWorkData.filter((item) => item.groupTag === 'TODAY');
-    const tomorrowData = classWorkData.filter((item) => item.groupTag === 'TOMORROW');
+    const todayData = classWorkData.filter((item) => item.notificationLevel === 'TODAY');
+    const tomorrowData = classWorkData.filter((item) => item.notificationLevel === 'TOMORROW');
     setYesterdayData(yesterData);
     setTodayData(todayData);
     setTomorrowData(tomorrowData);

@@ -1,8 +1,8 @@
-// import dev from '../../env.dev.json';
-// import uat from '../../env.uat.json';
-// import prod from '../../env.prod.json';
-// import { current } from '../../env.current.json';
-// const env = current === 'dev' ? dev : current === 'uat' ? uat : prod;
+import dev from '../../env.dev.json';
+import uat from '../../env.uat.json';
+import prod from '../../env.prod.json';
+import { current } from '../../env.current.json';
+const env = current === 'dev' ? dev : current === 'uat' ? uat : prod;
 
 // export const host = env.HOST;
 // export const rootApiUrl = env.ROOT_API_URL;
@@ -45,9 +45,9 @@
 // export const orderService = `${rootApiUrl}/order-service`;
 // export const studentService = `${rootApiUrl}/student-service`;
 
-import dev from '../../env.dev.json';
-import current from '../../env.current.json';
-const env = current.current === 'dev' ? dev : null;
+// import dev from '../../env.dev.json';
+// import current from '../../env.current.json';
+// const env = current.current === 'dev' ? dev : null;
 export const host = env.HOST;
 export const rootApiUrl = env.ROOT_API_URL;
 export const loginService = `${rootApiUrl}/auth-service`;

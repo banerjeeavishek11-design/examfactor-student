@@ -90,16 +90,21 @@ const DiagnosTicsAssessment = () => {
 
   const getQuestionsList = async () => {
     setLoading(true);
-    // const accessToken = await AsyncStorage.getItem('accessToken');
     const accessToken = storage.getString('access_token');
-    console.log('accessToken', accessToken);
     const requiredBody = {
       subjectCode: subjectId,
       unitCode: unitId,
       chapterCode: chapterId,
-      // examCode: 'CBSE',
       gradeCode: studentAllDetails.gradeId,
+      categoryCode: studentAllDetails.categoryId,
     };
+
+    /* "categoryCode": "string",
+  "examCode": "string",
+  "gradeCode": "string",
+  "subjectCode": "string",
+  "unitCode": "string",
+  "chapterCode": "string" */
 
     try {
       let quizData;

@@ -129,15 +129,18 @@ const Practice = () => {
         timeSpent: questionTimeSpent,
       });
 
-      // console.log('res.fdata', JSON.stringify(res.data, 1, 2));
+      console.log('res.fdata', JSON.stringify(res?.data, 1, 2));
+      if (!res?.data) {
+        console.log('Res.data not available');
+      }
       setNextQuestion(res.data.question);
-      setSolution(res.data.lastQuestion.solution);
+      setSolution(res.data.lastQuestion?.solution || {});
       setStatus(res.data.status);
       setBtnLoader(false);
       setPauseGlobalTimer(false);
       setCheckedAnswer(true);
       const { lastQuestionTimeSpent, totalAttemptCount, correctCount, difficultyLevel } =
-        res.data.question;
+        res.data || {};
       setInsight(getInsights(difficultyLevel, totalAttemptCount, correctCount));
       setAnsStatus({
         answered: res.data.answered,
@@ -147,7 +150,8 @@ const Practice = () => {
         skippedCount: res.data.skippedCount,
       });
     } catch (error) {
-      notifyMessage(error.response.data.message);
+      console.log(error);
+      notifyMessage(error?.response?.data?.message, error);
       navigation.goBack();
     }
   };
@@ -173,6 +177,9 @@ const Practice = () => {
   const createOptionStructure = (question) => {
     const id = question?.id;
     const answerChoices = question?.answerChoices;
+    console.log('------------------ Rendering answer keys --------------');
+    console.log(JSON.stringify(answerChoices, 2, 4));
+    console.log('------------------ Rendering answer keys END--------------');
     const modified = answerChoices?.map((ans) => {
       return {
         id: ans.id + id,

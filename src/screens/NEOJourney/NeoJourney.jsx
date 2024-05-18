@@ -25,6 +25,7 @@ import { notifyMessage } from '../../utils/error-toast-API';
 import { MMKV } from 'react-native-mmkv';
 
 const storage = new MMKV();
+
 const NeoJourney = () => {
   const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
@@ -36,8 +37,8 @@ const NeoJourney = () => {
   const [payLoading, setPayLoading] = useState(false);
   const [activatedChapterList, setActivatedChapterList] = useState([]);
   const [roadChapList, setRoadChapList] = useState([]);
-  const [selectedTopic, setSelectedTopic] = useState();
-  const [chapListIndex, setChapListIndex] = useState(0);
+  const [selectedChapter, setSelectedChapter] = useState();
+  const [currentUnitIndex, setCurrentUnitIndex] = useState(0);
   const [unitList, setUnitList] = useState([]);
   // const [ setPlansOptions] = useState([]);
   const [isSubscribe] = useState(false);
@@ -57,6 +58,11 @@ const NeoJourney = () => {
   const [filteredUnits, setFilterUnits] = useState([]);
   const [tempData, setTempData] = useState();
 
+  useEffect(() => {
+    const studentloginAlldetails = storage.getString('studentlogindetails');
+    const studentAllDetails = studentloginAlldetails ? JSON.parse(studentloginAlldetails) : {};
+  }, []);
+
   useFocusEffect(
     React.useCallback(() => {
       // getChapterList();
@@ -70,7 +76,7 @@ const NeoJourney = () => {
   useEffect(() => {
     if (diagnosticworksData?.length && diagnosticworksUnitIdData?.length) {
       setUnitList([]);
-      setChapListIndex(0);
+      setCurrentUnitIndex(0);
       getChapterList();
     }
   }, [diagnosticworksUnitIdData]);
@@ -88,50 +94,50 @@ const NeoJourney = () => {
     setActiveButton(buttonName);
   };
 
-  const handleChapterChangePress = (type) => {
-    const index = chapListIndex;
+  const handleUnitChangePress = (type) => {
+    const index = currentUnitIndex;
     if (type === 'right') {
       if (index + 1 >= filteredUnits.length) {
-        setChapListIndex(0);
+        setCurrentUnitIndex(0);
       } else {
-        setChapListIndex((prev) => prev + 1);
+        setCurrentUnitIndex((prev) => prev + 1);
       }
     } else {
       if (index - 1 < 0) {
-        setChapListIndex(filteredUnits.length - 1);
+        setCurrentUnitIndex(filteredUnits.length - 1);
       } else {
-        setChapListIndex((prev) => prev - 1);
+        setCurrentUnitIndex((prev) => prev - 1);
       }
     }
   };
 
   const handleStartNeoJourney = () => {
-    selectedTopic.resumeId = selectedTopic.id;
-    if (selectedTopic?.resumeId) {
+    selectedChapter.resumeId = selectedChapter.id;
+    if (selectedChapter?.resumeId) {
       navigation.navigate('DiagnosTicsAssessment', {
         subjectId: selectedSubject,
-        chapterId: selectedTopic.chapterId,
-        unitId: unitList[chapListIndex].unitId,
-        resumeId: selectedTopic.resumeId ?? '',
-        chapterName: selectedTopic?.displayNames[0]?.name,
+        chapterId: selectedChapter.chapterId,
+        unitId: unitList[currentUnitIndex].unitId,
+        resumeId: selectedChapter.resumeId ?? '',
+        chapterName: selectedChapter?.displayNames[0]?.name,
       });
     } else {
       navigation.navigate('NEOJourneyInstructions', {
-        topic: selectedTopic?.displayNames[0]?.name,
-        minCountDiagnostic: selectedTopic?.minCountDiagnostic,
-        maxCountDiagnostic: selectedTopic?.maxCountDiagnostic,
+        topic: selectedChapter?.displayNames[0]?.name,
+        minCountDiagnostic: selectedChapter?.minCountDiagnostic,
+        maxCountDiagnostic: selectedChapter?.maxCountDiagnostic,
         subjectId: selectedSubject,
-        chapterId: selectedTopic.chapterId,
-        unitId: unitList[chapListIndex].unitId,
-        resumeId: selectedTopic.resumeId ?? '',
+        chapterId: selectedChapter.chapterId,
+        unitId: unitList[currentUnitIndex].unitId,
+        resumeId: selectedChapter.resumeId ?? '',
       });
     }
   };
 
   useEffect(() => {
-    if (unitList[chapListIndex]?.unitId) {
-      unitList[chapListIndex].chapters.sort((a, b) => a.displaySeq - b.displaySeq);
-
+    if (unitList[currentUnitIndex]?.unitId) {
+      unitList[currentUnitIndex].chapters.sort((a, b) => a.displaySeq - b.displaySeq);
+      /* console.log('DW chapters',diagnosticworksData.map(d=>({chapterId: d.chapterId}))) */
       const _filteredUnits = [];
       unitList.forEach((unit) => {
         if (
@@ -145,7 +151,7 @@ const NeoJourney = () => {
 
       setFilterUnits(_filteredUnits);
 
-      const currentUnit = _filteredUnits[chapListIndex];
+      const currentUnit = _filteredUnits[currentUnitIndex];
       const chapList = currentUnit?.chapters
         ?.filter((ch) => {
           return diagnosticworksData.find(
@@ -163,9 +169,10 @@ const NeoJourney = () => {
           };
         });
 
+      /* console.log('chapList', JSON.stringify(chapList.map(c=>({chapterId: c.chapterId, name: c.chapterDesc})),2,4)) */
       setActivatedChapterList(chapList);
-      setSelectedTopic({
-        ..._filteredUnits[chapListIndex]?.chapters[0],
+      setSelectedChapter({
+        ...chapList[0],
         status: '',
         resumeId: '',
       });
@@ -178,7 +185,7 @@ const NeoJourney = () => {
       setRoadChapList(roadData);
       getDiagnosticsDetailsByUnitId(chapList).catch(notifyMessage);
     }
-  }, [unitList, chapListIndex]);
+  }, [unitList, currentUnitIndex]);
 
   const getChapterList = () => {
     setIsLoading(true);
@@ -219,14 +226,14 @@ const NeoJourney = () => {
 
     let queryParams = {
       subjectId: selectedSubject,
-      unitId: unitList[chapListIndex]?.unitId,
+      unitId: unitList[currentUnitIndex]?.unitId,
     };
 
     await getDiagnosticsDetails(accessToken, queryParams)
       .then((res) => {
         if (res.data?.length) {
           const progressChap = res.data.find(
-            (val) => val.unitId === unitList[chapListIndex].unitId
+            (val) => val.unitId === unitList[currentUnitIndex].unitId
           );
           if (progressChap) {
             modifyChapList(progressChap, tpList);
@@ -278,9 +285,9 @@ const NeoJourney = () => {
       setActivatedChapterList(tempList);
       const selected = tempList?.find((val) => val.status === 'INPROGRESS');
       if (selected) {
-        setSelectedTopic({ ...selected });
+        setSelectedChapter({ ...selected });
       } else {
-        setSelectedTopic({ ...tempList[0] });
+        setSelectedChapter({ ...tempList[0] });
       }
 
       const road = tempList.map((val) => ({
@@ -297,7 +304,7 @@ const NeoJourney = () => {
   const showSelectedTopic = (chapterId) => {
     const temp = activatedChapterList.find((ele) => ele.chapterId === chapterId);
     if (temp) {
-      setSelectedTopic(temp);
+      setSelectedChapter(temp);
     }
   };
   return (
@@ -364,9 +371,9 @@ const NeoJourney = () => {
           {isLoading ? null : filteredUnits.length ? (
             <View style={[Layout.rowHCenter, Layout.justifyContentBetween]}>
               <TouchableOpacity
-                onPress={() => handleChapterChangePress('left')}
-                disabled={chapListIndex === 0}
-                style={{ opacity: chapListIndex === 0 ? 0.5 : 1 }}
+                onPress={() => handleUnitChangePress('left')}
+                disabled={currentUnitIndex === 0}
+                style={{ opacity: currentUnitIndex === 0 ? 0.5 : 1 }}
               >
                 <AntDesign name="arrowleft" color={'#27D4FA'} size={20} />
               </TouchableOpacity>
@@ -378,12 +385,13 @@ const NeoJourney = () => {
                   { color: Colors.white, width: '80%' },
                 ]}
               >
-                Unit {chapListIndex + 1}: {filteredUnits[chapListIndex]?.displayNames[0]?.name}
+                Unit {currentUnitIndex + 1}:{' '}
+                {filteredUnits[currentUnitIndex]?.displayNames[0]?.name}
               </Text>
               <TouchableOpacity
-                onPress={() => handleChapterChangePress('right')}
-                style={{ opacity: chapListIndex === filteredUnits.length - 1 ? 0.5 : 1 }}
-                disabled={chapListIndex === filteredUnits.length - 1}
+                onPress={() => handleUnitChangePress('right')}
+                style={{ opacity: currentUnitIndex === filteredUnits.length - 1 ? 0.5 : 1 }}
+                disabled={currentUnitIndex === filteredUnits.length - 1}
               >
                 <AntDesign name="arrowright" color={'#27D4FA'} size={20} />
               </TouchableOpacity>
@@ -436,7 +444,7 @@ const NeoJourney = () => {
                     numberOfLines={1}
                     style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white }]}
                   >
-                    Ch {selectedTopic?.displaySeq}: {selectedTopic?.displayNames?.[0]?.name}
+                    Ch {selectedChapter?.displaySeq}: {selectedChapter?.displayNames?.[0]?.name}
                   </Text>
                   <Text
                     numberOfLines={2}
@@ -450,12 +458,12 @@ const NeoJourney = () => {
                       },
                     ]}
                   >
-                    {selectedTopic?.chapterDesc}
+                    {selectedChapter?.chapterDesc}
                   </Text>
                 </View>
                 <View>
                   <Circularprogressbar
-                    progress={Math.round(selectedTopic?.completionPercentage ?? 0)}
+                    progress={Math.round(selectedChapter?.completionPercentage ?? 0)}
                   />
                 </View>
               </View>
@@ -474,10 +482,10 @@ const NeoJourney = () => {
               >
                 <View style={{ width: isSubscribe ? '100%' : 'auto' }}>
                   <TouchableOpacity
-                    disabled={selectedTopic?.status === 'COMPLETED'}
+                    disabled={selectedChapter?.status === 'COMPLETED'}
                     onPress={handleStartNeoJourney}
                     style={{
-                      opacity: selectedTopic?.status === 'COMPLETED' ? 0.5 : 1,
+                      opacity: selectedChapter?.status === 'COMPLETED' ? 0.5 : 1,
                       marginTop: 5,
                     }}
                   >
@@ -518,8 +526,8 @@ const NeoJourney = () => {
                     Estimated time:{' '}
                   </Text>
 
-                  {selectedTopic?.minCountDiagnostic === selectedTopic?.maxCountDiagnostic ||
-                  selectedTopic?.minCountDiagnostic === 0 ? (
+                  {selectedChapter?.minCountDiagnostic === selectedChapter?.maxCountDiagnostic ||
+                  selectedChapter?.minCountDiagnostic === 0 ? (
                     <Text
                       style={[
                         Fonts.fontSizeSmall,
@@ -527,7 +535,7 @@ const NeoJourney = () => {
                         { color: Colors.textGray },
                       ]}
                     >
-                      {selectedTopic?.maxCountDiagnostic} mins per chapter{' '}
+                      {selectedChapter?.maxCountDiagnostic} mins per chapter{' '}
                     </Text>
                   ) : (
                     <Text
@@ -537,8 +545,8 @@ const NeoJourney = () => {
                         { color: Colors.textGray },
                       ]}
                     >
-                      {selectedTopic?.minCountDiagnostic}-{selectedTopic?.maxCountDiagnostic} mins
-                      per chapter{' '}
+                      {selectedChapter?.minCountDiagnostic}-{selectedChapter?.maxCountDiagnostic}{' '}
+                      mins per chapter{' '}
                     </Text>
                   )}
                 </View>
