@@ -42,7 +42,19 @@ const DiagnosTicsAssessment = () => {
   const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
   const route = useRoute();
-  const { subjectId, chapterId, unitId, resumeId, chapterName } = route.params;
+  const { subjectId, chapterId, sectionId, gradeId, unitId, resumeId, chapterName, subjectName } =
+    route.params;
+
+  console.log('Diag - Received params ::: ', {
+    subjectId,
+    chapterId,
+    sectionId,
+    gradeId,
+    unitId,
+    resumeId,
+    chapterName,
+    subjectName,
+  });
   const sView = useRef();
   const [checkEdAnswer, setCheckedAnswer] = useState(false);
   const [question, setQuestion] = useState();
@@ -98,13 +110,6 @@ const DiagnosTicsAssessment = () => {
       gradeCode: studentAllDetails.gradeId,
       categoryCode: studentAllDetails.categoryId,
     };
-
-    /* "categoryCode": "string",
-  "examCode": "string",
-  "gradeCode": "string",
-  "subjectCode": "string",
-  "unitCode": "string",
-  "chapterCode": "string" */
 
     try {
       let quizData;
@@ -636,6 +641,10 @@ const DiagnosTicsAssessment = () => {
         finishDiagnosticsTestBottomSheet={finishDiagnosticsTestBottomSheet}
         diagnosticsId={pracId}
         chapterId={chapterId}
+        subjectId={subjectId}
+        subjectName={subjectName}
+        sectionId={sectionId}
+        gradeId={gradeId}
       />
       {ansStats?.chapters ? (
         <DiagnosticChapterCompleteBottomSheet

@@ -45,22 +45,31 @@ const NeoJourney = () => {
   // const [attemptCount, setAttemptCount] = useState(0);
   const [isProgress, setIsProgress] = useState(false);
 
-  const showDetails = storage.getString('studentDetails');
-  const subjectDetails = showDetails ? JSON.parse(showDetails) : null;
-
-  const accessToken = storage.getString('access_token');
   // const [diagnosticworksSubIdData, setDiagnosticworksSubIdData] = useState([]);
   const [diagnosticworksUnitIdData, setDiagnosticworksUnitIdData] = useState([]);
   const [diagnosticworksData, setDiagnosticworksData] = useState([]);
-
-  const [unitItem, setUnitItem] = useState([]);
-  const [selectedSubject, setSelectedSubject] = React.useState(subjectDetails[0].subjectId);
+  const [selectedSubject, setSelectedSubject] = React.useState(null);
   const [filteredUnits, setFilterUnits] = useState([]);
-  const [tempData, setTempData] = useState();
+  const [gradeId, setGradeId] = useState();
+  const [sectionId, setSectionId] = useState();
+  const [subjectList, setSubjectList] = useState([]);
+
+  const getSubjectName = (_subjectId) => {
+    return subjectList.find((sd) => sd.subjectId === _subjectId)?.name || '';
+  };
 
   useEffect(() => {
     const studentloginAlldetails = storage.getString('studentlogindetails');
     const studentAllDetails = studentloginAlldetails ? JSON.parse(studentloginAlldetails) : {};
+    const gradeId = studentAllDetails.gradeId;
+    const sectionId = studentAllDetails.partnerSectionId;
+    const categoryId = studentAllDetails.categoryId;
+    const subjectList = studentAllDetails.subjectList.sort((a, b) => a.displaySeq - b.displaySeq);
+
+    setGradeId(gradeId);
+    setSectionId(sectionId);
+    setSubjectList(subjectList);
+    setSelectedSubject(subjectList[0].subjectId);
   }, []);
 
   useFocusEffect(
@@ -116,6 +125,9 @@ const NeoJourney = () => {
     if (selectedChapter?.resumeId) {
       navigation.navigate('DiagnosTicsAssessment', {
         subjectId: selectedSubject,
+        subjectName: getSubjectName(selectedSubject),
+        gradeId: gradeId,
+        sectionId: sectionId,
         chapterId: selectedChapter.chapterId,
         unitId: unitList[currentUnitIndex].unitId,
         resumeId: selectedChapter.resumeId ?? '',
@@ -130,6 +142,10 @@ const NeoJourney = () => {
         chapterId: selectedChapter.chapterId,
         unitId: unitList[currentUnitIndex].unitId,
         resumeId: selectedChapter.resumeId ?? '',
+        subjectName: getSubjectName(selectedSubject),
+        gradeId: gradeId,
+        sectionId: sectionId,
+        chapterName: selectedChapter?.displayNames[0]?.name,
       });
     }
   };
@@ -338,8 +354,8 @@ const NeoJourney = () => {
           </View>
           <ScrollView ref={scrollViewRef} horizontal={true} showsHorizontalScrollIndicator={false}>
             <View style={[Layout.row, { marginTop: '3%', marginBottom: '3%' }]}>
-              {subjectDetails &&
-                subjectDetails.map((subject, index) => (
+              {subjectList &&
+                subjectList.map((subject, index) => (
                   <TouchableOpacity
                     key={subject.subjectId}
                     style={[

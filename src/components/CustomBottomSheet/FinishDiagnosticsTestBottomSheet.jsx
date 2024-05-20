@@ -8,6 +8,7 @@ import {
   ActivityIndicator,
   // TouchableOpacity,
   Image,
+  Dimensions,
 } from 'react-native';
 import { TouchableOpacity, GestureHandlerRootView } from 'react-native-gesture-handler';
 import { Colors, Opacity } from '../../theme/Variables';
@@ -20,6 +21,8 @@ import ExperienceBottomSheet from './ExperienceBottomSheet';
 import { getDiagnosticsResult } from '../../services/neoJourneyService';
 import { MMKV } from 'react-native-mmkv';
 
+const screenWidth = Dimensions.get('window').width;
+
 const storage = new MMKV();
 const FinishDiagnosticsTestBottomSheet = (props) => {
   const {
@@ -27,6 +30,10 @@ const FinishDiagnosticsTestBottomSheet = (props) => {
     finishDiagnosticsTestBottomSheet,
     diagnosticsId,
     chapterId,
+    subjectId,
+    gradeId,
+    sectionId,
+    subjectName,
   } = props;
 
   const { Layout, Images, Fonts } = useTheme();
@@ -69,7 +76,13 @@ const FinishDiagnosticsTestBottomSheet = (props) => {
   };
 
   const finishPractice = () => {
-    navigation.navigate('FinishNEOTestSuccess');
+    navigation.replace('FinishNEOTestSuccess', {
+      sectionId,
+      subjectId,
+      chapterId,
+      subjectName,
+      gradeId,
+    });
     setFinishDiagnosticsTestBottomSheet(false);
   };
 
@@ -264,7 +277,7 @@ const FinishDiagnosticsTestBottomSheet = (props) => {
                   Layout.alignItemsCenter,
                   Layout.justifyContentBetween,
                   Layout.fullWidth,
-                  { marginVertical: '10%', flex: 1, width: 335 },
+                  { marginVertical: '10%', flex: 1 },
                 ]}
               >
                 {/* {stats.reattemptedAllowed && (
@@ -292,7 +305,7 @@ const FinishDiagnosticsTestBottomSheet = (props) => {
                 <TouchableOpacity
                   style={[
                     styles.previousAndNextBtn,
-                    { backgroundColor: Colors.CardBackgroundColor, width: 176 },
+                    { backgroundColor: Colors.CardBackgroundColor, width: (screenWidth - 40) / 2 },
                   ]}
                   onPress={handleResume}
                   disabled={btnLoader}
@@ -328,7 +341,7 @@ const FinishDiagnosticsTestBottomSheet = (props) => {
                     {
                       backgroundColor: Colors.buttonBackgroundColor,
                       marginLeft: 10,
-                      width: 176,
+                      width: (screenWidth - 40) / 2,
                     },
                   ]}
                   onPress={finishPractice}

@@ -53,6 +53,7 @@ api.interceptors.request.use(
   }
 );
 
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
 function generateCurlCommand(request) {
   try {
     const { url, method, headers, data: _bodyInit } = request;
@@ -74,6 +75,32 @@ function generateCurlCommand(request) {
     // console.log(err);
     return '';
   }
+}
+
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+function prepareCurlRequestFromAxiosError(errorResponse) {
+  const { method, url, headers, data, params } = errorResponse.config;
+
+  // Initialize cURL command
+  let curlCommand = `curl -X ${method.toUpperCase()} '${url}'`;
+
+  // Append headers
+  for (const header in headers) {
+    curlCommand += ` -H '${header}: ${headers[header]}'`;
+  }
+
+  // Append data (only for POST, PUT, PATCH methods)
+  if (['post', 'put', 'patch'].includes(method.toLowerCase())) {
+    curlCommand += ` -d '${data}'`;
+  }
+
+  // Append query parameters to the URL (if any)
+  if (params) {
+    const queryParams = new URLSearchParams(params).toString();
+    curlCommand = curlCommand.replace(url, `${url}?${queryParams}`);
+  }
+
+  return curlCommand;
 }
 
 api.interceptors.response.use(
@@ -114,8 +141,9 @@ api.interceptors.response.use(
       const _error = error.response;
       console.log('---------------- DEBUG INFO -----------------------');
       console.log(`API FAILED for ${_error.config.url}`);
+      console.log(JSON.stringify(_error.config, 1, 2));
       console.log('CURL: ---------------------------------------------');
-      console.log(generateCurlCommand({ ..._error.config, headers: _error.request._headers }));
+      // console.log(generateCurlCommand({ ..._error.config, headers: _error.request._headers }));
       console.log('OUTPUT: ---------------------------------------------');
       console.log(_error.data);
       console.log('---------------- END DEBUG INFO -----------------------');
