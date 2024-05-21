@@ -26,6 +26,8 @@ const ReferandearnBottomsheet = (props) => {
     practiceId,
     status,
     subjectId,
+    gradeId,
+    sectionId,
     duration,
   } = props;
 
@@ -86,7 +88,7 @@ const ReferandearnBottomsheet = (props) => {
         timeSpent: duration,
       });
 
-      navigation.replace('ChapterWiseFinish', { subjectId });
+      navigation.replace('ChapterWiseFinish', { subjectId, gradeId });
       setfinishNEOJourneyBottomSheetVisible(false);
       // setRateUsBottomsheet(true);
       setBtnLoader(false);

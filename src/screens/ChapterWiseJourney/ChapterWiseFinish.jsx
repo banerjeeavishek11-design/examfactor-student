@@ -16,7 +16,7 @@ const storage = new MMKV();
 const ChapterWiseFinish = () => {
   const { Images, Fonts, Layout } = useTheme();
   const navigation = useNavigation();
-  const { subjectId } = useRoute().params;
+  const { subjectId, gradeId } = useRoute().params;
   const [scoreStats, setScoreStats] = useState({
     subjectName: '',
     achievableScore: 0,
@@ -47,11 +47,12 @@ const ChapterWiseFinish = () => {
   const summaryReportGenerate = async (_subjectList) => {
     setLoading(true);
     try {
-      const res = await summaryReport();
+      const res = await summaryReport(subjectId, gradeId);
+      console.log('summaryReportGenerate', JSON.stringify(res.data, 2, 4));
       const subjectSummary = res.data.find((val) => val.subjectCode === subjectId);
       if (subjectSummary) {
         setSummaryImage(subjectSummary);
-        // setWeakStrong(subjectSummary.subjectWiseSubTopicInfos);
+        setWeakStrong(subjectSummary.subjectWiseSubTopicInfos);
         setScoreStats({
           subject:
             _subjectList.find((sl) => sl.subjectId === subjectSummary.subjectCode)?.name || '',
@@ -77,6 +78,7 @@ const ChapterWiseFinish = () => {
     }
   };
 
+  // TODO
   const setWeakStrong = (topicsInfo) => {
     let w = 0;
     let s = 0;

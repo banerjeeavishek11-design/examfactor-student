@@ -28,7 +28,7 @@ const ProfileDetails = () => {
   const [editProfileDetailsBottomSheet, setEditProfileDetailsBottomSheet] = useState(false);
   const [editAcademicDetailsBottomSheet, setEditAcademicDetailsBottomSheet] = useState(false);
 
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
   const [profile, setprofile] = useState();
   const [isLoading, setIsLoading] = useState(false);
   // const [studentId, setStudentId] = useState(null);
@@ -56,7 +56,7 @@ const ProfileDetails = () => {
       await upload(response.assets[0].uri, response.assets[0].fileName, response.assets[0].type);
     }
   };
-  const MAX_UPLOAD_SIZE = 200 * 1024 * 1024;
+  const MAX_UPLOAD_SIZE = 5 * 1024 * 1024;
   const upload = async (imageUri, fileName, imageType) => {
     try {
       const doesExit = await RNFS.exists(imageUri);
@@ -67,7 +67,7 @@ const ProfileDetails = () => {
           Toast.show({
             type: 'error',
             text1: 'File Size Exceeded',
-            text2: 'The selected file exceeds the maximum allowed size of 2 MB',
+            text2: 'The selected file exceeds the maximum allowed size of 5 MB',
             position: 'bottom',
           });
           return;

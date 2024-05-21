@@ -177,6 +177,11 @@ const Practice = () => {
   const createOptionStructure = (question) => {
     const id = question?.id;
     const answerChoices = question?.answerChoices;
+    if (!question?.answerChoices) {
+      notifyMessage('Answer choices not received from server.');
+      console.log('::: Question', question);
+      return;
+    }
     console.log('------------------ Rendering answer keys --------------');
     console.log(JSON.stringify(answerChoices, 2, 4));
     console.log('------------------ Rendering answer keys END--------------');
@@ -613,6 +618,7 @@ const Practice = () => {
         type="PRACTICE"
         assessmentId={practiceId}
         subjectCode={subjectId}
+        gradeId={gradeId}
       />
       <FinishNEOJourneyBottomSheet
         setfinishNEOJourneyBottomSheetVisible={setfinishNEOJourneyBottomSheetVisible}
@@ -622,6 +628,7 @@ const Practice = () => {
         ansStats={ansStats}
         status={status}
         subjectId={subjectId}
+        gradeId={gradeId}
         duration={questionTimeSpent}
       />
       {/* <ViewSolutionBottomSheet
