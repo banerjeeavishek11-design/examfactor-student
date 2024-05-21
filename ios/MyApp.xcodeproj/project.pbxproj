@@ -589,7 +589,7 @@
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 26
+				CURRENT_PROJECT_VERSION = 29
 				DEVELOPMENT_TEAM = 2FZKK9GF27;
 				ENABLE_BITCODE = NO;
 				HEADER_SEARCH_PATHS = (
@@ -670,7 +670,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 0.0.31
+				MARKETING_VERSION = 0.0.35
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					"-ObjC",
@@ -695,7 +695,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
-				CURRENT_PROJECT_VERSION = 26
+				CURRENT_PROJECT_VERSION = 29
 				DEVELOPMENT_TEAM = 2FZKK9GF27;
 				HEADER_SEARCH_PATHS = (
 					"$(inherited)",
@@ -775,7 +775,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 0.0.31
+				MARKETING_VERSION = 0.0.35
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					"-ObjC",

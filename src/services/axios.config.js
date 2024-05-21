@@ -42,7 +42,7 @@ api.interceptors.request.use(
 
     if (accessToken) {
       config.headers.Authorization = `Bearer ${accessToken}`;
-      config.headers['Content-Type'] = 'application/json';
+      config.headers['Content-Type'] = config.headers['Content-Type'] || 'application/json';
       config.headers.Host = host;
     }
 

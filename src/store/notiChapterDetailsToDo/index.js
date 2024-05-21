@@ -3,6 +3,7 @@ import { createSlice } from '@reduxjs/toolkit';
 
 const initialState = {
   notiChapterDetailsToDo: [],
+  loadingNotiTodo: true,
 };
 
 const notiChapterDetailsToDoSlice = createSlice({
@@ -12,8 +13,11 @@ const notiChapterDetailsToDoSlice = createSlice({
     setNotiChapterDetailsToDo(state, action) {
       state.notiChapterDetailsToDo = action.payload;
     },
+    loadingNotiTodo(state, action) {
+      state.loadingNotiTodo = action.payload;
+    },
   },
 });
-export const { setNotiChapterDetailsToDo } = notiChapterDetailsToDoSlice.actions;
+export const { setNotiChapterDetailsToDo, loadingNotiTodo } = notiChapterDetailsToDoSlice.actions;
 
 export default notiChapterDetailsToDoSlice.reducer;

@@ -15,22 +15,17 @@ import { Colors } from '../../theme/Variables';
 import { useTheme } from '../../hooks';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import { Formik } from 'formik';
-// import AsyncStorage from '@react-native-async-storage/async-storage';
-// import * as Yup from 'yup';
 import { editMyProfile } from '../../services/myProfileService';
 import moment from 'moment';
-// import DateTimePicker from '@react-native-community/datetimepicker';
 import DateTimePickerModal from 'react-native-modal-datetime-picker';
 import PrimaryGradient from '../LinearGradient/PrimaryGradient';
 import { notifyMessage } from '../../utils/error-toast-API';
 import Toast from 'react-native-toast-message';
 import { toastConfig } from '../../utils/toast.config';
-import { MMKV } from 'react-native-mmkv';
-import { useNavigation } from '@react-navigation/native';
+import { ActivityIndicator } from 'react-native-paper';
 
 const deviceHeight = Dimensions.get('window').height;
 const bottomSheetHeight = deviceHeight * 0.8;
-const storage = new MMKV();
 
 const EditProfileDetailsBottomSheet = (props) => {
   const {
@@ -39,11 +34,12 @@ const EditProfileDetailsBottomSheet = (props) => {
     profile,
     // formattedDate,
     getMyProfileDetails,
+    // studentDetails,
   } = props;
   const { Layout, Fonts } = useTheme();
   const [showDatePicker, setShowDatePicker] = useState(false);
+  const [loading, setLoading] = useState(false);
   const [selectedDate, setSelectedDate] = useState('');
-  const navigation = useNavigation();
 
   const handleSlideDown = () => {
     setEditProfileDetailsBottomSheet(false);
@@ -60,11 +56,10 @@ const EditProfileDetailsBottomSheet = (props) => {
 
   useEffect(() => {
     if (profile) {
-      console.log('profile25', profile);
       const formattedDate = profile.dob ? moment(profile.dob).format('DD-MM-YYYY') : '';
       setSelectedDate(formattedDate);
       setFormValues({
-        fullName: profile.firstName || '' + profile?.lastName || '',
+        fullName: `${profile.firstName || ''} ${profile?.lastName || ''}`,
         dob: formattedDate || '',
         gender: profile.gender || '',
         email: profile.emailId || '',
@@ -76,42 +71,36 @@ const EditProfileDetailsBottomSheet = (props) => {
   }, [profile]);
 
   const handleSubmit = async (values) => {
-    const dataToSend = {
-      ...values,
-      dob: moment(selectedDate, 'DD-MM-YYYY').toDate(),
-      dobDisplay: selectedDate,
-    };
-    const accessToken = storage.getString('access_token');
-    // const accessToken = await AsyncStorage.getItem('accessToken');
-    await editMyProfile(accessToken, dataToSend)
-      .then((res) => {
-        console.log('submit res', res.data);
-        getMyProfileDetails();
-        setEditProfileDetailsBottomSheet(false);
-      })
-      .catch((error) => {
-        console.log('errorFromEditProfile', error);
-        if (error?.response?.status === 401 || error.code === 'invalid_grant') {
-          navigation.reset({
-            index: 0,
-            routes: [{ name: 'Login' }],
-          });
-          // AsyncStorage.removeItem('accessToken');
-          // setLoading(false);
-          notifyMessage('Login required');
-        } else {
-          notifyMessage('Something went wrong while updating');
-        }
-      });
+    try {
+      setLoading(true);
+      const [firstName, restName] = (values.fullName || '').split(/ (.*)/);
+      const dataToSend = {
+        ...profile,
+        ...values,
+        firstName,
+        lastName: restName,
+        parentMobileNumber: values.guardianNumber,
+        emailId: values.email,
+        id: profile.userName,
+        userName: profile.userName,
+        dob: moment(selectedDate, 'DD-MM-YYYY').toDate(),
+        /* dobDisplay: selectedDate, */
+      };
+
+      if (!profile?.userName) {
+        notifyMessage('Something went wrong while updating');
+        return;
+      }
+
+      await editMyProfile(profile?.userName, dataToSend);
+      await getMyProfileDetails(profile?.userName);
+      setEditProfileDetailsBottomSheet(false);
+    } catch (e) {
+      notifyMessage('Something went wrong while updating', e);
+    } finally {
+      setLoading(false);
+    }
   };
-
-  // const hideDatePicker = () => {
-  //   setShowDatePicker(false);
-  // };
-
-  // const handleConfirm = (date) => {
-  //   setShowDatePicker(false);
-  // };
 
   return (
     <View style={styles.container}>
@@ -494,34 +483,36 @@ const EditProfileDetailsBottomSheet = (props) => {
                         value={values.address}
                       />
                     </View>
-                    <View>
-                      <TouchableOpacity
-                        // style={[
-                        //   styles.submitButton,
-                        //   Layout.justifyContentCenter,
-                        //   {
-                        //     height: 48,
-                        //     borderRadius: 12,
-                        //     flex: 1,
-                        //     justifyContent: 'flex-end',
-                        //     top: 5,
-                        //   },
-                        // ]}
-                        onPress={handleSubmit}
+                    <TouchableOpacity
+                      // style={[
+                      //   styles.submitButton,
+                      //   Layout.justifyContentCenter,
+                      //   {
+                      //     height: 48,
+                      //     borderRadius: 12,
+                      //     flex: 1,
+                      //     justifyContent: 'flex-end',
+                      //     top: 5,
+                      //   },
+                      // ]}
+                      onPress={handleSubmit}
+                    >
+                      <PrimaryGradient
+                        styleProp={[
+                          styles.submitButton,
+                          Layout.justifyContentCenter,
+                          {
+                            height: 48,
+                            borderRadius: 12,
+                            flex: 1,
+                            justifyContent: 'flex-end',
+                            top: 5,
+                          },
+                        ]}
                       >
-                        <PrimaryGradient
-                          styleProp={[
-                            styles.submitButton,
-                            Layout.justifyContentCenter,
-                            {
-                              height: 48,
-                              borderRadius: 12,
-                              flex: 1,
-                              justifyContent: 'flex-end',
-                              top: 5,
-                            },
-                          ]}
-                        >
+                        {loading ? (
+                          <ActivityIndicator />
+                        ) : (
                           <View style={[Layout.display, Layout.row, Layout.alignItemsCenter]}>
                             <Text
                               style={[
@@ -535,9 +526,9 @@ const EditProfileDetailsBottomSheet = (props) => {
                             </Text>
                             <AntDesign name="arrowright" size={20} style={{ marginLeft: '2%' }} />
                           </View>
-                        </PrimaryGradient>
-                      </TouchableOpacity>
-                    </View>
+                        )}
+                      </PrimaryGradient>
+                    </TouchableOpacity>
                   </View>
                 )}
               </Formik>
