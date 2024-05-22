@@ -21,7 +21,7 @@ const NotificationCompletedTab = () => {
 
   const [yesterdayData, setYesterdayData] = useState([]);
   const [todayData, setTodayData] = useState([]);
-  const [tomorrowData, setTomorrowData] = useState([]);
+  const [earlierData, setTomorrowData] = useState([]);
   const [allData, setAllData] = useState([]);
 
   const navigation = useNavigation();
@@ -44,9 +44,10 @@ const NotificationCompletedTab = () => {
 
   useEffect(() => {
     setAllData(classWorkData);
+
     const yesterData = classWorkData.filter((item) => item.notificationLevel === 'YESTERDAY');
     const todayData = classWorkData.filter((item) => item.notificationLevel === 'TODAY');
-    const tomorrowData = classWorkData.filter((item) => item.notificationLevel === 'TOMORROW');
+    const tomorrowData = classWorkData.filter((item) => item.notificationLevel === 'EARLIER');
     setYesterdayData(yesterData);
     setTodayData(todayData);
     setTomorrowData(tomorrowData);
@@ -118,6 +119,74 @@ const NotificationCompletedTab = () => {
           </View>
         ) : (
           <View>
+            {todayData?.length > 0 && (
+              <View>
+                <Text
+                  style={[
+                    Fonts.fontSizeTiny,
+                    Fonts.fontWeightLarge,
+                    { color: Colors.streakTextColor },
+                  ]}
+                >
+                  Today
+                </Text>
+                <View>
+                  {todayData.map((item, index) => {
+                    return (
+                      <TouchableOpacity
+                        key={index}
+                        style={[
+                          Layout.fullWidth,
+                          Layout.paddingForCard,
+                          Layout.rowHCenter,
+                          Layout.justifyContentBetween,
+                          {
+                            backgroundColor: Colors.CardBackgroundColor,
+                            borderRadius: 14,
+                            marginTop: '3%',
+                            marginBottom: '2%',
+                            paddingRight: '2%',
+                          },
+                        ]}
+                        onPress={() =>
+                          navigation.navigate('Instructions', {
+                            assessmentId: item?.assessmentId,
+                            assessmentName: item?.assessmentName,
+                          })
+                        }
+                      >
+                        <View>
+                          <Text
+                            style={[
+                              Fonts.fontWeightLarge,
+                              Fonts.fontSizeTiny,
+                              { color: Colors.white },
+                            ]}
+                          >
+                            {item.assessmentName}
+                          </Text>
+                          <Text
+                            style={[
+                              Fonts.fontSizeSmall,
+                              Fonts.fontWeightSmall,
+                              {
+                                color: Colors.white,
+                                // opacity: Opacity.opacity,
+                                marginTop: '2%',
+                              },
+                            ]}
+                          >
+                            {item.totalQuestions} Questions {item.totalTime} mins
+                          </Text>
+                        </View>
+                        <AntDesign name="arrowright" color={'#27D4FA'} size={20} />
+                      </TouchableOpacity>
+                    );
+                  })}
+                </View>
+              </View>
+            )}
+
             {yesterdayData?.length > 0 && (
               <View>
                 <Text
@@ -186,7 +255,7 @@ const NotificationCompletedTab = () => {
               </View>
             )}
 
-            {todayData?.length > 0 && (
+            {earlierData?.length > 0 && (
               <View style={{ marginTop: '5%' }}>
                 <Text
                   style={[
@@ -195,78 +264,10 @@ const NotificationCompletedTab = () => {
                     { color: Colors.streakTextColor },
                   ]}
                 >
-                  Today
+                  Earlier
                 </Text>
                 <View>
-                  {todayData.map((item, index) => {
-                    return (
-                      <TouchableOpacity
-                        key={index}
-                        style={[
-                          Layout.fullWidth,
-                          Layout.paddingForCard,
-                          Layout.rowHCenter,
-                          Layout.justifyContentBetween,
-                          {
-                            backgroundColor: Colors.CardBackgroundColor,
-                            borderRadius: 14,
-                            marginTop: '3%',
-                            marginBottom: '2%',
-                            paddingRight: '2%',
-                          },
-                        ]}
-                        onPress={() =>
-                          navigation.navigate('Instructions', {
-                            assessmentId: item?.assessmentId,
-                            assessmentName: item?.assessmentName,
-                          })
-                        }
-                      >
-                        <View>
-                          <Text
-                            style={[
-                              Fonts.fontWeightLarge,
-                              Fonts.fontSizeTiny,
-                              { color: Colors.white },
-                            ]}
-                          >
-                            {item.assessmentName}
-                          </Text>
-                          <Text
-                            style={[
-                              Fonts.fontSizeSmall,
-                              Fonts.fontWeightSmall,
-                              {
-                                color: Colors.white,
-                                // opacity: Opacity.opacity,
-                                marginTop: '2%',
-                              },
-                            ]}
-                          >
-                            {item.totalQuestions} Questions {item.totalTime} mins
-                          </Text>
-                        </View>
-                        <AntDesign name="arrowright" color={'#27D4FA'} size={20} />
-                      </TouchableOpacity>
-                    );
-                  })}
-                </View>
-              </View>
-            )}
-
-            {tomorrowData?.length > 0 && (
-              <View style={{ marginTop: '5%' }}>
-                <Text
-                  style={[
-                    Fonts.fontSizeTiny,
-                    Fonts.fontWeightLarge,
-                    { color: Colors.streakTextColor },
-                  ]}
-                >
-                  Tomorrow
-                </Text>
-                <View>
-                  {tomorrowData.map((item, index) => {
+                  {earlierData.map((item, index) => {
                     return (
                       <View
                         key={index}
