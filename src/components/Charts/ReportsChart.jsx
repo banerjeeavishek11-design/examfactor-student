@@ -10,11 +10,11 @@ const ReportsChart = () => {
   const { Layout, /*  Images, */ Fonts } = useTheme();
   const isTablet = Dimensions.get('window').width >= 600;
   const viewReportDetails = useSelector((state) => state.viewReportData.viewReportContainer);
-  const [correct, setCorrect] = useState('');
-  const [inCorrect, setIncorrect] = useState('');
+  const [correct, setCorrect] = useState(0);
+  const [inCorrect, setIncorrect] = useState(0);
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  const [unAttemptedCount, setUnAttemptedCount] = useState('');
-  const [notVisited, setNotVisited] = useState('');
+  const [unAttemptedCount, setUnAttemptedCount] = useState(0);
+  const [notVisited, setNotVisited] = useState(0);
 
   useEffect(() => {
     setCorrect(viewReportDetails?.correctCount);

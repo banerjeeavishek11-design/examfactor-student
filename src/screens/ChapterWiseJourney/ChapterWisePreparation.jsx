@@ -53,11 +53,11 @@ const ChapterWisePreparation = (props) => {
   const [searchText, setSearchText] = useState('');
   const routeParams = useRoute().params;
 
-  const selectedGoals = useSelector((state) => state.myGoalData.chooseMyGoalDataContainer);
-  const getCoinFromRedux = useSelector((state) => state.coinStore.coinContainer);
   const scrollViewRef = useRef(null);
   let lockedIndex = 1;
   const [selectedSubject, setSelectedSubject] = useState();
+  const [gradeId, setGradeId] = useState();
+  const [sectionId, setSectionId] = useState();
   const [subjectList, setSubjectList] = useState([]);
 
   const [storeInitialChapterData, setStoreInitialChapterData] = useState([]);
@@ -72,7 +72,13 @@ const ChapterWisePreparation = (props) => {
     const subjectDetails = showDetails ? JSON.parse(showDetails) : null;
     setSubjectList(subjectDetails?.subjectList);
     setSelectedSubject(subjectDetails?.subjectList[0]);
-    getChapter(subjectDetails?.subjectList[0]?.subjectId);
+    setGradeId(subjectDetails?.gradeId);
+    setSectionId(subjectDetails?.partnerSectionId);
+    getChapter(
+      subjectDetails?.subjectList[0]?.subjectId,
+      subjectDetails?.gradeId,
+      subjectDetails?.partnerSectionId
+    );
   }, []);
 
   //filtering the data by subject Id
@@ -93,18 +99,22 @@ const ChapterWisePreparation = (props) => {
         }
       });
       if (newTopicListForTodo.length > 0) {
+        newTopicListForTodo.sort((a, b) => a.displaySeq - b.displaySeq);
         const newItemChap = { ...masterItem };
         newItemChap.topics = newTopicListForTodo;
         storeChapterIdFilterDataToDo.push(newItemChap);
       }
 
       if (newTopicListForCompleted.length > 0) {
+        newTopicListForCompleted.sort((a, b) => a.displaySeq - b.displaySeq);
         const newItemChap = { ...masterItem };
         newItemChap.topics = newTopicListForCompleted;
         storeChapterIdFilterDataCompleted.push(newItemChap);
       }
     });
 
+    storeChapterIdFilterDataToDo.sort((a, b) => a.displaySeq - b.displaySeq);
+    storeChapterIdFilterDataCompleted.sort((a, b) => a.displaySeq - b.displaySeq);
     dispatch(setChapterDetails(storeChapterIdFilterDataToDo));
     dispatch(setChapterCompletedDetails(storeChapterIdFilterDataCompleted));
     dispatch(setFilterHomeWork(homeWorkFilteredData));
@@ -127,20 +137,20 @@ const ChapterWisePreparation = (props) => {
       dispatch(setChapterCompletedDetails([]));
       dispatch(setFilterHomeWork([]));
       setActualFilterData([]);
-      getChapter(selectedSubject?.subjectId);
+      getChapter(selectedSubject?.subjectId, gradeId, sectionId);
     }
   }, [selectedSubject]);
 
   //get chapter by subject
-  const getChapter = (subjectId) => {
+  const getChapter = (_subjectId, _gradeId, _sectionId) => {
     const accessToken = storage.getString('access_token');
     dispatch(setLoader(true));
     setLoading(true);
-    getChapterDetails(accessToken, subjectId)
+    getChapterDetails(accessToken, _subjectId)
       .then((res) => {
         setStoreInitialChapterData(res.data?.chapters || []);
         // dispatch(setChapterDetails(res.data.chapters));
-        getHomeWorkDetails(subjectId);
+        getHomeWorkDetails(_subjectId, _gradeId, _sectionId);
         setLoading(false);
       })
       .catch((error) => {
@@ -150,12 +160,11 @@ const ChapterWisePreparation = (props) => {
   };
 
   //get homeWork
-  const getHomeWorkDetails = (subjectId) => {
+  const getHomeWorkDetails = (_subjectId, _gradeId, _sectionId) => {
     const params = {
-      subjectId: subjectId,
-      // status: status,
-      // chapterId: chapterId,
-      // topicId: topicId,
+      subjectId: _subjectId,
+      sectionId: _sectionId,
+      gradeId: _gradeId,
     };
     const accessToken = storage.getString('access_token');
     getHomeWork(accessToken, params)

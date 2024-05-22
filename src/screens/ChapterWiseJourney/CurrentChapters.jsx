@@ -76,17 +76,21 @@ const CurrentChapters = () => {
   const [strongAreaData, setStrongAreaData] = useState([]);
   const [categoryId, setCategoryId] = useState(null);
   const [gradeId, setGradeID] = useState(null);
+  const [sectionId, setSectionId] = useState(null);
   const [practiceProgress, setPracticeProgress] = useState({});
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const [practiceState, setPracticeState] = useState('');
 
   React.useEffect(() => {
     const _studentIdDetails = storage.getString('studentlogindetails');
-    const { categoryId: _categoryId, gradeId: _gradeId } = _studentIdDetails
-      ? JSON.parse(_studentIdDetails)
-      : {};
+    const {
+      categoryId: _categoryId,
+      gradeId: _gradeId,
+      partnerSectionId: _sectionId,
+    } = _studentIdDetails ? JSON.parse(_studentIdDetails) : {};
     setCategoryId(_categoryId);
     setGradeID(_gradeId);
+    setSectionId(_sectionId);
   }, []);
 
   /*  useEffect(() => {
@@ -96,7 +100,7 @@ const CurrentChapters = () => {
   // const selectedGoals = useSelector((state) => state.myGoalData.chooseMyGoalDataContainer);
 
   useEffect(() => {
-    getHomeWorkDetails(subjectId);
+    getHomeWorkDetails(subjectId, gradeId, sectionId);
   }, [subjectId]);
 
   // useEffect(() => {
@@ -114,9 +118,11 @@ const CurrentChapters = () => {
 
   const [filterWeakCheck, setFilterWeakCheck] = useState([]);
   //home work api
-  const getHomeWorkDetails = (subjectId) => {
+  const getHomeWorkDetails = (_subjectId, _gradeId, _sectionId) => {
     const params = {
-      subjectId: subjectId,
+      subjectId: _subjectId,
+      sectionId: _sectionId,
+      gradeId: _gradeId,
     };
     const accessToken = storage.getString('access_token');
     getHomeWork(accessToken, params)

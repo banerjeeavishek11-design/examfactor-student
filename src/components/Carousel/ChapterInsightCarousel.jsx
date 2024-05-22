@@ -1,10 +1,8 @@
-import { View, Dimensions, StyleSheet, FlatList, Text } from 'react-native';
-import React, { useState } from 'react';
+/* eslint-disable @typescript-eslint/no-unused-vars */
+import { View, Dimensions, StyleSheet, FlatList } from 'react-native';
+import React from 'react';
 import ChapterInsightBarCard from '../Card/ChapterInsightBarCard';
 import { useTheme } from '../../hooks';
-import { notifyMessage } from '../../utils/error-toast-API';
-import { MMKV } from 'react-native-mmkv';
-import { ActivityIndicator } from 'react-native-paper';
 
 // const storage = new MMKV();
 
@@ -33,7 +31,7 @@ const ChapterInsightCarousel = ({
       <FlatList
         data={data}
         renderItem={({ item, index }) => {
-          const dynamicYAxisTitle = index === 0 ? 'Achievable Score %' : 'Achievable Time Spent %';
+          const dynamicYAxisTitle = index === 0 ? 'Achievable Score %' : 'Time Spent (min)';
           return (
             <View
               key={index}
@@ -51,7 +49,7 @@ const ChapterInsightCarousel = ({
                 otherStyles={otherStyles}
                 barBorderRadius={barBorderRadius}
                 xAxisTitle={xAxisTitle}
-                yAxisTitle={dynamicYAxisTitle} 
+                yAxisTitle={dynamicYAxisTitle}
                 labels={labels}
               />
             </View>

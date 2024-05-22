@@ -132,7 +132,7 @@ const SubjectInsights = () => {
   const formattedChapters = `${chapterCompletedCount ?? '-'}/${noOfChapters ?? '-'}`;
   const chaptersStatusInfo = selectSubjectInsightDetails?.summary?.chaptersStatusInfo || [];
 
-  let data = [];
+  const barChartDataArray = [];
   const scoreArray = [];
   const timeSpentArray = [];
 
@@ -143,7 +143,7 @@ const SubjectInsights = () => {
     timeSpentArray.push(timespent);
   });
 
-  data.push(scoreArray, timeSpentArray);
+  barChartDataArray.push(scoreArray, timeSpentArray);
 
   const goToAssessmentInsightsScreen = () => {
     // setIsLoading(true);
@@ -307,7 +307,7 @@ const SubjectInsights = () => {
                 //     return 0;
                 //   }),
                 // ]}
-                data={data}
+                data={barChartDataArray}
                 labels={chaptersStatusInfo.map((cs, idx) => `C${idx + 1}`)}
                 colors={[['#7af4fc', '#27d4fa']]}
                 width={

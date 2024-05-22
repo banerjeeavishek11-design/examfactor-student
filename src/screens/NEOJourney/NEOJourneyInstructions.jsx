@@ -17,15 +17,38 @@ const ScholarShipTestInstructionScreen = () => {
   const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
   const route = useRoute();
-  const { topic, minCountDiagnostic, maxCountDiagnostic, subjectId, chapterId, unitId, resumeId } =
-    route.params;
+  const {
+    topic,
+    minCountDiagnostic,
+    maxCountDiagnostic,
+    subjectId,
+    subjectName,
+    gradeId,
+    sectionId,
+    chapterId,
+    unitId,
+    resumeId,
+  } = route.params;
 
   const parts = chapterId.split('-');
   const lastElement = parts[parts.length - 1];
 
   const handleStart = () => {
+    console.log('Passing params ::: ', {
+      subjectId: subjectId,
+      subjectName: subjectName,
+      gradeId: gradeId,
+      sectionId: sectionId,
+      chapterId: chapterId,
+      unitId: unitId,
+      resumeId,
+      chapterName: topic,
+    });
     navigation.replace('DiagnosTicsAssessment', {
       subjectId: subjectId,
+      subjectName: subjectName,
+      gradeId: gradeId,
+      sectionId: sectionId,
       chapterId: chapterId,
       unitId: unitId,
       resumeId,

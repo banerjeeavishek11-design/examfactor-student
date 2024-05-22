@@ -55,10 +55,10 @@ const FinishTestSuccess = () => {
   //   }
   // };
 
-  const correctCount = getSubmittedData?.correctCount || 0;
-  const incorrectCount = getSubmittedData?.incorrectCount || 0;
+  // const correctCount = getSubmittedData?.correctCount || 0;
+  // const incorrectCount = getSubmittedData?.incorrectCount || 0;
 
-  const positiveValue = Math.max(correctCount - incorrectCount, 0);
+  // const positiveValue = Math.max(correctCount - incorrectCount, 0);
 
   return (
     <View style={[Layout.container, { flex: 1 }]}>

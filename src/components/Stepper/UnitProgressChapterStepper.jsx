@@ -4,10 +4,9 @@ import AntDesign from 'react-native-vector-icons/AntDesign';
 import { useTheme } from '../../hooks';
 import { TouchableOpacity } from 'react-native-gesture-handler';
 import DiagonisticTopicAndSubtopicBottomSheet from '../CustomBottomSheet/DiagonisticTopicAndSubtopicBottomSheet';
-import { Colors, Opacity } from '../../theme/Variables';
+import { Colors } from '../../theme/Variables';
 
 const ChapterStepper = ({ list, handlePress }) => {
-  console.log('List', list);
   const { Layout, Images, Fonts } = useTheme();
   const [
     diagonisticTopicAndSubTopicBottomSheetVisible,
@@ -64,7 +63,7 @@ const ChapterStepper = ({ list, handlePress }) => {
 
   return (
     <View style={[{ display: 'flex', marginTop: '8%' }, Layout.col]}>
-      {list?.map((ele, index) => (
+      {list?.map((ele /* , index */) => (
         <View
           key={ele.id}
           style={[

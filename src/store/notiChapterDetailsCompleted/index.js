@@ -3,6 +3,7 @@ import { createSlice } from '@reduxjs/toolkit';
 
 const initialState = {
   notiChapterDetailsCompleted: [],
+  loadingNotiCompleted: true,
 };
 
 const notiChapterDetailsCompletedSlice = createSlice({
@@ -12,11 +13,15 @@ const notiChapterDetailsCompletedSlice = createSlice({
     setNotiChapterDetailsCompleted(state, action) {
       state.notiChapterDetailsCompleted = action.payload;
     },
+    loadingNotiCompleted(state, action) {
+      state.loadingNotiCompleted = action.payload;
+    },
   },
 });
 
 // console.log("chapterDetailsSlice", chapterDetailsSlice);
 
-export const { setNotiChapterDetailsCompleted } = notiChapterDetailsCompletedSlice.actions;
+export const { setNotiChapterDetailsCompleted, loadingNotiCompleted } =
+  notiChapterDetailsCompletedSlice.actions;
 
 export default notiChapterDetailsCompletedSlice.reducer;

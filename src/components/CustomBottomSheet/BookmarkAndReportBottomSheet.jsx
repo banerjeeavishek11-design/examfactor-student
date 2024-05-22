@@ -6,7 +6,6 @@ import { useTheme } from '../../hooks';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
-import AsyncStorage from '@react-native-async-storage/async-storage';
 import AssessmentGeneralInstructions from './AssessmentGeneralInstructionsBottomSheet';
 import ScholarShipTestInstructionBottomSheet from './ScholarShipTestInstructionBottomSheet';
 import ReportQuestionBottomSheet from './ReportQuestionBottomSheet';

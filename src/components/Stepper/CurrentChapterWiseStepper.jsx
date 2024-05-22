@@ -235,7 +235,7 @@ const ChapterWiseStepper = (props) => {
                       Fonts.fontSizeSmall,
                       Fonts.fontWeightSmall,
                       {
-                        color: practiceProgress[ele.subTopicId]?.completed ? '#3DD598' : '#D6872A',
+                        color: practiceProgress[ele.subTopicId]?.completed ? '#3DD598' : '#4E4E58',
                         marginLeft: 15,
                       },
                     ]}

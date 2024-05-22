@@ -64,7 +64,7 @@ then
     if [[ $REPLY =~ ^[Yy]$ ]]
     then
         cd android
-        ./gradlew clean
+        #./gradlew clean
         if [ $? != 0 ]
         then
             exit

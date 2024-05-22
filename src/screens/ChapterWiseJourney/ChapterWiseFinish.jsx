@@ -32,19 +32,22 @@ const ChapterWiseFinish = () => {
   });
   const [loading, setLoading] = useState(true);
   const [subjectList, setSubjectList] = useState(true);
+  const [studentDetails, setStudentDetails] = useState({});
+
+  /* const {a} = studentDetails; */
 
   useEffect(() => {
     const showDetails = storage.getString('studentlogindetails');
     const studentIdDetails = showDetails ? JSON.parse(showDetails) : null;
+    setStudentDetails(studentIdDetails);
     setSubjectList(studentIdDetails.subjectList);
     summaryReportGenerate(studentIdDetails.subjectList).catch(notifyMessage);
   }, []);
 
   const summaryReportGenerate = async (_subjectList) => {
     setLoading(true);
-    const accessToken = storage.getString('access_token');
     try {
-      const res = await summaryReport(accessToken);
+      const res = await summaryReport();
       const subjectSummary = res.data.find((val) => val.subjectCode === subjectId);
       if (subjectSummary) {
         setSummaryImage(subjectSummary);

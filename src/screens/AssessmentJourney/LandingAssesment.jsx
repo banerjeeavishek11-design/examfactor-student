@@ -38,6 +38,7 @@ const ClassWork = () => {
   const [currentlyLiveData, setCurrentlyLiveData] = useState([]);
   const [completedData, setCompletedData] = useState([]);
   const [missedData, setMissedData] = useState([]);
+  const [yetToStartData, setYetToStartData] = useState([]);
 
   useFocusEffect(
     React.useCallback(() => {
@@ -68,12 +69,12 @@ const ClassWork = () => {
         setAllData(res.data);
         const currentlyLive = res.data.filter((item) => item.groupTag === 'CURRENTLY LIVE');
         const completed = res.data.filter((item) => item.groupTag === 'COMPLETED');
-        const missed = res.data.filter(
-          (item) => item.groupTag !== 'CURRENTLY LIVE' && item.groupTag !== 'COMPLETED'
-        );
+        const yetToStart = res.data.filter((item) => item.groupTag === 'YET TO START');
+        const missed = res.data.filter((item) => item.groupTag === 'MISSED');
         setCurrentlyLiveData(currentlyLive);
         setCompletedData(completed);
         setMissedData(missed);
+        setYetToStartData(yetToStart);
 
         setLoading(false);
       })
@@ -139,6 +140,73 @@ const ClassWork = () => {
         ) : (
           // </View>
           <View>
+            {yetToStartData?.length > 0 && (
+              <View>
+                <Text
+                  style={[
+                    Fonts.fontSizeTiny,
+                    Fonts.fontWeightLarge,
+                    { color: Colors.streakTextColor },
+                  ]}
+                >
+                  WAITIING FOR LIVE
+                </Text>
+                <View>
+                  {yetToStartData.map((item, index) => {
+                    return (
+                      <TouchableOpacity
+                        key={index}
+                        style={[
+                          Layout.fullWidth,
+                          Layout.paddingForCard,
+                          Layout.rowHCenter,
+                          Layout.justifyContentBetween,
+                          {
+                            backgroundColor: Colors.CardBackgroundColor,
+                            borderRadius: 14,
+                            marginTop: '3%',
+                            marginBottom: '2%',
+                          },
+                        ]}
+                        onPress={() =>
+                          navigation.navigate('Instructions', {
+                            assessmentId: item?.assessmentId,
+                            assessmentName: item?.assessmentName,
+                          })
+                        }
+                      >
+                        <View>
+                          <Text
+                            style={[
+                              Fonts.fontWeightLarge,
+                              Fonts.fontSizeTiny,
+                              { color: Colors.white },
+                            ]}
+                          >
+                            {item.assessmentName}
+                          </Text>
+                          <Text
+                            style={[
+                              Fonts.fontSizeSmall,
+                              Fonts.fontWeightSmall,
+                              {
+                                color: Colors.streakTextColor,
+                                marginVertical: '3%',
+                                fontStyle: 'italic',
+                              },
+                            ]}
+                          >
+                            Live on {moment(item.startTestDateTime).format('MMM D, YYYY')}
+                          </Text>
+                        </View>
+                        <AntDesign name="arrowright" color={'#27D4FA'} size={20} />
+                      </TouchableOpacity>
+                    );
+                  })}
+                </View>
+              </View>
+            )}
+
             {currentlyLiveData?.length > 0 && (
               <View>
                 <Text
@@ -398,7 +466,7 @@ const ClassWork = () => {
                             },
                           ]}
                         >
-                          Completed on {moment(item.endTestDateTime).format('MMM D, YYYY')}
+                          Expired on {moment(item.endTestDateTime).format('MMM D, YYYY')}
                         </Text>
                         {/* <TouchableOpacity
                       onPress={() =>

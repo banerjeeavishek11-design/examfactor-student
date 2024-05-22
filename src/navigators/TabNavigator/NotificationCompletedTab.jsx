@@ -44,10 +44,9 @@ const NotificationCompletedTab = () => {
 
   useEffect(() => {
     setAllData(classWorkData);
-
     const yesterData = classWorkData.filter((item) => item.notificationLevel === 'YESTERDAY');
     const todayData = classWorkData.filter((item) => item.notificationLevel === 'TODAY');
-    const tomorrowData = classWorkData.filter((item) => item.notificationLevel === 'EARLIER');
+    const tomorrowData = classWorkData.filter((item) => item.notificationLevel === 'TOMORROW');
     setYesterdayData(yesterData);
     setTodayData(todayData);
     setTomorrowData(tomorrowData);
@@ -119,7 +118,7 @@ const NotificationCompletedTab = () => {
           </View>
         ) : (
           <View>
-            {todayData?.length > 0 && (
+            {yesterdayData?.length > 0 && (
               <View>
                 <Text
                   style={[
@@ -128,10 +127,10 @@ const NotificationCompletedTab = () => {
                     { color: Colors.streakTextColor },
                   ]}
                 >
-                  Today
+                  Yesterday
                 </Text>
                 <View>
-                  {todayData.map((item, index) => {
+                  {yesterdayData.map((item, index) => {
                     return (
                       <TouchableOpacity
                         key={index}
@@ -187,8 +186,8 @@ const NotificationCompletedTab = () => {
               </View>
             )}
 
-            {yesterdayData?.length > 0 && (
-              <View>
+            {todayData?.length > 0 && (
+              <View style={{ marginTop: '5%' }}>
                 <Text
                   style={[
                     Fonts.fontSizeTiny,
@@ -196,10 +195,10 @@ const NotificationCompletedTab = () => {
                     { color: Colors.streakTextColor },
                   ]}
                 >
-                  Yesterday
+                  Today
                 </Text>
                 <View>
-                  {yesterdayData.map((item, index) => {
+                  {todayData.map((item, index) => {
                     return (
                       <TouchableOpacity
                         key={index}

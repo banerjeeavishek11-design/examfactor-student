@@ -1,17 +1,59 @@
+import { useState } from 'react';
 import { StyleSheet, Text, View, Image, TouchableOpacity } from 'react-native';
-import React from 'react';
+import React, { useEffect } from 'react';
 import { useTheme } from '../../hooks';
 import { Colors, Opacity } from '../../theme/Variables';
 import { Progressbar, Concentrix } from '../../components';
 import { Divider } from 'react-native-paper';
 import { ScrollView } from 'react-native-gesture-handler';
-import { useNavigation } from '@react-navigation/native';
+import { useNavigation, useRoute } from '@react-navigation/native';
+import { summaryReport } from '../../services/practiceService';
+import { notifyMessage } from '../../utils/error-toast-API';
 
 const FinishNEOTestSuccess = () => {
   const { Images, Fonts, Layout } = useTheme();
   const navigation = useNavigation();
-  const progressPercentage = 90;
-  const scorePercentage = 20;
+  const route = useRoute();
+  const [completionPercentage, setcompletionPercentage] = useState(0);
+  const [previousAchievableScore, setpreviousAchievableScore] = useState(0);
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  const [subjectWiseSubTopicInfos, setsubjectWiseSubTopicInfos] = useState([]);
+  const [diagnosticStrongAreaCount, setdiagnosticStrongAreaCount] = useState(0);
+  const [diagnosticWeakAreaCount, setdiagnosticWeakAreaCount] = useState(0);
+
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  const { sectionId, subjectId, chapterId, subjectName, gradeId } = route.params;
+
+  /* console.log('::: Finish BS - Received params ::: ', {
+    subjectId,
+    chapterId,
+    sectionId,
+    gradeId,
+    subjectName,
+  }); */
+
+  useEffect(() => {
+    // console.log('props', { sectionId, subjectId, chapterId });
+    summaryReport(subjectId, gradeId)
+      .then((res) => {
+        const resp = res.data.filter((dt) => dt.subjectCode === subjectId);
+        const obj = resp[0] || {};
+
+        const {
+          completionPercentage,
+          previousAchievableScore,
+          subjectWiseSubTopicInfos,
+          diagnosticStrongAreaCount,
+          diagnosticWeakAreaCount,
+        } = obj;
+        setcompletionPercentage(completionPercentage);
+        setpreviousAchievableScore(previousAchievableScore);
+        setsubjectWiseSubTopicInfos(subjectWiseSubTopicInfos);
+        setdiagnosticStrongAreaCount(diagnosticStrongAreaCount);
+        setdiagnosticWeakAreaCount(diagnosticWeakAreaCount);
+      })
+      .catch(notifyMessage);
+  });
 
   return (
     <View style={[Layout.container]}>
@@ -56,12 +98,12 @@ const FinishNEOTestSuccess = () => {
                 { color: Colors.white, marginTop: '5%' },
               ]}
             >
-              Physics
+              {subjectName}
             </Text>
             <View style={{ marginTop: '3%' }}>
-              <Concentrix scorePercentage={scorePercentage} />
+              <Concentrix scorePercentage={Math.round(previousAchievableScore)} />
             </View>
-            <Progressbar percentage={progressPercentage} />
+            <Progressbar percentage={Math.round(completionPercentage)} />
           </View>
 
           <Text
@@ -108,7 +150,7 @@ const FinishNEOTestSuccess = () => {
                 Weak Areas
               </Text>
               <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}>
-                30
+                {diagnosticWeakAreaCount}
               </Text>
             </View>
             <Divider style={{ marginTop: '4%' }} />
@@ -131,7 +173,7 @@ const FinishNEOTestSuccess = () => {
                 Strong Areas
               </Text>
               <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}>
-                15
+                {diagnosticStrongAreaCount}
               </Text>
             </View>
           </View>

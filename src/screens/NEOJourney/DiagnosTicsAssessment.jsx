@@ -42,7 +42,19 @@ const DiagnosTicsAssessment = () => {
   const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
   const route = useRoute();
-  const { subjectId, chapterId, unitId, resumeId, chapterName } = route.params;
+  const { subjectId, chapterId, sectionId, gradeId, unitId, resumeId, chapterName, subjectName } =
+    route.params;
+
+  console.log('Diag - Received params ::: ', {
+    subjectId,
+    chapterId,
+    sectionId,
+    gradeId,
+    unitId,
+    resumeId,
+    chapterName,
+    subjectName,
+  });
   const sView = useRef();
   const [checkEdAnswer, setCheckedAnswer] = useState(false);
   const [question, setQuestion] = useState();
@@ -90,15 +102,13 @@ const DiagnosTicsAssessment = () => {
 
   const getQuestionsList = async () => {
     setLoading(true);
-    // const accessToken = await AsyncStorage.getItem('accessToken');
     const accessToken = storage.getString('access_token');
-    console.log('accessToken', accessToken);
     const requiredBody = {
       subjectCode: subjectId,
       unitCode: unitId,
       chapterCode: chapterId,
-      // examCode: 'CBSE',
       gradeCode: studentAllDetails.gradeId,
+      categoryCode: studentAllDetails.categoryId,
     };
 
     try {
@@ -631,6 +641,10 @@ const DiagnosTicsAssessment = () => {
         finishDiagnosticsTestBottomSheet={finishDiagnosticsTestBottomSheet}
         diagnosticsId={pracId}
         chapterId={chapterId}
+        subjectId={subjectId}
+        subjectName={subjectName}
+        sectionId={sectionId}
+        gradeId={gradeId}
       />
       {ansStats?.chapters ? (
         <DiagnosticChapterCompleteBottomSheet

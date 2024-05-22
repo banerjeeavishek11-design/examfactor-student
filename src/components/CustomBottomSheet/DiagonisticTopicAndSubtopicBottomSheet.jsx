@@ -1,23 +1,10 @@
-import React, { useEffect, useState } from 'react';
-import {
-  View,
-  Modal,
-  StyleSheet,
-  TouchableOpacity,
-  Text,
-  Image,
-  Clipboard,
-  Dimensions,
-} from 'react-native';
+/* eslint-disable @typescript-eslint/no-unused-vars */
+import React from 'react';
+import { View, Modal, StyleSheet, TouchableOpacity, Text, Image, Dimensions } from 'react-native';
 import { Colors, Opacity } from '../../theme/Variables';
 import { useTheme } from '../../hooks';
 import AntDesign from 'react-native-vector-icons/AntDesign';
-import PrimaryGradient from '../LinearGradient/PrimaryGradient';
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import { getReferralDetails } from '../../services/studentService';
-import { notifyMessage, notifyWarningMessage } from '../../utils/error-toast-API';
 import { ScrollView } from 'react-native-gesture-handler';
-import { Item } from 'react-native-paper/lib/typescript/src/components/Drawer/Drawer';
 
 const deviceHeight = Dimensions.get('window').height;
 const bottomSheetHeight = deviceHeight * 0.7;

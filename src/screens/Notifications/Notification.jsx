@@ -14,21 +14,15 @@ import { getHomeWork } from '../../services/homeWorkService';
 import { useDispatch } from 'react-redux';
 import { setLoader } from '../../store/loader';
 import { getChapterDetails } from '../../services/getChapterService';
-import { setNotiChapterDetailsToDo } from '../../store/notiChapterDetailsToDo';
-import { setNotiChapterDetailsCompleted } from '../../store/notiChapterDetailsCompleted';
+import { setNotiChapterDetailsToDo, loadingNotiTodo } from '../../store/notiChapterDetailsToDo';
+import {
+  setNotiChapterDetailsCompleted,
+  loadingNotiCompleted,
+} from '../../store/notiChapterDetailsCompleted';
 import { setNotiHomeWorkData } from '../../store/notiHomeworkData';
 import { getClassWork } from '../../services/getClassWorkService';
 
 const Tab = createMaterialTopTabNavigator();
-// const S = StyleSheet.create({
-//   container: {
-//     flexDirection: 'row',
-//     backgroundColor: 'black',
-//     alignItems: 'center',
-//     marginTop: '5%',
-//     width: '100%',
-//   },
-// });
 const storage = new MMKV();
 
 const Notification = (props) => {
@@ -121,6 +115,7 @@ const Notification = (props) => {
       })
       .catch((error) => {
         notifyMessage('Something Went Wrong', error);
+        dispatch(setLoader(false));
       });
   };
 
@@ -138,6 +133,7 @@ const Notification = (props) => {
       })
       .catch((error) => {
         notifyMessage('Something Went Wrong', error);
+        dispatch(setLoader(false));
       });
   };
 
@@ -146,14 +142,21 @@ const Notification = (props) => {
     const params = {
       subjectId: subjectId,
       notification: true,
+      status: 'INPROGRESS',
+      gradeId: gradeId,
+      sectionId: sectionId,
     };
     const accessToken = storage.getString('access_token');
+    dispatch(loadingNotiTodo(true));
     getHomeWork(accessToken, params)
       .then((res) => {
         setFilteredData(res.data);
       })
       .catch((error) => {
         notifyMessage('Something Went Wrong', error);
+      })
+      .finally(() => {
+        dispatch(loadingNotiTodo(false));
       });
   };
 
@@ -162,14 +165,19 @@ const Notification = (props) => {
     const params = {
       // subjectId: subjectId,
       notification: true,
+      status: 'INPROGRESS',
     };
     const accessToken = storage.getString('access_token');
+    dispatch(loadingNotiTodo(true));
     getHomeWork(accessToken, params)
       .then((res) => {
         setFilteredData(res.data);
       })
       .catch((error) => {
         notifyMessage('Something Went Wrong', error);
+      })
+      .finally(() => {
+        dispatch(loadingNotiTodo(false));
       });
   };
 
@@ -193,13 +201,16 @@ const Notification = (props) => {
       gradeId: gradeId,
       sectionId: sectionId,
     };
+    dispatch(loadingNotiCompleted(true));
     getClassWork(params)
       .then((res) => {
-        // dispatch(setNotiChapterDetailsToDo(res.data));
         dispatch(setNotiChapterDetailsCompleted(res.data));
       })
       .catch((error) => {
         notifyMessage('Something Went Wrong', error);
+      })
+      .finally(() => {
+        dispatch(loadingNotiCompleted(false));
       });
   };
 

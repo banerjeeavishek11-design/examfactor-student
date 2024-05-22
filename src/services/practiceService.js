@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 import api from './axios.config';
 import {
   chooseYourGoalServive,
@@ -21,7 +22,7 @@ export const diagnosticworks = async (token, _subjectId) => {
   return await api.get(`${studentService}/v1/diagnosticworks`, {
     params: {
       query: 'mapped_diagnostic_subtopic',
-      ..._subjectId,
+      subjectId: _subjectId,
     },
   });
 };
@@ -31,6 +32,16 @@ export const getDiagnosticsDetails = async (token, _query) => {
     params: {
       query: 'mapped_diagnostic_subtopic',
       ..._query,
+    },
+  });
+};
+
+export const getDiagnosticsSummary = async (token, sectionId, subjectId, chapterId) => {
+  return await api.get(`${studentService}/v1/student-diagnostic-summary`, {
+    params: {
+      sectionId,
+      subjectId,
+      chapterId,
     },
   });
 };
@@ -130,6 +141,11 @@ export const practiceById = async (token, practiceId) => {
   return await api.get(`${studentService}/v1/practices/${practiceId}`, {});
 };
 
-export const summaryReport = async () => {
-  return await api.get(`${studentService}/v1/my-summary-report`, {});
+export const summaryReport = async (subjectId, gradeId) => {
+  return await api.get(`${studentService}/v1/my-summary-report`, {
+    params: {
+      subjectCode: [subjectId].join(','),
+      gradeId: gradeId,
+    },
+  });
 };
