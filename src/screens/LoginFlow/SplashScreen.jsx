@@ -4,6 +4,7 @@ import { Colors, Opacity } from '../../theme/Variables';
 import { useTheme } from '../../hooks';
 import { useNavigation } from '@react-navigation/native';
 import { TouchableOpacity } from 'react-native-gesture-handler';
+import { moderateScale } from 'react-native-size-matters';
 
 const { width } = Dimensions.get('window');
 const ITEM_LENGTH = width * 1;
@@ -138,9 +139,19 @@ export default CarouselCards;
 const CarouselCardItem = ({ item }) => {
   const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
+  const isTablet = Dimensions.get('window').width >= 600;
+
   return (
     <View>
-      <View style={[{ justifyContent: 'center', alignItems: 'center', marginTop: '25%' }]}>
+      <View
+        style={[
+          {
+            justifyContent: 'center',
+            alignItems: 'center',
+            marginTop: isTablet ? moderateScale(1) : '25%',
+          },
+        ]}
+      >
         <Image
           source={item.source}
           style={{
@@ -221,7 +232,6 @@ const styles = StyleSheet.create({
   body: {
     color: '#222',
     fontSize: 18,
-    paddingLeft: 20,
     paddingLeft: 20,
     paddingRight: 20,
   },

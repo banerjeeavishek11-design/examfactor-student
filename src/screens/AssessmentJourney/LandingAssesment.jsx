@@ -6,6 +6,7 @@ import {
   ScrollView,
   TouchableOpacity,
   ActivityIndicator,
+  Dimensions,
 } from 'react-native';
 import React, { useRef, useState } from 'react';
 import { useTheme } from '../../hooks';
@@ -17,11 +18,13 @@ import { MMKV } from 'react-native-mmkv';
 import { notifyMessage } from '../../utils/error-toast-API';
 import { getClassWork } from '../../services/getClassWorkService';
 import moment from 'moment';
+import { moderateScale } from 'react-native-size-matters';
 
 const storage = new MMKV();
 
 const ClassWork = () => {
   const { Layout, Images, Fonts } = useTheme();
+  const isTablet = Dimensions.get('window').width >= 600;
   const scrollViewRef = useRef(null);
   const navigation = useNavigation();
   const [selectedSubject, setSelectedSubject] = useState();
@@ -222,13 +225,13 @@ const ClassWork = () => {
                         key={index}
                         style={[
                           Layout.fullWidth,
-                          Layout.paddingForCard,
+                          isTablet ? Layout.paddingForFullScreenTab : Layout.paddingForCard,
                           Layout.rowHCenter,
                           Layout.justifyContentBetween,
                           {
                             backgroundColor: Colors.CardBackgroundColor,
                             borderRadius: 14,
-                            marginTop: '3%',
+                            marginTop: isTablet ? moderateScale(15) : '3%',
                             marginBottom: '2%',
                           },
                         ]}
@@ -272,7 +275,7 @@ const ClassWork = () => {
             )}
 
             {completedData?.length > 0 && (
-              <View style={{ marginTop: '5%' }}>
+              <View style={{ marginTop: isTablet ? moderateScale(7) : '5%' }}>
                 <Text
                   style={[
                     Fonts.fontSizeTiny,
@@ -282,73 +285,142 @@ const ClassWork = () => {
                 >
                   COMPLETED
                 </Text>
-                <View>
-                  {completedData.map((item, index) => {
-                    return (
-                      <View
-                        key={index}
-                        style={[
-                          Layout.fullWidth,
-                          Layout.paddingForCard,
-                          {
-                            backgroundColor: Colors.CardBackgroundColor,
-                            borderRadius: 14,
-                            marginTop: '3%',
-                            marginBottom: '2%',
-                          },
-                        ]}
-                      >
-                        <Text
+                {isTablet ? (
+                  <View>
+                    {completedData.map((item, index) => {
+                      return (
+                        <View
+                          key={index}
                           style={[
-                            Fonts.fontWeightLarge,
-                            Fonts.fontSizeTiny,
-                            { color: Colors.white },
-                          ]}
-                        >
-                          {item.assessmentName}
-                        </Text>
-                        <Text
-                          style={[
-                            Fonts.fontSizeSmall,
-                            Fonts.fontWeightSmall,
+                            Layout.fullWidth,
+                            Layout.paddingForFullScreenTab,
                             {
-                              color: Colors.streakTextColor,
-                              marginVertical: '3%',
-                              fontStyle: 'italic',
+                              backgroundColor: Colors.CardBackgroundColor,
+                              borderRadius: 14,
+                              marginTop: '3%',
+                              marginBottom: '3%',
+                              flexDirection: 'row',
+                              justifyContent: 'space-between',
+                              alignItems: 'center',
+                              paddingBottom: '3%',
                             },
                           ]}
                         >
-                          Completed on {moment(item.endTestDateTime).format('MMM D, YYYY')}
-                        </Text>
-                        <TouchableOpacity
-                          // onPress={() => goToViewReportScreen(item?.studentClassWorkId)}
-                          onPress={() =>
-                            item?.studentClassWorkId
-                              ? goToViewReportScreen(item?.studentClassWorkId, item?.totalTime)
-                              : notifyMessage('Not found!')
-                          }
-                          style={[Layout.rowHCenter, { gap: 6 }]}
+                          <View style={{ width: '88%' }}>
+                            <Text
+                              style={[
+                                Fonts.fontWeightLarge,
+                                Fonts.fontSizeTiny,
+                                { color: Colors.white },
+                              ]}
+                            >
+                              {item.assessmentName}
+                            </Text>
+                            <Text
+                              style={[
+                                Fonts.fontSizeSmall,
+                                Fonts.fontWeightSmall,
+                                {
+                                  color: Colors.streakTextColor,
+                                  marginBottom: moderateScale(5),
+                                  fontStyle: 'italic',
+                                },
+                              ]}
+                            >
+                              Completed on {moment(item.endTestDateTime).format('MMM D, YYYY')}
+                            </Text>
+                          </View>
+                          <TouchableOpacity
+                            onPress={() =>
+                              item?.studentClassWorkId
+                                ? goToViewReportScreen(item?.studentClassWorkId, item?.totalTime)
+                                : notifyMessage('Not found!')
+                            }
+                            style={{ flexDirection: 'row', alignItems: 'center' }}
+                          >
+                            <Text
+                              style={[
+                                Fonts.fontWeightSmall,
+                                { color: Colors.buttonBackgroundColor },
+                              ]}
+                            >
+                              View Report
+                            </Text>
+                            <AntDesign name="right" color={'#27D4FA'} size={12} />
+                          </TouchableOpacity>
+                        </View>
+                      );
+                    })}
+                  </View>
+                ) : (
+                  <View>
+                    {completedData.map((item, index) => {
+                      return (
+                        <View
+                          key={index}
+                          style={[
+                            Layout.fullWidth,
+                            Layout.paddingForCard,
+                            {
+                              backgroundColor: Colors.CardBackgroundColor,
+                              borderRadius: 14,
+                              marginTop: '3%',
+                              marginBottom: '2%',
+                            },
+                          ]}
                         >
                           <Text
                             style={[
-                              Fonts.fontWeightSmall,
-                              Fonts.fontWeightSmall,
-                              { color: Colors.buttonBackgroundColor },
+                              Fonts.fontWeightLarge,
+                              Fonts.fontSizeTiny,
+                              { color: Colors.white },
                             ]}
                           >
-                            View Report
+                            {item.assessmentName}
                           </Text>
-                          <AntDesign name="right" color={'#27D4FA'} size={12} />
-                        </TouchableOpacity>
-                      </View>
-                    );
-                  })}
-                </View>
+                          <Text
+                            style={[
+                              Fonts.fontSizeSmall,
+                              Fonts.fontWeightSmall,
+                              {
+                                color: Colors.streakTextColor,
+                                marginVertical: '3%',
+                                fontStyle: 'italic',
+                              },
+                            ]}
+                          >
+                            Completed on {moment(item.endTestDateTime).format('MMM D, YYYY')}
+                          </Text>
+                          <TouchableOpacity
+                            // onPress={() => goToViewReportScreen(item?.studentClassWorkId)}
+                            onPress={() =>
+                              item?.studentClassWorkId
+                                ? goToViewReportScreen(item?.studentClassWorkId, item?.totalTime)
+                                : notifyMessage('Not found!')
+                            }
+                            style={[Layout.rowHCenter, { gap: 6 }]}
+                          >
+                            <Text
+                              style={[
+                                Fonts.fontWeightSmall,
+                                Fonts.fontWeightSmall,
+                                { color: Colors.buttonBackgroundColor },
+                              ]}
+                            >
+                              View Report
+                            </Text>
+                            <AntDesign name="right" color={'#27D4FA'} size={12} />
+                          </TouchableOpacity>
+                        </View>
+                      );
+                    })}
+                  </View>
+                )}
               </View>
             )}
 
             {missedData?.length > 0 && (
-              <View style={{ marginTop: '5%' }}>
+              <View style={{ marginTop: isTablet ? moderateScale(7) : '5%' }}>
                 <Text
                   style={[
                     Fonts.fontSizeTiny,
@@ -365,11 +437,11 @@ const ClassWork = () => {
                         key={index}
                         style={[
                           Layout.fullWidth,
-                          Layout.paddingForCard,
+                          isTablet ? Layout.paddingForFullScreenTab : Layout.paddingForCard,
                           {
                             backgroundColor: Colors.CardBackgroundColor,
                             borderRadius: 14,
-                            marginTop: '3%',
+                            marginTop: isTablet ? moderateScale(15) : '3%',
                             marginBottom: '2%',
                           },
                         ]}

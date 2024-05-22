@@ -1,6 +1,6 @@
 /* eslint-disable indent */
 import React, { useEffect, useState } from 'react';
-import { View, Text } from 'react-native';
+import { View, Text, Dimensions } from 'react-native';
 import { Svg, Path } from 'react-native-svg';
 import { Colors, Opacity } from '../../theme/Variables';
 import { useTheme } from '../../hooks';
@@ -8,6 +8,7 @@ import { useSelector } from 'react-redux';
 
 const ReportsChart = () => {
   const { Layout, /*  Images, */ Fonts } = useTheme();
+  const isTablet = Dimensions.get('window').width >= 600;
   const viewReportDetails = useSelector((state) => state.viewReportData.viewReportContainer);
   const [correct, setCorrect] = useState(0);
   const [inCorrect, setIncorrect] = useState(0);
@@ -96,7 +97,7 @@ const ReportsChart = () => {
               y={100}
               fill="#000"
               style={[
-                Fonts.fontSizeSmall,
+                isTablet ? Fonts.fontSizeRegular : Fonts.fontSizeSmall,
                 Fonts.fontWeightSmall,
                 {
                   textAlign: 'center',
@@ -111,7 +112,7 @@ const ReportsChart = () => {
             </Text>
             <Text
               style={[
-                Fonts.fontSizeSmall,
+                isTablet ? Fonts.fontSizeTiny : Fonts.fontSizeSmall,
                 Fonts.fontWeightSmall,
                 {
                   textAlign: 'center',
@@ -140,7 +141,7 @@ const ReportsChart = () => {
           ></View>
           <Text
             style={[
-              Fonts.fontSizeSmall,
+              isTablet ? Fonts.fontSizeTiny : Fonts.fontSizeSmall,
               Fonts.fontWeightSmall,
               {
                 color: Colors.white,
@@ -165,7 +166,8 @@ const ReportsChart = () => {
           ></View>
           <Text
             style={[
-              Fonts.fontSizeSmall,
+              isTablet ? Fonts.fontSizeTiny : Fonts.fontSizeSmall,
+
               Fonts.fontWeightSmall,
               {
                 color: Colors.white,
@@ -190,7 +192,8 @@ const ReportsChart = () => {
           ></View>
           <Text
             style={[
-              Fonts.fontSizeSmall,
+              isTablet ? Fonts.fontSizeTiny : Fonts.fontSizeSmall,
+
               Fonts.fontWeightSmall,
               {
                 color: Colors.white,
@@ -218,7 +221,8 @@ const ReportsChart = () => {
           ></View>
           <Text
             style={[
-              Fonts.fontSizeSmall,
+              isTablet ? Fonts.fontSizeTiny : Fonts.fontSizeSmall,
+
               Fonts.fontWeightSmall,
               {
                 color: Colors.white,

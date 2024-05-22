@@ -147,7 +147,7 @@ const TabBar = (props) => {
         </View>
       </View>
       <TouchableOpacity
-        style={[Layout.justifyContentCenter, Layout.alignItemsCenter, , { width: '30%' }]}
+        style={[Layout.justifyContentCenter, Layout.alignItemsCenter, { width: '30%' }]}
         onPress={() => {
           webengage.track('test_button_clicked', {
             test_button_clicked: 'clicked',

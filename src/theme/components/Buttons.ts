@@ -1,7 +1,10 @@
-import { StyleSheet } from 'react-native';
+import { Dimensions, StyleSheet } from 'react-native';
 import { CommonParams } from '../../../@types/theme';
+import { moderateScale } from 'react-native-size-matters';
 
 export default function <C>({ Colors, Gutters, Layout }: CommonParams<C>) {
+  const isTablet = Dimensions.get('window').width >= 600;
+
   const base = {
     ...Layout.center,
     ...Gutters.regularHPadding,
@@ -31,7 +34,7 @@ export default function <C>({ Colors, Gutters, Layout }: CommonParams<C>) {
 
   const commonButton = {
     // flex: 1,
-    borderRadius: 16,
+    borderRadius: 14,
     ...Layout.row,
     ...Layout.fullWidth,
     ...Layout.autoHeight,
@@ -40,9 +43,10 @@ export default function <C>({ Colors, Gutters, Layout }: CommonParams<C>) {
     // ...Layout.alignItemsCenter,
     backgroundColor: Colors.categoryScreenbuttonBackgroundColor,
     // borderWidth: 1,
-    padding: '5%',
-    paddingTop: '3%',
-    marginTop: '5%',
+    padding: isTablet ? moderateScale(10) : '3%',
+    paddingVertical: isTablet ? moderateScale(12) : '3%',
+    // paddingTop: '3%',
+    marginTop: '2.5%',
     // borderColor:'red'
   };
 

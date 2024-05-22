@@ -26,7 +26,7 @@ export default function () {
     /* Row Layouts */
     row: {
       flexDirection: 'row',
-      alignItems:'center',
+      alignItems: 'center',
     },
     rowReverse: {
       flexDirection: 'row-reverse',
@@ -98,11 +98,14 @@ export default function () {
       // paddingTop: '4%'
       padding: '4%',
     },
+    paddingForFullScreenTab: {
+      padding: '2%',
+    },
     paddingForCard: {
       paddingLeft: '4%',
-      paddingTop:'4%',
-      paddingRight:'4%',
-      paddingBottom:'2%'
+      paddingTop: '4%',
+      paddingRight: '4%',
+      paddingBottom: '2%',
     },
     textAlignCenter: {
       textAlign: 'center',
@@ -121,6 +124,12 @@ export default function () {
     },
     halfWidth: {
       width: '50%',
+    },
+    minhalfWidth: {
+      width: '49%',
+    },
+    quarterWidth: {
+      width: '32%',
     },
     fullHeight: {
       height: '100%',

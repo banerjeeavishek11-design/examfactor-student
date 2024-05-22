@@ -1,4 +1,4 @@
-import { StyleSheet, Text, View, Image } from 'react-native';
+import { StyleSheet, Text, View, Image, Dimensions } from 'react-native';
 import { TouchableOpacity } from 'react-native-gesture-handler';
 import React, { useEffect } from 'react';
 import { Colors, Opacity } from '../../theme/Variables';
@@ -7,6 +7,7 @@ import { useRoute, useNavigation } from '@react-navigation/native';
 import { ScrollView } from 'react-native-gesture-handler';
 import { userActivity } from '../../utils/userActivity';
 import { notifyMessage } from '../../utils/error-toast-API';
+import { moderateScale } from 'react-native-size-matters';
 
 const AssessmentInsights = () => {
   const { Layout, Images, Fonts } = useTheme();
@@ -15,6 +16,7 @@ const AssessmentInsights = () => {
   const { mySubjectInsight, selectedSubject } = route.params;
   const assessmentType = mySubjectInsight.map((val) => val.productName);
   const uniqueAssessmentType = Array.from(new Set(assessmentType));
+  const isTablet = Dimensions.get('window').width >= 600;
 
   useEffect(() => {
     const tabPath = '/post-login/HomeTab/SubjectInsights/TestInsights';
@@ -138,7 +140,7 @@ const AssessmentInsights = () => {
                         {
                           backgroundColor: Colors.black,
                           borderRadius: 12,
-                          marginTop: '2%',
+                          marginTop: isTablet ? moderateScale(1) : '2%',
                         },
                       ]}
                     >
@@ -159,7 +161,7 @@ const AssessmentInsights = () => {
                           Fonts.fontWeightSmall,
                           {
                             color: Colors.white,
-                            marginTop: '2%',
+                            marginTop: isTablet ? moderateScale(3) : '2%',
                             fontFamily: 'Poppins-Italic',
                             opacity: Opacity.opacity,
                           },
@@ -170,13 +172,20 @@ const AssessmentInsights = () => {
                       {/* <Text>
                         {hour}:{minute}:{second}
                       </Text> */}
-                      <View style={styles.box}>
+                      <View
+                        style={[
+                          styles.box,
+                          {
+                            marginTop: isTablet ? moderateScale(10) : '5%',
+                          },
+                        ]}
+                      >
                         <View
                           style={[
                             Layout.display,
                             Layout.row,
                             Layout.justifyContentBetween,
-                            { paddingHorizontal: 10, top: '4%' },
+                            { paddingHorizontal: 10, top: isTablet ? moderateScale(8) : '4%' },
                           ]}
                         >
                           <Text
@@ -205,7 +214,7 @@ const AssessmentInsights = () => {
                             Layout.display,
                             Layout.row,
                             Layout.justifyContentBetween,
-                            { paddingHorizontal: 10, top: '13%' },
+                            { paddingHorizontal: 10, top: isTablet ? moderateScale(24) : '13%' },
                           ]}
                         >
                           <Text
@@ -231,7 +240,13 @@ const AssessmentInsights = () => {
                       <TouchableOpacity
                         onPress={() => goToReportScreen(item?.id, item?.assessmentId, item?.score)}
                       >
-                        <View style={[Layout.row, Layout.alignItemsCenter, { marginTop: '4%' }]}>
+                        <View
+                          style={[
+                            Layout.row,
+                            Layout.alignItemsCenter,
+                            { marginTop: isTablet ? moderateScale(10) : '4%' },
+                          ]}
+                        >
                           <Text
                             style={[
                               Fonts.fontSizeTiny,
@@ -283,7 +298,6 @@ const styles = StyleSheet.create({
     borderColor: 'rgba(255, 255, 255, 0.3)',
     borderRadius: 10,
     position: 'relative',
-    marginTop: '5%',
   },
   line: {
     position: 'absolute',

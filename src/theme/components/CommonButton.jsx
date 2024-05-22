@@ -1,9 +1,10 @@
-import { StyleSheet, Text, View, TouchableOpacity, Image } from 'react-native';
+import { StyleSheet, Text, View, TouchableOpacity, Image, Dimensions } from 'react-native';
 import React from 'react';
 import { useTheme } from '../../hooks';
 import { Colors, FontSize } from '../Variables';
 import { formatMinutes } from '../../utils/date-time-utility';
 import moment from 'moment';
+import { moderateScale } from 'react-native-size-matters';
 
 const CommonButton = ({
   title,
@@ -31,19 +32,26 @@ const CommonButton = ({
   const originalDate = formateDate;
   const parsedDate = moment(originalDate);
   const formattedDate = parsedDate.format('MMM D, YYYY');
+  const isTablet = Dimensions.get('window').width >= 600;
 
   return (
     <TouchableOpacity
-      style={[Common.button.commonButton, borderColor, { paddingBottom: 15 }]}
+      style={[Common.button.commonButton, borderColor]}
       onPress={onPress}
       activeOpacity={onPress ? 0.2 : 1}
     >
-      <View style={[{ display: 'flex', flex: 10 }, Layout.col, Layout.justifyContentCenter]}>
+      <View
+        style={[
+          { display: 'flex', flex: isTablet ? moderateScale(35) : 10 },
+          Layout.col,
+          Layout.justifyContentCenter,
+        ]}
+      >
         <Text
           style={[
             Fonts.fontSizeTiny,
             Fonts.fontWeightLarge,
-            { color: titleColor, marginTop: '3%' },
+            { color: titleColor, marginTop: isTablet ? moderateScale(0) : '3%' },
           ]}
         >
           {title}
@@ -53,7 +61,7 @@ const CommonButton = ({
             style={[
               Fonts.fontSizeSmall,
               Fonts.fontWeightSmall,
-              { color: timeSubTitleColor, marginTop: '2%' },
+              { color: timeSubTitleColor, marginTop: isTablet ? moderateScale(0) : '2%' },
             ]}
           >
             {timeSubTitle}

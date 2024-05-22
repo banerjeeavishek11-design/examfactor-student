@@ -1,7 +1,8 @@
 /* eslint-disable indent */
 import { Colors } from '../../theme/Variables';
 import React from 'react';
-import { View, Text } from 'react-native';
+import { View, Text, Dimensions } from 'react-native';
+import { moderateScale } from 'react-native-size-matters';
 // import { LinearGradient } from 'expo-linear-gradient';
 import Svg, { Rect, Defs, Stop, Line, LinearGradient } from 'react-native-svg';
 
@@ -21,6 +22,7 @@ const ChapterInsightBarCard = ({
   if (!data || !data[0] || data[0].length === 0) {
     return <Text>No data</Text>;
   }
+  const isTablet = Dimensions.get('window').width >= 600;
 
   const innerHeight = height - 30;
   const innerWidth = width - 30;
@@ -96,7 +98,7 @@ const ChapterInsightBarCard = ({
                   style={{
                     color: '#BBBBBB',
                     fontFamily: fontFamily,
-                    fontSize: axisTitleFontSize,
+                    fontSize: isTablet ? moderateScale(8) : axisTitleFontSize,
                     fontWeight: 700,
                   }}
                 >
@@ -120,7 +122,7 @@ const ChapterInsightBarCard = ({
                     color: '#BBBBBB',
                     fontFamily: fontFamily,
                     fontWeight: 700,
-                    fontSize: axisTitleFontSize,
+                    fontSize: isTablet ? moderateScale(8) : axisTitleFontSize,
                   }}
                 >
                   {yAxisTitle}

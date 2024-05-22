@@ -1,51 +1,17 @@
-import { StyleSheet, Text, View, Dimensions } from 'react-native';
+import { StyleSheet, Dimensions } from 'react-native';
 import React from 'react';
 import { createStackNavigator } from '@react-navigation/stack';
 import { createDrawerNavigator } from '@react-navigation/drawer';
 import BottomTabNavigator from './TabNavigator/BottomTabNavigator';
-import {
-  NotificationTab,
-  AppGuideScreen,
-  AssessmentInsights,
-  BlogsScreen,
-  BookmarkedQuestions,
-  ChapterWiseJourneyInstructions,
-  ChapterWisePreparation,
-  ChapterwiseReport,
-  Coins,
-  CountdownScreen,
-  CouponsDetails,
-  CurrentChapters,
-  Practice,
-  FinishNEOTestSuccess,
-  FinishTestSuccess,
-  Home,
-  Instructions,
-  LandingAssessment,
-  LandingPractice,
-  LeaderboardScreen,
-  NEOInsights,
-  NEOJourney,
-  NEOJourneyInstructions,
-  PayNowScreen,
-  PaynowAfterEnroll,
-  ProductInfositeAfterEnroll,
-  ProductInfositeBeforeEnroll,
-  ProductPurchased,
-  ProfileDetails,
-  Recommended,
-  ReportScreen,
-  SideBarAuthedScreen,
-  SolutionScreen,
-  SubjectInsights,
-  SupportScreen,
-} from '../screens';
-import { Assessment, NewStory } from '../components';
+import { Home, LandingAssessment, LandingPractice, SideBarAuthedScreen } from '../screens';
+import TabSideBarNavigator from './TabSideBarNavigator';
 
 const Stack = createStackNavigator();
 const Drawer = createDrawerNavigator();
 
 const AuthorizecStack = () => {
+  const isTablet = Dimensions.get('window').width >= 600;
+
   return (
     <Drawer.Navigator
       screenOptions={{
@@ -59,15 +25,25 @@ const AuthorizecStack = () => {
       }}
       drawerContent={(props) => <SideBarAuthedScreen {...props} />}
     >
-      {/* <Stack.Navigator  screenOptions={{ headerShown: false }}> */}
-      <Stack.Screen
-        name="BottomTabNavigator"
-        component={BottomTabNavigator}
-        options={{
-          drawerLabelStyle: { fontWeight: 'bold', fontSize: 16 },
-          drawerContentContainerStyle: { paddingVertical: 20 },
-        }}
-      />
+      {isTablet ? (
+        <Stack.Screen
+          name="TabSideBar"
+          component={TabSideBarNavigator}
+          options={{
+            drawerLabelStyle: { fontWeight: 'bold', fontSize: 16 },
+            drawerContentContainerStyle: { paddingVertical: 20 },
+          }}
+        />
+      ) : (
+        <Stack.Screen
+          name="BottomTabNavigator"
+          component={BottomTabNavigator}
+          options={{
+            drawerLabelStyle: { fontWeight: 'bold', fontSize: 16 },
+            drawerContentContainerStyle: { paddingVertical: 20 },
+          }}
+        />
+      )}
 
       <Stack.Screen
         name="Home"
@@ -86,7 +62,7 @@ const AuthorizecStack = () => {
           drawerContentContainerStyle: { paddingVertical: 20 },
         }}
       /> */}
-      
+
       <Stack.Screen
         name="LandingAssessment"
         component={LandingAssessment}

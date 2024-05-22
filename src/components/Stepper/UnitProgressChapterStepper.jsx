@@ -70,7 +70,6 @@ const ChapterStepper = ({ list, handlePress }) => {
             {
               display: 'flex',
               backgroundColor: selectedId === ele.id ? '#445356' : null,
-              paddingTop: '5%',
             },
             Layout.row,
             Layout.justifyContentBetween,
