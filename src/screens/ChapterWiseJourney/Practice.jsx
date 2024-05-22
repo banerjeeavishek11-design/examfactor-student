@@ -129,11 +129,15 @@ const Practice = () => {
         timeSpent: questionTimeSpent,
       });
 
-      console.log('res.fdata', JSON.stringify(res?.data, 1, 2));
       if (!res?.data) {
         console.log('Res.data not available');
       }
-      setNextQuestion(res.data.question);
+      console.log('::::');
+      console.log(res.data);
+      console.log('::: NEXT QUESTION :::', !!res.data?.question);
+      console.log('::: STATUS :::', res.data.status);
+
+      setNextQuestion(res.data?.question);
       setSolution(res.data.lastQuestion?.solution || {});
       setStatus(res.data.status);
       setBtnLoader(false);
@@ -234,7 +238,7 @@ const Practice = () => {
 
   const handleNextQuestion = () => {
     setViewSolution(false);
-    if (status === 'COMPLETED') {
+    if (status === 'COMPLETED' || !nextQuestion) {
       setfinishNEOJourneyBottomSheetVisible(true);
     } else {
       startQuestionTimer();
@@ -539,9 +543,10 @@ const Practice = () => {
                       { marginLeft: '6%', color: Colors.buttonBackgroundColor },
                     ]}
                   >
-                    {status === 'COMPLETED' ? 'Finish Practice' : 'Next Question'}
+                    {status === 'COMPLETED' || !question ? 'Finish Practice' : 'Next Question'}
                   </Text>
                 </TouchableOpacity>
+                <Text style={{ fontSize: 11, color: 'white' }}>{nextQuestion?.id}</Text>
               </View>
             ) : (
               <View
@@ -605,6 +610,9 @@ const Practice = () => {
                     </Text>
                   )}
                 </TouchableOpacity>
+                <Text style={{ fontSize: 12, color: 'white' }}>
+                  {question?.id}-{status}
+                </Text>
               </View>
             )}
           </View>
