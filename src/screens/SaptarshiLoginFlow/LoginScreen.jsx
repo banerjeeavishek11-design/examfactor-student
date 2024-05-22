@@ -80,8 +80,9 @@ const LoginScreen = () => {
         console.log('LOGIN ERROR ::: ', JSON.stringify(error, 1, 2));
         if (error?.response?.status === 400 || error.code === 'ERR_BAD_REQUEST') {
           notifyMessage('Invalid UserName Or Passowrd');
-          setIsLoading(false);
         }
+        notifyMessage('Internal error. Please try after sometime');
+        setIsLoading(false);
       });
   };
 
@@ -130,7 +131,7 @@ const LoginScreen = () => {
                 justifyContent: 'space-between',
               }}
             >
-              <View style={{ marginTop:isTablet? moderateScale(1) :'45%' }}>
+              <View style={{ marginTop: isTablet ? moderateScale(1) : '45%' }}>
                 <View>
                   <Image source={Images.logo} style={styles.logo} />
                 </View>
@@ -148,7 +149,12 @@ const LoginScreen = () => {
                 </View>
 
                 <TouchableWithoutFeedback onPress={handleOutsideTap}>
-                  <View style={{ marginTop: isTablet? moderateScale(1): '3%', paddingHorizontal: '4%' }}>
+                  <View
+                    style={{
+                      marginTop: isTablet ? moderateScale(1) : '3%',
+                      paddingHorizontal: '4%',
+                    }}
+                  >
                     <Controller
                       name="userName"
                       control={control}

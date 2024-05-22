@@ -17,53 +17,18 @@ import { Header, Blogscarousel, SubjectPreparednessCarousel } from '../../compon
 import { useNavigation } from '@react-navigation/native';
 import { useSelector } from 'react-redux';
 import { moderateScale } from 'react-native-size-matters';
+import { getDayStreak } from '../../services/streakService';
+import { notifyMessage } from '../../utils/error-toast-API';
+import { getSocialProofText } from '../../services/studentService';
 const Home = () => {
   const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
 
   const [text, setText] = useState([]);
   const [currentIndex, setCurrentIndex] = useState(0);
-  // const [dayStreak, setDayStreak] = useState();
+  const [dayStreak, setDayStreak] = useState([]);
   const isTablet = Dimensions.get('window').width >= 600;
-
-  const dayStreak = [
-    {
-      id: 1,
-      day: 'M',
-      select: true,
-    },
-    {
-      id: 2,
-      day: 'T',
-      select: true,
-    },
-    {
-      id: 3,
-      day: 'W',
-      select: true,
-    },
-    {
-      id: 4,
-      day: 'T',
-      select: true,
-    },
-    {
-      id: 5,
-      day: 'F',
-      select: false,
-    },
-    {
-      id: 6,
-      day: 'S',
-      select: false,
-    },
-    {
-      id: 7,
-      day: 'S',
-      select: false,
-    },
-  ];
-  const [socialProofText] = useState();
+  const [socialProofText /* , setSocialProofText */] = useState();
 
   const selectedGoals = useSelector((state) => state.myGoalData.chooseMyGoalDataContainer);
   const [refreshing, setRefreshing] = React.useState(false);
@@ -83,6 +48,22 @@ const Home = () => {
     // getScholarShipTestResultDetailsByStudentId();
     // const tabPath = '/post-login/HomeTab';
     // userActivity(tabPath);
+
+    getDayStreak()
+      .then((res) => {
+        setDayStreak(
+          res.data?.streaks.map((st) => {
+            return { ...st, day: st.day.substring(0, 1) };
+          })
+        );
+      })
+      .catch(notifyMessage);
+
+    getSocialProofText()
+      .then(() => {
+        // setSocialProofText(sp.data);
+      })
+      .catch(notifyMessage);
   }, []);
 
   useEffect(() => {
@@ -100,12 +81,11 @@ const Home = () => {
   }, [text]);
 
   useEffect(() => {
-    //socialProofText is true
-    // if () {
+    // if (socialProofText) {
     setText([
-      `${socialProofText?.questionAttempted || ''} questions attempted in last 90 days`,
-      `${socialProofText?.subscriptionPurchased || ''} subscription sold in last 90 days`,
-      `${socialProofText?.testAttempted || ''} tests attempted by learners in last 90 days`,
+      `${socialProofText?.questionAttempted || '-'} questions attempted in last 90 days`,
+      `${socialProofText?.subscriptionPurchased || '-'} subscription sold in last 90 days`,
+      `${socialProofText?.testAttempted || '-'} tests attempted by learners in last 90 days`,
     ]);
     // }
   }, [socialProofText]);
@@ -258,7 +238,7 @@ const Home = () => {
               </View>
               <View style={{ marginLeft: isTablet ? moderateScale(8) : '5%' }}>
                 <Text style={[Fonts.fontSizeLarge, Fonts.fontWeightLarge, { color: Colors.white }]}>
-                  {/* {dayStreak?.streakCount} */}5 day streak
+                  {dayStreak.length} day streak
                 </Text>
                 <Text
                   style={[
