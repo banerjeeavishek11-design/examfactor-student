@@ -175,6 +175,28 @@ const LandingPractice = () => {
               <AntDesign name="arrowright" color={'#27D4FA'} size={20} />
             </TouchableOpacity>
           </LinearGradient>
+          {/* testing YourCurrentProgress screen */}
+          {/* <TouchableOpacity
+            style={[
+              styles.enrollBtn,
+              Layout.row,
+              Layout.alignItemsCenter,
+              Layout.justifyContentBetween,
+              Layout.paddingForCard,
+              { backgroundColor: Colors.CardBackgroundColor },
+            ]}
+            onPress={() => navigation.navigate('YourCurrentProgress')}
+          >
+            <Text
+              style={[
+                Fonts.fontSizeTiny,
+                Fonts.fontWeightLarge,
+                { color: Colors.buttonBackgroundColor },
+              ]}
+            >
+              Go to Your Current Progress
+            </Text>
+          </TouchableOpacity> */}
         </ScrollView>
       </View>
     </View>

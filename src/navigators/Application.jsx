@@ -63,6 +63,7 @@ import DiagnosTicsAssessment from '../screens/NEOJourney/DiagnosTicsAssessment';
 import PaymentFailure from '../screens/SaptarshiLoginFlow/PaymentFailure';
 import Notification from '../screens/Notifications/Notification';
 import { setNavigationReference } from '../services/axios.config';
+import YourCurrentProgress from '../screens/Report/YourCurrentProgress';
 
 const Stack = createStackNavigator();
 // const Stack = createStackNavigator<ApplicationStackParamList>();
@@ -417,6 +418,14 @@ const ApplicationNavigator = () => {
           <Stack.Screen
             name="ReportScreen"
             component={ReportScreen}
+            options={{
+              drawerLabelStyle: { fontWeight: 'bold', fontSize: 16 },
+              drawerContentContainerStyle: { paddingVertical: 20 },
+            }}
+          />
+          <Stack.Screen
+            name="YourCurrentProgress"
+            component={YourCurrentProgress}
             options={{
               drawerLabelStyle: { fontWeight: 'bold', fontSize: 16 },
               drawerContentContainerStyle: { paddingVertical: 20 },
