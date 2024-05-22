@@ -1,14 +1,16 @@
-import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
+import { View, Text, StyleSheet, TouchableOpacity, Dimensions } from 'react-native';
 import React from 'react';
 import { useTheme } from '../../hooks';
 import { Colors } from '../../theme/Variables';
 import { useNavigation } from '@react-navigation/native';
 import Concentrix from '../Concentrix/Concentrix';
 import Progressbar from '../Progressbar/Progressbar';
+import { moderateScale } from 'react-native-size-matters';
 
 const SubjectPreparednessCard = ({ item, hideAttemptHomework }) => {
   const navigation = useNavigation();
   const { Fonts } = useTheme();
+  const isTablet = Dimensions.get('window').width >= 600;
 
   const handleImproveScore = () => {
     navigation.navigate('ChapterWisePreparation', {
@@ -18,7 +20,12 @@ const SubjectPreparednessCard = ({ item, hideAttemptHomework }) => {
   };
 
   return (
-    <View style={[styles.subjectAchieveScoreView, { height: 275, width: '100%' }]}>
+    <View
+      style={[
+        styles.subjectAchieveScoreView,
+        { height: isTablet ? moderateScale(210) : 275, width: '100%' },
+      ]}
+    >
       <Text
         style={[
           Fonts.fontSizeLarge,
@@ -34,9 +41,16 @@ const SubjectPreparednessCard = ({ item, hideAttemptHomework }) => {
       </View>
       <Progressbar percentage={item?.completionPercentage || 0} />
       {hideAttemptHomework ? null : (
-        <TouchableOpacity style={{ top: '-20%' }} onPress={handleImproveScore}>
+        <TouchableOpacity
+          style={{ top: isTablet ? moderateScale(-30) : '-20%' }}
+          onPress={handleImproveScore}
+        >
           <Text
-            style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.buttonTextColor }]}
+            style={[
+              isTablet ? Fonts.fontSizeExtraSmall : Fonts.fontSizeTiny,
+              Fonts.fontWeightLarge,
+              { color: Colors.buttonTextColor },
+            ]}
           >
             ATTEMPT HOMEWORK
           </Text>

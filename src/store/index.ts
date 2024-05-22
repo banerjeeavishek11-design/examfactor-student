@@ -38,7 +38,7 @@ import notiChapterDetailsToDoSlice from './notiChapterDetailsToDo';
 import notiChapterDetailsCompletedSlice from './notiChapterDetailsCompleted';
 import notiHomeWorkDataSlice from './notiHomeworkData';
 import loaderSlice from './loader';
-
+import screenDimensionsSlice from './tabletStore';
 const reducers = combineReducers({
   theme,
   assessmentData,
@@ -64,6 +64,7 @@ const reducers = combineReducers({
   notiChapterDetailsToDoSlice,
   notiHomeWorkDataSlice,
   loaderSlice,
+  screenDimensionsSlice,
   [api.reducerPath]: api.reducer,
 });
 

@@ -8,6 +8,8 @@ import { AirbnbRating } from 'react-native-ratings';
 const { width } = Dimensions.get('window');
 // const SPACING = 3;
 const ITEM_LENGTH = width * 0.92;
+const TAB_ITEM_LENGTH = width * 0.37;
+
 // const BORDER_RADIUS = 16;
 
 const CarouselCards = () => {
@@ -15,6 +17,7 @@ const CarouselCards = () => {
   const [subjectCarouselData /* , setSubjecCarouselData */] = useState([...carouselData]);
   // const isCarousel = React.useRef(null);
   const { Layout /* , Images, Fonts */ } = useTheme();
+  const isTablet = Dimensions.get('window').width >= 600;
 
   return (
     <View>
@@ -25,10 +28,11 @@ const CarouselCards = () => {
             <View
               key={index}
               style={{
-                width: ITEM_LENGTH,
+                width: isTablet ? TAB_ITEM_LENGTH : ITEM_LENGTH,
               }}
             >
-              <CarouselCardItem item={item} />
+              {isTablet ? <CarouselCardItemForTab item={item} /> : <CarouselCardItem item={item} />}
+              {/* // <CarouselCardItem item={item} /> */}
             </View>
           );
         }}
@@ -69,6 +73,73 @@ const CarouselCards = () => {
 };
 
 export default CarouselCards;
+
+const CarouselCardItemForTab = ({ item }) => {
+  const { Layout, Images, Fonts } = useTheme();
+
+  const handlePress = () => {
+    // Linking.openURL(item.url);
+  };
+  return (
+    <TouchableOpacity style={styles.containerTab} activeOpacity={1} onPress={handlePress}>
+      <View style={[{ width: '100%', display: 'flex', flexDirection: 'row' }]}>
+        <Image
+          source={item.profilePhoto}
+          style={{ width: 56, height: 56, margin: '6%', marginRight: '3%' }}
+        />
+        <View style={{ marginRight: 'auto', marginTop: '7%' }}>
+          <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightSmall, { color: '#FFFFFF' }]}>
+            {item.name}
+          </Text>
+          <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: '#96A7AF' }]}>
+            {item.occupation}
+          </Text>
+          <View style={{ marginRight: 'auto' }}>
+            <AirbnbRating
+              count={5}
+              defaultRating={item.rating}
+              size={12}
+              showRating={false}
+              isDisabled
+            />
+          </View>
+        </View>
+        <View style={{ marginLeft: 'auto', width: '40%' }}>
+          <ImageBackground
+            source={Images.homeScreen.testimonialBg}
+            style={[styles.backgroundImage, Layout.fill, { right: 0 }]}
+          ></ImageBackground>
+        </View>
+      </View>
+
+      {/* <View
+        style={[
+          {
+            width: '100%',
+            padding: '4%',
+            backgroundColor: Colors.CardBackgroundColor,
+            borderBottomLeftRadius: 14,
+            borderBottomRightRadius: 14,
+            // backgroundColor:'red'
+          },
+        ]}
+      > */}
+
+      <View
+        style={{ width: '100%', marginTop: '2%', paddingTop: 0, paddingBottom: 0, padding: '6%' }}
+      >
+        <Text
+          style={[Fonts.fontSizeTiny, Fonts.fontWeightTiny, { color: Colors.white }]}
+          // numberOfLines={3}
+          ellipsizeMode="tail"
+        >
+          {item.text}
+        </Text>
+      </View>
+      {/* </View> */}
+    </TouchableOpacity>
+  );
+};
 
 const CarouselCardItem = ({ item }) => {
   const { Layout, Images, Fonts } = useTheme();
@@ -141,12 +212,20 @@ const styles = StyleSheet.create({
   container: {
     backgroundColor: '#22222D',
     borderRadius: 16,
-    width: '100%',
+    width: 400,
     shadowOpacity: 0.29,
     shadowRadius: 4.65,
     elevation: 7,
-    height: 209,
-    // backgroundColor:'red'
+    height: 199,
+  },
+  containerTab: {
+    backgroundColor: '#22222D',
+    borderRadius: 16,
+    width: 455,
+    shadowOpacity: 0.29,
+    shadowRadius: 4.65,
+    elevation: 7,
+    height: 199,
   },
   header: {
     color: '#222',

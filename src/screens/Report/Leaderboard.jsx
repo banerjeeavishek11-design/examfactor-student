@@ -1,4 +1,4 @@
-import { StyleSheet, Text, View, Image } from 'react-native';
+import { StyleSheet, Text, View, Image, Dimensions } from 'react-native';
 import { TouchableOpacity } from 'react-native-gesture-handler';
 import React from 'react';
 import { Colors } from '../../theme/Variables';
@@ -6,8 +6,10 @@ import { useTheme } from '../../hooks';
 import { useNavigation } from '@react-navigation/native';
 import { useRoute } from '@react-navigation/native';
 import { ScrollView } from 'react-native-gesture-handler';
+import { moderateScale } from 'react-native-size-matters';
 const Leaderboard = () => {
   const { Layout, Images, Fonts } = useTheme();
+  const isTablet = Dimensions.get('window').width >= 600;
   const navigation = useNavigation();
   const route = useRoute();
   const displayedData = route.params?.displayedData || [];
@@ -47,7 +49,14 @@ const Leaderboard = () => {
       </View>
       <ScrollView>
         <View style={[Layout.paddingForFullScreen, { paddingTop: '0%', paddingBottom: '10%' }]}>
-          <View style={styles.content}>
+          <View
+            style={[
+              styles.content,
+              {
+                marginTop: isTablet ? moderateScale(12) : '5%',
+              },
+            ]}
+          >
             <View style={styles.header}>
               <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white }]}>
                 {specificStudentId?.studentName || '-'}
@@ -97,7 +106,6 @@ export default Leaderboard;
 const styles = StyleSheet.create({
   content: {
     borderRadius: 14,
-    marginTop: '5%',
   },
   header: {
     backgroundColor: '#2C2C39',

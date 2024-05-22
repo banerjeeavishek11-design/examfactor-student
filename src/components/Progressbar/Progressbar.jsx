@@ -1,22 +1,24 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { Dimensions, StyleSheet, Text, View } from 'react-native';
 import React from 'react';
 import { Colors } from '../../theme/Variables';
 import { useTheme } from '../../hooks';
+import { moderateScale } from 'react-native-size-matters';
 
 const ProgressBar = ({ percentage }) => {
   const { Layout, Images, Fonts } = useTheme();
+  const isTablet = Dimensions.get('window').width >= 600;
   const progressWidth = `${percentage}%`;
   return (
-    <View style={styles.progressBarContainer}>
+    <View style={[styles.progressBarContainer, { width: isTablet ? moderateScale(370) : '90%' }]}>
       <View
         style={[
           Layout.display,
           Layout.row,
           Layout.justifyContentBetween,
           {
-            position: "absolute",
+            position: 'absolute',
             top: -25,
-            width: "100%",
+            width: '100%',
             // backgroundColor:'red',
           },
         ]}
@@ -29,10 +31,9 @@ const ProgressBar = ({ percentage }) => {
         >{`${percentage}% Complete`}</Text>
       </View>
 
-        <View style={styles.progressBarBackground}>
-          <View style={[styles.progressBar, { width: progressWidth }]} />
-        </View>
-
+      <View style={styles.progressBarBackground}>
+        <View style={[styles.progressBar, { width: progressWidth }]} />
+      </View>
     </View>
   );
 };
@@ -41,10 +42,9 @@ export default ProgressBar;
 
 const styles = StyleSheet.create({
   progressBarContainer: {
-    width: '90%',
     height: 3,
     top: -70,
-    backgroundColor: "#474752",
+    backgroundColor: '#474752',
     // backgroundColor:'green',
     borderRadius: 5,
     position: 'relative',
@@ -56,15 +56,12 @@ const styles = StyleSheet.create({
   progressBarBackground: {
     flex: 1,
     borderRadius: 5,
-    overflow: "hidden",
+    overflow: 'hidden',
     // marginTop:-80
     // backgroundColor:'blue',
   },
   progressBar: {
-    height: "100%",
-    backgroundColor: "#FF575F",
-
+    height: '100%',
+    backgroundColor: '#FF575F',
   },
 });
-
-

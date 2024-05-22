@@ -7,6 +7,7 @@ import {
   Image,
   ScrollView,
   ActivityIndicator,
+  Dimensions,
 } from 'react-native';
 import React, { useState, useEffect } from 'react';
 // import { TouchableOpacity } from 'react-native-gesture-handler';
@@ -21,10 +22,12 @@ import { useSelector } from 'react-redux';
 import { QuestionGridBottomSheet, BookmarkAndReportBottomSheet } from '../../components';
 // import { testAllQuestionSolution } from '../../services/testViewSolutionService';
 import { MathJax, ContentParser } from '../../components';
+import { moderateScale } from 'react-native-size-matters';
 // import { FontAwesome } from '@expo/vector-icons';
 
 const Solution = () => {
   const { Layout, Images, Fonts } = useTheme();
+  const isTablet = Dimensions.get('window').width >= 600;
   const navigation = useNavigation();
   const [questionGridBottomSheet, setQuestionGridBottomSheet] = useState(false);
   const [bookmarkAndReportbottomSheet, setbookmarkAndReportBottomSheet] = useState(false);
@@ -278,7 +281,7 @@ const Solution = () => {
                 Layout.row,
                 Layout.justifyContentBetween,
                 Layout.alignItemsCenter,
-                { marginTop: '5%' },
+                { marginTop: isTablet ? moderateScale(8) : '5%' },
               ]}
             >
               <TouchableOpacity onPress={() => setQuestionGridBottomSheet(true)}>
@@ -306,15 +309,19 @@ const Solution = () => {
                 style={[
                   Layout.alignItemsCenter,
                   {
+                    justifyContent: 'center',
+                    alignItems: 'center',
                     width: '22%',
-                    height: 25,
+                    height: isTablet ? moderateScale(25) : 25,
                     backgroundColor: Colors.categoryScreenbuttonBackgroundColor,
                     borderRadius: 8,
                     padding: 5,
                   },
                 ]}
               >
-                <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.white }]}>
+                <Text
+                  style={[isTablet ? Fonts.fontSizeTiny : Fonts.fontSizeSmall, { color: 'white' }]}
+                >
                   +{viewReportDetails?.sections[0]?.correctMark} Mark
                 </Text>
               </View>
@@ -322,8 +329,10 @@ const Solution = () => {
                 style={[
                   Layout.alignItemsCenter,
                   {
+                    justifyContent: 'center',
+                    alignItems: 'center',
                     width: '22%',
-                    height: 25,
+                    height: isTablet ? moderateScale(25) : 25,
                     backgroundColor: Colors.categoryScreenbuttonBackgroundColor,
                     borderRadius: 8,
                     padding: 3,
@@ -331,7 +340,9 @@ const Solution = () => {
                   },
                 ]}
               >
-                <Text style={{ color: 'white' }}>
+                <Text
+                  style={[isTablet ? Fonts.fontSizeTiny : Fonts.fontSizeSmall, { color: 'white' }]}
+                >
                   -{viewReportDetails?.sections[0]?.incorrectMark} Mark
                 </Text>
               </View>
@@ -365,7 +376,9 @@ const Solution = () => {
                     <View>
                       <View
                         style={[
-                          styles.SectionStyle,
+                          isTablet
+                            ? [styles.SectionStyleTab, { width: moderateScale(320) }]
+                            : styles.SectionStyle,
                           {
                             borderColor: isCorrect(item)?.color,
                           },
@@ -438,7 +451,7 @@ const Solution = () => {
                 Fonts.fontWeightLarge,
                 {
                   color: Colors.white,
-                  marginTop: '5%',
+                  marginTop: isTablet ? moderateScale(10) : '5%',
                   opacity: Opacity.opacity,
                 },
               ]}
@@ -467,7 +480,7 @@ const Solution = () => {
                 {
                   backgroundColor: Colors.CardBackgroundColor,
                   borderRadius: 14,
-                  marginTop: '3%',
+                  marginTop: isTablet ? moderateScale(8) : '3%',
                 },
               ]}
               pointerEvents="none"
@@ -505,7 +518,7 @@ const Solution = () => {
                 Fonts.fontWeightLarge,
                 {
                   color: Colors.white,
-                  marginTop: '5%',
+                  marginTop: isTablet ? moderateScale(20) : '5%',
                   opacity: Opacity.opacity,
                 },
               ]}
@@ -516,12 +529,12 @@ const Solution = () => {
             <View
               style={[
                 Layout.fullWidth,
-                Layout.paddingForCard,
                 Layout.autoHeight,
                 {
+                  padding: isTablet ? moderateScale(12) : '4%',
                   backgroundColor: Colors.CardBackgroundColor,
                   borderRadius: 14,
-                  marginTop: '5%',
+                  marginTop: isTablet ? moderateScale(8) : '5%',
                 },
               ]}
             >
@@ -615,14 +628,14 @@ const Solution = () => {
                   --
                 </Text>
               </View> */}
-              <Divider style={{ marginTop: '4%' }} />
+              <Divider style={{ marginTop: isTablet ? moderateScale(8) : '4%' }} />
               <View
                 style={[
                   Layout.display,
                   Layout.row,
                   Layout.justifyContentBetween,
                   Layout.alignItemsCenter,
-                  { marginTop: '4%' },
+                  { marginTop: isTablet ? moderateScale(5) : '4%' },
                 ]}
               >
                 <Text
@@ -655,8 +668,13 @@ const Solution = () => {
         style={[
           Layout.rowHCenter,
           Layout.justifyContentBetween,
-          Layout.paddingForFullScreen,
-          { width: '100%' },
+          // Layout.paddingForFullScreen,
+          {
+            width: '100%',
+            paddingHorizontal: '4%',
+            paddingBottom: '4%',
+            paddingTop: isTablet ? 0 : '4%',
+          },
         ]}
       >
         <TouchableOpacity
@@ -666,6 +684,7 @@ const Solution = () => {
             Layout.row,
             Layout.justifyContentCenter,
             {
+              minWidth: isTablet ? moderateScale(100) : '45%',
               backgroundColor: Colors.categoryScreenbuttonBackgroundColor,
               opacity: currentQuestionIndexFromSolution === 0 ? 0.5 : 1,
             },
@@ -691,6 +710,7 @@ const Solution = () => {
             Layout.row,
             Layout.justifyContentCenter,
             {
+              minWidth: isTablet ? moderateScale(100) : '45%',
               backgroundColor: Colors.categoryScreenbuttonBackgroundColor,
               opacity:
                 currentQuestionIndexFromSolution >=
@@ -769,7 +789,6 @@ const styles = StyleSheet.create({
     color: '#27D4FA',
   },
   previousAndNextBtn: {
-    minWidth: '45%',
     height: 50,
     borderRadius: 9,
     marginTop: '5%',
@@ -785,6 +804,17 @@ const styles = StyleSheet.create({
     margin: 6,
     marginLeft: 0,
     justifyContent: 'center',
+  },
+  SectionStyleTab: {
+    borderWidth: 1,
+    minHeight: 57,
+    maxHeight: 'auto',
+    flex: 1,
+    borderRadius: 10,
+    margin: 6,
+    marginLeft: 0,
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   button2: {
     height: 42,

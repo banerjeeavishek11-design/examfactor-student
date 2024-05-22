@@ -8,6 +8,7 @@ import {
   Image,
   ImageBackground,
   RefreshControl,
+  Dimensions,
 } from 'react-native';
 import React, { useState, useEffect, useRef } from 'react';
 import { Colors, Opacity } from '../../theme/Variables';
@@ -15,7 +16,7 @@ import { useTheme } from '../../hooks';
 import { Header, Blogscarousel, SubjectPreparednessCarousel } from '../../components';
 import { useNavigation } from '@react-navigation/native';
 import { useSelector } from 'react-redux';
-
+import { moderateScale } from 'react-native-size-matters';
 const Home = () => {
   const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
@@ -23,6 +24,8 @@ const Home = () => {
   const [text, setText] = useState([]);
   const [currentIndex, setCurrentIndex] = useState(0);
   // const [dayStreak, setDayStreak] = useState();
+  const isTablet = Dimensions.get('window').width >= 600;
+
   const dayStreak = [
     {
       id: 1,
@@ -69,6 +72,7 @@ const Home = () => {
   const [selectedSubjectCode, setSelectedSubjectCode] = useState('');
 
   const isInitialRender = useRef(true);
+  // const isTablet = useSelector((state) => state.screenDimensions.isTablet);
 
   useEffect(() => {
     // fetchMyProfileDetails();
@@ -235,7 +239,7 @@ const Home = () => {
               styles.daystreakView,
               Layout.fullWidth,
               Layout.paddingForCard,
-              { minHeight: 166 },
+              { minHeight: 166, marginTop: isTablet ? moderateScale(0) : 0 },
             ]}
           >
             <View style={styles.backgroundContainer}>
@@ -252,7 +256,7 @@ const Home = () => {
                   resizeMode={'contain'}
                 />
               </View>
-              <View style={{ marginLeft: '5%' }}>
+              <View style={{ marginLeft: isTablet ? moderateScale(8) : '5%' }}>
                 <Text style={[Fonts.fontSizeLarge, Fonts.fontWeightLarge, { color: Colors.white }]}>
                   {/* {dayStreak?.streakCount} */}5 day streak
                 </Text>
@@ -268,7 +272,11 @@ const Home = () => {
               </View>
             </View>
             <View
-              style={[Layout.row, Layout.justifyContentBetween, { marginTop: '3%', width: '90%' }]}
+              style={[
+                Layout.row,
+                Layout.justifyContentBetween,
+                { marginTop: '3%', width: isTablet ? moderateScale(270) : '90%' },
+              ]}
             >
               {dayStreak?.map((ele, index) => (
                 <View key={index}>
@@ -316,7 +324,7 @@ const Home = () => {
                 Fonts.fontWeightSmall,
                 {
                   color: Colors.white,
-                  marginTop: '6%',
+                  marginTop: isTablet ? moderateScale(14) : '6%',
                   opacity: Opacity.opacity,
                 },
               ]}
@@ -330,7 +338,7 @@ const Home = () => {
               Layout.display,
               Layout.rowHCenter,
               Layout.justifyContentBetween,
-              { marginTop: '6%', width: '100%' },
+              { marginTop: isTablet ? moderateScale(15) : '6%', width: '100%' },
             ]}
           >
             <Text
@@ -344,10 +352,9 @@ const Home = () => {
             </Text>
           </View>
 
-          <View style={{ marginTop: '2%' }}>
+          <View style={{ height: isTablet ? moderateScale(180) : 'auto', marginTop: '2%' }}>
             <Blogscarousel />
           </View>
-
           <Text
             style={[
               Fonts.fontSizeTiny,
@@ -356,7 +363,7 @@ const Home = () => {
               {
                 color: Colors.white,
                 opacity: Opacity.opacity,
-                marginTop: '3%',
+                marginTop: isTablet ? moderateScale(0) : '3%',
               },
             ]}
           >

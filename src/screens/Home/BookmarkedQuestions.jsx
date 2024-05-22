@@ -6,6 +6,7 @@ import {
   // TouchableOpacity,
   Image,
   ActivityIndicator,
+  Dimensions,
 } from 'react-native';
 import React, { useState, useEffect } from 'react';
 import { Colors } from '../../theme/Variables';
@@ -27,11 +28,13 @@ import { bookMarkedQuestionsList } from '../../services/bookmarkService';
 import { userActivity } from '../../utils/userActivity';
 import { notifyMessage } from '../../utils/error-toast-API';
 import { MMKV } from 'react-native-mmkv';
+import { moderateScale } from 'react-native-size-matters';
 
 const storage = new MMKV();
 
 const BookmarkedQuestions = () => {
   const { Layout, Images, Fonts } = useTheme();
+  const isTablet = Dimensions.get('window').width >= 600;
   const navigation = useNavigation();
   const route = useRoute();
   const { selectedSubject } = route.params;
@@ -260,7 +263,7 @@ const BookmarkedQuestions = () => {
         // { justifyContent: "center", alignItems: "center" },
       ]}
     >
-      <View style={[Layout.paddingForFullScreen, { paddingBottom: '-10%' }]}>
+      <View style={[Layout.paddingForFullScreen]}>
         <View
           style={[
             Layout.row,
@@ -338,7 +341,10 @@ const BookmarkedQuestions = () => {
       ) : (
         <View style={{ flex: 1, justifyContent: 'space-between' }}>
           <ScrollView
-            contentContainerStyle={[Layout.paddingForFullScreen, { paddingBottom: '15%' }]}
+            contentContainerStyle={[
+              Layout.paddingForFullScreen,
+              { paddingTop: isTablet ? moderateScale(0) : '4%', paddingBottom: '15%' },
+            ]}
             overScrollMode="never"
           >
             <View style={[Layout.row, Layout.justifyContentBetween]}>
@@ -354,7 +360,7 @@ const BookmarkedQuestions = () => {
                         key={questions.questionId}
                         style={[
                           Layout.fullWidth,
-                          Layout.paddingForCard,
+                          isTablet ? Layout.paddingForFullScreenTab : Layout.paddingForCard,
                           Layout.autoHeight,
                           {
                             backgroundColor: Colors.bottomTabBackgroundColor,
@@ -403,7 +409,10 @@ const BookmarkedQuestions = () => {
                           />
                         </View>
                         <TouchableOpacity
-                          style={[Layout.rowHCenter, { marginLeft: '2.5%', width: '50%' }]}
+                          style={[
+                            Layout.rowHCenter,
+                            { marginLeft: isTablet ? moderateScale(3) : '2.5%', width: '50%' },
+                          ]}
                           onPress={() => goToSolutionScreen(questions?.question)}
                         >
                           <Text

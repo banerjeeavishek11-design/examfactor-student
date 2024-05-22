@@ -31,6 +31,8 @@ import { jwtDecode } from 'jwt-decode';
 import { getStudentDetailsById } from '../../services/getStudentDetailsService';
 import { useDispatch } from 'react-redux';
 import SetNewPasswordBottomSheet from '../../components/CustomBottomSheet/SetNewPasswordBottomSheet';
+import { Dimensions } from 'react-native';
+import { moderateScale } from 'react-native-size-matters';
 
 const storage = new MMKV();
 const LoginScreen = () => {
@@ -40,6 +42,7 @@ const LoginScreen = () => {
     referralCode: '',
     mobileNumber: '',
   });
+  const isTablet = Dimensions.get('window').width >= 600;
   const [isLoading, setIsLoading] = useState(false);
   const [showForgotPassword, setShowForgotPassword] = useState(false);
   const [opensetNewPasswordBottomSheet, setOpensetNewPasswordBottomSheet] = useState(false);
@@ -123,7 +126,7 @@ const LoginScreen = () => {
                 justifyContent: 'space-between',
               }}
             >
-              <View style={{ marginTop: '45%' }}>
+              <View style={{ marginTop:isTablet? moderateScale(1) :'45%' }}>
                 <View>
                   <Image source={Images.logo} style={styles.logo} />
                 </View>
@@ -141,7 +144,7 @@ const LoginScreen = () => {
                 </View>
 
                 <TouchableWithoutFeedback onPress={handleOutsideTap}>
-                  <View style={{ marginTop: '3%', paddingHorizontal: '4%' }}>
+                  <View style={{ marginTop: isTablet? moderateScale(1): '3%', paddingHorizontal: '4%' }}>
                     <Controller
                       name="userName"
                       control={control}
