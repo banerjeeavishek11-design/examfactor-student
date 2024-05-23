@@ -29,6 +29,7 @@ const ReferandearnBottomsheet = (props) => {
     gradeId,
     sectionId,
     duration,
+    getDuration,
   } = props;
 
   const { Layout, Images, Fonts } = useTheme();
@@ -84,8 +85,8 @@ const ReferandearnBottomsheet = (props) => {
     const accessToken = storage.getString('access_token');
     try {
       const res = await verifyAnswer(accessToken, practiceId, 'finish', {
-        duration,
-        timeSpent: duration,
+        duration: getDuration ? getDuration() : duration,
+        timeSpent: getDuration ? getDuration() : duration,
       });
 
       navigation.replace('ChapterWiseFinish', { subjectId, gradeId });

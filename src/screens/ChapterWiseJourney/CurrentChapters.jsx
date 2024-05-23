@@ -27,25 +27,25 @@ const CurrentChapters = () => {
   const { chaperDetails, chapterName, subjectId, unitId, chapterId } = useRoute().params;
 
   const [practiceId, setPracticeId] = useState();
-  const [selectedTopics, setSelectedTopics] = useState([]);
+  const [selectedTopicIds, setSelectedTopicIds] = useState([]);
 
   //here all the topics are set, need to change this after checkBox implementation
-  useEffect(() => {
+  /* useEffect(() => {
     if (
       chaperDetails &&
       typeof chaperDetails.topics === 'object' &&
       chaperDetails.topics !== null
     ) {
       const ids = Object.values(chaperDetails.topics).map((topic) => topic.topicId);
-      setSelectedTopics(ids);
+      setSelectedTopicIds(ids);
     }
-  }, [chaperDetails]);
+  }, [chaperDetails]); */
 
   const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
   const scrollViewRef = useRef(null);
 
-  const [currentChapterData, setCurrentChapterData] = useState([chaperDetails]);
+  const [currentChapterArray, setCurrentChapterData] = useState([chaperDetails]);
 
   const [btnText, setBtnText] = useState('START PRACTICE');
 
@@ -93,6 +93,11 @@ const CurrentChapters = () => {
     setSectionId(_sectionId);
   }, []);
 
+  // TODO:: Merge
+  useEffect(() => {
+    getPracticeProgress().catch(notifyMessage);
+  }, []);
+
   /*  useEffect(() => {
      setTopicData(chapterDataShow);
    }, [chapterDataShow]);
@@ -116,7 +121,7 @@ const CurrentChapters = () => {
   //   }
   // }, [progress]);
 
-  const [filterWeakCheck, setFilterWeakCheck] = useState([]);
+  const [allHomeworkData, setAllHomeworkData] = useState([]);
   //home work api
   const getHomeWorkDetails = (_subjectId, _gradeId, _sectionId) => {
     const params = {
@@ -127,18 +132,14 @@ const CurrentChapters = () => {
     const accessToken = storage.getString('access_token');
     getHomeWork(accessToken, params)
       .then((res) => {
-        setFilterWeakCheck(res?.data);
+        setAllHomeworkData(res?.data.filter((hw) => hw.progressStatus !== 'COMPLETED'));
       })
       .catch((error) => {
         notifyMessage('Something Went Wrong', error);
       });
   };
 
-  useEffect(() => {
-    getTopicsList().catch(notifyMessage);
-  }, []);
-
-  const getTopicsList = async () => {
+  const getPracticeProgress = async () => {
     const accessToken = storage.getString('access_token');
     try {
       const progressData = await chapterProgress(
@@ -166,7 +167,7 @@ const CurrentChapters = () => {
         }, {});
 
         setPracticeProgress(subTopicMap || {});
-        setSelectedTopics(progressData.data.content[0]?.selectedTopicIds || []);
+        setSelectedTopicIds(progressData.data.content[0]?.selectedTopicIds || []);
       }
       setLoading(false);
     } catch (error) {
@@ -208,72 +209,10 @@ const CurrentChapters = () => {
     // }
   };
 
-  // const loadTopicsList = (chap, insights) => {
-  // let time = 0;
-  // chap.topics.sort((a, b) => a.displaySeq - b.displaySeq);
-  // const temp = chap.topics.map((topic) => {
-  //   time += topic.topicDuration;
-  //   const subTemp = topic.subTopics.map((subTopic, i) => {
-  //     const insightTopic = insights.find(
-  //       (insight) => insight.subTopicId === subTopic.subTopicId
-  //     );
-  //     const weak = insightTopic ? insightTopic.weak : true;
-  //     return {
-  //       name: subTopic.displayNames[0].name,
-  //       id: subTopic.subTopicId,
-  //       topicId: '',
-  //       completedStatus: false,
-  //       displaySeq: subTopic.displaySeq,
-  //       weak,
-  //       // weak:
-  //       //   i === Math.floor(Math.random() * (5 - 1 + 1)) + 1 ? false : true,
-  //     };
-  //   });
-  //   subTemp.sort((a, b) => a.displaySeq - b.displaySeq);
-  //   const val = {
-  //     name: topic.displayNames[0].name,
-  //     id: topic.topicId,
-  //     topicId: topic.topicId,
-  //     completedStatus: false,
-  //     displaySeq: topic.displaySeq,
-  //     isSelected: false,
-  //   };
-  //   return { id: val.id, data: [val, ...subTemp] };
-  // });
-  // setDuration(time);
-  // setTopicData(temp);
-  // setTopicOriginal(temp);
-  // };
-
-  // const updateBtnText = () => {
-  // if (progress.state === 'INPROGRESS') setBtnText('RESUME PRACTICE');
-  // };
-
-  // const updateTopicsProgress = () => {
-  // const temp = [...topicData];
-  // const modTemp = temp.map((val) => {
-  //   for (let i = 0; i < progress.practiceSubTopics.length; i++) {
-  //     for (let j = 0; j < val.data.length; j++) {
-  //       const prog = progress.practiceSubTopics[i];
-  //       if (val.data[j].id === prog.topicId && prog.completed) {
-  //         val.data[j].completedStatus = true;
-  //       }
-  //       if (val.data[j].id === prog.subTopicId && prog.completed) {
-  //         val.data[j].completedStatus = true;
-  //       }
-  //     }
-  //   }
-  //   return val;
-  // });
-  // modTemp.sort((a, b) => a.id.localeCompare(b.id));
-  // setTopicData(modTemp);
-  // setTopicOriginal(modTemp);
-  // };
-
-  const handleCheckbox = (topicId) => {
-    const updatedTopics = currentChapterData[0].topics.map((topic) => {
+  const handleCheckbox = (_topicId) => {
+    const updatedTopics = currentChapterArray[0].topics.map((topic) => {
       // If the current topic's ID matches the provided topicId
-      if (topic.topicId === topicId) {
+      if (topic.topicId === _topicId) {
         // Toggle the isSelected property
         return {
           ...topic,
@@ -284,7 +223,11 @@ const CurrentChapters = () => {
       return topic;
     });
 
-    setCurrentChapterData([{ ...currentChapterData[0], topics: updatedTopics }]);
+    setCurrentChapterData([{ ...currentChapterArray[0], topics: updatedTopics }]);
+    const ids = Object.values(updatedTopics.filter((t) => t.isSelected)).map(
+      (topic) => topic.topicId
+    );
+    setSelectedTopicIds(ids);
   };
 
   const handleReset = (topicId) => {
@@ -300,9 +243,9 @@ const CurrentChapters = () => {
       chapterId,
       gradeId,
       practiceId,
-      selectedTopics,
+      selectedTopics: selectedTopicIds,
       practiceProgress,
-      duration: currentChapterData[0]?.estimatedDuration,
+      duration: currentChapterArray[0]?.estimatedDuration,
       btnText,
       practiceState,
     });
@@ -395,13 +338,11 @@ const CurrentChapters = () => {
   // const [weakData, setWeakData] = useState([]);
   useEffect(() => {
     // Create an array to hold all the topic IDs
-    // const topicIds = [];
-
-    currentChapterData.forEach((chap) => {
+    currentChapterArray.forEach((chap) => {
       // Iterate over each topic in the chapter
       // let isWeak = false;
       chap.topics.forEach((topic) => {
-        filterWeakCheck.forEach((filWeak) => {
+        allHomeworkData.forEach((filWeak) => {
           const newTopic = topic.topicId === filWeak?.topicId ? true : false;
           if (newTopic) {
             if (filWeak & filWeak?.isWeak) {
@@ -412,10 +353,10 @@ const CurrentChapters = () => {
       });
     });
 
-    if (currentChapterData && currentChapterData.length > 0) {
+    if (currentChapterArray && currentChapterArray.length > 0) {
       const updatedChapterDetails = {
-        ...currentChapterData[0], // Accessing the first item in topicData array
-        topics: currentChapterData[0].topics.map((topic) => {
+        ...currentChapterArray[0], // Accessing the first item in topicData array
+        topics: currentChapterArray[0].topics.map((topic) => {
           if (typeof topic === 'object' && topic !== null) {
             return {
               ...topic,
@@ -430,11 +371,16 @@ const CurrentChapters = () => {
 
       setCurrentChapterData([updatedChapterDetails]);
       setAllAreaData([updatedChapterDetails]);
+
+      const ids = Object.values(updatedChapterDetails.topics.filter((t) => t.isSelected)).map(
+        (topic) => topic.topicId
+      );
+      setSelectedTopicIds(ids);
       // Update topicData state with the modified chapterDetails
     } else {
       // Handle the case where topicData is not defined or is an empty array
     }
-  }, [filterWeakCheck]);
+  }, [allHomeworkData]);
 
   useEffect(() => {
     // Update weakAreaData and strongAreaData whenever allAreaData changes
@@ -524,12 +470,12 @@ const CurrentChapters = () => {
                 Layout.paddingForFullScreen,
                 {
                   paddingTop: '%',
-                  height: currentChapterData?.length ? 'auto' : '100%',
+                  height: currentChapterArray?.length ? 'auto' : '100%',
                 },
               ]}
             >
-              {currentChapterData && currentChapterData.length ? (
-                currentChapterData.map((chap, i) => (
+              {currentChapterArray && currentChapterArray.length ? (
+                currentChapterArray.map((chap, i) => (
                   <View key={`chap-id-ccws-${chap.chapterId}-${i}`} style={{ marginBottom: 10 }}>
                     {chap.topics.map((topic, idx) => {
                       return (
@@ -539,7 +485,7 @@ const CurrentChapters = () => {
                             data={topic}
                             handleCheckbox={handleCheckbox}
                             handleReset={handleReset}
-                            filterWeakCheck={filterWeakCheck}
+                            filterWeakCheck={allHomeworkData}
                             practiceProgress={practiceProgress}
                           />
                         </View>
@@ -578,7 +524,7 @@ const CurrentChapters = () => {
                   { color: Colors.white, opacity: Opacity.opacity },
                 ]}
               >
-                Estimated test time: {currentChapterData[0]?.estimatedDuration} mins
+                Estimated test time: {currentChapterArray[0]?.estimatedDuration} mins
               </Text>
               <TouchableOpacity onPress={handleStartPractice}>
                 <PrimaryGradient

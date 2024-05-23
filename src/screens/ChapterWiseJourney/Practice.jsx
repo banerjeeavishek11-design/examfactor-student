@@ -12,7 +12,6 @@ import {
 } from '../../components';
 import { ScrollView } from 'react-native-gesture-handler';
 import { FinishNEOJourneyBottomSheet } from '../../components';
-import AsyncStorage from '@react-native-async-storage/async-storage';
 import { questionList, resumeQuestion, verifyAnswer } from '../../services/practiceService';
 import { formatSeconds } from '../../utils/date-time-utility';
 import { notifyMessage } from '../../utils/error-toast-API';
@@ -34,12 +33,21 @@ const Practice = () => {
   const [options, setOptions] = useState();
   const [loading, setLoading] = useState(false);
   const [pauseGlobalTimer, setPauseGlobalTimer] = useState(false);
-  const [questionTimeSpent, setQuestionTimeSpent] = useState(0);
+
+  // --------------------
+  /* const [questionTimeSpent, setQuestionTimeSpent] = useState(0); */
+  let questionTimeSpent = 0;
+  const setQuestionTimeSpent = (t) => {
+    questionTimeSpent = t;
+  };
+  const getQuestionTimeSpent = () => questionTimeSpent;
+  // --------------------
+
   const [btnLoader, setBtnLoader] = useState(false);
   const [nextQuestion, setNextQuestion] = useState();
   const [solution, setSolution] = useState('');
   const [status, setStatus] = useState('');
-  const [pracId, setPracId] = useState(0);
+  const [pracIdLocal, setPracId] = useState(0);
   const [insight, setInsight] = useState([]);
   const [ansStats, setAnsStatus] = useState();
   const [bookmarkAndReportbottomSheet, setbookmarkAndReportBottomSheet] = useState(false);
@@ -53,7 +61,7 @@ const Practice = () => {
     unitId,
     chapterId,
     gradeId,
-    practiceId,
+    practiceId: practiceIdFromParam,
     selectedTopics,
     categoryId,
     practiceState,
@@ -85,10 +93,10 @@ const Practice = () => {
     const accessToken = storage.getString('access_token');
     try {
       let quizData;
-      if (practiceId && practiceState !== 'COMPLETED') {
-        quizData = await resumeQuestion(accessToken, practiceId, selectedTopics, 'resume');
-      } else if (practiceId && practiceState === 'COMPLETED') {
-        quizData = await resumeQuestion(accessToken, practiceId, selectedTopics, 'resume');
+      if (practiceIdFromParam && practiceState !== 'COMPLETED') {
+        quizData = await resumeQuestion(accessToken, practiceIdFromParam, selectedTopics, 'resume');
+      } else if (practiceIdFromParam && practiceState === 'COMPLETED') {
+        quizData = await resumeQuestion(accessToken, practiceIdFromParam, selectedTopics, 'resume');
       } else {
         quizData = await questionList(
           accessToken,
@@ -105,7 +113,7 @@ const Practice = () => {
         setChapterName(quizData?.data?.question?.topic);
         setQuestion(quizData.data.question);
         createOptionStructure(quizData.data.question);
-        setPracId(practiceId ? practiceId : quizData?.data?.practiceId || '');
+        setPracId(practiceIdFromParam ? practiceIdFromParam : quizData?.data?.practiceId || '');
         setLoading(false);
         startQuestionTimer();
       }
@@ -123,19 +131,19 @@ const Practice = () => {
     const accessToken = storage.getString('access_token');
     const ansIds = options.filter((option) => option.isSelected).map((option) => option.ansId);
     try {
-      const res = await verifyAnswer(accessToken, pracId, '', {
+      const res = await verifyAnswer(accessToken, pracIdLocal, '', {
         answers: [...ansIds],
         duration: questionTimeSpent,
         timeSpent: questionTimeSpent,
       });
 
       if (!res?.data) {
-        console.log('Res.data not available');
+        console.log('::: Practice ::: - Verify answer response not available');
       }
-      console.log('::::');
+      /* console.log('::::');
       console.log(res.data);
       console.log('::: NEXT QUESTION :::', !!res.data?.question);
-      console.log('::: STATUS :::', res.data.status);
+      console.log('::: STATUS :::', res.data.status); */
 
       setNextQuestion(res.data?.question);
       setSolution(res.data.lastQuestion?.solution || {});
@@ -165,7 +173,7 @@ const Practice = () => {
     handleClearResponse();
     const accessToken = storage.getString('access_token');
     try {
-      const res = await verifyAnswer(accessToken, pracId, 'reattempt', {
+      const res = await verifyAnswer(accessToken, pracIdLocal, 'reattempt', {
         duration: 0,
       });
 
@@ -183,12 +191,12 @@ const Practice = () => {
     const answerChoices = question?.answerChoices;
     if (!question?.answerChoices) {
       notifyMessage('Answer choices not received from server.');
-      console.log('::: Question', question);
+      console.log('::: Question :::', question);
       return;
     }
-    console.log('------------------ Rendering answer keys --------------');
+    /* console.log('------------------ Rendering answer keys --------------');
     console.log(JSON.stringify(answerChoices, 2, 4));
-    console.log('------------------ Rendering answer keys END--------------');
+    console.log('------------------ Rendering answer keys END--------------'); */
     const modified = answerChoices?.map((ans) => {
       return {
         id: ans.id + id,
@@ -279,6 +287,7 @@ const Practice = () => {
     return '';
   };
 
+  console.log('---');
   return (
     <View style={[Layout.container]}>
       {loading ? (
@@ -549,34 +558,7 @@ const Practice = () => {
                 <Text style={{ fontSize: 11, color: 'white' }}>{nextQuestion?.id}</Text>
               </View>
             ) : (
-              <View
-              // style={[
-              //   Layout.row,
-              //   Layout.alignItemsCenter,
-              //   Layout.justifyContentBetween,
-              //   Layout.fullWidth,
-              // ]}
-              >
-                {/* <TouchableOpacity
-                style={[
-                  styles.previousAndNextBtn,
-                  Layout.alignItemsCenter,
-                  Layout.row,
-                  Layout.justifyContentCenter,
-                  { backgroundColor: Colors.CardBackgroundColor },
-                ]}
-                onPress={() => saveAndNextQuestion()}
-              >
-                <Text
-                  style={[
-                    Fonts.fontSizeTiny,
-                    Fonts.fontWeightRegular,
-                    { marginLeft: "6%", color: Colors.buttonBackgroundColor },
-                  ]}
-                >
-                  Skip
-                </Text>
-              </TouchableOpacity> */}
+              <View>
                 <TouchableOpacity
                   style={[
                     styles.nextBtn,
@@ -624,7 +606,7 @@ const Practice = () => {
         setbookmarkAndReportBottomSheet={setbookmarkAndReportBottomSheet}
         questionIdForReportQuestion={question?.id}
         type="PRACTICE"
-        assessmentId={practiceId}
+        assessmentId={practiceIdFromParam || pracIdLocal}
         subjectCode={subjectId}
         gradeId={gradeId}
       />
@@ -632,12 +614,13 @@ const Practice = () => {
         setfinishNEOJourneyBottomSheetVisible={setfinishNEOJourneyBottomSheetVisible}
         finishNEOJourneyBottomSheetVisible={finishNEOJourneyBottomSheetVisible}
         reAttempt={handleReattempt}
-        practiceId={pracId}
+        practiceId={practiceIdFromParam || pracIdLocal}
         ansStats={ansStats}
         status={status}
         subjectId={subjectId}
         gradeId={gradeId}
-        duration={questionTimeSpent}
+        /* duration={questionTimeSpent} */
+        getDuration={getQuestionTimeSpent}
       />
       {/* <ViewSolutionBottomSheet
         visible={viewSolution}

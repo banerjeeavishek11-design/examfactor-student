@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/exhaustive-deps */
 import React, { useEffect, useState } from 'react';
 import { Image, View } from 'react-native';
 import MathJax from '../mathJax/MathJax';

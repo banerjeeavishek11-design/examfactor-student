@@ -2,9 +2,9 @@ import { StyleSheet, Text, View, Image, TouchableOpacity } from 'react-native';
 import React, { useEffect } from 'react';
 import { useTheme } from '../../hooks';
 import { Colors } from '../../theme/Variables';
-import { MathJax } from '../../components';
+import { ContentParser } from '../../components';
 
-const mmlOptions = {
+/* const mmlOptions = {
   styles: {
     '#formula': {
       color: 'white',
@@ -17,7 +17,7 @@ const mathjaxStyles = {
   mathjaxContainer: {
     backgroundColor: 'transparent',
   },
-};
+}; */
 
 const RadioOptions = ({ options, setOptions, isSubmitted }) => {
   const { Layout, Images, Fonts } = useTheme();
@@ -69,37 +69,7 @@ const RadioOptions = ({ options, setOptions, isSubmitted }) => {
   };
 
   const renderOption = (optionContent) => {
-    const content = optionContent?.map((val) => {
-      if (val?.contentType === 'IMAGE') {
-        return (
-          <Image
-            key={val.data}
-            source={{
-              uri: val.data,
-            }}
-            style={{
-              width: '90%',
-              height: 250,
-              borderRadius: 12,
-              backgroundColor: 'white',
-              marginVertical: 10,
-              resizeMode: 'contain',
-            }}
-          />
-        );
-      } else if (val?.contentType === 'TEXT') {
-        return (
-          <MathJax
-            key={val.data}
-            mathJaxOptions={mmlOptions}
-            html={`<div>${val.data}</div>`}
-            style={[mathjaxStyles.mathjaxContainer]}
-          />
-        );
-      } else return null;
-    });
-
-    return content;
+    return <ContentParser content={optionContent} />;
   };
 
   return (

@@ -106,7 +106,9 @@ function prepareCurlRequestFromAxiosError(errorResponse) {
 api.interceptors.response.use(
   (response) => {
     /* console.log('response :::: ', response.config.url);
-    console.log(JSON.stringify(response?.data,1,1)); */
+    console.log(JSON.stringify(response?.config,1,2));
+    console.log('-----------------------------------------')
+    console.log(JSON.stringify(response?.data,1,2)); */
     return response;
   },
   async (error) => {
