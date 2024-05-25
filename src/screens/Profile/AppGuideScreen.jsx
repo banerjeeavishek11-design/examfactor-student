@@ -228,7 +228,7 @@
 //   },
 // });
 
-import { StyleSheet, Text, View, Image, StatusBar } from 'react-native';
+import { StyleSheet, Text, View, Image, StatusBar, Dimensions } from 'react-native';
 import { TouchableOpacity } from 'react-native-gesture-handler';
 import React, { useState, useEffect } from 'react';
 import { Colors } from '../../theme/Variables';
@@ -237,6 +237,7 @@ import FontAwesome from 'react-native-vector-icons/FontAwesome';
 import { ScrollView } from 'react-native-gesture-handler';
 import { userActivity } from '../../utils/userActivity';
 import { notifyMessage } from '../../utils/error-toast-API';
+import { moderateScale } from 'react-native-size-matters';
 
 var buttonId;
 
@@ -275,6 +276,7 @@ const buttons = {
 const AppGuideScreen = ({ navigation }) => {
   const { Layout, Images, Fonts } = useTheme();
   const [expanded, setExpanded] = useState(false);
+  const isTablet = Dimensions.get('window').width >= 600;
 
   useEffect(() => {
     const tabPath = '/post-login/HomeTab/AppGuideScreen/';
@@ -293,7 +295,7 @@ const AppGuideScreen = ({ navigation }) => {
   return (
     <View style={styles.container}>
       <StatusBar backgroundColor="#0D0D1B" barStyle="light-content" />
-      <View style={[Layout.paddingForFullScreen]}>
+      <View style={[Layout.paddingForFullScreen, { paddingBottom: isTablet ? '2%' : '4%' }]}>
         <View
           style={[
             Layout.row,
@@ -328,12 +330,21 @@ const AppGuideScreen = ({ navigation }) => {
         </View>
       </View>
       <ScrollView>
-        <View style={[Layout.paddingForFullScreen, { paddingTop: '0%' }]}>
+        <View
+          style={[
+            Layout.paddingForFullScreen,
+            { paddingVertical: isTablet ? '2%' : '4%', paddingTop: '0%' },
+          ]}
+        >
           {buttons.Frequently_Asked_Question.buttonDetails.map((ele) => (
             <View
               style={[
                 styles.arrowView,
-                { backgroundColor: Colors.categoryScreenbuttonBackgroundColor },
+                {
+                  backgroundColor: Colors.categoryScreenbuttonBackgroundColor,
+                  padding: isTablet ? '2%' : '4%',
+                  marginTop: isTablet ? moderateScale(10) : '3%',
+                },
               ]}
               key={ele.id}
             >
@@ -404,7 +415,5 @@ const styles = StyleSheet.create({
     width: '100%',
     height: 'auto',
     borderWidth: 1,
-    padding: '4%',
-    marginTop: '3%',
   },
 });

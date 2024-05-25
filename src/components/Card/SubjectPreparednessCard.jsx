@@ -23,7 +23,11 @@ const SubjectPreparednessCard = ({ item, hideAttemptHomework }) => {
     <View
       style={[
         styles.subjectAchieveScoreView,
-        { height: isTablet ? moderateScale(210) : 275, width: '100%' },
+        {
+          marginTop: isTablet ? moderateScale(0) : '3%',
+          height: isTablet ? moderateScale(210) : 275,
+          width: '100%',
+        },
       ]}
     >
       <Text
@@ -66,7 +70,6 @@ const styles = StyleSheet.create({
   subjectAchieveScoreView: {
     backgroundColor: Colors.commonCardBackgroundColor,
     borderRadius: 12,
-    marginTop: '3%',
     alignItems: 'center',
     paddingBottom: '4%',
   },

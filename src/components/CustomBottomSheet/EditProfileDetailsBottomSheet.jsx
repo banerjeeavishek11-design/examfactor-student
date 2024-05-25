@@ -23,6 +23,7 @@ import { notifyMessage } from '../../utils/error-toast-API';
 import Toast from 'react-native-toast-message';
 import { toastConfig } from '../../utils/toast.config';
 import { ActivityIndicator } from 'react-native-paper';
+import { moderateScale } from 'react-native-size-matters';
 
 const deviceHeight = Dimensions.get('window').height;
 const bottomSheetHeight = deviceHeight * 0.8;
@@ -40,6 +41,7 @@ const EditProfileDetailsBottomSheet = (props) => {
   const [showDatePicker, setShowDatePicker] = useState(false);
   const [loading, setLoading] = useState(false);
   const [selectedDate, setSelectedDate] = useState('');
+  const isTablet = Dimensions.get('window').width >= 600;
 
   const handleSlideDown = () => {
     setEditProfileDetailsBottomSheet(false);
@@ -113,21 +115,34 @@ const EditProfileDetailsBottomSheet = (props) => {
         <KeyboardAvoidingView
           behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
           enabled={true}
-          style={styles.modalContainer}
+          style={isTablet ? styles.modalTabContainer : styles.modalContainer}
         >
           {/* <View style={styles.modalContainer}> */}
           <View
             style={[
               styles.bottomSheetContent,
+              isTablet && {
+                marginTop: moderateScale(30),
+                height: 'auto',
+                width: '50%',
+                alignSelf: 'center',
+                justifyContent: 'center',
+                borderBottomEndRadius: 10,
+                borderBottomStartRadius: 10,
+              },
               Layout.paddingForCard,
               { backgroundColor: Colors.bottomTabBackgroundColor },
             ]}
           >
             <TouchableOpacity
               onPress={handleSlideDown}
-              style={{ position: 'absolute', top: -35, left: '98%' }}
+              style={{
+                position: 'absolute',
+                top: isTablet ? -30 : -35,
+                left: isTablet ? '112%' : '98%',
+              }}
             >
-              <AntDesign name="close" size={24} color="gray" />
+              <AntDesign name="close" size={24} color="white" />
             </TouchableOpacity>
             <View style={styles.center}>
               <TouchableOpacity style={styles.slideIndicator} onPress={handleSlideDown}>
@@ -551,6 +566,11 @@ const styles = StyleSheet.create({
   modalContainer: {
     flex: 1,
     justifyContent: 'flex-end',
+    backgroundColor: 'rgba(0, 0, 0, 0.9)',
+  },
+  modalTabContainer: {
+    flex: 1,
+    justifyContent: 'center',
     backgroundColor: 'rgba(0, 0, 0, 0.9)',
   },
   bottomSheetContent: {

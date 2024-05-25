@@ -1,32 +1,22 @@
-import {
-  StyleSheet,
-  Text,
-  View,
-  Image,
-  TouchableOpacity,
-  RefreshControl,
-  Alert,
-} from 'react-native';
-import React, { useState, useEffect } from 'react';
+import { StyleSheet, Text, View, Image, TouchableOpacity, Dimensions } from 'react-native';
+import React, { useEffect } from 'react';
 import { Colors } from '../../theme/Variables';
 import { useTheme } from '../../hooks';
 import { useNavigation, DrawerActions } from '@react-navigation/native';
-import { useSelector } from 'react-redux';
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import { getCoin } from '../../services/coinService';
-import { storeAllCoin } from '../../store/coinStore';
-import { useDispatch } from 'react-redux';
-import { notifyMessage } from '../../utils/error-toast-API';
+// import { getCoin } from '../../services/coinService';
+// import { storeAllCoin } from '../../store/coinStore';
+// import { useDispatch } from 'react-redux';
+// import { notifyMessage } from '../../utils/error-toast-API';
 // import {showloginAllDetails} from '../../store/loginAllDetails'
 import { MMKV } from 'react-native-mmkv';
 
 const storage = new MMKV();
-const Header = ({ goToCoinScreen, openCategoryBottomSheet, refresh }) => {
+const Header = () => {
   const { Layout, Images, Fonts } = useTheme();
+  const isTablet = Dimensions.get('window').width >= 600;
   const navigation = useNavigation();
-  const dispatch = useDispatch();
-  const selectedGoals = useSelector((state) => state.myGoalData.chooseMyGoalDataContainer);
-  const coinVal = useSelector((state) => state.coinStore.coinContainer);
+  // const dispatch = useDispatch();
+  // const selectedGoals = useSelector((state) => state.myGoalData.chooseMyGoalDataContainer);
 
   const studentloginAlldetails = storage.getString('studentlogindetails');
   const studentAllDetails = studentloginAlldetails ? JSON.parse(studentloginAlldetails) : null;
@@ -50,31 +40,32 @@ const Header = ({ goToCoinScreen, openCategoryBottomSheet, refresh }) => {
   // const capitalizedExamName =
   //   examName?.charAt(0).toUpperCase() + examName?.slice(1).toLowerCase();
 
-  const getAllCoin = async () => {
-    const accessToken = await AsyncStorage.getItem('accessToken');
-    await getCoin(accessToken)
-      .then((res) => {
-        const currentBalance = res.data.currentBalance;
-        console.log('coin balance', currentBalance);
-        dispatch(storeAllCoin(currentBalance));
-      })
-      .catch(async (error) => {
-        console.log('errorfromCoin', error);
-        if (error?.response?.status === 401 || error.code === 'invalid_grant') {
-          navigation.reset({
-            index: 0,
-            routes: [{ name: 'Login' }],
-          });
-          await AsyncStorage.removeItem('accessToken');
-          notifyMessage('Login required');
-        } else {
-          notifyMessage('Something went wrong while fetching prices');
-        }
-      });
-  };
+  // const getAllCoin = async () => {
+  //   const accessToken = await AsyncStorage.getItem('accessToken');
+  //   await getCoin(accessToken)
+  //     .then((res) => {
+  //       const currentBalance = res.data.currentBalance;
+  //       console.log('coin balance', currentBalance);
+  //       dispatch(storeAllCoin(currentBalance));
+  //     })
+  //     .catch(async (error) => {
+  //       console.log('errorfromCoin', error);
+  //       if (error?.response?.status === 401 || error.code === 'invalid_grant') {
+  //         navigation.reset({
+  //           index: 0,
+  //           routes: [{ name: 'Login' }],
+  //         });
+  //         await AsyncStorage.removeItem('accessToken');
+  //         notifyMessage('Login required');
+  //       } else {
+  //         notifyMessage('Something went wrong while fetching prices');
+  //       }
+  //     });
+  // };
 
   const handleOpenDrawer = () => {
-    navigation.dispatch(DrawerActions.openDrawer());
+    // navigation.dispatch(DrawerActions.openDrawer());
+    navigation.navigate('SideBarAuthedScreen');
   };
 
   const goToNotificationScreen = () => {
@@ -82,7 +73,7 @@ const Header = ({ goToCoinScreen, openCategoryBottomSheet, refresh }) => {
   };
 
   return (
-    <View style={[Layout.paddingForFullScreen]}>
+    <View style={[isTablet ? Layout.paddingForFullScreenTab : Layout.paddingForFullScreen]}>
       <View
         style={[Layout.rowHCenter, Layout.justifyContentBetween, Layout.display, { width: '100%' }]}
       >

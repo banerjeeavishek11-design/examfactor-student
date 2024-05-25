@@ -6,6 +6,7 @@ import { useTheme } from '../../hooks';
 import { notifyMessage } from '../../utils/error-toast-API';
 import { MMKV } from 'react-native-mmkv';
 import { ActivityIndicator } from 'react-native-paper';
+import { moderateScale } from 'react-native-size-matters';
 
 const storage = new MMKV();
 
@@ -21,6 +22,7 @@ const SubjectPreparednessCarousel = ({ refresh, setSelectedSubjectCode }) => {
   const [selectedIndex, setSelectedIndex] = React.useState(0);
   const [studentIdDetails, setSudentIdDetails] = useState(null);
   const { Layout } = useTheme();
+  const isTablet = Dimensions.get('window').width >= 600;
 
   React.useEffect(() => {
     const showDetails = storage.getString('studentlogindetails');
@@ -114,6 +116,10 @@ const SubjectPreparednessCarousel = ({ refresh, setSelectedSubjectCode }) => {
               Layout.alignItemsCenter,
               Layout.justifyContentCenter,
               styles.pagination,
+              {
+                marginTop: isTablet ? moderateScale(9) : '5%',
+                marginBottom: isTablet ? moderateScale(30) : '10%',
+              },
             ]}
           >
             {subjectData.map((item, index) => {
@@ -148,7 +154,5 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
-    marginTop: '5%',
-    marginBottom: '10%',
   },
 });

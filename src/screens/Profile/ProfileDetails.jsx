@@ -1,5 +1,13 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
-import { Text, View, Image, ActivityIndicator, Linking, StyleSheet } from 'react-native';
+import {
+  Text,
+  View,
+  Image,
+  ActivityIndicator,
+  Linking,
+  StyleSheet,
+  Dimensions,
+} from 'react-native';
 import { TouchableOpacity } from 'react-native-gesture-handler';
 import React, { useState, useEffect } from 'react';
 import { Colors, Opacity } from '../../theme/Variables';
@@ -16,6 +24,7 @@ import { notifyMessage } from '../../utils/error-toast-API';
 import RNFS from 'react-native-fs';
 import Toast from 'react-native-toast-message';
 import { MMKV } from 'react-native-mmkv';
+import { moderateScale } from 'react-native-size-matters';
 
 const storage = new MMKV();
 
@@ -24,6 +33,7 @@ const ProfileDetails = () => {
   const getImage = Images.profile.adduserImage;
   const navigation = useNavigation();
   const dispatch = useDispatch();
+  const isTablet = Dimensions.get('window').width >= 600;
 
   const [editProfileDetailsBottomSheet, setEditProfileDetailsBottomSheet] = useState(false);
   const [editAcademicDetailsBottomSheet, setEditAcademicDetailsBottomSheet] = useState(false);
@@ -105,9 +115,7 @@ const ProfileDetails = () => {
       setIsLoading(true);
       const res = await getMyProfile(id);
       setprofile(res.data);
-      console.log('profile detail', JSON.stringify(res.data, 2, 4));
     } catch (error) {
-      console.log('errorfromprofile', error);
       notifyMessage('Something went wrong while fetching profile details');
     } finally {
       setLoading(false);
@@ -221,8 +229,13 @@ const ProfileDetails = () => {
                 )}
               </View>
             </View> */}
-
-            <View style={[Layout.alignItemsCenter]}>
+            {/* <View style={isTablet && {padding: moderateScale(5), backgroundColor: '#222230' }}> */}
+            <View
+              style={[
+                isTablet ? Layout.alignItemsStart : Layout.alignItemsCenter,
+                isTablet && { marginLeft: moderateScale(5), marginTop: moderateScale(10) },
+              ]}
+            >
               <View
                 style={[
                   {
@@ -267,9 +280,13 @@ const ProfileDetails = () => {
               </View>
             </View>
 
-            <View style={[Layout.alignItemsCenter]}>
+            <View style={[isTablet ? Layout.alignItemsStart : Layout.alignItemsCenter]}>
               <TouchableOpacity
-                style={[Layout.alignItemsCenter, { width: '60%', marginTop: '2%' }]}
+                style={[
+                  Layout.alignItemsCenter,
+                  { width: '60%', marginTop: isTablet ? moderateScale(3) : '2%' },
+                  isTablet && { marginLeft: moderateScale(7) },
+                ]}
                 onPress={() => {
                   imagePicker().catch(notifyMessage);
                 }}
@@ -329,7 +346,7 @@ const ProfileDetails = () => {
                   Fonts.fontWeightLarge,
                   {
                     color: Colors.white,
-                    marginTop: '5%',
+                    marginTop: isTablet ? moderateScale(10) : '5%',
                     opacity: Opacity.opacity,
                   },
                 ]}
@@ -340,13 +357,14 @@ const ProfileDetails = () => {
                 style={[
                   Layout.fullWidth,
                   Layout.autoHeight,
-                  Layout.paddingForCard,
                   {
+                    paddingHorizontal: isTablet ? moderateScale(12) : '4%',
+                    paddingVertical: isTablet ? moderateScale(15) : '4%',
+
                     backgroundColor: Colors.CardBackgroundColor,
-                    // backgroundColor:'red',
                     borderRadius: 14,
-                    marginTop: '5%',
-                    height: 50,
+                    marginTop: isTablet ? moderateScale(8) : '5%',
+                    height: isTablet ? moderateScale(45) : 50,
                   },
                 ]}
               >
@@ -389,7 +407,12 @@ const ProfileDetails = () => {
               </View>
             </View>
 
-            <View style={[Layout.rowHCenter, { width: '90%', marginTop: '3%' }]}>
+            <View
+              style={[
+                Layout.rowHCenter,
+                { width: '90%', marginTop: isTablet ? moderateScale(8) : '3%' },
+              ]}
+            >
               <Text
                 style={[
                   Fonts.fontSizeSmall,
@@ -462,7 +485,7 @@ const ProfileDetails = () => {
                       Layout.row,
                       Layout.justifyContentBetween,
                       Layout.alignItemsCenter,
-                      { marginTop: '5%' },
+                      { marginTop: isTablet ? moderateScale(10) : '5%' },
                     ]}
                   >
                     <Text
@@ -489,12 +512,12 @@ const ProfileDetails = () => {
                   <View
                     style={[
                       Layout.fullWidth,
-                      Layout.paddingForCard,
+                      isTablet ? Layout.paddingForFullScreenTab : Layout.paddingForCard,
                       Layout.autoHeight,
                       {
                         backgroundColor: Colors.CardBackgroundColor,
                         borderRadius: 14,
-                        marginTop: '3%',
+                        marginTop: isTablet ? moderateScale(8) : '3%',
                       },
                     ]}
                   >
@@ -522,14 +545,14 @@ const ProfileDetails = () => {
                         {profile?.firstName} {profile?.lastName || ''}
                       </Text>
                     </View>
-                    <Divider style={{ marginTop: '4%' }} />
+                    <Divider style={{ marginTop: isTablet ? moderateScale(7) : '4%' }} />
                     <View
                       style={[
                         Layout.display,
                         Layout.row,
                         Layout.justifyContentBetween,
                         Layout.alignItemsCenter,
-                        { marginTop: '4%' },
+                        { marginTop: isTablet ? moderateScale(12) : '4%' },
                       ]}
                     >
                       <Text
@@ -548,14 +571,15 @@ const ProfileDetails = () => {
                         {profile?.userName}
                       </Text>
                     </View>
-                    <Divider style={{ marginTop: '4%' }} />
+                    <Divider style={{ marginTop: isTablet ? moderateScale(7) : '4%' }} />
+
                     <View
                       style={[
                         Layout.display,
                         Layout.row,
                         Layout.justifyContentBetween,
                         Layout.alignItemsCenter,
-                        { marginTop: '4%' },
+                        { marginTop: isTablet ? moderateScale(12) : '4%' },
                       ]}
                     >
                       <Text
@@ -573,7 +597,7 @@ const ProfileDetails = () => {
                         {formattedDate || '--'}
                       </Text>
                     </View>
-                    <Divider style={{ marginTop: '4%' }} />
+                    <Divider style={{ marginTop: isTablet ? moderateScale(7) : '4%' }} />
 
                     <View
                       style={[
@@ -581,7 +605,7 @@ const ProfileDetails = () => {
                         Layout.row,
                         Layout.justifyContentBetween,
                         Layout.alignItemsCenter,
-                        { marginTop: '4%' },
+                        { marginTop: isTablet ? moderateScale(12) : '4%' },
                       ]}
                     >
                       <Text
@@ -600,14 +624,15 @@ const ProfileDetails = () => {
                         {profile?.gender || '--'}
                       </Text>
                     </View>
-                    <Divider style={{ marginTop: '4%' }} />
+                    <Divider style={{ marginTop: isTablet ? moderateScale(7) : '4%' }} />
+
                     <View
                       style={[
                         Layout.display,
                         Layout.row,
                         Layout.justifyContentBetween,
                         Layout.alignItemsCenter,
-                        { marginTop: '4%' },
+                        { marginTop: isTablet ? moderateScale(12) : '4%' },
                       ]}
                     >
                       <Text
@@ -626,7 +651,8 @@ const ProfileDetails = () => {
                         {'--'}
                       </Text>
                     </View>
-                    <Divider style={{ marginTop: '4%' }} />
+                    <Divider style={{ marginTop: isTablet ? moderateScale(7) : '4%' }} />
+
                     {/* <View
                     style={[
                       Layout.display,
@@ -664,7 +690,7 @@ const ProfileDetails = () => {
                         Layout.row,
                         Layout.justifyContentBetween,
                         Layout.alignItemsCenter,
-                        { marginTop: '4%' },
+                        { marginTop: isTablet ? moderateScale(12) : '4%' },
                       ]}
                     >
                       <View style={{ width: '40%' }}>
@@ -692,14 +718,15 @@ const ProfileDetails = () => {
                         </Text>
                       </View>
                     </View>
-                    <Divider style={{ marginTop: '4%' }} />
+                    <Divider style={{ marginTop: isTablet ? moderateScale(7) : '4%' }} />
+
                     <View
                       style={[
                         Layout.display,
                         Layout.row,
                         Layout.justifyContentBetween,
                         Layout.alignItemsCenter,
-                        { marginTop: '4%' },
+                        { marginTop: isTablet ? moderateScale(12) : '4%' },
                       ]}
                     >
                       <Text
@@ -717,13 +744,14 @@ const ProfileDetails = () => {
                         {encryptNumber(profile?.parentMobileNumber) || '--'}
                       </Text>
                     </View>
-                    <Divider style={{ marginTop: '4%' }} />
+                    <Divider style={{ marginTop: isTablet ? moderateScale(7) : '4%' }} />
+
                     <View
                       style={[
                         Layout.display,
                         Layout.row,
                         Layout.justifyContentBetween,
-                        { marginTop: '4%' },
+                        { marginTop: isTablet ? moderateScale(12) : '4%' },
                       ]}
                     >
                       <View style={{ width: '35%' }}>
@@ -758,7 +786,7 @@ const ProfileDetails = () => {
                     Layout.row,
                     Layout.justifyContentBetween,
                     Layout.alignItemsCenter,
-                    { marginTop: '8%' },
+                    { marginTop: isTablet ? moderateScale(15) : '8%' },
                   ]}
                 >
                   <Text
@@ -786,12 +814,12 @@ const ProfileDetails = () => {
                 <View
                   style={[
                     Layout.fullWidth,
-                    Layout.paddingForCard,
+                    isTablet ? Layout.paddingForFullScreenTab : Layout.paddingForCard,
                     Layout.autoHeight,
                     {
                       backgroundColor: Colors.CardBackgroundColor,
                       borderRadius: 14,
-                      marginTop: '5%',
+                      marginTop: isTablet ? moderateScale(8) : '5%',
                     },
                   ]}
                 >
@@ -820,14 +848,14 @@ const ProfileDetails = () => {
                       </Text>
                     </View>
                   </View>
-                  <Divider style={{ marginTop: '4%' }} />
+                  <Divider style={{ marginTop: isTablet ? moderateScale(7) : '4%' }} />
                   <View
                     style={[
                       Layout.display,
                       Layout.row,
                       Layout.justifyContentBetween,
                       Layout.alignItemsCenter,
-                      { marginTop: '4%' },
+                      { marginTop: isTablet ? moderateScale(12) : '4%' },
                     ]}
                   >
                     <Text
@@ -846,14 +874,14 @@ const ProfileDetails = () => {
                       ---
                     </Text>
                   </View>
-                  <Divider style={{ marginTop: '4%' }} />
+                  <Divider style={{ marginTop: isTablet ? moderateScale(7) : '4%' }} />
                   <View
                     style={[
                       Layout.display,
                       Layout.row,
                       Layout.justifyContentBetween,
                       Layout.alignItemsCenter,
-                      { marginTop: '4%' },
+                      { marginTop: isTablet ? moderateScale(12) : '4%' },
                     ]}
                   >
                     <Text
@@ -872,14 +900,17 @@ const ProfileDetails = () => {
                       ---
                     </Text>
                   </View>
-                  <Divider style={{ marginTop: '4%' }} />
+                  <Divider style={{ marginTop: isTablet ? moderateScale(7) : '4%' }} />
                   <View
                     style={[
                       Layout.display,
                       Layout.row,
                       Layout.justifyContentBetween,
                       Layout.alignItemsCenter,
-                      { marginTop: '4%', marginBottom: '3%' },
+                      {
+                        marginTop: isTablet ? moderateScale(12) : '4%',
+                        marginBottom: isTablet ? moderateScale(5) : '3%',
+                      },
                     ]}
                   >
                     <Text
@@ -902,6 +933,7 @@ const ProfileDetails = () => {
               </View>
             )}
           </View>
+          {/* </View> */}
         </ScrollView>
       )}
 

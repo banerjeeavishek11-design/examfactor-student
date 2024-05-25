@@ -3,6 +3,7 @@ import { View, Dimensions, StyleSheet, FlatList } from 'react-native';
 import React from 'react';
 import ChapterInsightBarCard from '../Card/ChapterInsightBarCard';
 import { useTheme } from '../../hooks';
+import { moderateScale } from 'react-native-size-matters';
 
 // const storage = new MMKV();
 
@@ -25,6 +26,7 @@ const ChapterInsightCarousel = ({
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const [selectedIndex, setSelectedIndex] = React.useState(0);
   const { Layout } = useTheme();
+  const isTablet = Dimensions.get('window').width >= 600;
 
   return (
     <View style={styles.container}>
@@ -70,6 +72,9 @@ const ChapterInsightCarousel = ({
           Layout.alignItemsCenter,
           Layout.justifyContentCenter,
           styles.pagination,
+          {
+            marginTop: isTablet ? moderateScale(9) : '5%',
+          },
         ]}
       >
         {data.map((item, index) => {
@@ -102,7 +107,6 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
-    marginTop: '5%',
     marginBottom: '2%',
   },
 });

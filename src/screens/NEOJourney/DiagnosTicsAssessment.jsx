@@ -45,16 +45,6 @@ const DiagnosTicsAssessment = () => {
   const { subjectId, chapterId, sectionId, gradeId, unitId, resumeId, chapterName, subjectName } =
     route.params;
 
-  console.log('Diag - Received params ::: ', {
-    subjectId,
-    chapterId,
-    sectionId,
-    gradeId,
-    unitId,
-    resumeId,
-    chapterName,
-    subjectName,
-  });
   const sView = useRef();
   const [checkEdAnswer, setCheckedAnswer] = useState(false);
   const [question, setQuestion] = useState();
@@ -79,7 +69,6 @@ const DiagnosTicsAssessment = () => {
   const studentloginAlldetails = storage.getString('studentlogindetails');
   const studentAllDetails = studentloginAlldetails ? JSON.parse(studentloginAlldetails) : {};
 
-  // console.log('resumeId', resumeId);
 
   useEffect(() => {
     getQuestionsList().catch(notifyMessage);
@@ -169,7 +158,6 @@ const DiagnosTicsAssessment = () => {
     }
   };
 
-  // console.log('ansStatsdfdfdf', ansStats);
 
   // eslint-disable-next-line @typescript-eslint/require-await
   const handleReattempt = async () => {
@@ -279,7 +267,6 @@ const DiagnosTicsAssessment = () => {
   const getCompleteText = (contentArr) => {
     if (contentArr?.length) {
       const data = contentArr.map((ques) => ques.data).join(' ');
-      // console.log(data);
       return data;
     }
     return '';

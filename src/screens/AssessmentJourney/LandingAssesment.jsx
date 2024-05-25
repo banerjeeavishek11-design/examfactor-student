@@ -232,7 +232,7 @@ const ClassWork = () => {
                             backgroundColor: Colors.CardBackgroundColor,
                             borderRadius: 14,
                             marginTop: isTablet ? moderateScale(15) : '3%',
-                            marginBottom: '2%',
+                            marginBottom: isTablet ? moderateScale(5) : '2%',
                           },
                         ]}
                         onPress={() =>
@@ -297,12 +297,12 @@ const ClassWork = () => {
                             {
                               backgroundColor: Colors.CardBackgroundColor,
                               borderRadius: 14,
-                              marginTop: '3%',
+                              marginTop: '1%',
                               marginBottom: '3%',
                               flexDirection: 'row',
                               justifyContent: 'space-between',
                               alignItems: 'center',
-                              paddingBottom: '3%',
+                              paddingBottom: '2%',
                             },
                           ]}
                         >
@@ -420,7 +420,7 @@ const ClassWork = () => {
             )}
 
             {missedData?.length > 0 && (
-              <View style={{ marginTop: isTablet ? moderateScale(7) : '5%' }}>
+              <View style={{ marginTop: isTablet ? moderateScale(5) : '5%' }}>
                 <Text
                   style={[
                     Fonts.fontSizeTiny,
@@ -441,8 +441,8 @@ const ClassWork = () => {
                           {
                             backgroundColor: Colors.CardBackgroundColor,
                             borderRadius: 14,
-                            marginTop: isTablet ? moderateScale(15) : '3%',
-                            marginBottom: '2%',
+                            marginTop: isTablet ? moderateScale(8) : '3%',
+                            marginBottom: isTablet ? moderateScale(5) : '2%',
                           },
                         ]}
                       >

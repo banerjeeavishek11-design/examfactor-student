@@ -32,6 +32,8 @@ import { host, studentService } from '../../environment/Environment';
 import RNFetchBlob from 'rn-fetch-blob';
 import { generateUniqueFilename } from '../../utils/utility-methods';
 import Toast from 'react-native-toast-message';
+import { Dimensions } from 'react-native';
+import { moderateScale } from 'react-native-size-matters';
 
 // var webengage = new WebEngage();
 
@@ -39,6 +41,7 @@ const SidebarUnAuthed = (props) => {
   const { Fonts, Layout, Images } = useTheme();
   const navigation = useNavigation();
   const storage = new MMKV();
+  const isTablet = Dimensions.get('window').width >= 600;
   // const userName = storage.getString('username');
   // const [referAndEarnBottomsheetVisible, setreferAndEarnBottomsheetVisible] = React.useState(false);
   const [coinRedemptionBottomSheetVisible, setCoinRedemptionBottomSheetVisible] = useState(false);
@@ -52,10 +55,10 @@ const SidebarUnAuthed = (props) => {
 
   const [productsPurchased, setProductsPurchased] = useState([]);
   // const [productList, setProductList] = React.useState([]);
-  const [
-    selectOptionBeforeMakePaymentBottomSheetVisible,
-    setselectOptionBeforeMakePaymentBottomSheetVisibleVisible,
-  ] = useState(false);
+  // const [
+  //   selectOptionBeforeMakePaymentBottomSheetVisible,
+  //   setselectOptionBeforeMakePaymentBottomSheetVisibleVisible,
+  // ] = useState(false);
   const [studentId, setStudentId] = useState(null);
 
   // const getCoinFromRedux = useSelector((state) => state.coinStore.coinContainer);
@@ -65,7 +68,7 @@ const SidebarUnAuthed = (props) => {
 
   const selectedGoals = useSelector((state) => state.myGoalData.chooseMyGoalDataContainer);
 
-  const isDrawerOpen = useDrawerStatus() === 'open';
+  // const isDrawerOpen = useDrawerStatus() === 'open';
 
   useEffect(() => {
     const showDetails = storage.getString('studentlogindetails');
@@ -75,13 +78,13 @@ const SidebarUnAuthed = (props) => {
     setMobileNum(studentDetails?.mobileNumber);
   }, []);
 
-  useEffect(() => {
-    if (isDrawerOpen) {
-      // getMyProfileDetails();
-      // loadPlans();
-      // getProductDetails();
-    }
-  }, [isDrawerOpen]);
+  // useEffect(() => {
+  //   if (isDrawerOpen) {
+  //     // getMyProfileDetails();
+  //     // loadPlans();
+  //     // getProductDetails();
+  //   }
+  // }, [isDrawerOpen]);
 
   const closeDrawer = () => {
     navigation.dispatch(DrawerActions.closeDrawer());
@@ -330,7 +333,7 @@ const SidebarUnAuthed = (props) => {
         contentContainerStyle={{
           paddingLeft: '4%',
           paddingRight: '4%',
-          paddingTop: '4%',
+          paddingTop: isTablet ? moderateScale(3) : '4%',
           paddingBottom: '4%',
           height: '100%',
         }}
@@ -346,12 +349,13 @@ const SidebarUnAuthed = (props) => {
             <TouchableOpacity
               style={[
                 Layout.fullWidth,
-                Layout.paddingForCard,
+                isTablet ? Layout.paddingForFullScreenTab : Layout.paddingForCard,
                 {
                   backgroundColor: Colors.CardBackgroundColor,
                   borderRadius: 14,
                   height: 75,
                 },
+                isTablet && { paddingVertical: moderateScale(9) },
               ]}
               onPress={goToProfileDetailsScreen}
             >
@@ -959,13 +963,14 @@ const SidebarUnAuthed = (props) => {
             <TouchableOpacity
               style={[
                 Layout.fullWidth,
-                Layout.paddingForCard,
+                isTablet ? Layout.paddingForFullScreenTab : Layout.paddingForCard,
                 {
                   backgroundColor: Colors.CardBackgroundColor,
                   borderRadius: 14,
                   height: 72,
-                  marginTop: '3%',
+                  marginTop: isTablet ? moderateScale(10) : '3%',
                 },
+                isTablet && { paddingVertical: moderateScale(9) },
               ]}
               onPress={() => setRateUsBottomsheet(true)}
             >
@@ -1008,13 +1013,14 @@ const SidebarUnAuthed = (props) => {
             <TouchableOpacity
               style={[
                 Layout.fullWidth,
-                Layout.paddingForCard,
+                isTablet ? Layout.paddingForFullScreenTab : Layout.paddingForCard,
                 {
                   backgroundColor: Colors.CardBackgroundColor,
                   borderRadius: 14,
                   height: 72,
                   marginTop: '3%',
                 },
+                isTablet && { paddingVertical: moderateScale(9) },
               ]}
               onPress={() => navigation.navigate('SupportScreen')}
             >
@@ -1057,13 +1063,14 @@ const SidebarUnAuthed = (props) => {
             <TouchableOpacity
               style={[
                 Layout.fullWidth,
-                Layout.paddingForCard,
+                isTablet ? Layout.paddingForFullScreenTab : Layout.paddingForCard,
                 {
                   backgroundColor: Colors.CardBackgroundColor,
                   borderRadius: 14,
                   height: 72,
                   marginTop: '3%',
                 },
+                isTablet && { paddingVertical: moderateScale(9) },
               ]}
               onPress={() => navigation.navigate('AppGuideScreen')}
             >
@@ -1177,7 +1184,7 @@ const SidebarUnAuthed = (props) => {
           makePaymentBottomSheetVisible={makePaymentBottomSheetVisible}
           keyFeature={"PRACTICE"}
         /> */}
-        <SelectOptionBeforeMakePaymentBottomSheet
+        {/* <SelectOptionBeforeMakePaymentBottomSheet
           setselectOptionBeforeMakePaymentBottomSheetVisibleVisible={
             setselectOptionBeforeMakePaymentBottomSheetVisibleVisible
           }
@@ -1185,7 +1192,7 @@ const SidebarUnAuthed = (props) => {
             selectOptionBeforeMakePaymentBottomSheetVisible
           }
           keyFeature={'PRACTICE'}
-        />
+        /> */}
 
         {/* <ReferandearnBottomsheet
           setreferAndEarnBottomsheetVisible={setreferAndEarnBottomsheetVisible}

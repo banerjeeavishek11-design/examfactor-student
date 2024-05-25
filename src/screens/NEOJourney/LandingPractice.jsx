@@ -1,5 +1,5 @@
 import React from 'react';
-import { StyleSheet, Text, View, Image } from 'react-native';
+import { StyleSheet, Text, View, Image, Dimensions } from 'react-native';
 import { ScrollView, TouchableOpacity } from 'react-native-gesture-handler';
 import { Header } from '../../components';
 import { Colors, Opacity } from '../../theme/Variables';
@@ -8,12 +8,14 @@ import { useNavigation } from '@react-navigation/native';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import LinearGradient from 'react-native-linear-gradient';
 import WebEngage from 'react-native-webengage';
+import { moderateScale } from 'react-native-size-matters';
 
 var webengage = new WebEngage();
 
 const LandingPractice = () => {
   const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
+  const isTablet = Dimensions.get('window').width >= 600;
 
   const handleStartChapterWise = () => {
     // await analytics().logEvent('practice_tools', {
@@ -41,7 +43,7 @@ const LandingPractice = () => {
             end={{ x: 1.0, y: 0.0 }}
             colors={['#2E554E', '#22222D']}
             style={[
-              Layout.paddingForFullScreen,
+              isTablet ? Layout.paddingForFullScreenTab : Layout.paddingForFullScreen,
               Layout.fullWidth,
               {
                 height: 'auto',
@@ -56,7 +58,10 @@ const LandingPractice = () => {
               style={[
                 Layout.row,
                 Layout.justifyContentBetween,
-                { paddingLeft: '4%', paddingRight: '4%' },
+                {
+                  paddingLeft: isTablet ? moderateScale(10) : '4%',
+                  paddingRight: isTablet ? moderateScale(10) : '4%',
+                },
               ]}
             >
               <Image
@@ -65,7 +70,13 @@ const LandingPractice = () => {
                 resizeMode="contain"
               />
             </View>
-            <View style={{ marginTop: '3%', paddingLeft: '4%', paddingRight: '4%' }}>
+            <View
+              style={{
+                marginTop: isTablet ? moderateScale(4) : '3%',
+                paddingLeft: isTablet ? moderateScale(15) : '4%',
+                paddingRight: isTablet ? moderateScale(15) : '4%',
+              }}
+            >
               <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge, { color: Colors.white }]}>
                 Home Work
               </Text>
@@ -89,8 +100,13 @@ const LandingPractice = () => {
                 Layout.row,
                 Layout.alignItemsCenter,
                 Layout.justifyContentBetween,
-                Layout.paddingForCard,
-                { backgroundColor: Colors.CardBackgroundColor },
+                isTablet ? Layout.paddingForFullScreenTab : Layout.paddingForCard,
+                {
+                  paddingHorizontal: isTablet ? '2%' : '4%',
+                  backgroundColor: Colors.CardBackgroundColor,
+                  marginTop: isTablet ? moderateScale(20) : '4%',
+                  height: 55,
+                },
               ]}
               onPress={handleStartChapterWise}
             >
@@ -113,7 +129,7 @@ const LandingPractice = () => {
             end={{ x: 1.0, y: 0.0 }}
             colors={['#2F406D', '#22222D']}
             style={[
-              Layout.paddingForFullScreen,
+              isTablet ? Layout.paddingForFullScreenTab : Layout.paddingForFullScreen,
               Layout.fullWidth,
               {
                 height: 'auto',
@@ -129,7 +145,10 @@ const LandingPractice = () => {
               style={[
                 Layout.row,
                 Layout.justifyContentBetween,
-                { paddingLeft: '4%', paddingRight: '4%' },
+                {
+                  paddingLeft: isTablet ? moderateScale(10) : '4%',
+                  paddingRight: isTablet ? moderateScale(10) : '4%',
+                },
               ]}
             >
               <Image
@@ -138,7 +157,13 @@ const LandingPractice = () => {
                 resizeMode="contain"
               />
             </View>
-            <View style={{ marginTop: '3%', paddingLeft: '4%', paddingRight: '4%' }}>
+            <View
+              style={{
+                marginTop: isTablet ? moderateScale(4) : '3%',
+                paddingLeft: isTablet ? moderateScale(15) : '4%',
+                paddingRight: isTablet ? moderateScale(15) : '4%',
+              }}
+            >
               <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge, { color: Colors.white }]}>
                 Diagnostic buddy!
               </Text>
@@ -158,8 +183,13 @@ const LandingPractice = () => {
                 Layout.row,
                 Layout.alignItemsCenter,
                 Layout.justifyContentBetween,
-                Layout.paddingForCard,
-                { backgroundColor: Colors.CardBackgroundColor },
+                isTablet ? Layout.paddingForFullScreenTab : Layout.paddingForCard,
+                {
+                  paddingHorizontal: isTablet ? '2%' : '4%',
+                  backgroundColor: Colors.CardBackgroundColor,
+                  marginTop: isTablet ? moderateScale(20) : '4%',
+                  height: 55,
+                },
               ]}
               onPress={handleStartNeoJourney}
             >
@@ -208,9 +238,7 @@ export default LandingPractice;
 const styles = StyleSheet.create({
   enrollBtn: {
     width: '100%',
-    height: 55,
     borderBottomLeftRadius: 14,
     borderBottomRightRadius: 14,
-    marginTop: '4%',
   },
 });

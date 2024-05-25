@@ -1,4 +1,4 @@
-import { StyleSheet, Text, View, Image, Pressable } from 'react-native';
+import { StyleSheet, Text, View, Image, Pressable, Dimensions } from 'react-native';
 import React, { useEffect, useState } from 'react';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import { useTheme } from '../../hooks';
@@ -8,6 +8,7 @@ import { Colors } from '../../theme/Variables';
 
 const ChapterStepper = ({ list, handlePress }) => {
   const { Layout, Images, Fonts } = useTheme();
+  const isTablet = Dimensions.get('window').width >= 600;
   const [
     diagonisticTopicAndSubTopicBottomSheetVisible,
     setDiagonisticTopicAndSubTopicBottomSheetVisible,
@@ -27,7 +28,6 @@ const ChapterStepper = ({ list, handlePress }) => {
     }
   }, [list]);
 
-  // console.log('list', list)
   const buttonClick = (name, id) => {
     const sortedSelectedChapter = list.find((ele) => ele.id === id);
     const topicList = sortedSelectedChapter.topics
@@ -53,7 +53,7 @@ const ChapterStepper = ({ list, handlePress }) => {
     setChapterName(name);
     setSelectedId(id);
     handlePress(id);
-    setDiagonisticTopicAndSubTopicBottomSheetVisible(true);
+    setDiagonisticTopicAndSubTopicBottomSheetVisible(isTablet ? false : true);
   };
 
   const handleChapterPress = (id) => {
@@ -69,7 +69,7 @@ const ChapterStepper = ({ list, handlePress }) => {
           style={[
             {
               display: 'flex',
-              backgroundColor: selectedId === ele.id ? '#445356' : null,
+              // backgroundColor: selectedId === ele.id ? '#445356' : null,
             },
             Layout.row,
             Layout.justifyContentBetween,
@@ -173,7 +173,10 @@ const ChapterStepper = ({ list, handlePress }) => {
             </View>
           </View>
           <View style={{ paddingRight: '4%', top: '-9%' }}>
-            <TouchableOpacity onPress={() => buttonClick(ele.name, ele.id)}>
+            <TouchableOpacity
+              // disabled={isTablet}
+              onPress={() => buttonClick(ele.name, ele.id)}
+            >
               <AntDesign
                 name="right"
                 color={

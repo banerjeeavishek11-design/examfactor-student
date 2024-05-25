@@ -51,6 +51,7 @@ import {
   ScholarShipTestResult,
   BookmarkedQuestionSolution,
   SaptarshiLoginScreen,
+  SideBarAuthedScreen,
   // NotificationTab
   // LoginScreen
 } from '../screens';
@@ -322,6 +323,14 @@ const ApplicationNavigator = () => {
           <Stack.Screen
             name="NEOJourneyInstructions"
             component={NEOJourneyInstructions}
+            options={{
+              drawerLabelStyle: { fontWeight: 'bold', fontSize: 16 },
+              drawerContentContainerStyle: { paddingVertical: 20 },
+            }}
+          />
+          <Stack.Screen
+            name="SideBarAuthedScreen"
+            component={SideBarAuthedScreen}
             options={{
               drawerLabelStyle: { fontWeight: 'bold', fontSize: 16 },
               drawerContentContainerStyle: { paddingVertical: 20 },

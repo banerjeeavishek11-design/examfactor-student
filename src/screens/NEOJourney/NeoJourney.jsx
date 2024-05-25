@@ -9,11 +9,12 @@ import {
   ScrollView,
   ActivityIndicator,
   TouchableOpacity,
+  Dimensions,
 } from 'react-native';
 import React, { useEffect, useRef, useState } from 'react';
 import { useTheme } from '../../hooks';
 import { useNavigation, useFocusEffect } from '@react-navigation/native';
-import { Circularprogressbar, UnitProgressChapterStepper, ProgressGamify } from '../../components';
+import { Circularprogressbar, UnitProgressChapterStepper, ProgressGamify, DiagonisticTopicAndSubtopicBottomSheet } from '../../components';
 import { Colors, Opacity } from '../../theme/Variables';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import {
@@ -23,11 +24,14 @@ import {
 } from '../../services/practiceService';
 import { notifyMessage } from '../../utils/error-toast-API';
 import { MMKV } from 'react-native-mmkv';
+import { moderateScale } from 'react-native-size-matters';
+
 
 const storage = new MMKV();
 
 const NeoJourney = () => {
   const { Layout, Images, Fonts } = useTheme();
+  const isTablet = Dimensions.get('window').width >= 600;
   const navigation = useNavigation();
   const scrollViewRef = useRef(null);
   const [activeButton, setActiveButton] = useState('button1');
@@ -153,7 +157,6 @@ const NeoJourney = () => {
   useEffect(() => {
     if (unitList[currentUnitIndex]?.unitId) {
       unitList[currentUnitIndex].chapters.sort((a, b) => a.displaySeq - b.displaySeq);
-      /* console.log('DW chapters',diagnosticworksData.map(d=>({chapterId: d.chapterId}))) */
       const _filteredUnits = [];
       unitList.forEach((unit) => {
         if (
@@ -185,7 +188,6 @@ const NeoJourney = () => {
           };
         });
 
-      /* console.log('chapList', JSON.stringify(chapList.map(c=>({chapterId: c.chapterId, name: c.chapterDesc})),2,4)) */
       setActivatedChapterList(chapList);
       setSelectedChapter({
         ...chapList[0],
@@ -323,10 +325,15 @@ const NeoJourney = () => {
       setSelectedChapter(temp);
     }
   };
+
+
   return (
     <View style={[Layout.container]}>
       <View style={{ backgroundColor: '#0D0D1B' }}>
-        <View style={[Layout.paddingForFullScreen]}>
+        <View style={[Layout.paddingForFullScreen, {
+          paddingBottom: isTablet ? '1%' : '4%',
+          paddingTop: isTablet ? '2%' : '4%',
+        }]}>
           <View style={[Layout.rowHCenter, Layout.justifyContentBetween, Layout.display]}>
             <TouchableOpacity onPress={() => navigation.goBack()}>
               <View style={[Layout.row, Layout.alignItemsCenter, { display: 'flex' }]}>
@@ -352,8 +359,11 @@ const NeoJourney = () => {
               </View>
             </TouchableOpacity>
           </View>
+
           <ScrollView ref={scrollViewRef} horizontal={true} showsHorizontalScrollIndicator={false}>
-            <View style={[Layout.row, { marginTop: '3%', marginBottom: '3%' }]}>
+            <View style={[Layout.row, {
+              width: '100%', marginTop: '3%', marginBottom: '3%',
+            }]}>
               {subjectList &&
                 subjectList.map((subject, index) => (
                   <TouchableOpacity
@@ -385,13 +395,13 @@ const NeoJourney = () => {
             </View>
           </ScrollView>
           {isLoading ? null : filteredUnits.length ? (
-            <View style={[Layout.rowHCenter, Layout.justifyContentBetween]}>
+            <View style={[Layout.rowHCenter, Layout.justifyContentBetween, { width: isTablet ? moderateScale(420) : '100%' }]}>
               <TouchableOpacity
                 onPress={() => handleUnitChangePress('left')}
                 disabled={currentUnitIndex === 0}
                 style={{ opacity: currentUnitIndex === 0 ? 0.5 : 1 }}
               >
-                <AntDesign name="arrowleft" color={'#27D4FA'} size={20} />
+                <AntDesign name="arrowleft" color={'#27D4FA'} size={isTablet ? 30 : 20} />
               </TouchableOpacity>
               <Text
                 style={[
@@ -409,7 +419,7 @@ const NeoJourney = () => {
                 style={{ opacity: currentUnitIndex === filteredUnits.length - 1 ? 0.5 : 1 }}
                 disabled={currentUnitIndex === filteredUnits.length - 1}
               >
-                <AntDesign name="arrowright" color={'#27D4FA'} size={20} />
+                <AntDesign name="arrowright" color={'#27D4FA'} size={isTablet ? 30 : 20} />
               </TouchableOpacity>
             </View>
           ) : null}
@@ -433,199 +443,590 @@ const NeoJourney = () => {
           </Text>
         </View>
       ) : (
-        <ScrollView>
-          <View style={[Layout.paddingForFullScreen]}>
-            <View
-              style={[
-                Layout.fullWidth,
-                {
-                  height: 160,
-                  backgroundColor: Colors.CardBackgroundColor,
-                  borderRadius: 14,
-                  paddingBottom: '5%',
-                },
-              ]}
-            >
+        <ScrollView >
+          {isTablet ? (
+            <View style={[Layout.display, Layout.row]}>
               <View
-                style={[
-                  Layout.row,
-                  Layout.justifyContentBetween,
-                  {
-                    padding: '4%',
-                  },
-                ]}
+                style={{
+                  marginBottom:'auto',
+                  marginTop: moderateScale(10),
+                  padding: isTablet ? moderateScale(0) : '4%', marginLeft: isTablet ? moderateScale(33) : 0, width: isTablet ? '52.5%' : '100%',
+                  paddingTop: isTablet ? moderateScale(5) : 0
+                }}
               >
-                <View style={{ width: '65%' }}>
-                  <Text
-                    numberOfLines={1}
-                    style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white }]}
-                  >
-                    Ch {selectedChapter?.displaySeq}: {selectedChapter?.displayNames?.[0]?.name}
-                  </Text>
-                  <Text
-                    numberOfLines={2}
+                <View
+                  style={[
+                    Layout.fullWidth,
+                    {
+                      height: 160,
+                      backgroundColor: Colors.CardBackgroundColor,
+                      borderRadius: 14,
+                      paddingBottom: '5%',
+                    },
+                  ]}
+                >
+                  <View
                     style={[
-                      Fonts.fontSizeSmall,
-                      Fonts.fontSizeSmall,
+                      Layout.row,
+                      Layout.justifyContentBetween,
                       {
-                        color: Colors.white,
-                        marginTop: '3%',
-                        opacity: Opacity.opacity,
+                        padding: isTablet ? moderateScale(15) : '4%',
+                        paddingVertical: isTablet ? moderateScale(8) : '4%',
+
                       },
                     ]}
                   >
-                    {selectedChapter?.chapterDesc}
-                  </Text>
+                    <View style={{ width: '65%' }}>
+                      <Text
+                        numberOfLines={1}
+                        style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white }]}
+                      >
+                        Ch {selectedChapter?.displaySeq}: {selectedChapter?.displayNames?.[0]?.name}
+                      </Text>
+                      <Text
+                        numberOfLines={2}
+                        style={[
+                          Fonts.fontSizeSmall,
+                          Fonts.fontSizeSmall,
+                          {
+                            color: Colors.white,
+                            marginTop: isTablet ? moderateScale(2) : '3%',
+                            opacity: Opacity.opacity,
+                          },
+                        ]}
+                      >
+                        {selectedChapter?.chapterDesc}
+                      </Text>
+                    </View>
+                    <View>
+                      <Circularprogressbar
+                        progress={Math.round(selectedChapter?.completionPercentage ?? 0)}
+                      />
+                    </View>
+                  </View>
+                  <View style={styles.divider} />
+                  <View
+                    style={[
+                      Layout.row,
+                      Layout.alignItemsCenter,
+                      Layout.justifyContentBetween,
+                      {
+                        paddingTop: isTablet ? moderateScale(3) : '3%',
+                        paddingRight: isTablet ? moderateScale(10) : '4%',
+                        paddingLeft: isTablet ? moderateScale(10) : '4%',
+                      },
+                    ]}
+                  >
+                    <View style={{ width: isSubscribe ? '100%' : 'auto' }}>
+                      <TouchableOpacity
+                        disabled={selectedChapter?.status === 'COMPLETED'}
+                        onPress={handleStartNeoJourney}
+                        style={{
+                          opacity: selectedChapter?.status === 'COMPLETED' ? 0.5 : 1,
+                          marginTop: 5,
+                        }}
+                      >
+                        <Text
+                          style={[
+                            Fonts.fontSizeTiny,
+                            Fonts.fontWeightLarge,
+                            {
+                              color: Colors.buttonBorderColor,
+                            },
+                          ]}
+                        >
+                          START YOUR JOURNEY
+                        </Text>
+                      </TouchableOpacity>
+                    </View>
+                  </View>
                 </View>
-                <View>
-                  <Circularprogressbar
-                    progress={Math.round(selectedChapter?.completionPercentage ?? 0)}
-                  />
+
+                <View style={styles.unitProgressCard}>
+                  <View
+                    style={[
+                      Layout.row,
+                      Layout.alignItemsCenter,
+                      Layout.justifyContentBetween,
+                      Layout.paddingForCard,
+                    ]}
+                  >
+                    <View>
+                      <Text
+                        style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white }]}
+                      >
+                        Unit Progress
+                      </Text>
+                      <Text
+                        style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.textGray }]}
+                      >
+                        Estimated time:{' '}
+                      </Text>
+
+                      {selectedChapter?.minCountDiagnostic === selectedChapter?.maxCountDiagnostic ||
+                        selectedChapter?.minCountDiagnostic === 0 ? (
+                        <Text
+                          style={[
+                            Fonts.fontSizeSmall,
+                            Fonts.fontWeightSmall,
+                            { color: Colors.textGray },
+                          ]}
+                        >
+                          {selectedChapter?.maxCountDiagnostic} mins per chapter{' '}
+                        </Text>
+                      ) : (
+                        <Text
+                          style={[
+                            Fonts.fontSizeSmall,
+                            Fonts.fontWeightSmall,
+                            { color: Colors.textGray },
+                          ]}
+                        >
+                          {selectedChapter?.minCountDiagnostic}-{selectedChapter?.maxCountDiagnostic}{' '}
+                          mins per chapter{' '}
+                        </Text>
+                      )}
+                    </View>
+                    <View style={[Layout.row]}>
+                      <TouchableOpacity
+                        onPress={() => handleButtonClick('button1')}
+                        style={[styles.button1, activeButton === 'button1' && styles.activeButton1]}
+                      >
+                        <Image
+                          source={Images.practiceJourney.roadStepper}
+                          style={[
+                            styles.buttonImage,
+                            { width: 25, height: 25 },
+                            activeButton === 'button1' && { tintColor: '#27D4FA' },
+                            activeButton === 'button2' && { tintColor: 'white' },
+                          ]}
+                        />
+                      </TouchableOpacity>
+                      <TouchableOpacity
+                        onPress={() => handleButtonClick('button2')}
+                        style={[styles.button1, activeButton === 'button2' && styles.activeButton1]}
+                      >
+                        <Image
+                          source={Images.practiceJourney.menuStepper}
+                          style={[
+                            styles.buttonImage,
+                            { width: 25, height: 25 },
+                            activeButton === 'button2' && { tintColor: '#27D4FA' },
+                          ]}
+                        />
+                      </TouchableOpacity>
+                    </View>
+                  </View>
+                  <View>
+                    {activeButton === 'button1' && (
+                      <View
+                        style={{
+                          color: 'white',
+                        }}
+                      >
+                        {roadChapList?.length ? <ProgressGamify chaptersList={roadChapList} /> : null}
+                      </View>
+                    )}
+                    {activeButton === 'button2' && (
+                      <View>
+                        <UnitProgressChapterStepper
+                          list={activatedChapterList?.map((ele) => {
+                            return {
+                              id: ele.chapterId,
+                              name: ele.displayNames[0].name,
+                              description: ele.chapterDesc,
+                              completedStatus: ele.status === 'COMPLETED' ? 1 : 0,
+                              topics: ele.topics,
+                              status: ele.status,
+                            };
+                          })}
+                          handlePress={showSelectedTopic}
+                        />
+                      </View>
+                    )}
+                  </View>
                 </View>
               </View>
-              <View style={styles.divider} />
+              <View
+                style={{
+                  padding: '4%',paddingTop: moderateScale(0), paddingLeft: '2%', width: '44.5%',
+                }}
+              >
+                <View
+                  style={[
+                    {
+                      backgroundColor: Colors.CardBackgroundColor,
+                      borderRadius: 14,
+                      paddingBottom: '5%',
+                      padding: moderateScale(10),
+                      marginTop: moderateScale(10)
+                    },
+                  ]}>
+                  <View>
+                    <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge, { color: Colors.white }]}>
+                      Ch1:{selectedChapter.displayNames[0].name}
+                    </Text>
+                  </View>
+                  <View
+                    style={[
+                      {
+                        backgroundColor: Colors.CardBackgroundColor,
+                        width: 110,
+                        borderRadius: 4,
+                        height: 35,
+                        // alignItems: 'flex-start',
+                        justifyContent: 'center',
+                      },
+                    ]}
+                  >
+                    <View style={[Layout.rowHCenter, { left: 8 }]}>
+                      <AntDesign name="star" color={'#FFAB48'} size={20} />
+                      <Text
+                        style={[
+                          Fonts.fontSizeSmall,
+                          Fonts.fontWeightSmall,
+                          { color: Colors.white, left: 5, opacity: Opacity.opacity },
+                        ]}
+                      >
+                        Strong Area
+                      </Text>
+                    </View>
+                  </View>
+                  <View
+                    style={[
+                      Layout.fullWidth,
+                      Layout.paddingForCard,
+                      Layout.autoHeight,
+                      {
+                        backgroundColor: Colors.CardBackgroundColor,
+                        borderRadius: 14,
+                        marginTop:isTablet? moderateScale(3): '5%',
+                      },
+                    ]}
+                  >
+                    <ScrollView
+                      contentContainerStyle={[{ paddingBottom: '5%' }]}
+                      showsVerticalScrollIndicator={true}
+                    >
+                      <View>
+                        {selectedChapter?.topics &&
+                          selectedChapter?.topics.map((ele, i) => (
+                            <View
+                              key={ele.topicId}
+                              style={[Layout.row, { marginLeft: '2%', width: '90%' }]}
+                            >
+                              <View
+                                style={{
+                                  width: 2,
+                                  height: '100%',
+                                  marginLeft: 11,
+                                  backgroundColor: ele.completedStatus === 2 ? '#3DD598' : '#4E4E58',
+                                  borderRadius: 10,
+                                }}
+                              ></View>
+
+                              <View style={{ marginBottom: 0 }}>
+                                <View
+                                  style={[
+                                    Layout.row,
+                                    {
+                                      gap: 10,
+                                      right: 13,
+                                    },
+                                  ]}
+                                >
+                                  <View
+                                    style={[
+                                      styles.stepperBox,
+                                      {
+                                        borderColor: ele.state === 'COMPLETED' ? '#3DD598' : 'transparent',
+                                        backgroundColor:
+                                          ele.state === 'COMPLETED'
+                                            ? '#3DD598'
+                                            : Colors.CardBackgroundColor,
+                                      },
+                                    ]}
+                                  >
+                                    {ele.completedStatus == 2 ? (
+                                      <AntDesign name="check" color={'black'} size={18} />
+                                    ) : ele.completedStatus === 1 ? (
+                                      <Image
+                                        source={Images.practiceJourney.stepperAnimatedIcon}
+                                        style={[{ width: 60, height: 62 }]}
+                                      />
+                                    ) : null}
+                                  </View>
+                                  <View style={{ width: '85%' }}>
+                                    <Text
+                                      style={[
+                                        Fonts.fontSizeSmall,
+                                        Fonts.fontWeightTiny,
+                                        { color: Colors.white },
+                                      ]}
+                                    >
+                                      {ele.displayNames[0].name}
+                                    </Text>
+                                  </View>
+                                </View>
+                                {ele?.subTopics?.map((item, i) => (
+                                  <View
+                                    key={item.displaySeq}
+                                    style={[
+                                      Layout.rowHCenter,
+                                      {
+                                        justifyContent: 'flex-start',
+                                        right: 4.5,
+                                        marginTop: '6%',
+                                        marginBottom: i === ele?.subTopics?.length - 1 ? '10%' : 0,
+                                      },
+                                    ]}
+                                  >
+                                    {ele.completedStatus == 2 ? (
+                                      <View
+                                        style={{
+                                          width: 7,
+                                          height: 7,
+                                          backgroundColor: '#3DD598',
+                                          borderRadius: 999,
+                                        }}
+                                      ></View>
+                                    ) : null}
+
+                                    <View style={[Layout.rowHCenter, { marginLeft: '8%' }]}>
+                                      <Text
+                                        style={[
+                                          Fonts.fontSizeSmall,
+                                          Fonts.fontWeightSmall,
+                                          {
+                                            color:
+                                              ele.completedStatus === 2
+                                                ? '#3DD598'
+                                                : Colors.streakTextColor,
+                                            marginTop: '2%',
+                                          },
+                                        ]}
+                                      >
+                                        {item?.displayNames[0].name}
+                                      </Text>
+                                      <View style={{ marginLeft: '2%', marginTop: '2%' }}>
+                                        {item.strongArea === true ? (
+                                          <AntDesign name="star" color={'#FFAB48'} size={14} />
+                                        ) : null}
+                                      </View>
+                                    </View>
+                                  </View>
+                                ))}
+                              </View>
+                            </View>
+                          ))}
+                      </View>
+                    </ScrollView>
+                  </View>
+                </View>
+              </View>
+            </View>
+          ) : (
+            <View
+              style={{
+                padding: isTablet ? moderateScale(0) : '4%', marginLeft: isTablet ? moderateScale(33) : 0, width: isTablet ? moderateScale(420) : '100%',
+                paddingTop: isTablet ? moderateScale(5) : 0
+              }}
+            >
               <View
                 style={[
-                  Layout.row,
-                  Layout.alignItemsCenter,
-                  Layout.justifyContentBetween,
+                  Layout.fullWidth,
                   {
-                    paddingTop: '3%',
-                    paddingRight: '4%',
-                    paddingLeft: '4%',
+                    height: 160,
+                    backgroundColor: Colors.CardBackgroundColor,
+                    borderRadius: 14,
+                    paddingBottom: '5%',
                   },
                 ]}
               >
-                <View style={{ width: isSubscribe ? '100%' : 'auto' }}>
-                  <TouchableOpacity
-                    disabled={selectedChapter?.status === 'COMPLETED'}
-                    onPress={handleStartNeoJourney}
-                    style={{
-                      opacity: selectedChapter?.status === 'COMPLETED' ? 0.5 : 1,
-                      marginTop: 5,
-                    }}
-                  >
+                <View
+                  style={[
+                    Layout.row,
+                    Layout.justifyContentBetween,
+                    {
+                      padding: isTablet ? moderateScale(10) : '4%',
+                      paddingVertical: isTablet ? moderateScale(8) : '4%',
+
+                    },
+                  ]}
+                >
+                  <View style={{ width: '65%' }}>
                     <Text
+                      numberOfLines={1}
+                      style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white }]}
+                    >
+                      Ch {selectedChapter?.displaySeq}: {selectedChapter?.displayNames?.[0]?.name}
+                    </Text>
+                    <Text
+                      numberOfLines={2}
                       style={[
-                        Fonts.fontSizeTiny,
-                        Fonts.fontWeightLarge,
+                        Fonts.fontSizeSmall,
+                        Fonts.fontSizeSmall,
                         {
-                          color: Colors.buttonBorderColor,
+                          color: Colors.white,
+                          marginTop: isTablet ? moderateScale(2) : '3%',
+                          opacity: Opacity.opacity,
                         },
                       ]}
                     >
-                      START YOUR JOURNEY
+                      {selectedChapter?.chapterDesc}
                     </Text>
-                  </TouchableOpacity>
+                  </View>
+                  <View>
+                    <Circularprogressbar
+                      progress={Math.round(selectedChapter?.completionPercentage ?? 0)}
+                    />
+                  </View>
+                </View>
+                <View style={styles.divider} />
+                <View
+                  style={[
+                    Layout.row,
+                    Layout.alignItemsCenter,
+                    Layout.justifyContentBetween,
+                    {
+                      paddingTop: isTablet ? moderateScale(3) : '3%',
+                      paddingRight: isTablet ? moderateScale(10) : '4%',
+                      paddingLeft: isTablet ? moderateScale(10) : '4%',
+                    },
+                  ]}
+                >
+                  <View style={{ width: isSubscribe ? '100%' : 'auto' }}>
+                    <TouchableOpacity
+                      disabled={selectedChapter?.status === 'COMPLETED'}
+                      onPress={handleStartNeoJourney}
+                      style={{
+                        opacity: selectedChapter?.status === 'COMPLETED' ? 0.5 : 1,
+                        marginTop: 5,
+                      }}
+                    >
+                      <Text
+                        style={[
+                          Fonts.fontSizeTiny,
+                          Fonts.fontWeightLarge,
+                          {
+                            color: Colors.buttonBorderColor,
+                          },
+                        ]}
+                      >
+                        START YOUR JOURNEY
+                      </Text>
+                    </TouchableOpacity>
+                  </View>
                 </View>
               </View>
-            </View>
 
-            <View style={styles.unitProgressCard}>
-              <View
-                style={[
-                  Layout.row,
-                  Layout.alignItemsCenter,
-                  Layout.justifyContentBetween,
-                  Layout.paddingForCard,
-                ]}
-              >
+              <View style={styles.unitProgressCard}>
+                <View
+                  style={[
+                    Layout.row,
+                    Layout.alignItemsCenter,
+                    Layout.justifyContentBetween,
+                    Layout.paddingForCard,
+                  ]}
+                >
+                  <View>
+                    <Text
+                      style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white }]}
+                    >
+                      Unit Progress
+                    </Text>
+                    <Text
+                      style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.textGray }]}
+                    >
+                      Estimated time:{' '}
+                    </Text>
+
+                    {selectedChapter?.minCountDiagnostic === selectedChapter?.maxCountDiagnostic ||
+                      selectedChapter?.minCountDiagnostic === 0 ? (
+                      <Text
+                        style={[
+                          Fonts.fontSizeSmall,
+                          Fonts.fontWeightSmall,
+                          { color: Colors.textGray },
+                        ]}
+                      >
+                        {selectedChapter?.maxCountDiagnostic} mins per chapter{' '}
+                      </Text>
+                    ) : (
+                      <Text
+                        style={[
+                          Fonts.fontSizeSmall,
+                          Fonts.fontWeightSmall,
+                          { color: Colors.textGray },
+                        ]}
+                      >
+                        {selectedChapter?.minCountDiagnostic}-{selectedChapter?.maxCountDiagnostic}{' '}
+                        mins per chapter{' '}
+                      </Text>
+                    )}
+                  </View>
+                  <View style={[Layout.row]}>
+                    <TouchableOpacity
+                      onPress={() => handleButtonClick('button1')}
+                      style={[styles.button1, activeButton === 'button1' && styles.activeButton1]}
+                    >
+                      <Image
+                        source={Images.practiceJourney.roadStepper}
+                        style={[
+                          styles.buttonImage,
+                          { width: 25, height: 25 },
+                          activeButton === 'button1' && { tintColor: '#27D4FA' },
+                          activeButton === 'button2' && { tintColor: 'white' },
+                        ]}
+                      />
+                    </TouchableOpacity>
+                    <TouchableOpacity
+                      onPress={() => handleButtonClick('button2')}
+                      style={[styles.button1, activeButton === 'button2' && styles.activeButton1]}
+                    >
+                      <Image
+                        source={Images.practiceJourney.menuStepper}
+                        style={[
+                          styles.buttonImage,
+                          { width: 25, height: 25 },
+                          activeButton === 'button2' && { tintColor: '#27D4FA' },
+                        ]}
+                      />
+                    </TouchableOpacity>
+                  </View>
+                </View>
                 <View>
-                  <Text
-                    style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white }]}
-                  >
-                    Unit Progress
-                  </Text>
-                  <Text
-                    style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.textGray }]}
-                  >
-                    Estimated time:{' '}
-                  </Text>
-
-                  {selectedChapter?.minCountDiagnostic === selectedChapter?.maxCountDiagnostic ||
-                  selectedChapter?.minCountDiagnostic === 0 ? (
-                    <Text
-                      style={[
-                        Fonts.fontSizeSmall,
-                        Fonts.fontWeightSmall,
-                        { color: Colors.textGray },
-                      ]}
+                  {activeButton === 'button1' && (
+                    <View
+                      style={{
+                        color: 'white',
+                      }}
                     >
-                      {selectedChapter?.maxCountDiagnostic} mins per chapter{' '}
-                    </Text>
-                  ) : (
-                    <Text
-                      style={[
-                        Fonts.fontSizeSmall,
-                        Fonts.fontWeightSmall,
-                        { color: Colors.textGray },
-                      ]}
-                    >
-                      {selectedChapter?.minCountDiagnostic}-{selectedChapter?.maxCountDiagnostic}{' '}
-                      mins per chapter{' '}
-                    </Text>
+                      {roadChapList?.length ? <ProgressGamify chaptersList={roadChapList} /> : null}
+                    </View>
+                  )}
+                  {activeButton === 'button2' && (
+                    <View>
+                      <UnitProgressChapterStepper
+                        list={activatedChapterList?.map((ele) => {
+                          return {
+                            id: ele.chapterId,
+                            name: ele.displayNames[0].name,
+                            description: ele.chapterDesc,
+                            completedStatus: ele.status === 'COMPLETED' ? 1 : 0,
+                            topics: ele.topics,
+                            status: ele.status,
+                          };
+                        })}
+                        handlePress={showSelectedTopic}
+                      />
+                    </View>
                   )}
                 </View>
-                <View style={[Layout.row]}>
-                  <TouchableOpacity
-                    onPress={() => handleButtonClick('button1')}
-                    style={[styles.button1, activeButton === 'button1' && styles.activeButton1]}
-                  >
-                    <Image
-                      source={Images.practiceJourney.roadStepper}
-                      style={[
-                        styles.buttonImage,
-                        { width: 25, height: 25 },
-                        activeButton === 'button1' && { tintColor: '#27D4FA' },
-                        activeButton === 'button2' && { tintColor: 'white' },
-                      ]}
-                    />
-                  </TouchableOpacity>
-                  <TouchableOpacity
-                    onPress={() => handleButtonClick('button2')}
-                    style={[styles.button1, activeButton === 'button2' && styles.activeButton1]}
-                  >
-                    <Image
-                      source={Images.practiceJourney.menuStepper}
-                      style={[
-                        styles.buttonImage,
-                        { width: 25, height: 25 },
-                        activeButton === 'button2' && { tintColor: '#27D4FA' },
-                      ]}
-                    />
-                  </TouchableOpacity>
-                </View>
-              </View>
-              <View>
-                {activeButton === 'button1' && (
-                  <View
-                    style={{
-                      color: 'white',
-                    }}
-                  >
-                    {roadChapList?.length ? <ProgressGamify chaptersList={roadChapList} /> : null}
-                  </View>
-                )}
-                {activeButton === 'button2' && (
-                  <View>
-                    <UnitProgressChapterStepper
-                      list={activatedChapterList?.map((ele) => {
-                        return {
-                          id: ele.chapterId,
-                          name: ele.displayNames[0].name,
-                          description: ele.chapterDesc,
-                          completedStatus: ele.status === 'COMPLETED' ? 1 : 0,
-                          topics: ele.topics,
-                          status: ele.status,
-                        };
-                      })}
-                      handlePress={showSelectedTopic}
-                    />
-                  </View>
-                )}
               </View>
             </View>
-          </View>
+
+          )}
         </ScrollView>
       )}
     </View>
@@ -707,5 +1108,22 @@ const styles = StyleSheet.create({
   buttonText: {
     color: Colors.white,
     opacity: Opacity.opacity,
+  },
+  stepperBox: {
+    width: 25,
+    height: 25,
+    borderRadius: 15,
+    borderWidth: 2,
+    justifyContent: 'center',
+    alignItems: 'center',
+    // marginBottom:12
+  },
+  stepperBoxVerticalLine: {
+    width: 1,
+    minHeight: 150,
+    backgroundColor: '#3DD598',
+  },
+  stepperText: {
+    textAlign: 'justify',
   },
 });

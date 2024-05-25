@@ -1,4 +1,4 @@
-import { StyleSheet, Text, View, Image, StatusBar, Linking } from 'react-native';
+import { StyleSheet, Text, View, Image, StatusBar, Linking, Dimensions } from 'react-native';
 import { TouchableOpacity } from 'react-native-gesture-handler';
 import React, { useState, useEffect } from 'react';
 import { Colors } from '../../theme/Variables';
@@ -8,11 +8,13 @@ import Ionicons from 'react-native-vector-icons/Ionicons';
 import { ScrollView } from 'react-native-gesture-handler';
 import { userActivity } from '../../utils/userActivity';
 import { notifyMessage } from '../../utils/error-toast-API';
+import { moderateScale } from 'react-native-size-matters';
 
 // var buttonId = 1;
 
 const SupportScreen = ({ navigation }) => {
   const { Layout, Images, Fonts } = useTheme();
+  const isTablet = Dimensions.get('window').width >= 600;
   const [allAccordian, setAllAccordian] = useState({
     name: 'FREQUENTLY ASKED QUESTIONS',
     buttonDetails: [
@@ -116,7 +118,7 @@ const SupportScreen = ({ navigation }) => {
       </View>
       <ScrollView>
         <View style={[Layout.paddingForFullScreen, { paddingTop: '0%' }]}>
-          <View style={{ marginTop: '5%' }}>
+          <View style={{ marginTop: isTablet ? moderateScale(0) : '5%' }}>
             <Text
               style={[
                 Fonts.fontSizeTiny,
@@ -131,7 +133,11 @@ const SupportScreen = ({ navigation }) => {
             <View
               style={[
                 styles.arrowView,
-                { backgroundColor: Colors.categoryScreenbuttonBackgroundColor },
+                {
+                  backgroundColor: Colors.categoryScreenbuttonBackgroundColor,
+                  padding: isTablet ? moderateScale(10) : '4%',
+                  marginTop: isTablet ? moderateScale(10) : '3%',
+                },
               ]}
               key={ele.id}
             >
@@ -186,7 +192,7 @@ const SupportScreen = ({ navigation }) => {
             style={[
               Fonts.fontSizeTiny,
               Fonts.fontWeightLarge,
-              { color: Colors.white, marginTop: '6%', opacity: 0.4 },
+              { color: Colors.white, marginTop: isTablet ? moderateScale(25) : '6%', opacity: 0.4 },
             ]}
           >
             CONTACT US
@@ -195,11 +201,12 @@ const SupportScreen = ({ navigation }) => {
             style={[
               Layout.fullWidth,
               Layout.autoHeight,
-              Layout.paddingForCard,
+              // Layout.paddingForCard,
               {
                 backgroundColor: Colors.CardBackgroundColor,
                 borderRadius: 14,
-                marginTop: '5%',
+                marginTop: isTablet ? moderateScale(10) : '5%',
+                padding: isTablet ? '2%' : '4%',
               },
             ]}
             onPress={handleCallPress}
@@ -238,7 +245,5 @@ const styles = StyleSheet.create({
     width: '100%',
     height: 'auto',
     borderWidth: 1,
-    padding: '4%',
-    marginTop: '3%',
   },
 });

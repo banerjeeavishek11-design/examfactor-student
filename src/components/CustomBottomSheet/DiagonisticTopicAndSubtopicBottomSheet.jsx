@@ -5,6 +5,7 @@ import { Colors, Opacity } from '../../theme/Variables';
 import { useTheme } from '../../hooks';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import { ScrollView } from 'react-native-gesture-handler';
+import { moderateScale } from 'react-native-size-matters';
 
 const deviceHeight = Dimensions.get('window').height;
 const bottomSheetHeight = deviceHeight * 0.7;
@@ -18,7 +19,6 @@ const DiagonisticTopicAndSubtopicBottomSheet = (props) => {
     selectedChapter,
   } = props;
   const { Layout, Images, Fonts } = useTheme();
-
   const handleSlideDown = () => {
     setDiagonisticTopicAndSubTopicBottomSheetVisible(false);
   };
@@ -116,7 +116,6 @@ const DiagonisticTopicAndSubtopicBottomSheet = (props) => {
                           style={[
                             Layout.row,
                             {
-                              // justifyContent: "flex-start",
                               gap: 10,
                               right: 13,
                             },

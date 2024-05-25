@@ -18,56 +18,131 @@ const CarouselCards = () => {
   // const isCarousel = React.useRef(null);
   const { Layout /* , Images, Fonts */ } = useTheme();
   const isTablet = Dimensions.get('window').width >= 600;
+  const totalItems = subjectCarouselData.length;
+  const halfLength = Math.ceil(totalItems / 2);
 
   return (
     <View>
-      <FlatList
-        data={subjectCarouselData}
-        renderItem={({ item, index }) => {
-          return (
-            <View
-              key={index}
-              style={{
-                width: isTablet ? TAB_ITEM_LENGTH : ITEM_LENGTH,
-              }}
-            >
-              {isTablet ? <CarouselCardItemForTab item={item} /> : <CarouselCardItem item={item} />}
-              {/* // <CarouselCardItem item={item} /> */}
-            </View>
-          );
-        }}
-        horizontal
-        showsHorizontalScrollIndicator={false}
-        keyExtractor={(item) => item.id}
-        pagingEnabled
-        onMomentumScrollEnd={(event) => {
-          const newIndex = Math.round(event.nativeEvent.contentOffset.x / ITEM_LENGTH);
-          setSelectedIndex(newIndex);
-        }}
-      />
-      <View
-        style={[
-          Layout.row,
-          Layout.alignItemsCenter,
-          Layout.justifyContentCenter,
-          styles.pagination,
-        ]}
-      >
-        {subjectCarouselData.map((item, index) => {
-          return (
-            <View
-              key={index}
-              style={{
-                width: selectedIndex == index ? 20 : 8,
-                height: selectedIndex == index ? 10 : 8,
-                borderRadius: selectedIndex == index ? 5 : 4,
-                backgroundColor: selectedIndex == index ? '#FFFFFF' : 'gray',
-                marginLeft: 5,
-              }}
-            ></View>
-          );
-        })}
-      </View>
+      {isTablet ? (
+        <View>
+          <FlatList
+            data={subjectCarouselData}
+            renderItem={({ item, index }) => {
+              return (
+                <View
+                  key={index}
+                  style={{
+                    width: TAB_ITEM_LENGTH,
+                  }}
+                >
+                  <CarouselCardItemForTab item={item} />
+
+                  {/* // <CarouselCardItem item={item} /> */}
+                </View>
+              );
+            }}
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            keyExtractor={(item) => item.id}
+            pagingEnabled
+            onMomentumScrollEnd={(event) => {
+              const newIndex = Math.round(event.nativeEvent.contentOffset.x / TAB_ITEM_LENGTH);
+              setSelectedIndex(newIndex);
+            }}
+          />
+          <View
+            style={[
+              Layout.row,
+              Layout.alignItemsCenter,
+              Layout.justifyContentCenter,
+              styles.pagination,
+            ]}
+          >
+            {subjectCarouselData.slice(0, halfLength).map((item, index) => {
+              const pairIndex = index * 2;
+              const isPairSelected = selectedIndex === pairIndex || selectedIndex === pairIndex + 1;
+
+              // Handle the last item if the total count is odd
+              const isLastItemOdd = totalItems % 2 !== 0 && index === halfLength - 1;
+              return (
+                <View
+                  key={pairIndex}
+                  style={{
+                    width: isPairSelected ? 20 : 8,
+                    height: isPairSelected ? 10 : 8,
+                    borderRadius: isPairSelected ? 5 : 4,
+                    backgroundColor: isPairSelected ? '#FFFFFF' : 'gray',
+                    marginLeft: 5,
+                  }}
+                >
+                  {isLastItemOdd && (
+                    <View
+                      style={{
+                        width: selectedIndex === pairIndex ? 20 : 8,
+                        height: selectedIndex === pairIndex ? 10 : 8,
+                        borderRadius: selectedIndex === pairIndex ? 5 : 4,
+                        backgroundColor: selectedIndex === pairIndex ? '#FFFFFF' : 'gray',
+                        marginLeft: 5,
+                      }}
+                    ></View>
+                  )}
+                </View>
+              );
+            })}
+          </View>
+        </View>
+      ) : (
+        <View>
+          <FlatList
+            data={subjectCarouselData}
+            renderItem={({ item, index }) => {
+              return (
+                <View
+                  key={index}
+                  style={{
+                    width: ITEM_LENGTH,
+                  }}
+                >
+                  <CarouselCardItem item={item} />
+
+                  {/* // <CarouselCardItem item={item} /> */}
+                </View>
+              );
+            }}
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            keyExtractor={(item) => item.id}
+            pagingEnabled
+            onMomentumScrollEnd={(event) => {
+              const newIndex = Math.round(event.nativeEvent.contentOffset.x / ITEM_LENGTH);
+              setSelectedIndex(newIndex);
+            }}
+          />
+          <View
+            style={[
+              Layout.row,
+              Layout.alignItemsCenter,
+              Layout.justifyContentCenter,
+              styles.pagination,
+            ]}
+          >
+            {subjectCarouselData.map((item, index) => {
+              return (
+                <View
+                  key={index}
+                  style={{
+                    width: selectedIndex == index ? 20 : 8,
+                    height: selectedIndex == index ? 10 : 8,
+                    borderRadius: selectedIndex == index ? 5 : 4,
+                    backgroundColor: selectedIndex == index ? '#FFFFFF' : 'gray',
+                    marginLeft: 5,
+                  }}
+                ></View>
+              );
+            })}
+          </View>
+        </View>
+      )}
     </View>
   );
 };
@@ -274,7 +349,7 @@ const carouselData = [
   },
   {
     id: 2,
-    name: 'Sarthak Chadha',
+    name: 'Avishek Chadha',
     occupation: 'Student',
     rating: 5,
     profilePhoto: require('../../theme/assets/images/testimonial1.png'),
@@ -282,37 +357,34 @@ const carouselData = [
   },
   {
     id: 3,
-    name: 'Sarthak Chadha',
+    name: 'Goutam Chadha',
+    occupation: 'Student',
+    rating: 5,
+    profilePhoto: require('../../theme/assets/images/testimonial1.png'),
+    text: 'Super smooth process. I am very thankful that I came across you on Google. I was stressed about the Exam. Thank you very very much! :).',
+  },
+  {
+    id: 4,
+    name: 'Manish Chadha',
+    occupation: 'Student',
+    rating: 5,
+    profilePhoto: require('../../theme/assets/images/testimonial1.png'),
+    text: 'Super smooth process. I am very thankful that I came across you on Google. I was stressed about the Exam. Thank you very very much! :).',
+  },
+  {
+    id: 5,
+    name: 'Vikash Chadha',
+    occupation: 'Student',
+    rating: 5,
+    profilePhoto: require('../../theme/assets/images/testimonial1.png'),
+    text: 'Super smooth process. I am very thankful that I came across you on Google. I was stressed about the Exam. Thank you very very much! :).',
+  },
+  {
+    id: 6,
+    name: 'Kumar Chadha',
     occupation: 'Student',
     rating: 5,
     profilePhoto: require('../../theme/assets/images/testimonial1.png'),
     text: 'Super smooth process. I am very thankful that I came across you on Google. I was stressed about the Exam. Thank you very very much! :).',
   },
 ];
-
-// const carouselData = [
-//   {
-//     id: 1,
-//     source: require('../../theme/assets/images/blog1.jpg'),
-//     type: 'image',
-//     url: 'https://www.examfactor.com/blog/Unlocking-the-Potential.html',
-//     duration: '3 day to go',
-//     text: 'Unlocking the Potential: The Importance of Olympiads and NTSE Exams for Class 10th Students',
-//   },
-//   {
-//     id: 2,
-//     source: require('../../theme/assets/images/blog2.jpg'),
-//     type: 'image',
-//     url: 'https://www.examfactor.com/blog/A-Roadmap-to-Crack-the-CUET-2024-with-ExamFactor.html',
-//     duration: '3 day to go',
-//     text: 'A Roadmap to Crack the CUET 2024 with ExamFactor',
-//   },
-//   {
-//     id: 3,
-//     source: require('../../theme/assets/images/blog3.jpg'),
-//     type: 'image',
-//     url: 'https://www.examfactor.com/blog/Bouncing-Back-A-Guide-for-Class-12-Students-Reappearing-in-the-CUET-Examination-2024.html',
-//     duration: '3 day to go',
-//     text: 'Bouncing Back: A Guide for Class 12 Students Reappearing in the CUET Examination 2024',
-//   },
-// ];

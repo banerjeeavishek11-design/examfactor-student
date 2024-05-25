@@ -207,7 +207,7 @@ const Home = () => {
             </TouchableOpacity>
           </View>
 
-          <View>
+          <View style={{ marginTop: isTablet ? moderateScale(10) : 0 }}>
             <SubjectPreparednessCarousel
               refresh={refreshing}
               setSelectedSubjectCode={setSelectedSubjectCode}
