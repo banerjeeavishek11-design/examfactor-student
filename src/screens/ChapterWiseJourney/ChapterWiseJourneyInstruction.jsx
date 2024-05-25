@@ -10,6 +10,7 @@ const windowWidth = Dimensions.get('window').width;
 
 const ChapterWiseJourneyInstruction = () => {
   const { Layout, Images, Fonts } = useTheme();
+  const isTablet = Dimensions.get('window').width >= 600;
   const navigation = useNavigation();
   const {
     categoryId,
@@ -55,27 +56,29 @@ const ChapterWiseJourneyInstruction = () => {
               </View>
             </TouchableOpacity>
           </View>
-          <Image
-            style={{ width: '100%', height: 210, marginTop: '3%' }}
-            source={Images.chapterWiseJourney.instructions}
-            resizeMode={'contain'}
-          />
+          {isTablet === false ? (
+            <View>
+              <Image
+                style={{ width: '100%', height: 210, marginTop: '3%' }}
+                source={Images.chapterWiseJourney.instructions}
+                resizeMode={'contain'}
+              />
 
-          <Text
-            style={[
-              Fonts.fontSizeTiny,
-              Fonts.fontWeightLarge,
-              {
-                color: Colors.white,
-                marginTop: '5%',
-                opacity: Opacity.opacity,
-              },
-            ]}
-          >
-            GENERAL INSTRUCTIONS
-          </Text>
-          <ScrollView>
-            {/* <View
+              <Text
+                style={[
+                  Fonts.fontSizeTiny,
+                  Fonts.fontWeightLarge,
+                  {
+                    color: Colors.white,
+                    marginTop: '5%',
+                    opacity: Opacity.opacity,
+                  },
+                ]}
+              >
+                GENERAL INSTRUCTIONS
+              </Text>
+              <ScrollView>
+                {/* <View
               style={[
                 Layout.fullWidth,
                 Layout.autoHeight,
@@ -120,139 +123,320 @@ const ChapterWiseJourneyInstruction = () => {
               </View>
 
             </View> */}
-            <View style={{ flexDirection: 'row' }}>
-              <View
-                style={[
-                  Layout.fullWidth,
-                  Layout.paddingForCard,
-                  Layout.autoHeight,
-                  {
-                    height: 'auto',
-                    backgroundColor: Colors.CardBackgroundColor,
-                    borderRadius: 14,
-                    flexDirection: 'column',
-                    paddingBottom: 20,
-                  },
-                ]}
-              >
-                <View style={[{ display: 'flex', marginTop: 10 }, Layout.col]}>
-                  <Text
+                <View style={{ flexDirection: 'row' }}>
+                  <View
                     style={[
-                      styles.stepperText,
-                      Fonts.fontSizeTiny,
-                      Fonts.fontWeightSmall,
-                      { color: Colors.streakTextColor },
+                      Layout.fullWidth,
+                      Layout.paddingForCard,
+                      Layout.autoHeight,
+                      {
+                        height: 'auto',
+                        backgroundColor: Colors.CardBackgroundColor,
+                        borderRadius: 14,
+                        flexDirection: 'column',
+                        paddingBottom: 20,
+                      },
                     ]}
                   >
-                    Estimated Time
-                  </Text>
-                  <Text
-                    style={[
-                      styles.fontSizeRegular,
-                      Fonts.fontSizeRegular,
-                      Fonts.fontSizeRegular,
-                      { color: '#FFFFFF' },
-                    ]}
-                  >
-                    {duration} minutes
-                  </Text>
-                </View>
+                    <View style={[{ display: 'flex', marginTop: 10 }, Layout.col]}>
+                      <Text
+                        style={[
+                          styles.stepperText,
+                          Fonts.fontSizeTiny,
+                          Fonts.fontWeightSmall,
+                          { color: Colors.streakTextColor },
+                        ]}
+                      >
+                        Estimated Time
+                      </Text>
+                      <Text
+                        style={[
+                          styles.fontSizeRegular,
+                          Fonts.fontSizeRegular,
+                          Fonts.fontSizeRegular,
+                          { color: '#FFFFFF' },
+                        ]}
+                      >
+                        {duration} minutes
+                      </Text>
+                    </View>
 
-                <View style={[{ display: 'flex', marginTop: 20 }, Layout.col]}>
-                  <Text
-                    style={[
-                      styles.stepperText,
-                      Fonts.fontSizeTiny,
-                      Fonts.fontWeightSmall,
-                      { color: Colors.streakTextColor },
-                    ]}
-                  >
-                    Type
-                  </Text>
-                  <Text
-                    style={[
-                      styles.fontSizeRegular,
-                      Fonts.fontSizeRegular,
-                      Fonts.fontSizeRegular,
-                      { color: '#FFFFFF' },
-                    ]}
-                  >
-                    Multiple Choice Questions
-                  </Text>
-                </View>
+                    <View style={[{ display: 'flex', marginTop: 20 }, Layout.col]}>
+                      <Text
+                        style={[
+                          styles.stepperText,
+                          Fonts.fontSizeTiny,
+                          Fonts.fontWeightSmall,
+                          { color: Colors.streakTextColor },
+                        ]}
+                      >
+                        Type
+                      </Text>
+                      <Text
+                        style={[
+                          styles.fontSizeRegular,
+                          Fonts.fontSizeRegular,
+                          Fonts.fontSizeRegular,
+                          { color: '#FFFFFF' },
+                        ]}
+                      >
+                        Multiple Choice Questions
+                      </Text>
+                    </View>
 
-                <View style={[{ display: 'flex', marginTop: 20 }, Layout.col]}>
-                  <Text
-                    style={[
-                      styles.stepperText,
-                      Fonts.fontSizeTiny,
-                      Fonts.fontWeightSmall,
-                      { color: Colors.streakTextColor },
-                    ]}
-                  >
-                    Description
-                  </Text>
-                  <Text
-                    style={[
-                      styles.fontSizeRegular,
-                      Fonts.fontSizeRegular,
-                      Fonts.fontSizeRegular,
-                      { color: '#FFFFFF' },
-                    ]}
-                  >
-                    Practice your stronger and{' '}
-                  </Text>
-                  <Text
-                    style={[
-                      styles.fontSizeRegular,
-                      Fonts.fontSizeRegular,
-                      Fonts.fontSizeRegular,
-                      { color: '#FFFFFF' },
-                    ]}
-                  >
-                    weaker areas
-                  </Text>
+                    <View style={[{ display: 'flex', marginTop: 20 }, Layout.col]}>
+                      <Text
+                        style={[
+                          styles.stepperText,
+                          Fonts.fontSizeTiny,
+                          Fonts.fontWeightSmall,
+                          { color: Colors.streakTextColor },
+                        ]}
+                      >
+                        Description
+                      </Text>
+                      <Text
+                        style={[
+                          styles.fontSizeRegular,
+                          Fonts.fontSizeRegular,
+                          Fonts.fontSizeRegular,
+                          { color: '#FFFFFF' },
+                        ]}
+                      >
+                        Practice your stronger and{' '}
+                      </Text>
+                      <Text
+                        style={[
+                          styles.fontSizeRegular,
+                          Fonts.fontSizeRegular,
+                          Fonts.fontSizeRegular,
+                          { color: '#FFFFFF' },
+                        ]}
+                      >
+                        weaker areas
+                      </Text>
+                    </View>
+                  </View>
                 </View>
+              </ScrollView>
+            </View>
+          ) : (
+            <View
+              style={{
+                justifyContent: 'space-between',
+                flexDirection: 'row',
+                marginTop: '10%',
+              }}
+            >
+              <Image
+                style={{
+                  width: '45%',
+                  height: 250,
+                  marginTop: '3%',
+                }}
+                source={Images.chapterWiseJourney.instructions}
+                resizeMode={'contain'}
+              />
+
+              <View style={{ width: isTablet && '50%' }}>
+                <Text
+                  style={[
+                    Fonts.fontSizeTiny,
+                    Fonts.fontWeightLarge,
+                    {
+                      color: Colors.white,
+                      marginTop: '5%',
+                      opacity: Opacity.opacity,
+                    },
+                  ]}
+                >
+                  GENERAL INSTRUCTIONS
+                </Text>
+                <ScrollView>
+                  <View style={{ flexDirection: 'row' }}>
+                    <View
+                      style={[
+                        Layout.fullWidth,
+                        Layout.paddingForCard,
+                        Layout.autoHeight,
+                        {
+                          height: 'auto',
+                          backgroundColor: Colors.CardBackgroundColor,
+                          borderRadius: 14,
+                          flexDirection: 'column',
+                          paddingBottom: 20,
+                        },
+                      ]}
+                    >
+                      <View style={[{ display: 'flex', marginTop: 10 }, Layout.col]}>
+                        <Text
+                          style={[
+                            styles.stepperText,
+                            Fonts.fontSizeTiny,
+                            Fonts.fontWeightSmall,
+                            { color: Colors.streakTextColor },
+                          ]}
+                        >
+                          Estimated Time
+                        </Text>
+                        <Text
+                          style={[
+                            styles.fontSizeRegular,
+                            Fonts.fontSizeRegular,
+                            Fonts.fontSizeRegular,
+                            { color: '#FFFFFF' },
+                          ]}
+                        >
+                          {duration} minutes
+                        </Text>
+                      </View>
+
+                      <View style={[{ display: 'flex', marginTop: 20 }, Layout.col]}>
+                        <Text
+                          style={[
+                            styles.stepperText,
+                            Fonts.fontSizeTiny,
+                            Fonts.fontWeightSmall,
+                            { color: Colors.streakTextColor },
+                          ]}
+                        >
+                          Type
+                        </Text>
+                        <Text
+                          style={[
+                            styles.fontSizeRegular,
+                            Fonts.fontSizeRegular,
+                            Fonts.fontSizeRegular,
+                            { color: '#FFFFFF' },
+                          ]}
+                        >
+                          Multiple Choice Questions
+                        </Text>
+                      </View>
+
+                      <View style={[{ display: 'flex', marginTop: 20 }, Layout.col]}>
+                        <Text
+                          style={[
+                            styles.stepperText,
+                            Fonts.fontSizeTiny,
+                            Fonts.fontWeightSmall,
+                            { color: Colors.streakTextColor },
+                          ]}
+                        >
+                          Description
+                        </Text>
+                        <Text
+                          style={[
+                            styles.fontSizeRegular,
+                            Fonts.fontSizeRegular,
+                            Fonts.fontSizeRegular,
+                            { color: '#FFFFFF' },
+                          ]}
+                        >
+                          Practice your stronger and{' '}
+                        </Text>
+                        <Text
+                          style={[
+                            styles.fontSizeRegular,
+                            Fonts.fontSizeRegular,
+                            Fonts.fontSizeRegular,
+                            { color: '#FFFFFF' },
+                          ]}
+                        >
+                          weaker areas
+                        </Text>
+                      </View>
+                    </View>
+                  </View>
+                </ScrollView>
               </View>
             </View>
-          </ScrollView>
+          )}
         </View>
 
-        <View style={[styles.footerContainer]}>
-          <TouchableOpacity
-            onPress={() =>
-              navigation.navigate('Practice', {
-                subjectId,
-                unitId,
-                chapterId,
-                gradeId,
-                practiceId,
-                selectedTopics,
-                categoryId,
-                practiceState,
-              })
-            }
+        {isTablet ? (
+          <View
             style={[
-              styles.enrollBtn,
-              Layout.alignItemsCenter,
-              Layout.justifyContentCenter,
+              styles.footerContainer,
               {
-                backgroundColor: Colors.buttonBackgroundColor,
-                width: windowWidth - 32,
+                borderTopWidth: 1,
+                borderColor: 'white',
+                alignItems: 'flex-end',
+                paddingTop: 20,
               },
             ]}
           >
-            <Text
+            <TouchableOpacity
+              onPress={() =>
+                navigation.navigate('Practice', {
+                  subjectId,
+                  unitId,
+                  chapterId,
+                  gradeId,
+                  practiceId,
+                  selectedTopics,
+                  categoryId,
+                  practiceState,
+                })
+              }
               style={[
-                Fonts.fontSizeRegular,
-                Fonts.fontWeightLarge,
-                { color: Colors.homeScreenSmallBtnText },
+                styles.enrollBtn,
+                Layout.alignItemsEnd,
+                Layout.justifyContentCenter,
+                {
+                  backgroundColor: Colors.buttonBackgroundColor,
+                  width: '25%',
+                },
               ]}
             >
-              {btnText}
-            </Text>
-          </TouchableOpacity>
-        </View>
+              <Text
+                style={[
+                  Fonts.fontSizeRegular,
+                  Fonts.fontWeightLarge,
+                  { color: Colors.homeScreenSmallBtnText, margin: 10 },
+                ]}
+              >
+                {btnText}
+              </Text>
+            </TouchableOpacity>
+          </View>
+        ) : (
+          <View style={[styles.footerContainer]}>
+            <TouchableOpacity
+              onPress={() =>
+                navigation.navigate('Practice', {
+                  subjectId,
+                  unitId,
+                  chapterId,
+                  gradeId,
+                  practiceId,
+                  selectedTopics,
+                  categoryId,
+                  practiceState,
+                })
+              }
+              style={[
+                styles.enrollBtn,
+                Layout.alignItemsCenter,
+                Layout.justifyContentCenter,
+                {
+                  backgroundColor: Colors.buttonBackgroundColor,
+                  width: windowWidth - 32,
+                },
+              ]}
+            >
+              <Text
+                style={[
+                  Fonts.fontSizeRegular,
+                  Fonts.fontWeightLarge,
+                  { color: Colors.homeScreenSmallBtnText },
+                ]}
+              >
+                {btnText}
+              </Text>
+            </TouchableOpacity>
+          </View>
+        )}
       </View>
     </View>
   );

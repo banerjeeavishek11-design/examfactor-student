@@ -1,4 +1,4 @@
-import { StyleSheet, Text, View, Image, ActivityIndicator } from 'react-native';
+import { StyleSheet, Text, View, Image, ActivityIndicator, Dimensions } from 'react-native';
 import { TouchableOpacity } from 'react-native-gesture-handler';
 import React, { useState, useEffect, useRef } from 'react';
 import { Colors, Opacity } from '../../theme/Variables';
@@ -28,6 +28,8 @@ const CurrentChapters = () => {
 
   const [practiceId, setPracticeId] = useState();
   const [selectedTopicIds, setSelectedTopicIds] = useState([]);
+
+  const isTablet = Dimensions.get('window').width >= 600;
 
   //here all the topics are set, need to change this after checkBox implementation
   /* useEffect(() => {
@@ -436,6 +438,7 @@ const CurrentChapters = () => {
               horizontal={true}
               showsHorizontalScrollIndicator={false}
               ref={scrollViewRef}
+              style={{ width: isTablet && '65%', alignSelf: isTablet && 'flex-end' }}
             >
               <View
                 style={[Layout.row, { marginTop: '2%', marginBottom: '0%', paddingBottom: '1%' }]}
@@ -462,7 +465,7 @@ const CurrentChapters = () => {
           </View>
           <View
             style={{
-              height: '85%',
+              height: isTablet ? '72%' : '85%',
             }}
           >
             <ScrollView
@@ -476,7 +479,14 @@ const CurrentChapters = () => {
             >
               {currentChapterArray && currentChapterArray.length ? (
                 currentChapterArray.map((chap, i) => (
-                  <View key={`chap-id-ccws-${chap.chapterId}-${i}`} style={{ marginBottom: 10 }}>
+                  <View
+                    key={`chap-id-ccws-${chap.chapterId}-${i}`}
+                    style={{
+                      marginBottom: 10,
+                      width: isTablet ? '60%' : '100%',
+                      alignSelf: 'center',
+                    }}
+                  >
                     {chap.topics.map((topic, idx) => {
                       return (
                         <View key={`topic-id-ccws-${topic.topicId}-${idx}`}>
@@ -514,6 +524,8 @@ const CurrentChapters = () => {
                 styles.buttomView,
                 {
                   backgroundColor: Colors.bottomTabBackgroundColor,
+                  width: isTablet ? '60%' : '100%',
+                  alignSelf: 'center',
                 },
               ]}
             >
@@ -587,6 +599,7 @@ const styles = StyleSheet.create({
     borderTopWidth: 1,
     padding: '4%',
     bottom: 0,
+    position: 'absolute',
   },
   enrollBtn: {
     height: 48,

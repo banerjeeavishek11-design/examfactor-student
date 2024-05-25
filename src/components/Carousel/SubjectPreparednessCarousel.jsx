@@ -14,6 +14,7 @@ const storage = new MMKV();
 // const ITEM_WIDTH = Math.round(SLIDER_WIDTH);
 const { width } = Dimensions.get('window');
 const ITEM_LENGTH = width * 0.92;
+const isTablet = Dimensions.get('window').width >= 600;
 
 const SubjectPreparednessCarousel = ({ refresh, setSelectedSubjectCode }) => {
   const [subjectData, setSubjectData] = React.useState([]);
@@ -22,7 +23,6 @@ const SubjectPreparednessCarousel = ({ refresh, setSelectedSubjectCode }) => {
   const [selectedIndex, setSelectedIndex] = React.useState(0);
   const [studentIdDetails, setSudentIdDetails] = useState(null);
   const { Layout } = useTheme();
-  const isTablet = Dimensions.get('window').width >= 600;
 
   React.useEffect(() => {
     const showDetails = storage.getString('studentlogindetails');
@@ -91,7 +91,7 @@ const SubjectPreparednessCarousel = ({ refresh, setSelectedSubjectCode }) => {
                 <View
                   key={index}
                   style={{
-                    width: ITEM_LENGTH,
+                    width: isTablet ? moderateScale(545) : ITEM_LENGTH,
                     justifyContent: 'center',
                     alignItems: 'center',
                   }}
@@ -116,10 +116,6 @@ const SubjectPreparednessCarousel = ({ refresh, setSelectedSubjectCode }) => {
               Layout.alignItemsCenter,
               Layout.justifyContentCenter,
               styles.pagination,
-              {
-                marginTop: isTablet ? moderateScale(9) : '5%',
-                marginBottom: isTablet ? moderateScale(30) : '10%',
-              },
             ]}
           >
             {subjectData.map((item, index) => {
@@ -154,5 +150,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
+    marginTop: '5%',
+    marginBottom: '10%',
   },
 });
