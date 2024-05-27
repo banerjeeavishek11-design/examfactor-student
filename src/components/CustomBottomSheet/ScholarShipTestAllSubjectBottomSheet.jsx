@@ -7,13 +7,14 @@ import AntDesign from 'react-native-vector-icons/AntDesign';
 import PrimaryGradient from '../LinearGradient/PrimaryGradient';
 import RadioButton from '../RadioButton/RadioButton';
 import { useNavigation } from '@react-navigation/native';
+import { Dimensions } from 'react-native';
 
 const ScholarShipTestAllSubjectBottomSheet = (props) => {
   const {
     setOpenScholarShipTestAllSubjectBottomSheetVisible,
     openScholarShipTestAllSubjectBottomSheetVisible,
   } = props;
-  const { Layout, Images, Fonts } = useTheme();
+  const { Layout, Fonts } = useTheme();
   const navigation = useNavigation();
 
   const [option, setOption] = useState('');
@@ -23,7 +24,7 @@ const ScholarShipTestAllSubjectBottomSheet = (props) => {
   const selectedGoals = useSelector((state) => state.myGoalData.chooseMyGoalDataContainer);
   const examName = selectedGoals[0].exams[0].exam;
   const capitalizedExamName = examName?.charAt(0).toUpperCase() + examName?.slice(1).toLowerCase();
-
+  const isTablet = Dimensions.get('window').width >= 600;
   const handleSlideDown = () => {
     setOpenScholarShipTestAllSubjectBottomSheetVisible(false);
     setOption('');
@@ -51,19 +52,31 @@ const ScholarShipTestAllSubjectBottomSheet = (props) => {
         animationType="slide"
         transparent={true}
       >
-        <View style={styles.modalContainer}>
+        <View style={isTablet ? styles.modalTabContainer : styles.modalContainer}>
           <View
             style={[
               styles.bottomSheetContent,
+              isTablet && {
+                height: 'auto',
+                width: '50%',
+                alignSelf: 'center',
+                justifyContent: 'center',
+                borderBottomEndRadius: 10,
+                borderBottomStartRadius: 10,
+              },
               Layout.paddingForCard,
               { backgroundColor: Colors.bottomTabBackgroundColor },
             ]}
           >
             <TouchableOpacity
               onPress={handleSlideDown}
-              style={{ position: 'absolute', top: -35, left: '98%' }}
+              style={{
+                position: 'absolute',
+                top: isTablet ? -30 : -35,
+                left: isTablet ? '112%' : '98%',
+              }}
             >
-              <AntDesign name="close" size={24} color="gray" />
+              <AntDesign name="close" size={24} color="white" />
             </TouchableOpacity>
             <View style={styles.center}>
               <TouchableOpacity style={styles.slideIndicator} onPress={handleSlideDown}>
@@ -149,6 +162,11 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'flex-end',
     backgroundColor: 'rgba(0, 0, 0, 0.9)',
+  },
+  modalTabContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    backgroundColor: 'rgba(0, 0, 0, 0.9)',
   },
   bottomSheetContent: {
     // height: 320,

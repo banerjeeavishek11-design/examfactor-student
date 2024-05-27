@@ -219,7 +219,10 @@ const Home = () => {
               styles.daystreakView,
               Layout.fullWidth,
               Layout.paddingForCard,
-              { minHeight: 166, marginTop: isTablet ? moderateScale(0) : 0 },
+              {
+                minHeight: 166,
+                marginTop: isTablet ? moderateScale(1) : '8%',
+              },
             ]}
           >
             <View style={styles.backgroundContainer}>
@@ -460,7 +463,6 @@ const styles = StyleSheet.create({
   daystreakView: {
     backgroundColor: Colors.CardBackgroundColor,
     borderRadius: 14,
-    marginTop: '8%',
   },
   backgroundContainer: {
     position: 'absolute',

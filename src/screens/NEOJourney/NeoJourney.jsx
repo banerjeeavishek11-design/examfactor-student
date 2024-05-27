@@ -326,7 +326,6 @@ const NeoJourney = () => {
     }
   };
 
-
   return (
     <View style={[Layout.container]}>
       <View style={{ backgroundColor: '#0D0D1B' }}>
@@ -664,7 +663,7 @@ const NeoJourney = () => {
                   ]}>
                   <View>
                     <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge, { color: Colors.white }]}>
-                      Ch1:{selectedChapter.displayNames[0].name}
+                      Ch {selectedChapter?.displaySeq}:{selectedChapter.displayNames[0].name}
                     </Text>
                   </View>
                   <View
@@ -720,7 +719,7 @@ const NeoJourney = () => {
                                   width: 2,
                                   height: '100%',
                                   marginLeft: 11,
-                                  backgroundColor: ele.completedStatus === 2 ? '#3DD598' : '#4E4E58',
+                                  backgroundColor: ele.state === 'COMPLETED' ? '#3DD598' : '#4E4E58',
                                   borderRadius: 10,
                                 }}
                               ></View>
@@ -739,7 +738,7 @@ const NeoJourney = () => {
                                     style={[
                                       styles.stepperBox,
                                       {
-                                        borderColor: ele.state === 'COMPLETED' ? '#3DD598' : 'transparent',
+                                        borderColor: ele.state === undefined || ele.state === 'INPROGRESS' ? '#4E4E58' : '#3DD598' ,
                                         backgroundColor:
                                           ele.state === 'COMPLETED'
                                             ? '#3DD598'
@@ -747,9 +746,9 @@ const NeoJourney = () => {
                                       },
                                     ]}
                                   >
-                                    {ele.completedStatus == 2 ? (
+                                    {ele.state == 'COMPLETED' ? (
                                       <AntDesign name="check" color={'black'} size={18} />
-                                    ) : ele.completedStatus === 1 ? (
+                                    ) : ele.state === 'COMPLETED' ? (
                                       <Image
                                         source={Images.practiceJourney.stepperAnimatedIcon}
                                         style={[{ width: 60, height: 62 }]}
@@ -781,7 +780,7 @@ const NeoJourney = () => {
                                       },
                                     ]}
                                   >
-                                    {ele.completedStatus == 2 ? (
+                                    {ele.state == 'COMPLETED' ? (
                                       <View
                                         style={{
                                           width: 7,
@@ -799,7 +798,7 @@ const NeoJourney = () => {
                                           Fonts.fontWeightSmall,
                                           {
                                             color:
-                                              ele.completedStatus === 2
+                                              ele.state === 'COMPLETED'
                                                 ? '#3DD598'
                                                 : Colors.streakTextColor,
                                             marginTop: '2%',

@@ -1,27 +1,19 @@
-import {
-  StyleSheet,
-  Text,
-  View,
-  Modal,
-  Pressable,
-  ActivityIndicator,
-  BackHandler,
-} from 'react-native';
-import React, { useState } from 'react';
+import { StyleSheet, Text, View, Modal, Pressable } from 'react-native';
+import React from 'react';
 import { Colors } from '../../theme/Variables';
 import { useTheme } from '../../hooks';
 import { useNavigation } from '@react-navigation/native';
 
 const GoalChangeConfirmationBottomSheet = (props) => {
-  const { Layout, Images, Fonts } = useTheme();
-  const [isLoading, setIsLoading] = useState(false);
+  const { Layout } = useTheme();
+  // const [isLoading, setIsLoading] = useState(false);
   const navigation = useNavigation();
   const {
     SetExitFromExamConfirmationBottomSheetVisible,
     exitFromExamConfirmationBottomSheetVisible,
-    productId,
+    // productId,
   } = props;
-
+  // const isTablet = Dimensions.get('window').width>=600;
   const cancelExit = () => {
     SetExitFromExamConfirmationBottomSheetVisible(false);
   };

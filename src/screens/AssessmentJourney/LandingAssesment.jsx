@@ -234,6 +234,9 @@ const ClassWork = () => {
                             marginTop: isTablet ? moderateScale(15) : '3%',
                             marginBottom: isTablet ? moderateScale(5) : '2%',
                           },
+                          isTablet && {
+                            paddingRight: moderateScale(10),
+                          },
                         ]}
                         onPress={() =>
                           navigation.navigate('Instructions', {
@@ -259,7 +262,7 @@ const ClassWork = () => {
                               {
                                 color: Colors.white,
                                 opacity: Opacity.opacity,
-                                marginTop: '2%',
+                                marginTop: isTablet ? moderateScale(1) : '2%',
                               },
                             ]}
                           >

@@ -14,6 +14,7 @@ import { Colors, Opacity } from '../../theme/Variables';
 import { useTheme } from '../../hooks';
 import { useNavigation } from '@react-navigation/native';
 import { useRoute } from '@react-navigation/native';
+import { moderateScale } from 'react-native-size-matters';
 // import { useSelector } from 'react-redux';
 
 const ScholarShipTestInstructionScreen = () => {
@@ -90,7 +91,6 @@ const ScholarShipTestInstructionScreen = () => {
               <Image
                 style={{ width: '100%', height: 210, marginTop: '3%' }}
                 source={Images.practiceJourney.generalInstruction}
-
                 resizeMode={'contain'}
               />
 
@@ -255,14 +255,13 @@ const ScholarShipTestInstructionScreen = () => {
                   marginTop: '3%',
                 }}
                 source={Images.practiceJourney.generalInstruction}
-
                 resizeMode={'contain'}
               />
 
               <View style={{ width: isTablet && '50%' }}>
                 <Text
                   style={[
-                    Fonts.fontSizeTiny,
+                    Fonts.fontSizeLarge,
                     Fonts.fontWeightLarge,
                     {
                       color: Colors.white,
@@ -370,34 +369,47 @@ const ScholarShipTestInstructionScreen = () => {
             style={[
               styles.footerContainer,
               {
-                borderTopWidth: 1,
+                borderTopWidth: 0.5,
                 borderColor: 'white',
                 alignItems: 'flex-end',
                 paddingTop: 20,
               },
             ]}
           >
-            <TouchableOpacity
-              onPress={handleStart}
-              style={[
-                styles.enrollBtn,
-                Layout.alignItemsEnd,
-                Layout.justifyContentCenter,
-                {
-                  backgroundColor: Colors.buttonBackgroundColor,
-                  width: '25%',
-                },
-              ]}
-            >
-              <Text
+            <TouchableOpacity onPress={handleStart}>
+              <View
                 style={[
-                  Fonts.fontSizeRegular,
-                  Fonts.fontWeightLarge,
-                  { color: Colors.homeScreenSmallBtnText, margin: 10 },
+                  Layout.row,
+                  Layout.alignItemsCenter,
+                  Layout.justifyContentCenter,
+                  {
+                    backgroundColor: Colors.buttonTextColor,
+                    paddingVertical: moderateScale(10),
+                    borderRadius: moderateScale(5),
+                  },
                 ]}
               >
-                Start Practice
-              </Text>
+                <Text
+                  style={[
+                    Fonts.fontSizeExtraSmall,
+                    Fonts.fontWeightLarge,
+                    { color: Colors.homeScreenSmallBtnText },
+                  ]}
+                >
+                  Start Practice
+                </Text>
+                <Image
+                  style={{
+                    width: moderateScale(15),
+                    height: moderateScale(15),
+                    bottom: 1,
+                    marginLeft: '7%',
+                    tintColor: Colors.homeScreenSmallBtnText,
+                  }}
+                  source={Images.loginScreenImage.rightArrow}
+                  resizeMode={'contain'}
+                />
+              </View>
             </TouchableOpacity>
           </View>
         ) : (
@@ -440,7 +452,7 @@ const styles = StyleSheet.create({
   },
   enrollBtn: {
     // width: '100%',
-    height: 48,
+    height: 'auto',
     borderRadius: 10,
   },
   footerContainer: {

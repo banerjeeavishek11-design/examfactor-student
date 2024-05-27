@@ -1,14 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import {
-  View,
-  Button,
-  Modal,
-  StyleSheet,
-  TouchableOpacity,
-  Text,
-  Image,
-  ActivityIndicator,
-} from 'react-native';
+import { View, Modal, StyleSheet, TouchableOpacity, Text, ActivityIndicator } from 'react-native';
 import { Colors, Opacity } from '../../theme/Variables';
 import { useTheme } from '../../hooks';
 import AntDesign from 'react-native-vector-icons/AntDesign';
@@ -20,22 +11,24 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useDispatch, useSelector } from 'react-redux';
 import { getProductsData } from '../../services/productService';
 import { setSelectedCoupon } from '../../store/coupons';
-import { showPlan } from '../../store/allSubscriptionPlan';
+// import { showPlan } from '../../store/allSubscriptionPlan';
 import { notifyMessage } from '../../utils/error-toast-API';
 import WebEngage from 'react-native-webengage';
+import { Dimensions } from 'react-native';
 
 var webengage = new WebEngage();
 
 const MakePaymentBottomSheet = (props) => {
   const navigation = useNavigation();
+  const isTablet = Dimensions.get('window').width >= 600;
   const { setmakePaymentBottomSheetVisible, makePaymentBottomSheetVisible, keyFeature } = props;
-  const { Layout, Images, Fonts } = useTheme();
+  const { Layout, Fonts } = useTheme();
   const dispatch = useDispatch();
   const [selectedPlan, setSelectedPlan] = useState(-1);
   const [showPlanDetails, setShowPlanDetails] = useState(false);
   const [loading, setLoading] = useState(false);
   const selectedGoals = useSelector((state) => state.myGoalData.chooseMyGoalDataContainer);
-  const coupon = useSelector((state) => state.coupon.couponDetails);
+  // const coupon = useSelector((state) => state.coupon.couponDetails);
   const [planOptions, setPlansOptions] = useState([]);
   const [tableofContentsHtml, setTableofContentsHtml] = useState('');
   const htmlstyle = {
@@ -87,7 +80,6 @@ const MakePaymentBottomSheet = (props) => {
           index: 0,
           routes: [{ name: 'Login' }],
         });
-        AsyncStorage.removeItem('accessToken');
         notifyMessage('Login required');
       } else {
         notifyMessage('Something went wrong while fetching prices');
@@ -131,19 +123,31 @@ const MakePaymentBottomSheet = (props) => {
   return (
     <View style={styles.container}>
       <Modal visible={makePaymentBottomSheetVisible} animationType="slide" transparent={true}>
-        <View style={styles.modalContainer}>
+        <View style={isTablet ? styles.modalTabContainer : styles.modalContainer}>
           <View
             style={[
               styles.bottomSheetContent,
+              isTablet && {
+                height: 'auto',
+                width: '50%',
+                alignSelf: 'center',
+                justifyContent: 'center',
+                borderBottomEndRadius: 10,
+                borderBottomStartRadius: 10,
+              },
               Layout.paddingForCard,
               { backgroundColor: Colors.bottomTabBackgroundColor },
             ]}
           >
             <TouchableOpacity
               onPress={handleSlideDown}
-              style={{ position: 'absolute', top: -35, left: '98%' }}
+              style={{
+                position: 'absolute',
+                top: isTablet ? -30 : -35,
+                left: isTablet ? '112%' : '98%',
+              }}
             >
-              <AntDesign name="close" size={24} color="gray" />
+              <AntDesign name="close" size={24} color="white" />
             </TouchableOpacity>
             {loading ? (
               <View
@@ -307,6 +311,11 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'flex-end',
     backgroundColor: 'rgba(0, 0, 0, 0.9)',
+  },
+  modalTabContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    backgroundColor: 'rgba(0, 0, 0, 0.9)',
   },
   bottomSheetContent: {
     height: 600,

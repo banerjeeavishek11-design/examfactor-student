@@ -25,6 +25,7 @@ import { jwtDecode } from 'jwt-decode';
 import { getStudentDetailsById } from '../../services/getStudentDetailsService';
 import Toast from 'react-native-toast-message';
 import { toastConfig } from '../../utils/toast.config';
+import { Dimensions } from 'react-native';
 
 const storage = new MMKV();
 const SetNewPasswordBottomSheet = ({
@@ -33,6 +34,7 @@ const SetNewPasswordBottomSheet = ({
 }) => {
   const navigation = useNavigation();
   const { Layout, Fonts } = useTheme();
+  const isTablet = Dimensions.get('window').width >= 600;
   const {
     control,
     handleSubmit,
@@ -101,11 +103,20 @@ const SetNewPasswordBottomSheet = ({
         <KeyboardAvoidingView
           behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
           enabled={true}
-          style={styles.modalContainer}
+          style={isTablet ? styles.modalTabContainer : styles.modalContainer}>
         >
           <TouchableWithoutFeedback onPress={handleOutsideTap}>
             <View
-              style={[styles.bottomSheetContent, { backgroundColor: '#1C1827', padding: '4%' }]}
+              style={[
+                styles.bottomSheetContent,
+                isTablet && {
+                  height: 'auto',
+                  width: '50%',
+                  alignSelf: 'center',
+                  justifyContent: 'center',
+                  borderBottomEndRadius: 10,
+                  borderBottomStartRadius: 10,
+                }, { backgroundColor: '#1C1827', padding: '4%' }]}
             >
               <View style={styles.center}>
                 <TouchableOpacity
@@ -296,6 +307,11 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'flex-end',
     backgroundColor: 'rgba(0, 0, 0, 1)',
+  },
+  modalTabContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    backgroundColor: 'rgba(0, 0, 0, 0.9)',
   },
   bottomSheetContent: {
     borderTopLeftRadius: 24,

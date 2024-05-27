@@ -1,12 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import {
   View,
-  Button,
   Modal,
   StyleSheet,
   TouchableOpacity,
   Text,
-  Image,
   ScrollView,
   TextInput,
   KeyboardAvoidingView,
@@ -18,37 +16,30 @@ import {
 import { Colors } from '../../theme/Variables';
 import { useTheme } from '../../hooks';
 import AntDesign from 'react-native-vector-icons/AntDesign';
-import { Formik } from 'formik';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import * as Yup from 'yup';
 import { editMyProfile } from '../../services/myProfileService';
 import moment from 'moment';
-import DateTimePicker from '@react-native-community/datetimepicker';
 import DateTimePickerModal from 'react-native-modal-datetime-picker';
 import PrimaryGradient from '../LinearGradient/PrimaryGradient';
-
-const deviceHeight = Dimensions.get('window').height;
-const bottomSheetHeight = deviceHeight * 0.6;
+import { notifyMessage } from '../../utils/error-toast-API';
+import { useNavigation } from '@react-navigation/native';
 
 const EditProfileDetailsBottomSheet = (props) => {
   const {
     setShowAutoProfileBottomSheet,
     showAutoProfileBottomSheet,
     profile,
-    fetchMyProfileDetails,
+    // fetchMyProfileDetails,
     fetchCoinDetails,
   } = props;
-  const { Layout, Images, Fonts } = useTheme();
+  const isTablet = Dimensions.get('window').width >= 600;
+  const { Layout, Fonts } = useTheme();
   const [showDatePicker, setShowDatePicker] = useState(false);
   const [selectedDate, setSelectedDate] = useState('');
 
-  const handleSlideDown = () => {
-    setShowAutoProfileBottomSheet(false);
-  };
-
-  useEffect(() => {
-    console.log('first', formValues);
-  }, [formValues]);
+  // const handleSlideDown = () => {
+  //   setShowAutoProfileBottomSheet(false);
+  // };
 
   const [formValues, setFormValues] = useState({
     fullName: '',
@@ -77,19 +68,16 @@ const EditProfileDetailsBottomSheet = (props) => {
     };
     const accessToken = await AsyncStorage.getItem('accessToken');
     await editMyProfile(accessToken, dataToSend)
-      .then((res) => {
-        console.log(res.data);
+      .then(() => {
         // fetchMyProfileDetails();
       })
       .catch((error) => {
-        console.log('errorFromEditProfile', error);
-        setIsLoading(false);
+        // setIsLoading(false);
         if (error.code === 'invalid_grant') {
-          navigation.reset({
+          useNavigation.reset({
             index: 0,
             routes: [{ name: 'Login' }],
           });
-          AsyncStorage.removeItem('accessToken');
           notifyMessage('Login required');
         } else {
           notifyMessage('Something went wrong while submitting');
@@ -114,21 +102,33 @@ const EditProfileDetailsBottomSheet = (props) => {
         <KeyboardAvoidingView
           behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
           // enabled={true}
-          style={styles.modalContainer}
+          style={isTablet ? styles.modalTabContainer : styles.modalContainer}
         >
           <TouchableWithoutFeedback onPress={handleOutsideTap}>
             <View
               style={[
                 styles.bottomSheetContent,
+                isTablet && {
+                  height: 'auto',
+                  width: '50%',
+                  alignSelf: 'center',
+                  justifyContent: 'center',
+                  borderBottomEndRadius: 10,
+                  borderBottomStartRadius: 10,
+                },
                 Layout.paddingForCard,
                 { backgroundColor: Colors.bottomTabBackgroundColor },
               ]}
             >
               {/* <TouchableOpacity
               onPress={handleSlideDown}
-              style={{ position: "absolute", top: -35, left: "98%" }}
+              style={{
+                position: 'absolute',
+                top: isTablet ? -30 : -35,
+                left: isTablet ? '112%' : '98%',
+              }}
             >
-              <AntDesign name="close" size={24} color="gray" />
+              <AntDesign name="close" size={24} color="white" />
             </TouchableOpacity> */}
               <View style={styles.center}>
                 <TouchableOpacity
@@ -311,6 +311,11 @@ const styles = StyleSheet.create({
     justifyContent: 'flex-end',
     backgroundColor: 'rgba(0, 0, 0, 0.9)',
   },
+  modalTabContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    backgroundColor: 'rgba(0, 0, 0, 0.9)',
+  },
   bottomSheetContent: {
     // height: bottomSheetHeight,
     borderTopLeftRadius: 10,
@@ -346,7 +351,6 @@ const styles = StyleSheet.create({
   input: {
     borderWidth: 1,
     borderColor: '#fff',
-    borderRadius: 4,
     color: Colors.white,
     paddingHorizontal: 12,
     paddingVertical: 12,

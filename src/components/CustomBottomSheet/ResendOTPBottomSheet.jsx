@@ -1,26 +1,24 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   View,
-  Button,
   Modal,
   StyleSheet,
   TouchableOpacity,
   Text,
-  Image,
-  Alert,
   KeyboardAvoidingView,
+  Dimensions,
 } from 'react-native';
 import { Colors } from '../../theme/Variables';
 import { useTheme } from '../../hooks';
 import AntDesign from 'react-native-vector-icons/AntDesign';
-import { TextInput } from 'react-native-gesture-handler';
 import { useNavigation } from '@react-navigation/native';
 import { getOtpFromPhonenumber, getOtpVerification } from '../../services/loginService';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { notifyInfoMessage, notifyMessage } from '../../utils/error-toast-API';
+import { notifyMessage } from '../../utils/error-toast-API';
 import OTPInputView from '@twotalltotems/react-native-otp-input';
 import { toastConfig } from '../../utils/toast.config';
 import Toast from 'react-native-toast-message';
+import { Platform } from 'react-native';
 
 const ResendOTPBottomSheet = (props) => {
   const {
@@ -32,17 +30,17 @@ const ResendOTPBottomSheet = (props) => {
     getStudentSelectedGoal,
     // handleOtpValue,
   } = props;
-
+  const isTablet = Dimensions.get('window').width >= 600;
   const navigation = useNavigation();
-  const { Layout, Images, Fonts } = useTheme();
-  const pinRefs = [
-    useRef(null),
-    useRef(null),
-    useRef(null),
-    useRef(null),
-    useRef(null),
-    useRef(null),
-  ];
+  const { Layout, Fonts } = useTheme();
+  // const pinRefs = [
+  //   useRef(null),
+  //   useRef(null),
+  //   useRef(null),
+  //   useRef(null),
+  //   useRef(null),
+  //   useRef(null),
+  // ];
   const [otpValue, setOTPValue] = useState('');
   const [resendOtpCount, setResendOtpCount] = useState(0);
 
@@ -81,21 +79,18 @@ const ResendOTPBottomSheet = (props) => {
     };
     try {
       let data = await getOtpVerification(requiredBody);
-      console.log('login with phone number', data);
       await AsyncStorage.setItem('accessToken', data.data.access_token);
       await AsyncStorage.setItem('refreshToken', data.data.refresh_token);
       getStudentSelectedGoal();
       setResendOTPBottomSheetVisible(false);
       setOTPValue('');
     } catch (error) {
-      console.log('error from get OTP Verification ' + error);
       if (error?.response?.status === 401 || error.code === 'invalid_grant') {
         navigation.reset({
           index: 0,
           routes: [{ name: 'Login' }],
         });
-        AsyncStorage.removeItem('accessToken');
-        setLoading(false);
+        // setLoading(false);
         notifyMessage('Login required');
       } else {
         notifyMessage('OTP is Expired Or Invalid');
@@ -111,18 +106,15 @@ const ResendOTPBottomSheet = (props) => {
     };
     try {
       let data = await getOtpFromPhonenumber(params);
-      console.log('data from resend', data.data);
       setResendOtpCount(data.data.expires_in);
       // setIsModalVisible((prev) => !prev);
     } catch (error) {
-      console.log('error from getOTP ' + error);
       if (error?.response?.status === 401 || error.code === 'invalid_grant') {
         navigation.reset({
           index: 0,
           routes: [{ name: 'Login' }],
         });
-        AsyncStorage.removeItem('accessToken');
-        setLoading(false);
+        // setLoading(false);
         notifyMessage('Login required');
       } else {
         notifyMessage('Something went wrong while get OTP');
@@ -149,18 +141,30 @@ const ResendOTPBottomSheet = (props) => {
         <KeyboardAvoidingView
           behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
           enabled={true}
-          style={styles.modalContainer}
+          style={isTablet ? styles.modalTabContainer : styles.modalContainer}
         >
           <View
             style={[
               styles.bottomSheetContent,
+              isTablet && {
+                height: 'auto',
+                width: '50%',
+                alignSelf: 'center',
+                justifyContent: 'center',
+                borderBottomEndRadius: 10,
+                borderBottomStartRadius: 10,
+              },
               Layout.paddingForCard,
               { backgroundColor: Colors.bottomTabBackgroundColor },
             ]}
           >
             {/* <TouchableOpacity
               onPress={handleSlideDown}
-              style={{ position: "absolute", top: -35, left: "98%" }}
+              style={{
+                position: 'absolute',
+                top: isTablet ? -30 : -35,
+                left: isTablet ? '112%' : '98%',
+              }}
             >
               <AntDesign name="close" size={24} color="white" />
             </TouchableOpacity> */}
@@ -324,6 +328,11 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'flex-end',
     backgroundColor: 'rgba(0, 0, 0, 0.9)',
+  },
+  modalTabContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    backgroundColor: 'rgba(0, 0, 0, 0.9)',
   },
   bottomSheetContent: {
     borderTopLeftRadius: 10,

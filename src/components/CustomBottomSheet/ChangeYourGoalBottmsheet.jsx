@@ -11,6 +11,7 @@ import {
   ScrollView,
   ActivityIndicator,
   Alert,
+  Dimensions,
 } from 'react-native';
 import { Colors } from '../../theme/Variables';
 import { useTheme } from '../../hooks';
@@ -34,6 +35,7 @@ var webengage = new WebEngage();
 const ReferandearnBottomsheet = (props) => {
   const { setchangeYourCategoryBottomsheetVisible, changeYourCategoryBottomsheetVisible } = props;
   const { Layout, Images, Fonts } = useTheme();
+  const isTablet = Dimensions.get('window').width >= 600;
   const dispatch = useDispatch();
   const navigation = useNavigation();
   const [category, setCategory] = useState([]);
@@ -165,7 +167,7 @@ const ReferandearnBottomsheet = (props) => {
         transparent={true}
         // onRequestClose={closeBottomSheet}
       >
-        <View style={styles.modalContainer}>
+        <View style={isTablet ? styles.modalTabContainer : styles.modalContainer}>
           {/* {isLoading ? (
             <View style={styles.loader}>
               <ActivityIndicator size="large" color="white" />
@@ -174,15 +176,27 @@ const ReferandearnBottomsheet = (props) => {
           <View
             style={[
               styles.bottomSheetContent,
+              isTablet && {
+                height: 'auto',
+                width: '50%',
+                alignSelf: 'center',
+                justifyContent: 'center',
+                borderBottomEndRadius: 10,
+                borderBottomStartRadius: 10,
+              },
               Layout.paddingForCard,
               { backgroundColor: Colors.bottomTabBackgroundColor },
             ]}
           >
             <TouchableOpacity
               onPress={handleSlideDown}
-              style={{ position: 'absolute', top: -35, left: '98%' }}
+              style={{
+                position: 'absolute',
+                top: isTablet ? -30 : -35,
+                left: isTablet ? '112%' : '98%',
+              }}
             >
-              <AntDesign name="close" size={24} color="gray" />
+              <AntDesign name="close" size={24} color="white" />
             </TouchableOpacity>
             <View style={styles.center}>
               <TouchableOpacity style={styles.slideIndicator} onPress={handleSlideDown}>
@@ -306,6 +320,11 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'flex-end',
     backgroundColor: 'rgba(0, 0, 0, 0.9)',
+  },
+  modalTabContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    backgroundColor: 'rgba(0, 0, 0, 0.9)',
   },
   loader: {
     minHeight: '100%',

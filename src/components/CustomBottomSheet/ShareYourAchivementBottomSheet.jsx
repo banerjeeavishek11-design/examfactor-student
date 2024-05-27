@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { View, Modal, StyleSheet, TouchableOpacity, Text, Image, Clipboard } from 'react-native';
-import { Colors, Opacity } from '../../theme/Variables';
+import { View, Modal, StyleSheet, TouchableOpacity, Text, Image } from 'react-native';
+import { Colors } from '../../theme/Variables';
 import { useTheme } from '../../hooks';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import PrimaryGradient from '../LinearGradient/PrimaryGradient';
@@ -9,6 +9,8 @@ import { useSelector } from 'react-redux';
 import { getReferralDetails } from '../../services/studentService';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { notifyMessage } from '../../utils/error-toast-API';
+import { Dimensions } from 'react-native';
+import { useNavigation } from '@react-navigation/native';
 
 const ShareYourAchivementBottomSheet = (props) => {
   const { shareYourAchivementsBottomSheetVisible, setShareYourAchivementsBottomSheetVisible } =
@@ -19,7 +21,7 @@ const ShareYourAchivementBottomSheet = (props) => {
   const coinVal = useSelector((state) => state.coinStore.coinContainer);
   const selectedGoals = useSelector((state) => state.myGoalData.chooseMyGoalDataContainer);
   const examName = selectedGoals[0].exams[0].exam;
-
+  const isTablet = Dimensions.get('window').width >= 600;
   useEffect(() => {
     getReferralDetailsData();
   }, [shareYourAchivementsBottomSheetVisible]);
@@ -34,17 +36,13 @@ const ShareYourAchivementBottomSheet = (props) => {
     await getReferralDetails(accessToken)
       .then((res) => {
         setReferralDetails(res.data);
-        console.log('resFromReferral', res.data);
       })
       .catch((error) => {
-        console.log('errorFromFetchCoinDetails', error);
         if (error.code === 'invalid_grant') {
-          console.log('errorFromFetchCoinDetails', error);
-          navigation.reset({
+          useNavigation.reset({
             index: 0,
             routes: [{ name: 'Login' }],
           });
-          AsyncStorage.removeItem('accessToken');
           notifyMessage('Login required');
         } else {
           notifyMessage('Something went wrong while fetching coupon details');
@@ -72,19 +70,31 @@ const ShareYourAchivementBottomSheet = (props) => {
         animationType="slide"
         transparent={true}
       >
-        <View style={styles.modalContainer}>
+        <View style={isTablet ? styles.modalTabContainer : styles.modalContainer}>
           <View
             style={[
               styles.bottomSheetContent,
+              isTablet && {
+                height: 'auto',
+                width: '50%',
+                alignSelf: 'center',
+                justifyContent: 'center',
+                borderBottomEndRadius: 10,
+                borderBottomStartRadius: 10,
+              },
 
               { backgroundColor: Colors.bottomTabBackgroundColor },
             ]}
           >
             <TouchableOpacity
               onPress={handleSlideDown}
-              style={[{ position: 'absolute', top: -35, left: '92%' }]}
+              style={{
+                position: 'absolute',
+                top: isTablet ? -30 : -35,
+                left: isTablet ? '112%' : '98%',
+              }}
             >
-              <AntDesign name="close" size={24} color="gray" />
+              <AntDesign name="close" size={24} color="white" />
             </TouchableOpacity>
             <View
               style={[
@@ -309,6 +319,11 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'flex-end',
     backgroundColor: 'rgba(0, 0, 0, 1)',
+  },
+  modalTabContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    backgroundColor: 'rgba(0, 0, 0, 0.9)',
   },
   bottomSheetContent: {
     // height: 500,

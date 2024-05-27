@@ -1,5 +1,5 @@
 /* eslint-disable indent */
-import { StyleSheet, Text, View, Modal, TouchableOpacity, Image } from 'react-native';
+import { StyleSheet, Text, View, Modal, TouchableOpacity, Image, Dimensions } from 'react-native';
 import React, { useState, useEffect } from 'react';
 import { Colors } from '../../theme/Variables';
 import { useTheme } from '../../hooks';
@@ -37,7 +37,7 @@ const BookmarkAndReportBottomSheet = (props) => {
   const studentloginAlldetails = storage.getString('studentlogindetails');
   const studentAllDetails = studentloginAlldetails ? JSON.parse(studentloginAlldetails) : null;
   const { Layout, Images, Fonts } = useTheme();
-
+  const isTablet = Dimensions.get('window').width >= 600;
   const [
     assessmentGeneralInstrucitionsBottomSheetVisible,
     setAssessmentGeneralInstrucitionsBottomSheetVisible,
@@ -127,19 +127,31 @@ const BookmarkAndReportBottomSheet = (props) => {
   return (
     <View style={styles.container}>
       <Modal visible={bookmarkAndReportbottomSheet} animationType="slide" transparent={true}>
-        <View style={styles.modalContainer}>
+        <View style={isTablet ? styles.modalTabContainer : styles.modalContainer}>
           <View
             style={[
               styles.bottomSheetContent,
+              isTablet && {
+                height: 'auto',
+                width: '50%',
+                alignSelf: 'center',
+                justifyContent: 'center',
+                borderBottomEndRadius: 10,
+                borderBottomStartRadius: 10,
+              },
               Layout.paddingForCard,
               { backgroundColor: Colors.bottomTabBackgroundColor },
             ]}
           >
             <TouchableOpacity
               onPress={handleSlideDown}
-              style={{ position: 'absolute', top: -35, left: '98%' }}
+              style={{
+                position: 'absolute',
+                top: isTablet ? -30 : -35,
+                left: isTablet ? '112%' : '98%',
+              }}
             >
-              <AntDesign name="close" size={24} color="gray" />
+              <AntDesign name="close" size={24} color="white" />
             </TouchableOpacity>
             <View style={styles.center}>
               <TouchableOpacity style={styles.slideIndicator} onPress={handleSlideDown}>
@@ -299,6 +311,11 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'flex-end',
     backgroundColor: 'rgba(0, 0, 0, 0.9)',
+  },
+  modalTabContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    backgroundColor: 'rgba(0, 0, 0, 0.9)',
   },
   bottomSheetContent: {
     height: 300,

@@ -9,12 +9,14 @@ import { MMKV } from 'react-native-mmkv';
 import { getAssessmentsByAssessmentIdB2b } from '../../services/assessmentService';
 import { useRoute } from '@react-navigation/native';
 import { notifyMessage } from '../../utils/error-toast-API';
+import { moderateScale } from 'react-native-size-matters';
 
 const storage = new MMKV();
 const windowWidth = Dimensions.get('window').width;
 
 const Instructions = () => {
   const { Layout, Images, Fonts } = useTheme();
+  const isTablet = Dimensions.get('window').width >= 600;
   const route = useRoute();
   const navigation = useNavigation();
   const { assessmentId, assessmentName } = route.params;
@@ -35,6 +37,7 @@ const Instructions = () => {
     try {
       const apiParams = { assessmentId: assessmentId };
       const res = await getAssessmentsByAssessmentIdB2b(accessToken, apiParams);
+      console.log(res.data?.assessment.instructions);
       setinstructions(res.data?.assessment.instructions);
       setassessmentDetails(res?.data);
       setstudentAssessmentId(res.data.id);
@@ -113,7 +116,7 @@ const Instructions = () => {
               Fonts.fontWeightLarge,
               {
                 color: Colors.white,
-                marginTop: '5%',
+                marginTop: isTablet ? moderateScale(10) : '5%',
                 opacity: Opacity.opacity,
               },
             ]}
@@ -123,13 +126,13 @@ const Instructions = () => {
           <View
             style={[
               Layout.fullWidth,
-              Layout.paddingForCard,
+              isTablet ? Layout.paddingForFullScreenTab : Layout.paddingForCard,
               {
                 backgroundColor: Colors.CardBackgroundColor,
                 borderRadius: 12,
                 maxHeight: '80%',
                 height: 'auto',
-                marginTop: '3%',
+                marginTop: isTablet ? moderateScale(5) : '3%',
               },
             ]}
           >
@@ -275,32 +278,86 @@ const Instructions = () => {
             />
           </View>
         ) : ( */}
-        <View style={[styles.footerContainer]}>
-          {assessmentDetails && (
-            <TouchableOpacity
-              style={[
-                styles.enrollBtn,
-                Layout.alignItemsCenter,
-                Layout.justifyContentCenter,
-                { backgroundColor: Colors.buttonBackgroundColor },
-                { width: windowWidth - 32 },
-              ]}
-              onPress={goToAssessmentScreen}
-            >
-              {/* <PrimaryGradient styleProp={[styles.enrollBtn, Layout.alignItemsCenter, Layout.justifyContentCenter,]}> */}
-              <Text
+        {isTablet ? (
+          <View
+            style={[
+              styles.footerContainer,
+              {
+                borderTopWidth: 0.5,
+                borderColor: 'white',
+                alignItems: 'flex-end',
+                paddingTop: 20,
+              },
+            ]}
+          >
+            {assessmentDetails && (
+              <TouchableOpacity
+                onPress={goToAssessmentScreen}>
+                <View
+                  style={[
+                    Layout.row,
+                    Layout.alignItemsCenter,
+                    Layout.justifyContentCenter,
+                    {
+                      backgroundColor: Colors.buttonTextColor,
+                      paddingVertical: moderateScale(10),
+                      borderRadius: moderateScale(5),
+                    },
+                  ]}
+                >
+                  <Text
+                    style={[
+                      Fonts.fontSizeExtraSmall,
+                      Fonts.fontWeightLarge,
+                      { color: Colors.homeScreenSmallBtnText },
+                    ]}
+                  >
+                    START ASSESSMENT
+
+                  </Text>
+                  <Image
+                    style={{
+                      width: moderateScale(15),
+                      height: moderateScale(15),
+                      bottom: 1,
+                      marginLeft: '7%',
+                      tintColor: Colors.homeScreenSmallBtnText,
+                    }}
+                    source={Images.loginScreenImage.rightArrow}
+                    resizeMode={'contain'}
+                  />
+                </View>
+              </TouchableOpacity>
+            )}
+          </View>
+        ) : (
+          <View style={[styles.footerContainer]}>
+            {assessmentDetails && (
+              <TouchableOpacity
                 style={[
-                  Fonts.fontSizeRegular,
-                  Fonts.fontWeightLarge,
-                  { color: Colors.homeScreenSmallBtnText },
+                  styles.enrollBtn,
+                  Layout.alignItemsCenter,
+                  Layout.justifyContentCenter,
+                  { backgroundColor: Colors.buttonBackgroundColor },
+                  { width: windowWidth - 32 },
                 ]}
+                onPress={goToAssessmentScreen}
               >
-                START ASSESSMENT
-              </Text>
-              {/* </PrimaryGradient> */}
-            </TouchableOpacity>
-          )}
-        </View>
+                {/* <PrimaryGradient styleProp={[styles.enrollBtn, Layout.alignItemsCenter, Layout.justifyContentCenter,]}> */}
+                <Text
+                  style={[
+                    Fonts.fontSizeRegular,
+                    Fonts.fontWeightLarge,
+                    { color: Colors.homeScreenSmallBtnText },
+                  ]}
+                >
+                  START ASSESSMENT
+                </Text>
+                {/* </PrimaryGradient> */}
+              </TouchableOpacity>
+            )}
+          </View>
+        )}
         {/* )} */}
       </View>
     </View>

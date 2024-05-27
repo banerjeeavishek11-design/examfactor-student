@@ -3,22 +3,14 @@ import React, { useEffect, useState } from 'react';
 import { Colors, Opacity } from '../../theme/Variables';
 import { useTheme } from '../../hooks';
 import AntDesign from 'react-native-vector-icons/AntDesign';
-import {
-  getAssessmentsByAssessmentId,
-  getAssessmentsByAssessmentIdAndProductId,
-} from '../../services/assessmentService';
+import { getAssessmentsByAssessmentId } from '../../services/assessmentService';
 import { getScholarShipTestInstructionDetails } from '../../services/studentService';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import {
-  notifyMessage,
-  notifyWarningMessage,
-  notifyInfoMessage,
-} from '../../utils/error-toast-API';
+import { notifyMessage, notifyInfoMessage } from '../../utils/error-toast-API';
 import { ScrollView } from 'react-native-gesture-handler';
 
-import WebEngage from 'react-native-webengage';
-import { useDispatch } from 'react-redux';
-import { setSubjectName } from '../../store/scholarshipSubject';
+import { Dimensions } from 'react-native';
+import { useNavigation } from '@react-navigation/native';
 
 const ScholarShipTestInstructionBottomSheet = (props) => {
   const {
@@ -28,11 +20,11 @@ const ScholarShipTestInstructionBottomSheet = (props) => {
     scholarShipTestName,
   } = props;
   const { Layout, Images, Fonts } = useTheme();
-  const [isLoading, setIsLoading] = useState(false);
-  const [assessmentInstruction, setAssessmentInstruction] = useState([]);
+  const [setIsLoading] = useState(false);
+  const [setAssessmentInstruction] = useState([]);
   const [scholarShipInstructionsDetails, setScholarShipInstructionsDetails] = useState();
-  const dispatch = useDispatch();
-
+  // const dispatch = useDispatch();
+  const isTablet = Dimensions.get('window').width >= 600;
   const handleSlideDown = () => {
     setscholarShipTestInstructionBottomSheetVisible(false);
   };
@@ -56,15 +48,14 @@ const ScholarShipTestInstructionBottomSheet = (props) => {
       })
       .catch((error) => {
         if (error.code === 'invalid_grant') {
-          navigation.reset({
+          useNavigation.reset({
             index: 0,
             routes: [{ name: 'Login' }],
           });
-          AsyncStorage.removeItem('accessToken');
           notifyMessage('Login required');
         } else if (error.response.data.message === 'Assessment not found') {
           notifyInfoMessage('No Scholarship Test Present For This Subject');
-          navigation.goBack();
+          useNavigation.goBack();
         }
         setIsLoading(false);
       });
@@ -82,11 +73,10 @@ const ScholarShipTestInstructionBottomSheet = (props) => {
       })
       .catch((error) => {
         if (error?.response?.status === 401 || error.code === 'invalid_grant') {
-          navigation.reset({
+          useNavigation.reset({
             index: 0,
             routes: [{ name: 'Login' }],
           });
-          AsyncStorage.removeItem('accessToken');
           notifyMessage('Login required');
         } else {
           notifyMessage('Something went wrong while fetching instruction');
@@ -101,19 +91,31 @@ const ScholarShipTestInstructionBottomSheet = (props) => {
         animationType="slide"
         transparent={true}
       >
-        <View style={styles.modalContainer}>
+        <View style={isTablet ? styles.modalTabContainer : styles.modalContainer}>
           <View
             style={[
               styles.bottomSheetContent,
+              isTablet && {
+                height: 'auto',
+                width: '50%',
+                alignSelf: 'center',
+                justifyContent: 'center',
+                borderBottomEndRadius: 10,
+                borderBottomStartRadius: 10,
+              },
               Layout.paddingForCard,
               { backgroundColor: Colors.bottomTabBackgroundColor },
             ]}
           >
             <TouchableOpacity
               onPress={handleSlideDown}
-              style={{ position: 'absolute', top: -35, left: '98%' }}
+              style={{
+                position: 'absolute',
+                top: isTablet ? -30 : -35,
+                left: isTablet ? '112%' : '98%',
+              }}
             >
-              <AntDesign name="close" size={24} color="gray" />
+              <AntDesign name="close" size={24} color="white" />
             </TouchableOpacity>
             <View style={styles.center}>
               <TouchableOpacity style={styles.slideIndicator} onPress={handleSlideDown}>
@@ -286,6 +288,11 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'flex-end',
     backgroundColor: 'rgba(0, 0, 0, 1)',
+  },
+  modalTabContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    backgroundColor: 'rgba(0, 0, 0, 0.9)',
   },
   bottomSheetContent: {
     height: 450,

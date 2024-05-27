@@ -7,8 +7,9 @@ import {
   TextInput,
   Keyboard,
   TouchableWithoutFeedback,
-  Image,
   KeyboardAvoidingView,
+  Dimensions,
+  Platform,
 } from 'react-native';
 import React, { useState } from 'react';
 import { useTheme } from '../../hooks';
@@ -18,9 +19,9 @@ import AntDesign from 'react-native-vector-icons/AntDesign';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 
 const ForgotPasswordBottomSheet = ({ visible, closeModal }) => {
-  const { Fonts, Images, Layout } = useTheme();
+  const { Fonts, Layout } = useTheme();
   const [isChecked, setIsChecked] = useState(true);
-
+  const isTablet = Dimensions.get('window').width >= 600;
   const handleOutsideTap = () => {
     Keyboard.dismiss();
   };
@@ -35,20 +36,33 @@ const ForgotPasswordBottomSheet = ({ visible, closeModal }) => {
         <KeyboardAvoidingView
           behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
           // enabled={true}
-          style={styles.modalContainer}
+          style={isTablet ? styles.modalTabContainer : styles.modalContainer}
         >
           <TouchableWithoutFeedback onPress={handleOutsideTap}>
             <View
-              style={[styles.bottomSheetContent, { backgroundColor: '#1C1827', padding: '4%' }]}
+              style={[
+                styles.bottomSheetContent,
+                isTablet && {
+                  height: 'auto',
+                  width: '50%',
+                  alignSelf: 'center',
+                  justifyContent: 'center',
+                  borderBottomEndRadius: 10,
+                  borderBottomStartRadius: 10,
+                },
+                { backgroundColor: '#1C1827', padding: '4%' },
+              ]}
             >
               {/* <TouchableOpacity
-                onPress={closeModal}
-                style={{ position: 'absolute', top: -35, left: '98%' }}
-              >
-                <Text style={[Fonts.fontSizeRegular, { color: Colors.white }]}>
-                  X
-                </Text>
-              </TouchableOpacity> */}
+              onPress={handleSlideDown}
+              style={{
+                position: 'absolute',
+                top: isTablet ? -30 : -35,
+                left: isTablet ? '112%' : '98%',
+              }}
+            >
+              <AntDesign name="close" size={24} color="white" />
+            </TouchableOpacity> */}
               <View style={styles.center}>
                 <TouchableOpacity style={styles.slideIndicator} onPress={closeModal}>
                   <Text style={[Fonts.fontSizeRegular, { color: Colors.white }]}>-</Text>
@@ -71,7 +85,7 @@ const ForgotPasswordBottomSheet = ({ visible, closeModal }) => {
                   email: '',
                 }}
               >
-                {({ handleChange, handleSubmit, values, errors }) => {
+                {({ handleChange, values }) => {
                   return (
                     <View>
                       <View style={{ marginTop: '4%' }}>
@@ -183,6 +197,11 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'flex-end',
     backgroundColor: 'rgba(0, 0, 0, 1)',
+  },
+  modalTabContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    backgroundColor: 'rgba(0, 0, 0, 0.9)',
   },
   bottomSheetContent: {
     borderTopLeftRadius: 10,

@@ -20,6 +20,7 @@ import PrimaryGradient from '../LinearGradient/PrimaryGradient';
 import { ratingApp } from '../../services/ratingService';
 import { useNavigation } from '@react-navigation/native';
 import { MMKV } from 'react-native-mmkv';
+import { Dimensions } from 'react-native';
 
 const starRatings = [
   { id: 1, selected: false },
@@ -60,6 +61,7 @@ const ExperienceBottomSheet = (props) => {
     subjectId,
   } = props;
   const { Layout, Images, Fonts } = useTheme();
+  const isTablet = Dimensions.get('window').width >= 600;
   const [selectedRating, setSelectedRating] = useState(0);
   const [submittedRating, setSubmittedRating] = useState(0);
   console.log(submittedRating);
@@ -132,21 +134,33 @@ const ExperienceBottomSheet = (props) => {
       <Modal visible={rateUsBottomSheet} animationType="slide" transparent={true}>
         <KeyboardAvoidingView
           behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-          style={styles.modalContainer}
+          style={isTablet ? styles.modalTabContainer : styles.modalContainer}
         >
           <TouchableWithoutFeedback onPress={handleOutsideTap}>
             <View
               style={[
                 styles.bottomSheetContent,
+                isTablet && {
+                  height: 'auto',
+                  width: '50%',
+                  alignSelf: 'center',
+                  justifyContent: 'center',
+                  borderBottomEndRadius: 10,
+                  borderBottomStartRadius: 10,
+                },
                 Layout.paddingForCard,
                 { backgroundColor: Colors.bottomTabBackgroundColor },
               ]}
             >
-              {/* <TouchableOpacity
+              {/* <T<TouchableOpacity
               onPress={handleSlideDown}
-              style={{ position: "absolute", top: -35, left: "98%" }}
+              style={{
+                position: 'absolute',
+                top: isTablet ? -30 : -35,
+                left: isTablet ? '112%' : '98%',
+              }}
             >
-              <AntDesign name="close" size={24} color="gray" />
+              <AntDesign name="close" size={24} color="white" />
             </TouchableOpacity>
             <View style={styles.center}>
               <TouchableOpacity
@@ -322,6 +336,11 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'flex-end',
     backgroundColor: 'rgba(0, 0, 0, 1)',
+  },
+  modalTabContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    backgroundColor: 'rgba(0, 0, 0, 0.9)',
   },
   bottomSheetContent: {
     // height:500,

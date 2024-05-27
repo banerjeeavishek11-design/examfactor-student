@@ -14,6 +14,8 @@ const storage = new MMKV();
 // const ITEM_WIDTH = Math.round(SLIDER_WIDTH);
 const { width } = Dimensions.get('window');
 const ITEM_LENGTH = width * 0.92;
+const TAB_ITEM_LENGTH = width * 0.733;
+
 const isTablet = Dimensions.get('window').width >= 600;
 
 const SubjectPreparednessCarousel = ({ refresh, setSelectedSubjectCode }) => {
@@ -68,7 +70,9 @@ const SubjectPreparednessCarousel = ({ refresh, setSelectedSubjectCode }) => {
     }
     return temp;
   };
-
+  const renderSeparator = () => {
+    return <View style={{ width: moderateScale(4) }} />;
+  };
   return (
     <View>
       {loader ? (
@@ -91,7 +95,7 @@ const SubjectPreparednessCarousel = ({ refresh, setSelectedSubjectCode }) => {
                 <View
                   key={index}
                   style={{
-                    width: isTablet ? moderateScale(545) : ITEM_LENGTH,
+                    width: isTablet ? TAB_ITEM_LENGTH : ITEM_LENGTH,
                     justifyContent: 'center',
                     alignItems: 'center',
                   }}
@@ -104,8 +108,11 @@ const SubjectPreparednessCarousel = ({ refresh, setSelectedSubjectCode }) => {
             showsHorizontalScrollIndicator={false}
             keyExtractor={(item, i) => `${i}-${Math.random()}`}
             pagingEnabled
+            ItemSeparatorComponent={renderSeparator}
             onMomentumScrollEnd={(event) => {
-              const newIndex = Math.round(event.nativeEvent.contentOffset.x / ITEM_LENGTH);
+              const newIndex = isTablet
+                ? Math.round(event.nativeEvent.contentOffset.x / TAB_ITEM_LENGTH)
+                : Math.round(event.nativeEvent.contentOffset.x / ITEM_LENGTH);
               setSelectedIndex(newIndex);
               setSelectedSubjectCode(subjectData[newIndex]?.subjectCode);
             }}
@@ -150,7 +157,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
-    marginTop: '5%',
-    marginBottom: '10%',
+    marginTop: isTablet ? moderateScale(8) : '5%',
+    marginBottom: isTablet ? '5%' : '10%',
   },
 });
