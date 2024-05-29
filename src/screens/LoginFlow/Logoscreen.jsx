@@ -5,6 +5,8 @@ import { useTheme } from '../../hooks';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { notifyMessage } from '../../utils/error-toast-API';
 import { MMKV } from 'react-native-mmkv';
+import _package from '../../../package.json';
+import current from '../../../env.current.json';
 
 const storage = new MMKV();
 
@@ -98,6 +100,17 @@ const Logoscreen = ({ navigation }) => {
           ]}
         >
           Learner
+        </Text>
+        <Text
+          style={[
+            Fonts.fontSizeSmall,
+            Colors.buttonTextColor,
+            Fonts.fontWeightRegular,
+            Layout.textAlignCenter,
+            { color: Colors.white, marginTop: '0.5%' },
+          ]}
+        >
+          {_package.version} {current.current !== 'prod' ? ` (${current.current})` : ''}
         </Text>
       </View>
     </View>

@@ -1,9 +1,12 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { View, StyleSheet, Dimensions, Image, Text, FlatList, ImageBackground } from 'react-native';
 import { useTheme } from '../../hooks';
 import { TouchableOpacity } from 'react-native-gesture-handler';
 import { Colors } from '../../theme/Variables';
 import { AirbnbRating } from 'react-native-ratings';
+import { testimonialList } from '../../services/testimonialService';
+import { notifyMessage } from '../../utils/error-toast-API';
+import { ActivityIndicator } from 'react-native-paper';
 
 const { width } = Dimensions.get('window');
 // const SPACING = 3;
@@ -14,136 +17,168 @@ const TAB_ITEM_LENGTH = width * 0.37;
 
 const CarouselCards = () => {
   const [selectedIndex, setSelectedIndex] = React.useState(0);
-  const [subjectCarouselData /* , setSubjecCarouselData */] = useState([...carouselData]);
+  const [subjectCarouselData, setSubjecCarouselData] = useState([...carouselData]);
+  const [loading, setLoading] = useState(true);
   // const isCarousel = React.useRef(null);
   const { Layout /* , Images, Fonts */ } = useTheme();
   const isTablet = Dimensions.get('window').width >= 600;
   const totalItems = subjectCarouselData.length;
   const halfLength = Math.ceil(totalItems / 2);
 
+  useEffect(() => {
+    getCarouselList().catch(notifyMessage);
+  }, []);
+
+  const getCarouselList = async () => {
+    try {
+      setLoading(true);
+      let params = {
+        page: 0,
+        size: 10,
+        active: true,
+        categoryId: null,
+        examId: null,
+      };
+      const res = await testimonialList(null, params);
+      setSubjecCarouselData(res.data.content);
+      // console.log(res.data.content);
+    } catch (error) {
+      // notifyMessage('Something went wrong while fetching testimonials');
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
-    <View>
-      {isTablet ? (
+    <>
+      {loading ? (
+        <ActivityIndicator />
+      ) : (
         <View>
-          <FlatList
-            data={subjectCarouselData}
-            renderItem={({ item, index }) => {
-              return (
-                <View
-                  key={index}
-                  style={{
-                    width: TAB_ITEM_LENGTH,
-                  }}
-                >
-                  <CarouselCardItemForTab item={item} />
-
-                  {/* // <CarouselCardItem item={item} /> */}
-                </View>
-              );
-            }}
-            horizontal
-            showsHorizontalScrollIndicator={false}
-            keyExtractor={(item) => item.id}
-            pagingEnabled
-            onMomentumScrollEnd={(event) => {
-              const newIndex = Math.round(event.nativeEvent.contentOffset.x / TAB_ITEM_LENGTH);
-              setSelectedIndex(newIndex);
-            }}
-          />
-          <View
-            style={[
-              Layout.row,
-              Layout.alignItemsCenter,
-              Layout.justifyContentCenter,
-              styles.pagination,
-            ]}
-          >
-            {subjectCarouselData.slice(0, halfLength).map((item, index) => {
-              const pairIndex = index * 2;
-              const isPairSelected = selectedIndex === pairIndex || selectedIndex === pairIndex + 1;
-
-              // Handle the last item if the total count is odd
-              const isLastItemOdd = totalItems % 2 !== 0 && index === halfLength - 1;
-              return (
-                <View
-                  key={pairIndex}
-                  style={{
-                    width: isPairSelected ? 20 : 8,
-                    height: isPairSelected ? 10 : 8,
-                    borderRadius: isPairSelected ? 5 : 4,
-                    backgroundColor: isPairSelected ? '#FFFFFF' : 'gray',
-                    marginLeft: 5,
-                  }}
-                >
-                  {isLastItemOdd && (
+          {isTablet ? (
+            <View>
+              <FlatList
+                data={subjectCarouselData}
+                renderItem={({ item, index }) => {
+                  return (
                     <View
+                      key={index}
                       style={{
-                        width: selectedIndex === pairIndex ? 20 : 8,
-                        height: selectedIndex === pairIndex ? 10 : 8,
-                        borderRadius: selectedIndex === pairIndex ? 5 : 4,
-                        backgroundColor: selectedIndex === pairIndex ? '#FFFFFF' : 'gray',
+                        width: TAB_ITEM_LENGTH,
+                      }}
+                    >
+                      <CarouselCardItemForTab item={item} />
+
+                      {/* // <CarouselCardItem item={item} /> */}
+                    </View>
+                  );
+                }}
+                horizontal
+                showsHorizontalScrollIndicator={false}
+                keyExtractor={(item) => item.id}
+                pagingEnabled
+                onMomentumScrollEnd={(event) => {
+                  const newIndex = Math.round(event.nativeEvent.contentOffset.x / TAB_ITEM_LENGTH);
+                  setSelectedIndex(newIndex);
+                }}
+              />
+              <View
+                style={[
+                  Layout.row,
+                  Layout.alignItemsCenter,
+                  Layout.justifyContentCenter,
+                  styles.pagination,
+                ]}
+              >
+                {subjectCarouselData.slice(0, halfLength).map((item, index) => {
+                  const pairIndex = index * 2;
+                  const isPairSelected =
+                    selectedIndex === pairIndex || selectedIndex === pairIndex + 1;
+
+                  // Handle the last item if the total count is odd
+                  const isLastItemOdd = totalItems % 2 !== 0 && index === halfLength - 1;
+                  return (
+                    <View
+                      key={pairIndex}
+                      style={{
+                        width: isPairSelected ? 20 : 8,
+                        height: isPairSelected ? 10 : 8,
+                        borderRadius: isPairSelected ? 5 : 4,
+                        backgroundColor: isPairSelected ? '#FFFFFF' : 'gray',
+                        marginLeft: 5,
+                      }}
+                    >
+                      {isLastItemOdd && (
+                        <View
+                          style={{
+                            width: selectedIndex === pairIndex ? 20 : 8,
+                            height: selectedIndex === pairIndex ? 10 : 8,
+                            borderRadius: selectedIndex === pairIndex ? 5 : 4,
+                            backgroundColor: selectedIndex === pairIndex ? '#FFFFFF' : 'gray',
+                            marginLeft: 5,
+                          }}
+                        ></View>
+                      )}
+                    </View>
+                  );
+                })}
+              </View>
+            </View>
+          ) : (
+            <View>
+              <FlatList
+                data={subjectCarouselData}
+                renderItem={({ item, index }) => {
+                  return (
+                    <View
+                      key={index}
+                      style={{
+                        width: ITEM_LENGTH,
+                      }}
+                    >
+                      <CarouselCardItem item={item} />
+
+                      {/* // <CarouselCardItem item={item} /> */}
+                    </View>
+                  );
+                }}
+                horizontal
+                showsHorizontalScrollIndicator={false}
+                keyExtractor={(item) => item.id}
+                pagingEnabled
+                onMomentumScrollEnd={(event) => {
+                  const newIndex = Math.round(event.nativeEvent.contentOffset.x / ITEM_LENGTH);
+                  setSelectedIndex(newIndex);
+                }}
+              />
+              <View
+                style={[
+                  Layout.row,
+                  Layout.alignItemsCenter,
+                  Layout.justifyContentCenter,
+                  styles.pagination,
+                ]}
+              >
+                {subjectCarouselData.map((item, index) => {
+                  return (
+                    <View
+                      key={index}
+                      style={{
+                        width: selectedIndex == index ? 20 : 8,
+                        height: selectedIndex == index ? 10 : 8,
+                        borderRadius: selectedIndex == index ? 5 : 4,
+                        backgroundColor: selectedIndex == index ? '#FFFFFF' : 'gray',
                         marginLeft: 5,
                       }}
                     ></View>
-                  )}
-                </View>
-              );
-            })}
-          </View>
-        </View>
-      ) : (
-        <View>
-          <FlatList
-            data={subjectCarouselData}
-            renderItem={({ item, index }) => {
-              return (
-                <View
-                  key={index}
-                  style={{
-                    width: ITEM_LENGTH,
-                  }}
-                >
-                  <CarouselCardItem item={item} />
-
-                  {/* // <CarouselCardItem item={item} /> */}
-                </View>
-              );
-            }}
-            horizontal
-            showsHorizontalScrollIndicator={false}
-            keyExtractor={(item) => item.id}
-            pagingEnabled
-            onMomentumScrollEnd={(event) => {
-              const newIndex = Math.round(event.nativeEvent.contentOffset.x / ITEM_LENGTH);
-              setSelectedIndex(newIndex);
-            }}
-          />
-          <View
-            style={[
-              Layout.row,
-              Layout.alignItemsCenter,
-              Layout.justifyContentCenter,
-              styles.pagination,
-            ]}
-          >
-            {subjectCarouselData.map((item, index) => {
-              return (
-                <View
-                  key={index}
-                  style={{
-                    width: selectedIndex == index ? 20 : 8,
-                    height: selectedIndex == index ? 10 : 8,
-                    borderRadius: selectedIndex == index ? 5 : 4,
-                    backgroundColor: selectedIndex == index ? '#FFFFFF' : 'gray',
-                    marginLeft: 5,
-                  }}
-                ></View>
-              );
-            })}
-          </View>
+                  );
+                })}
+              </View>
+            </View>
+          )}
         </View>
       )}
-    </View>
+    </>
   );
 };
 
@@ -157,7 +192,7 @@ const CarouselCardItemForTab = ({ item }) => {
   };
   return (
     <TouchableOpacity style={styles.containerTab} activeOpacity={1} onPress={handlePress}>
-      <View style={[{ width: '100%', display: 'flex', flexDirection: 'row' }]}>
+      <View style={[{ width: '80%', display: 'flex', flexDirection: 'row' }]}>
         <Image
           source={item.profilePhoto}
           style={{ width: 56, height: 56, margin: '6%', marginRight: '3%' }}
@@ -287,16 +322,15 @@ const styles = StyleSheet.create({
   container: {
     backgroundColor: '#22222D',
     borderRadius: 16,
-    width: 400,
     shadowOpacity: 0.29,
     shadowRadius: 4.65,
     elevation: 7,
     height: 199,
+    marginRight: 2,
   },
   containerTab: {
     backgroundColor: '#22222D',
     borderRadius: 16,
-    width: 455,
     shadowOpacity: 0.29,
     shadowRadius: 4.65,
     elevation: 7,
