@@ -1,4 +1,4 @@
-import { StyleSheet, Text, View, Image, Pressable } from 'react-native';
+import { StyleSheet, Text, View, Image, Pressable, Dimensions } from 'react-native';
 import { TouchableOpacity } from 'react-native-gesture-handler';
 import React, { useState, useEffect } from 'react';
 import { Colors, Opacity } from '../../theme/Variables';
@@ -43,6 +43,8 @@ const Notification = (props) => {
   const [gradeId, setGradeId] = useState('');
   const [sectionId, setSectionId] = useState('');
   const [subjectIdIni, setSubjectIdIni] = useState('');
+
+  const isTablet = Dimensions.get('window').width >= 600;
 
   // useEffect(() => {
   //   if (selectedSubject?.subjectId)
@@ -216,7 +218,7 @@ const Notification = (props) => {
 
   return (
     <View>
-      <View style={[Layout.paddingForFullScreen]}>
+      <View style={[isTablet ? Layout.paddingForFullScreenTab : Layout.paddingForFullScreen]}>
         <View style={[Layout.rowHCenter, Layout.justifyContentBetween, Layout.display]}>
           <TouchableOpacity onPress={() => navigation.goBack()}>
             <View style={[Layout.row, Layout.alignItemsCenter, { display: 'flex' }]}>
@@ -299,8 +301,8 @@ const Notification = (props) => {
 
         <View
           style={{
-            marginTop: '4%',
-            paddingBottom: '4%',
+            marginTop: isTablet ? '2%' : '4%',
+            paddingBottom: isTablet ? 0 : '4%',
           }}
         >
           {/* <Text style={{ color: "white", fontSize: 20, textAlign: "center" }}>

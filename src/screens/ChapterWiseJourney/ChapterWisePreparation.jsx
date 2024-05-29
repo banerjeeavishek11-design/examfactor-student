@@ -1,6 +1,6 @@
 /* eslint-disable prettier/prettier */
 /* eslint-disable @typescript-eslint/no-unused-vars */
-import { StyleSheet, Text, View, Image, Pressable } from 'react-native';
+import { StyleSheet, Text, View, Image, Pressable, Dimensions } from 'react-native';
 import { TouchableOpacity } from 'react-native-gesture-handler';
 import React, { useState, useEffect, useRef } from 'react';
 import { Colors, Opacity } from '../../theme/Variables';
@@ -25,10 +25,11 @@ import { getHomeWork } from '../../services/homeWorkService';
 import { setFilterHomeWork } from '../../store/filterHomeWork';
 import { setChapterCompletedDetails } from '../../store/chapterDetailsComplete';
 import { setLoader } from '../../store/loader';
+import { moderateScale } from 'react-native-size-matters';
 
 const storage = new MMKV();
 var webengage = new WebEngage();
-
+const isTablet = Dimensions.get('window').width >= 600;
 const Tab = createMaterialTopTabNavigator();
 const S = StyleSheet.create({
   container: {
@@ -323,7 +324,7 @@ const ChapterWisePreparation = (props) => {
         <View
           style={{
             marginTop: '4%',
-            paddingBottom: '4%',
+            paddingBottom: isTablet ? moderateScale(2) : '4%',
           }}
         >
           <Searchbar

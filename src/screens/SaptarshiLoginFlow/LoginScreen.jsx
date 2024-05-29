@@ -356,7 +356,11 @@ const LoginScreen = () => {
                 >
                   <TouchableOpacity
                     onPress={handleSubmit(handleUsernameLogin)}
-                    disabled={isLoading}
+                    disabled={
+                      isLoading ||
+                      !textInputValues.userName.trim() ||
+                      !textInputValues.password.trim()
+                    }
                   >
                     <PrimaryGradient styleProp={[styles.loginButton, Layout.justifyContentCenter]}>
                       {isLoading ? (

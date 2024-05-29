@@ -470,7 +470,7 @@ const CurrentChapters = () => {
           >
             <ScrollView
               contentContainerStyle={[
-                Layout.paddingForFullScreen,
+                isTablet ? Layout.paddingForFullScreenTab : Layout.paddingForFullScreen,
                 {
                   paddingTop: '%',
                   height: currentChapterArray?.length ? 'auto' : '100%',

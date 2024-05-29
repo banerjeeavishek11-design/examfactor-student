@@ -1,4 +1,11 @@
-import { ActivityIndicator, ScrollView, Text, TouchableOpacity, View } from 'react-native';
+import {
+  ActivityIndicator,
+  Dimensions,
+  ScrollView,
+  Text,
+  TouchableOpacity,
+  View,
+} from 'react-native';
 import React, { useEffect, useState } from 'react';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import { useTheme } from '../../hooks';
@@ -8,6 +15,8 @@ import { useSelector } from 'react-redux';
 
 const ToDoTab = () => {
   const navigation = useNavigation();
+
+  const isTablet = Dimensions.get('window').width >= 600;
 
   const { Layout, Fonts } = useTheme();
   const [chapterList, setChapterList] = useState([]);
@@ -86,12 +95,12 @@ const ToDoTab = () => {
                   key={chap?.displaySeq}
                   style={[
                     Layout.fullWidth,
-                    Layout.paddingForCard,
+                    isTablet ? Layout.paddingForFullScreenTab : Layout.paddingForCard,
                     {
                       height: 'auto',
                       borderRadius: 4,
                       backgroundColor: Colors.CardBackgroundColor,
-                      marginTop: '2%',
+                      marginTop: isTablet ? 0 : '2%',
                       paddingBottom: '4%',
                       marginBottom: '1%',
                       // backgroundColor:'red'

@@ -1,4 +1,4 @@
-import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Dimensions, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import React, { useEffect, useState } from 'react';
 import { useTheme } from '../../hooks';
 import AntDesign from 'react-native-vector-icons/AntDesign';
@@ -17,6 +17,8 @@ const NotificationToDoTab = () => {
   const [earlierData, setEarlierData] = useState([]);
 
   const navigation = useNavigation();
+
+  const isTablet = Dimensions.get('window').width >= 600;
 
   const chapterToDoData = useSelector((state) => {
     return state?.notiChapterDetailsToDoSlice?.notiChapterDetailsToDo;
@@ -115,7 +117,12 @@ const NotificationToDoTab = () => {
   };
 
   return (
-    <View style={[Layout.paddingForFullScreen, { paddingTop: '0%' }]}>
+    <View
+      style={[
+        isTablet ? Layout.paddingForFullScreenTab : Layout.paddingForFullScreen,
+        { paddingTop: '0%' },
+      ]}
+    >
       <ScrollView showsVerticalScrollIndicator={false}>
         {loading ? (
           <View
@@ -537,7 +544,7 @@ const NotificationToDoTab = () => {
             )}
 
             {earlierData?.length > 0 && (
-              <View style={{ marginTop: '2%' }}>
+              <View style={{ marginTop: isTablet ? 0 : '2%' }}>
                 <Text
                   style={[
                     Fonts.fontSizeTiny,
@@ -554,11 +561,11 @@ const NotificationToDoTab = () => {
                       key={ele?.displaySeq}
                       style={[
                         Layout.fullWidth,
-                        Layout.paddingForCard,
+                        isTablet ? Layout.paddingForFullScreenTab : Layout.paddingForCard,
                         {
                           borderRadius: 4,
                           backgroundColor: Colors.CardBackgroundColor,
-                          marginTop: '5%',
+                          marginTop: isTablet ? '2%' : '5%',
                         },
                       ]}
                     >

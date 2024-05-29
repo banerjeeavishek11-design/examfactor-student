@@ -1,4 +1,4 @@
-import { StyleSheet, Text, View, Image, TouchableOpacity } from 'react-native';
+import { StyleSheet, Text, View, Image, TouchableOpacity, Dimensions } from 'react-native';
 import React, { useEffect } from 'react';
 import { useTheme } from '../../hooks';
 import { Colors } from '../../theme/Variables';
@@ -21,6 +21,7 @@ const mathjaxStyles = {
 
 const RadioOptions = ({ options, setOptions, isSubmitted }) => {
   const { Layout, Images, Fonts } = useTheme();
+  const isTablet = Dimensions.get('window').width >= 600;
 
   useEffect(() => {
     console.log('options', options);
@@ -73,7 +74,7 @@ const RadioOptions = ({ options, setOptions, isSubmitted }) => {
   };
 
   return (
-    <View>
+    <View style={isTablet && styles.tabStyle}>
       {options.map((ans) => {
         return (
           <View key={ans.id}>
@@ -87,6 +88,7 @@ const RadioOptions = ({ options, setOptions, isSubmitted }) => {
                   styles.SectionStyle,
                   {
                     borderColor: ans.borderColor,
+                    width: isTablet ? Dimensions.get('window').width / 2.5 : '100%',
                   },
                 ]}
               >
@@ -166,7 +168,6 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     borderWidth: 1,
-    width: '100%',
     height: 'auto',
     minHeight: 50,
     borderRadius: 10,
@@ -178,5 +179,11 @@ const styles = StyleSheet.create({
   imageStyle: {
     width: 25,
     height: 25,
+  },
+  tabStyle: {
+    flex: 1,
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'space-around',
   },
 });

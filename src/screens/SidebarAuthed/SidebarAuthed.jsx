@@ -87,7 +87,8 @@ const SidebarUnAuthed = (props) => {
   // }, [isDrawerOpen]);
 
   const closeDrawer = () => {
-    navigation.dispatch(DrawerActions.closeDrawer());
+    // navigation.dispatch(DrawerActions.closeDrawer());
+    navigation.goBack();
   };
 
   const goToProfileDetailsScreen = () => {
@@ -244,9 +245,9 @@ const SidebarUnAuthed = (props) => {
     fetchData().catch(notifyMessage);
   }, []);
 
-  const openMakePaymentBottomSheet = () => {
-    setselectOptionBeforeMakePaymentBottomSheetVisibleVisible(true);
-  };
+  // const openMakePaymentBottomSheet = () => {
+  //   setselectOptionBeforeMakePaymentBottomSheetVisibleVisible(true);
+  // };
 
   const openTermsAndCondition = () => {
     Linking.openURL('https://www.examfactor.com/terms-and-conditions/').catch(notifyMessage);

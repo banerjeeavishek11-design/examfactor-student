@@ -1,5 +1,6 @@
 import {
   ActivityIndicator,
+  Dimensions,
   ScrollView,
   StyleSheet,
   Text,
@@ -23,6 +24,8 @@ const NotificationCompletedTab = () => {
   const [todayData, setTodayData] = useState([]);
   const [earlierData, setTomorrowData] = useState([]);
   const [allData, setAllData] = useState([]);
+
+  const isTablet = Dimensions.get('window').width >= 600;
 
   const navigation = useNavigation();
 
@@ -103,7 +106,12 @@ const NotificationCompletedTab = () => {
   }, [chapterToDoData, notiFilterHomeWorkData]);
 
   return (
-    <View style={[Layout.paddingForFullScreen, { paddingTop: '0%' }]}>
+    <View
+      style={[
+        isTablet ? Layout.paddingForFullScreenTab : Layout.paddingForFullScreen,
+        { paddingTop: '0%' },
+      ]}
+    >
       <ScrollView showsVerticalScrollIndicator={false}>
         {loading ? (
           <ActivityIndicator
@@ -205,14 +213,14 @@ const NotificationCompletedTab = () => {
                         key={index}
                         style={[
                           Layout.fullWidth,
-                          Layout.paddingForCard,
+                          isTablet ? Layout.paddingForFullScreenTab : Layout.paddingForCard,
                           Layout.rowHCenter,
                           Layout.justifyContentBetween,
                           {
                             backgroundColor: Colors.CardBackgroundColor,
                             borderRadius: 14,
-                            marginTop: '3%',
-                            marginBottom: '2%',
+                            marginTop: isTablet ? '2%' : '3%',
+                            marginBottom: isTablet ? 0 : '2%',
                             paddingRight: '2%',
                           },
                         ]}
