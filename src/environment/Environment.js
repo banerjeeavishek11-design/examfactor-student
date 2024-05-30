@@ -53,3 +53,4 @@ export const rootApiUrl = env.ROOT_API_URL;
 export const loginService = `${rootApiUrl}/auth-service`;
 export const studentService = `${rootApiUrl}/b2b-student-service`;
 export const masterDataService = `${rootApiUrl}/master-data-service`;
+export const faqService = `${rootApiUrl}/faq-service`;

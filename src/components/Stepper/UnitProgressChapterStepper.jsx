@@ -69,7 +69,7 @@ const ChapterStepper = ({ list, handlePress }) => {
           style={[
             {
               display: 'flex',
-              // backgroundColor: selectedId === ele.id ? '#445356' : null,
+              backgroundColor: selectedId === ele.id ? 'rgba(39, 212, 250, 0.06)' : null,
             },
             Layout.row,
             Layout.justifyContentBetween,
@@ -136,13 +136,14 @@ const ChapterStepper = ({ list, handlePress }) => {
               </View>
             </View>
 
-            <View style={{ alignItems: 'center', top: '-12%' }}>
+            <View style={{ alignItems: 'center', top: isTablet ? '-35' : '-15%' }}>
               <Pressable style={{ marginLeft: '10%' }} onPress={() => handleChapterPress(ele.id)}>
                 <Text
                   style={[
                     Fonts.fontSizeTiny,
                     Fonts.fontWeightLarge,
                     {
+                      opacity: 0.7,
                       color:
                         ele.completedStatus === 1
                           ? '#3DD598'
@@ -155,7 +156,7 @@ const ChapterStepper = ({ list, handlePress }) => {
                 >
                   {ele?.name}
                 </Text>
-                {ele?.description ? (
+                {ele?.description && selectedId === ele.id ? (
                   <Text
                     numberOfLines={1}
                     style={[
@@ -172,7 +173,7 @@ const ChapterStepper = ({ list, handlePress }) => {
               </Pressable>
             </View>
           </View>
-          <View style={{ paddingRight: '4%', top: '-9%' }}>
+          <View style={{ paddingRight: '4%', top: isTablet ? '-36' : '-9%' }}>
             <TouchableOpacity
               // disabled={isTablet}
               onPress={() => buttonClick(ele.name, ele.id)}

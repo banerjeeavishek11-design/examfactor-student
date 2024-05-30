@@ -65,15 +65,15 @@ const NeoJourney = () => {
   useEffect(() => {
     const studentloginAlldetails = storage.getString('studentlogindetails');
     const studentAllDetails = studentloginAlldetails ? JSON.parse(studentloginAlldetails) : {};
-    const gradeId = studentAllDetails.gradeId;
-    const sectionId = studentAllDetails.partnerSectionId;
-    const categoryId = studentAllDetails.categoryId;
-    const subjectList = studentAllDetails.subjectList.sort((a, b) => a.displaySeq - b.displaySeq);
+    const gradeId = studentAllDetails?.gradeId || 0;
+    const sectionId = studentAllDetails?.partnerSectionId || 0;
+    const categoryId = studentAllDetails?.categoryId || 0;
+    const subjectList = studentAllDetails?.subjectList?.sort((a, b) => a.displaySeq - b.displaySeq);
 
     setGradeId(gradeId);
     setSectionId(sectionId);
     setSubjectList(subjectList);
-    setSelectedSubject(subjectList[0].subjectId);
+    setSelectedSubject(subjectList[0]?.subjectId);
   }, []);
 
   useFocusEffect(
@@ -326,6 +326,8 @@ const NeoJourney = () => {
     }
   };
 
+
+
   return (
     <View style={[Layout.container]}>
       <View style={{ backgroundColor: '#0D0D1B' }}>
@@ -430,15 +432,15 @@ const NeoJourney = () => {
           <ActivityIndicator size="large" color={Colors.buttonBackgroundColor} />
         </View>
       ) : filteredUnits == null || filteredUnits.length === 0 ? (
-        <View style={{ flex: 1, alignItems: 'center' }}>
+        <View style={{ flex: 1, alignItems: 'center',justifyContent:'center' }}>
           <Text
             style={[
               Fonts.fontSizeTiny,
               Fonts.fontWeightLarge,
-              { color: 'white', marginTop: '55%' },
+              { color: 'white', },
             ]}
           >
-            Data Not Available
+            No Data Available
           </Text>
         </View>
       ) : (
@@ -663,7 +665,7 @@ const NeoJourney = () => {
                   ]}>
                   <View>
                     <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge, { color: Colors.white }]}>
-                      Ch {selectedChapter?.displaySeq}:{selectedChapter.displayNames[0].name}
+                      Ch {selectedChapter?.displaySeq}:{selectedChapter.displayNames[0].name} 
                     </Text>
                   </View>
                   <View

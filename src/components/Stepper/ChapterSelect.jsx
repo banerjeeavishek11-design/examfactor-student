@@ -3,6 +3,7 @@ import React from 'react';
 import { useTheme } from '../../hooks';
 import { Colors } from '../../theme/Variables';
 import { TouchableOpacity } from 'react-native-gesture-handler';
+import AntDesign from 'react-native-vector-icons/AntDesign';
 
 const ChapterSelect = ({ isStarted, isCompleted, reverse, name }) => {
   const { Images, Fonts } = useTheme();
@@ -21,17 +22,26 @@ const ChapterSelect = ({ isStarted, isCompleted, reverse, name }) => {
         style={[
           styles.chapter,
           {
-            transform: [{ translateX: -75 }],
+            transform: [{ translateX: -85 }],
           },
         ]}
       >
-        <TouchableOpacity disabled={true} style={{}} onPress={() => buttonClick()}>
+        <TouchableOpacity
+          disabled={true}
+          style={{
+            flexDirection: 'row',
+            alignItems: 'center',
+            justifyContent: 'space-around',
+            right: 10,
+          }}
+          onPress={() => buttonClick()}
+        >
           <Text
             style={[
               Fonts.fontSizeSmall,
               {
                 width: 70,
-                paddingRight: 15,
+                paddingRight: 2,
                 color: getColor(),
                 textAlign: 'right',
               },
@@ -40,6 +50,7 @@ const ChapterSelect = ({ isStarted, isCompleted, reverse, name }) => {
           >
             {name}
           </Text>
+          <AntDesign name="right" color={'white'} size={10} style={{ opacity: 0.7 }} />
         </TouchableOpacity>
         <Image
           style={[styles.image]}
@@ -67,13 +78,22 @@ const ChapterSelect = ({ isStarted, isCompleted, reverse, name }) => {
           }
           resizeMode={'contain'}
         />
-        <TouchableOpacity disabled={true} onPress={() => buttonClick()}>
+        <TouchableOpacity
+          disabled={true}
+          onPress={() => buttonClick()}
+          style={{
+            flexDirection: 'row',
+            alignItems: 'center',
+            justifyContent: 'space-around',
+            left: 10,
+          }}
+        >
           <Text
             style={[
               Fonts.fontSizeSmall,
               {
                 width: 70,
-                paddingLeft: 15,
+                paddingLeft: 3,
                 color: getColor(),
               },
             ]}
@@ -81,6 +101,7 @@ const ChapterSelect = ({ isStarted, isCompleted, reverse, name }) => {
           >
             {name}
           </Text>
+          <AntDesign name="right" color={'white'} size={10} style={{ opacity: 0.7 }} />
         </TouchableOpacity>
       </View>
     );

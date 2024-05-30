@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { StyleSheet, Text, View, Image, TouchableOpacity } from 'react-native';
+import { StyleSheet, Text, View, Image, TouchableOpacity, Dimensions } from 'react-native';
 import React, { useEffect } from 'react';
 import { useTheme } from '../../hooks';
 import { Colors, Opacity } from '../../theme/Variables';
@@ -9,6 +9,7 @@ import { ScrollView } from 'react-native-gesture-handler';
 import { useNavigation, useRoute } from '@react-navigation/native';
 import { summaryReport } from '../../services/practiceService';
 import { notifyMessage } from '../../utils/error-toast-API';
+import { moderateScale } from 'react-native-size-matters';
 
 const FinishNEOTestSuccess = () => {
   const { Images, Fonts, Layout } = useTheme();
@@ -20,22 +21,17 @@ const FinishNEOTestSuccess = () => {
   const [subjectWiseSubTopicInfos, setsubjectWiseSubTopicInfos] = useState([]);
   const [diagnosticStrongAreaCount, setdiagnosticStrongAreaCount] = useState(0);
   const [diagnosticWeakAreaCount, setdiagnosticWeakAreaCount] = useState(0);
+  const [yourCurrentProgressdata, setyourCurrentProgressdata] = useState([]);
 
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const { sectionId, subjectId, chapterId, subjectName, gradeId } = route.params;
+  const isTablet = Dimensions.get('window').width >= 600;
 
-  /* console.log('::: Finish BS - Received params ::: ', {
-    subjectId,
-    chapterId,
-    sectionId,
-    gradeId,
-    subjectName,
-  }); */
 
   useEffect(() => {
-    // console.log('props', { sectionId, subjectId, chapterId });
     summaryReport(subjectId, gradeId)
       .then((res) => {
+        setyourCurrentProgressdata(res.data[0].chaptersStatusInfo);
         const resp = res.data.filter((dt) => dt.subjectCode === subjectId);
         const obj = resp[0] || {};
 
@@ -95,12 +91,12 @@ const FinishNEOTestSuccess = () => {
               style={[
                 Fonts.fontSizeLarge,
                 Fonts.fontSizeExtraSmall,
-                { color: Colors.white, marginTop: '5%' },
+                { color: Colors.white, marginTop: isTablet ? moderateScale(15) : '5%' },
               ]}
             >
               {subjectName}
             </Text>
-            <View style={{ marginTop: '3%' }}>
+            <View style={{ marginTop: isTablet ? moderateScale(5) : '3%' }}>
               <Concentrix scorePercentage={Math.round(previousAchievableScore)} />
             </View>
             <Progressbar percentage={Math.round(completionPercentage)} />
@@ -113,7 +109,7 @@ const FinishNEOTestSuccess = () => {
               {
                 color: Colors.white,
                 opacity: Opacity.opacity,
-                marginTop: '5%',
+                marginTop: isTablet ? moderateScale(15) : '5%',
               },
             ]}
           >
@@ -122,7 +118,7 @@ const FinishNEOTestSuccess = () => {
           <View
             style={[
               Layout.fullWidth,
-              Layout.paddingForCard,
+              isTablet ? Layout.paddingForFullScreenTab : Layout.paddingForCard,
               Layout.autoHeight,
               {
                 backgroundColor: Colors.CardBackgroundColor,
@@ -137,7 +133,7 @@ const FinishNEOTestSuccess = () => {
                 Layout.row,
                 Layout.justifyContentBetween,
                 Layout.alignItemsCenter,
-                { marginTop: '4%' },
+                { marginTop: isTablet ? moderateScale(5) : '4%' },
               ]}
             >
               <Text
@@ -153,14 +149,14 @@ const FinishNEOTestSuccess = () => {
                 {diagnosticWeakAreaCount}
               </Text>
             </View>
-            <Divider style={{ marginTop: '4%' }} />
+            <Divider style={{ marginTop: isTablet ? moderateScale(10) : '4%' }} />
             <View
               style={[
                 Layout.display,
                 Layout.row,
                 Layout.justifyContentBetween,
                 Layout.alignItemsCenter,
-                { marginTop: '4%' },
+                { marginTop: isTablet ? moderateScale(10) : '4%' },
               ]}
             >
               <Text
@@ -191,7 +187,7 @@ const FinishNEOTestSuccess = () => {
               Layout.row,
               Layout.alignItemsCenter,
               Layout.justifyContentBetween,
-              { marginTop: '10%' },
+              { marginTop: isTablet ? moderateScale(10) : '10%' },
             ]}
           >
             <TouchableOpacity
@@ -222,7 +218,16 @@ const FinishNEOTestSuccess = () => {
                 Layout.justifyContentCenter,
                 { backgroundColor: Colors.buttonBackgroundColor },
               ]}
-              onPress={() => navigation.navigate('ChapterWisePreparation')}
+              onPress={() => {
+                if (yourCurrentProgressdata) {
+                  navigation.navigate('YourCurrentProgress', {
+                    yourCurrentProgressdata,
+                    subjectWiseSubTopicInfos,
+                  });
+                } else {
+                  notifyMessage('Notification', 'Your current progress data not found');
+                }
+              }}
             >
               <Text
                 style={[
@@ -231,7 +236,7 @@ const FinishNEOTestSuccess = () => {
                   { marginLeft: '6%', color: '#31313F' },
                 ]}
               >
-                See Chapter-Wise
+                Check Your Progress
               </Text>
             </TouchableOpacity>
           </View>

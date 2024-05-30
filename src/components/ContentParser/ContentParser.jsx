@@ -76,7 +76,6 @@ const ContentParser = ({ content }) => {
       }
     });
 
-    console.log('temp', temp);
     setParsed(temp);
   };
 

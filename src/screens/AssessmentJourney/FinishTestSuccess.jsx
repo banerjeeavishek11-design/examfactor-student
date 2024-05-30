@@ -5,6 +5,7 @@ import {
   Image,
   useWindowDimensions,
   ActivityIndicator,
+  Dimensions,
 } from 'react-native';
 import React, { useState, useEffect } from 'react';
 import { useTheme } from '../../hooks';
@@ -14,6 +15,7 @@ import { Divider } from 'react-native-paper';
 import { TouchableOpacity } from 'react-native-gesture-handler';
 import { useSelector } from 'react-redux';
 import { notifyMessage } from '../../utils/error-toast-API';
+import { moderateScale } from 'react-native-size-matters';
 
 const FinishTestSuccess = () => {
   const { Images, Fonts, Layout } = useTheme();
@@ -21,6 +23,7 @@ const FinishTestSuccess = () => {
   const [isLoading, setIsLoading] = useState(true);
   const navigation = useNavigation();
   const { totalTime } = useRoute().params;
+  const isTablet = Dimensions.get('window').width >= 600;
 
   useEffect(() => {
     setTimeout(() => {
@@ -70,13 +73,18 @@ const FinishTestSuccess = () => {
         <View style={[Layout.paddingForFullScreen, { flex: 1 }]}>
           <View style={[Layout.alignItemsCenter]}>
             <Image
-              style={[{ width: 80, height: 80, marginTop: '20%' }]}
+              style={[{ width: 80, height: 80, marginTop: isTablet ? moderateScale(10) : '20%' }]}
               source={Images.assessment.finishTestTick}
               resizeMode={'contain'}
             />
           </View>
           <View style={[Layout.alignItemsCenter]}>
-            <View style={[Layout.alignItemsCenter, { width: '60%', marginTop: '5%' }]}>
+            <View
+              style={[
+                Layout.alignItemsCenter,
+                { width: '60%', marginTop: isTablet ? moderateScale(10) : '5%' },
+              ]}
+            >
               <Text
                 style={[
                   Fonts.fontSizeExtraSmall,
@@ -103,7 +111,7 @@ const FinishTestSuccess = () => {
           <View
             style={[
               Layout.fullWidth,
-              Layout.paddingForCard,
+              isTablet ? Layout.paddingForFullScreenTab : Layout.paddingForCard,
               Layout.autoHeight,
               {
                 backgroundColor: Colors.CardBackgroundColor,
@@ -228,7 +236,7 @@ const FinishTestSuccess = () => {
                   styles.previousAndNextBtn,
                   {
                     backgroundColor: Colors.categoryScreenbuttonBackgroundColor,
-                    width: width / 2 - 30,
+                    width: isTablet ? width / 2 - moderateScale(50) : width / 2 - 30,
                   },
                 ]}
                 onPress={
@@ -255,7 +263,7 @@ const FinishTestSuccess = () => {
                   styles.previousAndNextBtn,
                   {
                     backgroundColor: Colors.buttonBackgroundColor,
-                    width: width / 2 - 30,
+                    width: isTablet ? width / 2 - moderateScale(50) : width / 2 - 30,
                   },
                 ]}
                 onPress={goToViewReportScreen}

@@ -59,8 +59,16 @@ const ScholarShipTestInstructionScreen = () => {
   return (
     <View style={styles.container}>
       <StatusBar backgroundColor="#0D0D1B" barStyle="light-content" />
-      <View style={[{ display: 'flex', flex: 1 }]}>
-        <View style={[Layout.paddingForFullScreen]}>
+      <View style={[{ display: 'flex', flex: 1, alignItems: 'center' }]}>
+        <View
+          style={[
+            Layout.paddingForFullScreen,
+            isTablet && {
+              width: '80%',
+              paddingTop: moderateScale(10),
+            },
+          ]}
+        >
           <View style={[Layout.rowHCenter, Layout.justifyContentBetween, Layout.display]}>
             <TouchableOpacity onPress={() => navigation.goBack()}>
               <View style={[Layout.row, Layout.alignItemsCenter, { display: 'flex' }]}>
@@ -246,6 +254,7 @@ const ScholarShipTestInstructionScreen = () => {
                 justifyContent: 'space-between',
                 flexDirection: 'row',
                 marginTop: '10%',
+                padding: '2%',
               }}
             >
               <Image
@@ -454,6 +463,18 @@ const styles = StyleSheet.create({
     // width: '100%',
     height: 'auto',
     borderRadius: 10,
+    padding: '4%',
+  },
+  footerContainerTab: {
+    position: 'absolute',
+    bottom: 0,
+    left: 0,
+    right: 0,
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingLeft: '2%',
+    paddingRight: '2%',
+    paddingBottom: '3%',
   },
   footerContainer: {
     position: 'absolute',

@@ -14,6 +14,7 @@ import AntDesign from 'react-native-vector-icons/AntDesign';
 import { Divider } from 'react-native-paper';
 import { PrimaryGradient } from '../../components';
 import { Dimensions } from 'react-native';
+import { moderateScale } from 'react-native-size-matters';
 
 const FinishAssessmentBottomSheet = (props) => {
   const {
@@ -81,7 +82,7 @@ const FinishAssessmentBottomSheet = (props) => {
                 <AntDesign name="minus" size={24} color="#2F2B3A" />
               </TouchableOpacity>
             </View>
-            <View style={{ marginTop: '5%' }}>
+            <View style={{ marginTop: isTablet ? moderateScale(8) : '5%' }}>
               <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge, { color: Colors.white }]}>
                 Do you want to submit?
               </Text>
@@ -311,7 +312,15 @@ const FinishAssessmentBottomSheet = (props) => {
                 {/* <ActivityIndicator size="large" color="white" /> */}
               </View>
             ) : (
-              <View style={{ flex: 1, justifyContent: 'flex-end' }}>
+              <View
+                style={{
+                  // flex: 1,
+                  justifyContent: 'flex-end',
+                  marginBottom: isTablet ? moderateScale(10) : 0,
+                  marginTop: isTablet ? moderateScale(1) : 25,
+                  height: isTablet ? moderateScale(50) : 'auto',
+                }}
+              >
                 <TouchableOpacity
                   onPress={() => {
                     setSubmittedManually(true);

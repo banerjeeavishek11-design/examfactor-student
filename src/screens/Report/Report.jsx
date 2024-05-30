@@ -296,7 +296,7 @@ const Report = () => {
                             { color: Colors.white },
                           ]}
                         >
-                          {reportDetailsData?.score || ''}/{reportDetailsData?.fullMark || ''}
+                          {`${Math.max(reportDetailsData?.score || 0, 0)}/${reportDetailsData?.fullMark || ''}`}
                         </Text>
                       </View>
                     </View>
@@ -339,7 +339,7 @@ const Report = () => {
                             { color: Colors.white },
                           ]}
                         >
-                          {reportDetailsData?.accuracy || ''}%
+                          {reportDetailsData?.accuracy || '0'}%
                         </Text>
                       </View>
                     </View>
@@ -388,7 +388,7 @@ const Report = () => {
                             { color: Colors.white },
                           ]}
                         >
-                          {reportDetailsData?.percentage || ''}%
+                          {`${Math.max(reportDetailsData?.percentage || 0, 0)}%`}
                         </Text>
                       </View>
                     </View>
@@ -534,7 +534,7 @@ const Report = () => {
                             { color: Colors.white },
                           ]}
                         >
-                          {reportDetailsData?.score || ''}/{reportDetailsData?.fullMark || ''}
+                          {`${Math.max(reportDetailsData?.score || 0, 0)}/${reportDetailsData?.fullMark || ''}`}
                         </Text>
                       </View>
                     </View>
@@ -577,7 +577,7 @@ const Report = () => {
                             { color: Colors.white },
                           ]}
                         >
-                          {reportDetailsData?.accuracy || ''}%
+                          {reportDetailsData?.accuracy || '0'}%
                         </Text>
                       </View>
                     </View>
@@ -626,7 +626,7 @@ const Report = () => {
                             { color: Colors.white },
                           ]}
                         >
-                          {reportDetailsData?.percentage || ''}%
+                          {`${Math.max(reportDetailsData?.percentage || 0, 0)}%`}
                         </Text>
                       </View>
                     </View>

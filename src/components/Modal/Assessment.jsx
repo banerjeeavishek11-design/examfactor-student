@@ -1,5 +1,14 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
-import { StyleSheet, Text, View, TouchableOpacity, Image, BackHandler } from 'react-native';
+import {
+  StyleSheet,
+  Text,
+  View,
+  TouchableOpacity,
+  Image,
+  BackHandler,
+  Dimensions,
+  ActivityIndicator,
+} from 'react-native';
 import React, { useState, useEffect } from 'react';
 import { useTheme } from '../../hooks';
 import { Colors, Opacity } from '../../theme/Variables';
@@ -22,6 +31,7 @@ import { notifyMessage } from '../../utils/error-toast-API';
 import { MMKV } from 'react-native-mmkv';
 import { storeAssessmentSubmitData } from '../../store/assessmentSubmitData';
 import { useDispatch } from 'react-redux';
+import { moderateScale } from 'react-native-size-matters';
 
 const storage = new MMKV();
 
@@ -34,6 +44,7 @@ const Assessment = () => {
   const { /* Images, */ Fonts, Layout } = useTheme();
   const navigation = useNavigation();
   const route = useRoute();
+  const isTablet = Dimensions.get('window').width >= 600;
   const {
     assessmentDetails,
     assessmentId,
@@ -348,11 +359,11 @@ const Assessment = () => {
   };
 
   const renderOption = (optionContent) => {
-    const content = optionContent?.map((val) => {
+    const content = optionContent?.map((val, index) => {
       if (val?.contentType === 'IMAGE') {
         return (
           <Image
-            key={val.data}
+            key={`image-${index}`}
             source={{
               uri: val.data,
             }}
@@ -369,7 +380,7 @@ const Assessment = () => {
       } else if (val?.contentType === 'TEXT') {
         return (
           <MathJax
-            key={val.data}
+            key={`text-${index}`}
             mathJaxOptions={mmlOptions}
             html={`<div>${val.data}</div>`}
             style={[mathjaxStyles.mathjaxContainer]}
@@ -380,205 +391,234 @@ const Assessment = () => {
 
     return content;
   };
+
   return (
     <View style={styles.container}>
-      {/* {isLoading ? (
+      {isLoading ? (
         <View style={styles.loader}>
-          <ActivityIndicator
-            size="large"
-            color={Colors.buttonBackgroundColor}
-          />
+          <ActivityIndicator size="large" color={Colors.buttonBackgroundColor} />
         </View>
-      ) : ( */}
-      <>
+      ) : (
         <View
-          style={[
-            Layout.rowReverse,
-            Layout.justifyContentBetween,
-            Layout.alignItemsCenter,
-            Layout.paddingForFullScreen,
-            { paddingBottom: 0 },
-          ]}
+          style={
+            isTablet && {
+              width: '80%',
+              alignSelf: 'center',
+            }
+          }
         >
-          {/* <Cross
+          <View
+            style={[
+              Layout.rowReverse,
+              Layout.justifyContentBetween,
+              Layout.alignItemsCenter,
+              Layout.paddingForFullScreen,
+              { paddingBottom: 0 },
+              isTablet && {
+                paddingTop: '2%',
+              },
+            ]}
+          >
+            {/* <Cross
               name="close"
               color={"gray"}
               size={28}
               onPress={goToInstructionsScreen}
             /> */}
-          <View
-            style={[
-              Layout.alignItemsCenter,
-              Layout.justifyContentBetween,
-              Layout.row,
-              {
-                width: '57%',
-                height: 'auto',
-                backgroundColor: Colors.categoryScreenbuttonBackgroundColor,
-                borderRadius: 16,
-                padding: 8,
-              },
-            ]}
-          >
-            {assessmentInstruction && assessmentInstruction.length ? (
-              <Timer
-                totalDuration={assessmentInstruction[activeIndex]?.timeDuration}
-                goToFinishTestSuccessScreen={goToFinishTestSuccessScreen}
-                isTestSubmitted={isTestSubmitted}
-              />
-            ) : null}
-
-            <TouchableOpacity onPress={() => openFinishBottomSheet()}>
-              <PrimaryGradient styleProp={[styles.button]}>
-                <Text
-                  style={[
-                    Fonts.fontSizeTiny,
-                    Fonts.fontWeightLarge,
-                    { color: Colors.homeScreenSmallBtnText },
-                  ]}
-                >
-                  FINISH
-                </Text>
-              </PrimaryGradient>
-            </TouchableOpacity>
-          </View>
-        </View>
-
-        <Text
-          style={[
-            Fonts.fontSizeExtraSmall,
-            Fonts.fontWeightLarge,
-            Layout.paddingForFullScreen,
-            {
-              color: Colors.white,
-              marginTop: '8%',
-              paddingTop: 0,
-              paddingBottom: 0,
-              opacity: Opacity.opacity,
-            },
-          ]}
-        >
-          {assessmentDetails?.assessment?.assessmentName}
-        </Text>
-
-        {/* {assessmentInstruction?.map((ele, i) => ( */}
-        <>
-          {/* {i === 0 ? ( */}
-          <View>
             <View
               style={[
-                Layout.row,
-                Layout.justifyContentBetween,
                 Layout.alignItemsCenter,
-                Layout.paddingForFullScreen,
-                { marginTop: '2%', paddingTop: 0, paddingBottom: 0 },
-              ]}
-            >
-              <TouchableOpacity onPress={openQuestionGridBottomSheet}>
-                <View style={[Layout.row]}>
-                  <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightRegular, { color: '#27D4FA' }]}>
-                    {/* assessmentInstruction?.assessment?.assessmentSections[0]?.sectionName */}
-                    {assessmentInstruction[0]?.sectionName} - Question {currentQuestionIndex + 1}/
-                    {sectionQustions && sectionQustions.length}
-                  </Text>
-                  <Downarrow
-                    name="angle-down"
-                    color={'#27D4FA'}
-                    size={20}
-                    style={{ marginLeft: '3%', top: -3 }}
-                  />
-                </View>
-              </TouchableOpacity>
-
-              <TouchableOpacity onPress={() => setbookmarkAndReportBottomSheet(true)}>
-                <Tripledot name="dots-three-vertical" color={'#FFFFFF'} size={20} />
-              </TouchableOpacity>
-            </View>
-            <View
-              style={[
+                Layout.justifyContentBetween,
                 Layout.row,
-                Layout.paddingForFullScreen,
                 {
-                  margin: 12,
-                  marginLeft: 0,
-                  paddingTop: 0,
-                  paddingBottom: 0,
+                  width: isTablet ? moderateScale(125) : '57%',
+                  height: 'auto',
+                  backgroundColor: Colors.categoryScreenbuttonBackgroundColor,
+                  borderRadius: 16,
+                  padding: isTablet ? moderateScale(7) : 8,
                 },
               ]}
             >
-              <View
-                style={[
-                  Layout.alignItemsCenter,
-                  {
-                    width: '25%',
-                    height: 30,
-                    backgroundColor: Colors.categoryScreenbuttonBackgroundColor,
-                    borderRadius: 8,
-                    padding: 5,
-                    // paddingBottom:5
-                  },
-                ]}
-              >
-                <Text
-                  style={[
-                    Fonts.fontSizeTiny,
-                    Fonts.fontWeightSmall,
-                    {
-                      color: Colors.white,
-                      opacity: Opacity.opacity,
-                      top: -1,
+              {assessmentInstruction && assessmentInstruction.length ? (
+                <Timer
+                  totalDuration={assessmentInstruction[activeIndex]?.timeDuration}
+                  goToFinishTestSuccessScreen={goToFinishTestSuccessScreen}
+                  isTestSubmitted={isTestSubmitted}
+                />
+              ) : null}
+
+              <TouchableOpacity onPress={() => openFinishBottomSheet()}>
+                <PrimaryGradient
+                  styleProp={[
+                    styles.button,
+                    isTablet && {
+                      marginVertical: moderateScale(0),
                     },
                   ]}
                 >
-                  {`+${assessmentInstruction[0]?.positive} marks`}
-                  {/* +5 marks */}
-                </Text>
-              </View>
-              <View
-                style={[
-                  Layout.alignItemsCenter,
-                  {
-                    width: '25%',
-                    height: 30,
-                    backgroundColor: Colors.categoryScreenbuttonBackgroundColor,
-                    borderRadius: 8,
-                    padding: 5,
-                    marginLeft: '2%',
-                  },
-                ]}
-              >
-                <Text
-                  style={[
-                    Fonts.fontSizeTiny,
-                    Fonts.fontWeightSmall,
-                    {
-                      color: Colors.white,
-                      opacity: Opacity.opacity,
-                      top: -1,
-                    },
-                  ]}
-                >
-                  {`-${assessmentInstruction[0]?.negative} marks`}
-                  {/* -1 marks */}
-                </Text>
-              </View>
+                  <Text
+                    style={[
+                      isTablet ? Fonts.fontSizeExtraSmall : Fonts.fontSizeTiny,
+                      Fonts.fontWeightLarge,
+                      { color: Colors.homeScreenSmallBtnText },
+                    ]}
+                  >
+                    FINISH
+                  </Text>
+                </PrimaryGradient>
+              </TouchableOpacity>
             </View>
           </View>
-        </>
-        {/* ))} */}
 
-        <ScrollView overScrollMode="never">
-          <View
+          <Text
             style={[
-              Layout.paddingForFullScreen,
+              isTablet ? Fonts.fontSizeExtraRegular : Fonts.fontSizeExtraSmall,
+              Fonts.fontWeightLarge,
+              isTablet ? Layout.paddingForCardTab : Layout.paddingForFullScreen,
               {
-                // height: scrollViewHeight,
+                color: Colors.white,
+                marginTop: isTablet ? moderateScale(0) : '8%',
                 paddingTop: 0,
-                paddingBottom: '50%',
+                paddingBottom: 0,
+                opacity: Opacity.opacity,
               },
             ]}
           >
-            {/* {sectionQustions && questionContent?.length
+            {assessmentDetails?.assessment?.assessmentName}
+          </Text>
+
+          {/* {assessmentInstruction?.map((ele, i) => ( */}
+          <>
+            {/* {i === 0 ? ( */}
+            <View>
+              <View
+                style={[
+                  Layout.row,
+                  Layout.justifyContentBetween,
+                  Layout.alignItemsCenter,
+                  Layout.paddingForFullScreen,
+                  {
+                    marginTop: isTablet ? moderateScale(2) : '2%',
+                    paddingTop: 0,
+                    paddingBottom: 0,
+                  },
+                  isTablet && {
+                    paddingTop: 0,
+                  },
+                ]}
+              >
+                <TouchableOpacity onPress={openQuestionGridBottomSheet}>
+                  <View style={[Layout.row]}>
+                    <Text
+                      style={[Fonts.fontSizeTiny, Fonts.fontWeightRegular, { color: '#27D4FA' }]}
+                    >
+                      {/* assessmentInstruction?.assessment?.assessmentSections[0]?.sectionName */}
+                      {assessmentInstruction[0]?.sectionName} - Question {currentQuestionIndex + 1}/
+                      {sectionQustions && sectionQustions.length}
+                    </Text>
+                    <Downarrow
+                      name="angle-down"
+                      color={'#27D4FA'}
+                      size={20}
+                      style={{ marginLeft: '3%', top: -3 }}
+                    />
+                  </View>
+                </TouchableOpacity>
+
+                <TouchableOpacity onPress={() => setbookmarkAndReportBottomSheet(true)}>
+                  <Tripledot name="dots-three-vertical" color={'#FFFFFF'} size={20} />
+                </TouchableOpacity>
+              </View>
+              <View
+                style={[
+                  Layout.row,
+                  Layout.paddingForFullScreen,
+                  {
+                    margin: 12,
+                    marginLeft: 0,
+                    paddingTop: 0,
+                    paddingBottom: 0,
+                  },
+                ]}
+              >
+                <View
+                  style={[
+                    Layout.alignItemsCenter,
+                    {
+                      width: isTablet ? moderateScale(60) : '25%',
+                      height: 30,
+                      backgroundColor: Colors.categoryScreenbuttonBackgroundColor,
+                      borderRadius: 8,
+                      padding: 5,
+                      // paddingBottom:5
+                    },
+                  ]}
+                >
+                  <Text
+                    style={[
+                      Fonts.fontSizeTiny,
+                      Fonts.fontWeightSmall,
+                      {
+                        color: Colors.white,
+                        opacity: Opacity.opacity,
+                        top: -1,
+                      },
+                    ]}
+                  >
+                    {`+${assessmentInstruction[0]?.positive} marks`}
+                    {/* +5 marks */}
+                  </Text>
+                </View>
+                <View
+                  style={[
+                    Layout.alignItemsCenter,
+                    {
+                      width: isTablet ? moderateScale(60) : '25%',
+                      height: 30,
+                      backgroundColor: Colors.categoryScreenbuttonBackgroundColor,
+                      borderRadius: 8,
+                      padding: 5,
+                      marginLeft: isTablet ? moderateScale(6) : '2%',
+                    },
+                  ]}
+                >
+                  <Text
+                    style={[
+                      Fonts.fontSizeTiny,
+                      Fonts.fontWeightSmall,
+                      {
+                        color: Colors.white,
+                        opacity: Opacity.opacity,
+                        top: -1,
+                      },
+                    ]}
+                  >
+                    {`-${assessmentInstruction[0]?.negative} marks`}
+                    {/* -1 marks */}
+                  </Text>
+                </View>
+              </View>
+            </View>
+          </>
+          {/* ))} */}
+
+          <ScrollView
+            overScrollMode="never"
+            style={{
+              marginBottom: isTablet ? moderateScale(200) : 0,
+            }}
+          >
+            <View
+              style={[
+                Layout.paddingForFullScreen,
+                {
+                  // height: scrollViewHeight,
+                  paddingTop: 0,
+                  paddingBottom: '50%',
+                },
+              ]}
+            >
+              {/* {sectionQustions && questionContent?.length
                 ? questionContent.map((qcon, index) => {
                     const id =
                       sectionQustions[currentQuestionIndex].id + "" + index;
@@ -642,71 +682,146 @@ const Assessment = () => {
                   })
                 : null} */}
 
-            {sectionQustions && (
-              <View pointerEvents="none">
-                <ContentParser content={sectionQustions[currentQuestionIndex]?.questionContents} />
-              </View>
-            )}
-
-            {sectionQustions &&
-              sectionQustions.length > currentQuestionIndex &&
-              sectionQustions[currentQuestionIndex].optionChoices.map((item, index) => {
-                const id = item.id + sectionQustions[currentQuestionIndex].id;
-                // const answerType =
-                //   sectionQustions[currentQuestionIndex].answerRenderType;
-                return (
-                  <TouchableOpacity
-                    key={id}
-                    onPress={() => handleClick(item.id)}
-                    style={{ marginTop: '0%' }}
-                  >
-                    <View
-                      style={[
-                        styles.SectionStyle,
-                        {
-                          borderColor:
-                            item.id === sectionQustions[currentQuestionIndex]?.selectedId
-                              ? '#27D4FA'
-                              : '1px solid rgba(255, 255, 255, 0.2);',
-                        },
-                      ]}
-                      pointerEvents="none"
-                    >
-                      <View style={[Layout.rowHCenter]} pointerEvents="none">
-                        <Text
-                          style={[
-                            Fonts.fontSizeTiny,
-                            Fonts.fontWeightLarge,
-                            {
-                              color: Colors.white,
-                              flex: 1,
-                              marginLeft: '5%',
-                            },
-                          ]}
+              {sectionQustions && (
+                <View pointerEvents="none">
+                  <ContentParser
+                    content={sectionQustions[currentQuestionIndex]?.questionContents}
+                  />
+                </View>
+              )}
+              {isTablet ? (
+                <View
+                  style={[
+                    // Layout.rowHCenter,
+                    // Layout.justifyContentBetween,
+                    // Layout.display,
+                    styles.tabContainer,
+                    {},
+                  ]}
+                >
+                  {sectionQustions &&
+                    sectionQustions.length > currentQuestionIndex &&
+                    sectionQustions[currentQuestionIndex].optionChoices.map((item, index) => {
+                      const id = item.id + sectionQustions[currentQuestionIndex].id;
+                      return (
+                        <TouchableOpacity
+                          key={id}
+                          onPress={() => handleClick(item.id)}
+                          style={{
+                            marginTop: isTablet ? moderateScale(5) : 0,
+                            width: '48%',
+                          }}
                         >
-                          {index === 0 ? 'A' : index === 1 ? 'B' : index === 2 ? 'C' : 'D'}
-                        </Text>
-                        <View
-                          style={[
-                            Fonts.fontSizeTiny,
-                            Fonts.fontWeightSmall,
-                            {
-                              color: Colors.white,
-                              flex: 11,
-                            },
-                          ]}
+                          <View
+                            style={[
+                              styles.SectionStyle,
+                              {
+                                borderColor:
+                                  item.id === sectionQustions[currentQuestionIndex]?.selectedId
+                                    ? '#27D4FA'
+                                    : 'rgba(255, 255, 255, 0.2)',
+                              },
+                            ]}
+                            pointerEvents="none"
+                          >
+                            <View
+                              style={[
+                                styles.rowHCenter,
+                                {
+                                  flexDirection: 'row',
+                                  alignItems: 'center',
+                                  justifyContent: 'space-around',
+                                },
+                              ]}
+                              pointerEvents="none"
+                            >
+                              <Text
+                                style={[
+                                  styles.fontSizeTiny,
+                                  styles.fontWeightLarge,
+                                  { color: 'white', flex: 1, marginLeft: '5%' },
+                                ]}
+                              >
+                                {index === 0 ? 'A' : index === 1 ? 'B' : index === 2 ? 'C' : 'D'}
+                              </Text>
+                              <View
+                                style={[
+                                  styles.fontSizeTiny,
+                                  styles.fontWeightSmall,
+                                  { color: 'white', flex: 11 },
+                                ]}
+                              >
+                                {renderOption(item.answerChoiceContents)}
+                              </View>
+                            </View>
+                          </View>
+                        </TouchableOpacity>
+                      );
+                    })}
+                </View>
+              ) : (
+                <View>
+                  {sectionQustions &&
+                    sectionQustions.length > currentQuestionIndex &&
+                    sectionQustions[currentQuestionIndex].optionChoices.map((item, index) => {
+                      const id = item.id + sectionQustions[currentQuestionIndex].id;
+                      // const answerType =
+                      //   sectionQustions[currentQuestionIndex].answerRenderType;
+                      return (
+                        <TouchableOpacity
+                          key={id}
+                          onPress={() => handleClick(item.id)}
+                          style={{ marginTop: isTablet ? moderateScale(5) : '0%' }}
                         >
-                          {renderOption(item.answerChoiceContents)}
-                        </View>
-                      </View>
-                    </View>
-                  </TouchableOpacity>
-                );
-              })}
-          </View>
-        </ScrollView>
-      </>
-
+                          <View
+                            style={[
+                              styles.SectionStyle,
+                              {
+                                borderColor:
+                                  item.id === sectionQustions[currentQuestionIndex]?.selectedId
+                                    ? '#27D4FA'
+                                    : '1px solid rgba(255, 255, 255, 0.2);',
+                              },
+                            ]}
+                            pointerEvents="none"
+                          >
+                            <View style={[Layout.rowHCenter]} pointerEvents="none">
+                              <Text
+                                style={[
+                                  Fonts.fontSizeTiny,
+                                  Fonts.fontWeightLarge,
+                                  {
+                                    color: Colors.white,
+                                    flex: 1,
+                                    marginLeft: '5%',
+                                  },
+                                ]}
+                              >
+                                {index === 0 ? 'A' : index === 1 ? 'B' : index === 2 ? 'C' : 'D'}
+                              </Text>
+                              <View
+                                style={[
+                                  Fonts.fontSizeTiny,
+                                  Fonts.fontWeightSmall,
+                                  {
+                                    color: Colors.white,
+                                    flex: 11,
+                                  },
+                                ]}
+                              >
+                                {renderOption(item.answerChoiceContents)}
+                              </View>
+                            </View>
+                          </View>
+                        </TouchableOpacity>
+                      );
+                    })}
+                </View>
+              )}
+            </View>
+          </ScrollView>
+        </View>
+      )}
       <View>
         <FinishAssessmentBottomSheet
           finishAssessmentBottomSheet={finishAssessmentBottomSheet}
@@ -766,19 +881,263 @@ const Assessment = () => {
           MaximumQuestionAtemptLength={assessmentInstruction[sectionIndex]?.maxQuestionToAttempt}
         />
       </View>
-      <View style={{ position: 'absolute', bottom: 0, left: 0, right: 0 }}>
-        <View>
-          <View
-            style={{
-              backgroundColor: '#100C17',
-              paddingTop: '0%',
-              paddingLeft: '2%',
-              paddingRight: '2%',
-              paddingBottom: '2%',
-              height: 'auto',
-            }}
-          >
-            {scholarShipTestName ? null : (
+      {isTablet ? (
+        <View
+          style={[
+            Layout.paddingForFullScreen,
+            styles.footerContainer,
+            {
+              flexDirection: 'row',
+              borderTopWidth: 1,
+              borderColor: 'white',
+              paddingTop: '1%',
+              paddingBottom: '1%',
+            },
+          ]}
+        >
+          <View style={{ justifyContent: 'space-between', width: '50%' }}>
+            <View style={[Layout.row, { justifyContent: 'flex-start' }]}>
+              <TouchableOpacity
+                style={[
+                  // Layout.row,
+                  Layout.alignItemsCenter,
+                  {
+                    backgroundColor: '#27D4FA',
+                    padding: '3%',
+                    paddingHorizontal: '5%',
+                    borderRadius: 10,
+                    marginRight: moderateScale(12),
+                    opacity: sectionQustions[currentQuestionIndex]?.selectedId ? 1 : 0.4,
+                  },
+                ]}
+                disabled={!sectionQustions[currentQuestionIndex]?.selectedId}
+                onPress={() => saveAndNextQuestion('SAVE_AND_NEXT', currentQuestionIndex)}
+              >
+                {/* <Image
+                style={{
+                  width: 15,
+                  height: 15,
+                  top: -1,
+                  tintColor: Colors.buttonTextColor,
+                }}
+                source={Images.assessment.viewInstructions}
+                resizeMode={'contain'}
+              /> */}
+
+                <Text
+                  style={[
+                    Fonts.fontSizeTiny,
+                    Fonts.fontWeightLarge,
+                    {
+                      marginLeft: '6%',
+                      color: Colors.screenBackgroundColor,
+                      opacity: sectionQustions[currentQuestionIndex]?.selectedId ? 1 : 0.4,
+                    },
+                  ]}
+                >
+                  Save & Next
+                </Text>
+              </TouchableOpacity>
+              <TouchableOpacity
+                style={[
+                  // Layout.row,
+                  Layout.alignItemsCenter,
+                  {
+                    backgroundColor: '#222230',
+                    padding: '3%',
+                    paddingHorizontal: '5%',
+                    borderRadius: 10,
+                  },
+                ]}
+                disabled={!sectionQustions[currentQuestionIndex]?.selectedId}
+                // onPress={() => handleClick("clearResponse")}
+                onPress={() => handleClearResponse(currentQuestionIndex)}
+              >
+                {/* <Image
+                style={{
+                  width: 17,
+                  height: 15,
+                  top: -1,
+                  tintColor: Colors.buttonTextColor,
+                }}
+                source={Images.assessment.clearResponse}
+                resizeMode={'contain'}
+              /> */}
+                <Text
+                  style={[
+                    Fonts.fontSizeTiny,
+                    Fonts.fontWeightTiny,
+                    {
+                      color: Colors.buttonTextColor,
+                      marginLeft: '4%',
+                      opacity: sectionQustions[currentQuestionIndex]?.selectedId ? 1 : 0.4,
+                    },
+                  ]}
+                >
+                  Clear response
+                </Text>
+              </TouchableOpacity>
+            </View>
+          </View>
+          <View style={{ justifyContent: 'space-between', width: '50%' }}>
+            <View style={[Layout.row, { justifyContent: 'flex-end' }]}>
+              <TouchableOpacity
+                style={[
+                  // Layout.row,
+                  Layout.alignItemsCenter,
+                  {
+                    backgroundColor: '#222230',
+                    padding: '3%',
+                    paddingHorizontal: '5%',
+                    borderRadius: 10,
+                    marginRight: moderateScale(12),
+                  },
+                  clickedButton === 'SaveAndMarkForReview' && styles.clickedButton,
+                ]}
+                disabled={!sectionQustions[currentQuestionIndex]?.selectedId}
+                onPress={() =>
+                  saveAndNextQuestion('SAVE_AND_MARK_FOR_REVIEW', currentQuestionIndex)
+                }
+              >
+                {/* <Image
+                style={{
+                  width: 15,
+                  height: 15,
+                  top: -1,
+                  tintColor: Colors.buttonTextColor,
+                }}
+                source={Images.assessment.viewInstructions}
+                resizeMode={'contain'}
+              /> */}
+
+                <Text
+                  style={[
+                    Fonts.fontSizeTiny,
+                    Fonts.fontWeightLarge,
+                    {
+                      marginLeft: '6%',
+                      color: Colors.buttonTextColor,
+                      opacity: sectionQustions[currentQuestionIndex]?.selectedId ? 1 : 0.4,
+                    },
+                  ]}
+                >
+                  Save & mark for review
+                </Text>
+              </TouchableOpacity>
+              <TouchableOpacity
+                style={[
+                  // Layout.row,
+                  Layout.alignItemsCenter,
+                  {
+                    backgroundColor: '#222230',
+                    padding: '3%',
+                    paddingHorizontal: '5%',
+                    borderRadius: 10,
+                  },
+                ]}
+                disabled={!sectionQustions[currentQuestionIndex]?.selectedId}
+                onPress={() =>
+                  saveAndNextQuestion('MARK_FOR_REVIEW_AND_NEXT', currentQuestionIndex)
+                }
+              >
+                {/* <Image
+                style={{
+                  width: 17,
+                  height: 15,
+                  top: -1,
+                  tintColor: Colors.buttonTextColor,
+                }}
+                source={Images.assessment.clearResponse}
+                resizeMode={'contain'}
+              /> */}
+                <Text
+                  style={[
+                    Fonts.fontSizeTiny,
+                    Fonts.fontWeightTiny,
+                    {
+                      color: Colors.buttonTextColor,
+                      marginLeft: '4%',
+                      opacity: sectionQustions[currentQuestionIndex]?.selectedId ? 1 : 0.4,
+                    },
+                  ]}
+                >
+                  Mark for review & next
+                </Text>
+              </TouchableOpacity>
+            </View>
+          </View>
+        </View>
+      ) : (
+        <View style={{ position: 'absolute', bottom: 0, left: 0, right: 0 }}>
+          <View>
+            <View
+              style={{
+                backgroundColor: '#100C17',
+                paddingTop: '0%',
+                paddingLeft: '2%',
+                paddingRight: '2%',
+                paddingBottom: '2%',
+                height: 'auto',
+              }}
+            >
+              {scholarShipTestName ? null : (
+                <View style={[Layout.row, Layout.justifyContentBetween]}>
+                  <TouchableOpacity
+                    style={[
+                      styles.previousAndNextBtn,
+                      Layout.alignItemsCenter,
+                      Layout.row,
+                      Layout.justifyContentCenter,
+                      {
+                        backgroundColor: Colors.CardBackgroundColor,
+                        opacity: sectionQustions[currentQuestionIndex]?.selectedId ? 1 : 0.5,
+                        borderColor: Colors.white,
+                        // borderWidth: 1,
+                      },
+                      clickedButton === 'SaveAndMarkForReview' && styles.clickedButton,
+                    ]}
+                    disabled={!sectionQustions[currentQuestionIndex]?.selectedId}
+                    onPress={() =>
+                      saveAndNextQuestion('SAVE_AND_MARK_FOR_REVIEW', currentQuestionIndex)
+                    }
+                  >
+                    <Text
+                      style={[
+                        Fonts.fontSizeSmall,
+                        Fonts.fontWeightLarge,
+                        { color: Colors.white, marginLeft: '6%' },
+                      ]}
+                    >
+                      Save & mark for review
+                    </Text>
+                  </TouchableOpacity>
+                  <TouchableOpacity
+                    style={[
+                      styles.previousAndNextBtn,
+                      Layout.alignItemsCenter,
+                      Layout.row,
+                      Layout.justifyContentCenter,
+                      {
+                        backgroundColor: Colors.CardBackgroundColor,
+                        opacity: sectionQustions[currentQuestionIndex]?.selectedId ? 1 : 0.5,
+                        borderColor: Colors.white,
+                        // borderWidth: 1,
+                      },
+                    ]}
+                    disabled={!sectionQustions[currentQuestionIndex]?.selectedId}
+                    onPress={() =>
+                      saveAndNextQuestion('MARK_FOR_REVIEW_AND_NEXT', currentQuestionIndex)
+                    }
+                  >
+                    <Text
+                      style={[Fonts.fontSizeSmall, Fonts.fontWeightLarge, { color: Colors.white }]}
+                    >
+                      Mark for review & next
+                    </Text>
+                  </TouchableOpacity>
+                </View>
+              )}
+
               <View style={[Layout.row, Layout.justifyContentBetween]}>
                 <TouchableOpacity
                   style={[
@@ -792,140 +1151,55 @@ const Assessment = () => {
                       borderColor: Colors.white,
                       // borderWidth: 1,
                     },
-                    clickedButton === 'SaveAndMarkForReview' && styles.clickedButton,
                   ]}
                   disabled={!sectionQustions[currentQuestionIndex]?.selectedId}
-                  onPress={() =>
-                    saveAndNextQuestion('SAVE_AND_MARK_FOR_REVIEW', currentQuestionIndex)
-                  }
+                  // onPress={() => handleClick("clearResponse")}
+                  onPress={() => handleClearResponse(currentQuestionIndex)}
                 >
                   <Text
                     style={[
                       Fonts.fontSizeSmall,
                       Fonts.fontWeightLarge,
-                      { color: Colors.white, marginLeft: '6%' },
+                      { marginLeft: '6%', color: Colors.white },
                     ]}
                   >
-                    Save & mark for review
+                    Clear Response
                   </Text>
                 </TouchableOpacity>
                 <TouchableOpacity
-                  style={[
-                    styles.previousAndNextBtn,
-                    Layout.alignItemsCenter,
-                    Layout.row,
-                    Layout.justifyContentCenter,
-                    {
-                      backgroundColor: Colors.CardBackgroundColor,
-                      opacity: sectionQustions[currentQuestionIndex]?.selectedId ? 1 : 0.5,
-                      borderColor: Colors.white,
-                      // borderWidth: 1,
-                    },
-                  ]}
                   disabled={!sectionQustions[currentQuestionIndex]?.selectedId}
-                  onPress={() =>
-                    saveAndNextQuestion('MARK_FOR_REVIEW_AND_NEXT', currentQuestionIndex)
-                  }
+                  onPress={() => saveAndNextQuestion('SAVE_AND_NEXT', currentQuestionIndex)}
+                  style={{ width: '98%', marginLeft: '2.5%' }}
                 >
-                  <Text
-                    style={[Fonts.fontSizeSmall, Fonts.fontWeightLarge, { color: Colors.white }]}
+                  <PrimaryGradient
+                    styleProp={[
+                      styles.previousAndNextBtn,
+                      Layout.alignItemsCenter,
+                      Layout.row,
+                      Layout.justifyContentCenter,
+                      {
+                        backgroundColor: Colors.buttonTextColor,
+                        opacity: sectionQustions[currentQuestionIndex]?.selectedId ? 1 : 0.5,
+                        borderColor: Colors.white,
+                      },
+                    ]}
                   >
-                    Mark for review & next
-                  </Text>
+                    <Text
+                      style={[
+                        Fonts.fontSizeSmall,
+                        Fonts.fontWeightLarge,
+                        { marginLeft: '6%', color: Colors.black },
+                      ]}
+                    >
+                      Save & Next
+                    </Text>
+                  </PrimaryGradient>
                 </TouchableOpacity>
               </View>
-            )}
-
-            <View style={[Layout.row, Layout.justifyContentBetween]}>
-              <TouchableOpacity
-                style={[
-                  styles.previousAndNextBtn,
-                  Layout.alignItemsCenter,
-                  Layout.row,
-                  Layout.justifyContentCenter,
-                  {
-                    backgroundColor: Colors.CardBackgroundColor,
-                    opacity: sectionQustions[currentQuestionIndex]?.selectedId ? 1 : 0.5,
-                    borderColor: Colors.white,
-                    // borderWidth: 1,
-                  },
-                ]}
-                disabled={!sectionQustions[currentQuestionIndex]?.selectedId}
-                // onPress={() => handleClick("clearResponse")}
-                onPress={() => handleClearResponse(currentQuestionIndex)}
-              >
-                <Text
-                  style={[
-                    Fonts.fontSizeSmall,
-                    Fonts.fontWeightLarge,
-                    { marginLeft: '6%', color: Colors.white },
-                  ]}
-                >
-                  Clear Response
-                </Text>
-              </TouchableOpacity>
-
-              {/* <TouchableOpacity
-                  style={[
-                    styles.previousAndNextBtn,
-                    Layout.alignItemsCenter,
-                    Layout.row,
-                    Layout.justifyContentCenter,
-                    {
-                      backgroundColor: Colors.buttonTextColor,
-                      opacity: isCheckAnswerEnabled() ? 1 : 0.5,
-                      borderColor: Colors.white,
-                    },
-                  ]}
-                  disabled={!isCheckAnswerEnabled()}
-                  onPress={() =>
-                    saveAndNextQuestion("SAVE_AND_NEXT", currentQuestionIndex)
-                  }
-                >
-                  <Text
-                    style={[
-                      Fonts.fontSizeSmall,
-                      Fonts.fontWeightLarge,
-                      { marginLeft: "6%", color: Colors.black },
-                    ]}
-                  >
-                    Save & Next
-                  </Text>
-                </TouchableOpacity> */}
-
-              <TouchableOpacity
-                disabled={!sectionQustions[currentQuestionIndex]?.selectedId}
-                onPress={() => saveAndNextQuestion('SAVE_AND_NEXT', currentQuestionIndex)}
-                style={{ width: '98%', marginLeft: '2.5%' }}
-              >
-                <PrimaryGradient
-                  styleProp={[
-                    styles.previousAndNextBtn,
-                    Layout.alignItemsCenter,
-                    Layout.row,
-                    Layout.justifyContentCenter,
-                    {
-                      backgroundColor: Colors.buttonTextColor,
-                      opacity: sectionQustions[currentQuestionIndex]?.selectedId ? 1 : 0.5,
-                      borderColor: Colors.white,
-                    },
-                  ]}
-                >
-                  <Text
-                    style={[
-                      Fonts.fontSizeSmall,
-                      Fonts.fontWeightLarge,
-                      { marginLeft: '6%', color: Colors.black },
-                    ]}
-                  >
-                    Save & Next
-                  </Text>
-                </PrimaryGradient>
-              </TouchableOpacity>
             </View>
           </View>
         </View>
-      </View>
+      )}
     </View>
   );
 };
@@ -953,7 +1227,24 @@ const styles = StyleSheet.create({
   contentText: {
     fontSize: 16,
   },
-
+  tabContainer: {
+    width: '100%',
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'space-between',
+  },
+  SectionStyleTab: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    borderWidth: 1,
+    width: '100%',
+    height: 'auto',
+    minHeight: 50,
+    borderRadius: 10,
+    margin: 6,
+    marginLeft: 0,
+  },
   SectionStyle: {
     flexDirection: 'row',
     justifyContent: 'center',
@@ -998,5 +1289,12 @@ const styles = StyleSheet.create({
   },
   clickedButton: {
     backgroundColor: 'red', // Change the background color for clicked button
+  },
+  footerContainer: {
+    position: 'absolute',
+    bottom: 0,
+    width: '100%',
+    // paddingBottom: 8,
+    // backgroundColor: 'red',
   },
 });

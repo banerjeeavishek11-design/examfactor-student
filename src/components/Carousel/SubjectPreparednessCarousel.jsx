@@ -71,7 +71,7 @@ const SubjectPreparednessCarousel = ({ refresh, setSelectedSubjectCode }) => {
     return temp;
   };
   const renderSeparator = () => {
-    return <View style={{ width: moderateScale(4) }} />;
+    return <View style={isTablet && { width: moderateScale(4) }} />;
   };
   return (
     <View>

@@ -24,11 +24,9 @@ const RadioOptions = ({ options, setOptions, isSubmitted }) => {
   const isTablet = Dimensions.get('window').width >= 600;
 
   useEffect(() => {
-    console.log('options', options);
     if (isSubmitted) {
       const temp = [...options];
       const modOptions = temp.map((option) => {
-        console.log(getBorderColor(option, isSubmitted));
         option.borderColor = getBorderColor(option, isSubmitted);
         return option;
       });
@@ -74,7 +72,7 @@ const RadioOptions = ({ options, setOptions, isSubmitted }) => {
   };
 
   return (
-    <View style={isTablet && styles.tabStyle}>
+    <View style={({ width: '100%' }, isTablet && styles.tabStyle)}>
       {options.map((ans) => {
         return (
           <View key={ans.id}>
@@ -88,7 +86,7 @@ const RadioOptions = ({ options, setOptions, isSubmitted }) => {
                   styles.SectionStyle,
                   {
                     borderColor: ans.borderColor,
-                    width: isTablet ? Dimensions.get('window').width / 2.5 : '100%',
+                    width: isTablet ? Dimensions.get('window').width / 2.9 : '100%',
                   },
                 ]}
               >
@@ -184,6 +182,6 @@ const styles = StyleSheet.create({
     flex: 1,
     flexDirection: 'row',
     flexWrap: 'wrap',
-    justifyContent: 'space-around',
+    justifyContent: 'space-between',
   },
 });

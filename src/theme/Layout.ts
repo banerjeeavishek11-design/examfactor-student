@@ -98,6 +98,12 @@ export default function () {
       // paddingTop: '4%'
       padding: '4%',
     },
+    paddingForCardTab: {
+      paddingLeft: '4%',
+      paddingRight: '4%',
+      paddingBottom: '4%',
+      paddingTop: '1%',
+    },
     paddingForFullScreenTab: {
       padding: '2%',
     },

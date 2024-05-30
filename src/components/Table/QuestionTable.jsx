@@ -1,8 +1,9 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { Dimensions, StyleSheet, Text, View } from 'react-native';
 import React, { useEffect } from 'react';
 import { Colors, Opacity } from '../../theme/Variables';
 import { useTheme } from '../../hooks';
 import MathJax from '../mathJax/MathJax';
+import { moderateScale } from 'react-native-size-matters';
 
 const mmlOptions = {
   styles: {
@@ -25,6 +26,7 @@ const QuestionTable = ({ content }) => {
   useEffect(() => {
     // console.log('table content', content);
   }, [content]);
+  const isTablet = Dimensions.get('window').width >= 600;
 
   const titleStyle = [
     Fonts.fontSizeExtraSmall,

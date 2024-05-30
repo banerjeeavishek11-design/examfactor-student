@@ -20,6 +20,7 @@ import { notifyMessage } from '../../utils/error-toast-API';
 import ExperienceBottomSheet from './ExperienceBottomSheet';
 import { getDiagnosticsResult } from '../../services/neoJourneyService';
 import { MMKV } from 'react-native-mmkv';
+import { moderateScale } from 'react-native-size-matters';
 
 const screenWidth = Dimensions.get('window').width;
 
@@ -161,7 +162,7 @@ const FinishDiagnosticsTestBottomSheet = (props) => {
                   <AntDesign name="minus" size={24} color="#2F2B3A" />
                 </TouchableOpacity>
               </View>
-              <View style={{ marginTop: '5%' }}>
+              <View style={{ marginTop: isTablet ? moderateScale(10) : '5%' }}>
                 <Text
                   style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge, { color: Colors.white }]}
                 >
@@ -213,7 +214,7 @@ const FinishDiagnosticsTestBottomSheet = (props) => {
                     Layout.row,
                     Layout.justifyContentBetween,
                     Layout.alignItemsCenter,
-                    { marginTop: '4%' },
+                    { marginTop: isTablet ? moderateScale(5) : '4%' },
                   ]}
                 >
                   <Text
@@ -317,7 +318,10 @@ const FinishDiagnosticsTestBottomSheet = (props) => {
                 <TouchableOpacity
                   style={[
                     styles.previousAndNextBtn,
-                    { backgroundColor: Colors.CardBackgroundColor, width: (screenWidth - 40) / 2 },
+                    {
+                      backgroundColor: Colors.CardBackgroundColor,
+                      width: isTablet ? (screenWidth - 40) / 5 : (screenWidth - 40) / 2,
+                    },
                   ]}
                   onPress={handleResume}
                   disabled={btnLoader}
@@ -353,7 +357,7 @@ const FinishDiagnosticsTestBottomSheet = (props) => {
                     {
                       backgroundColor: Colors.buttonBackgroundColor,
                       marginLeft: 10,
-                      width: (screenWidth - 40) / 2,
+                      width: isTablet ? (screenWidth - 40) / 5 : (screenWidth - 40) / 2,
                     },
                   ]}
                   onPress={finishPractice}

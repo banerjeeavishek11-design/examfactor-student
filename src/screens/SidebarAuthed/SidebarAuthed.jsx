@@ -408,7 +408,7 @@ const SidebarUnAuthed = (props) => {
                     { flex: 1 },
                   ]}
                 >
-                  <View style={{ marginLeft: '6%', width: '70%' }}>
+                  <View style={{ marginLeft: isTablet ? moderateScale(15) : '6%', width: '70%' }}>
                     <Text
                       style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white }]}
                     >
@@ -990,7 +990,7 @@ const SidebarUnAuthed = (props) => {
                     { flex: 1 },
                   ]}
                 >
-                  <View style={{ marginLeft: '6%' }}>
+                  <View style={{ marginLeft: isTablet ? moderateScale(15) : '6%' }}>
                     <Text
                       style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white }]}
                     >
@@ -1040,7 +1040,7 @@ const SidebarUnAuthed = (props) => {
                     { flex: 1 },
                   ]}
                 >
-                  <View style={{ marginLeft: '6%' }}>
+                  <View style={{ marginLeft: isTablet ? moderateScale(15) : '6%' }}>
                     <Text
                       style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white }]}
                     >
@@ -1090,7 +1090,7 @@ const SidebarUnAuthed = (props) => {
                     { flex: 1 },
                   ]}
                 >
-                  <View style={{ marginLeft: '6%' }}>
+                  <View style={{ marginLeft: isTablet ? moderateScale(15) : '6%' }}>
                     <Text
                       style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white }]}
                     >

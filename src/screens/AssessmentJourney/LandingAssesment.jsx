@@ -80,6 +80,7 @@ const ClassWork = () => {
       })
       .catch((error) => {
         notifyMessage('Something Went Wrong', error);
+        setLoading(false);
       });
   };
 
@@ -133,12 +134,18 @@ const ClassWork = () => {
             color={Colors.buttonBackgroundColor}
           />
         ) : alldata == null || alldata.length === 0 ? (
-          // <View style={{ alignItems: 'center', justifyContent: 'center', backgroundColor: 'red' }}>
-          <Text style={{ color: 'white', fontSize: 16, textAlign: 'center', marginTop: '50%' }}>
-            Data Not Available
-          </Text>
+          <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
+            <Text
+              style={[
+                Fonts.fontSizeTiny,
+                Fonts.fontWeightLarge,
+                { color: 'white', marginTop: isTablet ? moderateScale(25) : '15%' },
+              ]}
+            >
+              No Data Available
+            </Text>
+          </View>
         ) : (
-          // </View>
           <View>
             {yetToStartData?.length > 0 && (
               <View>
@@ -158,14 +165,13 @@ const ClassWork = () => {
                         key={index}
                         style={[
                           Layout.fullWidth,
-                          Layout.paddingForCard,
+                          isTablet ? Layout.paddingForFullScreenTab : Layout.paddingForCard,
                           Layout.rowHCenter,
                           Layout.justifyContentBetween,
                           {
                             backgroundColor: Colors.CardBackgroundColor,
                             borderRadius: 14,
-                            marginTop: '3%',
-                            marginBottom: '2%',
+                            marginTop: isTablet ? moderateScale(15) : '3%',
                           },
                         ]}
                         onPress={() =>
@@ -208,7 +214,7 @@ const ClassWork = () => {
             )}
 
             {currentlyLiveData?.length > 0 && (
-              <View>
+              <View style={{ marginTop: isTablet ? moderateScale(20) : '5%' }}>
                 <Text
                   style={[
                     Fonts.fontSizeTiny,
@@ -232,7 +238,6 @@ const ClassWork = () => {
                             backgroundColor: Colors.CardBackgroundColor,
                             borderRadius: 14,
                             marginTop: isTablet ? moderateScale(15) : '3%',
-                            marginBottom: isTablet ? moderateScale(5) : '2%',
                           },
                           isTablet && {
                             paddingRight: moderateScale(10),
@@ -278,7 +283,7 @@ const ClassWork = () => {
             )}
 
             {completedData?.length > 0 && (
-              <View style={{ marginTop: isTablet ? moderateScale(7) : '5%' }}>
+              <View style={{ marginTop: isTablet ? moderateScale(15) : '5%' }}>
                 <Text
                   style={[
                     Fonts.fontSizeTiny,
@@ -367,8 +372,7 @@ const ClassWork = () => {
                             {
                               backgroundColor: Colors.CardBackgroundColor,
                               borderRadius: 14,
-                              marginTop: '3%',
-                              marginBottom: '2%',
+                              marginTop: isTablet ? moderateScale(15) : '3%',
                             },
                           ]}
                         >
@@ -423,7 +427,7 @@ const ClassWork = () => {
             )}
 
             {missedData?.length > 0 && (
-              <View style={{ marginTop: isTablet ? moderateScale(5) : '5%' }}>
+              <View style={{ marginTop: isTablet ? moderateScale(20) : '5%' }}>
                 <Text
                   style={[
                     Fonts.fontSizeTiny,

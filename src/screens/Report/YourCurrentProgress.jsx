@@ -3,19 +3,25 @@ import React from 'react';
 import { TouchableOpacity } from 'react-native-gesture-handler';
 import { Colors } from '../../theme/Variables';
 import { useTheme } from '../../hooks';
-import { useNavigation } from '@react-navigation/native';
+import { useNavigation, useRoute } from '@react-navigation/native';
 import Entypo from 'react-native-vector-icons/Entypo';
 import AntDesign from 'react-native-vector-icons/AntDesign';
-import YourCurrentProgressData from '../../data/yourCurrentProgress';
+import { Dimensions } from 'react-native';
+import { moderateScale } from 'react-native-size-matters';
+// import YourCurrentProgressData from '../../data/yourCurrentProgress';
 
 const YourCurrentProgress = () => {
+  const route = useRoute();
+  const { yourCurrentProgressdata, subjectWiseSubTopicInfos } = route.params;
   const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
   const [chapterList, setChapterList] = React.useState([]);
+  const isTablet = Dimensions.get('window').width >= 600;
+
 
   React.useEffect(() => {
-    setChapterList(YourCurrentProgressData);
-  }, []);
+    setChapterList(yourCurrentProgressdata);
+  }, [yourCurrentProgressdata]);
 
   const handleAccordionPress = (chapterId) => {
     const modList = chapterList.map((chapter) => {
@@ -29,7 +35,14 @@ const YourCurrentProgress = () => {
 
   return (
     <View style={styles.container}>
-      <View style={[Layout.paddingForFullScreen]}>
+      <View
+        style={[
+          Layout.paddingForFullScreen,
+          isTablet && {
+            paddingTop: '2%',
+          },
+        ]}
+      >
         <View style={[Layout.rowHCenter, Layout.justifyContentBetween, Layout.display]}>
           <TouchableOpacity onPress={() => navigation.goBack()}>
             <View style={[Layout.row, Layout.alignItemsCenter, { display: 'flex' }]}>
@@ -55,23 +68,30 @@ const YourCurrentProgress = () => {
             </View>
           </TouchableOpacity>
         </View>
-        <View style={styles.titleContainer}>
+        <View
+          style={[
+            styles.titleContainer,
+            isTablet && {
+              marginTop: moderateScale(15),
+            },
+          ]}
+        >
           <Text style={styles.title}>Your Current Progress</Text>
         </View>
         <ScrollView contentContainerStyle={{ paddingBottom: '25%' }}>
           <View>
             {chapterList.map((chap, i) => (
               <View
-                key={chap.id}
+                key={i}
                 style={[
                   Layout.fullWidth,
                   Layout.autoHeight,
                   {
                     backgroundColor: Colors.CardBackgroundColor,
                     borderRadius: 14,
-                    marginTop: '5%',
-                    paddingVertical: '5%',
-                    paddingHorizontal: '2%',
+                    marginTop: isTablet ? '2%' : '5%',
+                    paddingVertical: isTablet ? '2%' : '5%',
+                    paddingHorizontal: isTablet ? '1%' : '2%',
                   },
                 ]}
               >
@@ -90,7 +110,7 @@ const YourCurrentProgress = () => {
                     onPress={() => handleAccordionPress(chap.id)}
                   >
                     <Text style={styles.chapterName}>
-                      Ch{i + 1}: {chap.chapterName}
+                      Ch{i + 1}: {chap.chapter}
                     </Text>
                     {chap.isOpen ? (
                       <Entypo name="chevron-up" color={'white'} size={20} />
