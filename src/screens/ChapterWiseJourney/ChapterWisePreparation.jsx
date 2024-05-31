@@ -358,7 +358,7 @@ const ChapterWisePreparation = (props) => {
                   Layout.alignItemsCenter,
                   { width: '50%' },
                   props.state.index !== 0 && {
-                    borderBottomWidth: 4,
+                    borderBottomWidth: 3,
                     borderBottomColor: Colors.CardBackgroundColor,
                   },
                 ]}
@@ -390,7 +390,7 @@ const ChapterWisePreparation = (props) => {
                   Layout.alignItemsCenter,
                   { width: '50%' },
                   props.state.index !== 1 && {
-                    borderBottomWidth: 4,
+                    borderBottomWidth: 3,
                     borderBottomColor: Colors.CardBackgroundColor,
                   },
                 ]}

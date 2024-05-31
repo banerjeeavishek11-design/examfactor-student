@@ -183,6 +183,7 @@ const EditProfileDetailsBottomSheet = (props) => {
                         placeholderTextColor="#94939B"
                         onChangeText={handleChange('fullName')}
                         value={values.fullName}
+                        editable={false}
                       />
                     </View>
 
@@ -339,7 +340,7 @@ const EditProfileDetailsBottomSheet = (props) => {
                               borderWidth: 1,
                             },
                           ]}
-                          onPress={() => handleChange('gender')('MALE')}
+                          // onPress={() => handleChange('gender')('MALE')}
                         >
                           <Text
                             style={[
@@ -363,7 +364,7 @@ const EditProfileDetailsBottomSheet = (props) => {
                             },
                             { marginLeft: 20 }, // Adjust the marginLeft to create space between buttons
                           ]}
-                          onPress={() => handleChange('gender')('FEMALE')}
+                          // onPress={() => handleChange('gender')('FEMALE')}
                         >
                           <Text
                             style={[
@@ -388,7 +389,7 @@ const EditProfileDetailsBottomSheet = (props) => {
                             },
                             { marginLeft: 20 }, // Adjust the marginLeft to create space between buttons
                           ]}
-                          onPress={() => handleChange('gender')('OTHER')}
+                          // onPress={() => handleChange('gender')('OTHER')}
                         >
                           <Text
                             style={[
@@ -446,6 +447,7 @@ const EditProfileDetailsBottomSheet = (props) => {
                         placeholderTextColor="#94939B"
                         onChangeText={handleChange('email')}
                         value={values.email}
+                        editable={false}
                       />
                     </View>
 

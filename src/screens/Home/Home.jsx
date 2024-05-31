@@ -116,7 +116,10 @@ const Home = () => {
       <View style={{ backgroundColor: '#0D0D1B' }}>
         <Header refresh={refreshing} />
       </View>
-      <ScrollView refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}>
+      <ScrollView
+        showsVerticalScrollIndicator={false}
+        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}
+      >
         <View
           style={[
             Layout.paddingForFullScreen,

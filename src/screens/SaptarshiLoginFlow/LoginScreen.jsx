@@ -169,8 +169,8 @@ const LoginScreen = () => {
                             Layout.alignItemsCenter,
                             styles.mobileNumberInput,
                             {
-                              marginTop:isTablet? moderateScale(20): 12,
-                              height:isTablet? moderateScale(38):48,
+                              marginTop: isTablet ? moderateScale(20) : 12,
+                              height: isTablet ? moderateScale(38) : 48,
                               paddingHorizontal: 10,
                               borderColor: errors.userName ? '#FF575F' : 'rgba(255, 255, 255, 0.3)',
                             },
@@ -230,12 +230,10 @@ const LoginScreen = () => {
                             Layout.alignItemsCenter,
                             styles.mobileNumberInput,
                             {
-                              marginTop:isTablet? moderateScale(20): 12,
-                              height:isTablet? moderateScale(38):48,
+                              marginTop: isTablet ? moderateScale(20) : 12,
+                              height: isTablet ? moderateScale(38) : 48,
                               paddingHorizontal: 10,
-                              borderColor: errors.userName
-                                ? 'rgba(255, 0, 0, 0.5)'
-                                : 'rgba(255, 255, 255, 0.3)',
+                              borderColor: errors.userName ? '#FF575F' : 'rgba(255, 255, 255, 0.3)',
                             },
                           ]}
                         >
@@ -249,7 +247,7 @@ const LoginScreen = () => {
                                 textAlign: 'left',
                                 paddingLeft: '0%',
                                 top: '.6%',
-                                width:isTablet? '96%': '93%',
+                                width: isTablet ? '96%' : '93%',
                               },
                             ]}
                             placeholder="Password"
@@ -285,7 +283,7 @@ const LoginScreen = () => {
                     {errors.password && (
                       <Text
                         style={{
-                          color: 'rgba(255,0,0,0.5)',
+                          color: '#FF575F',
                         }}
                       >
                         {errors.password.message || null}
@@ -294,7 +292,7 @@ const LoginScreen = () => {
                   </View>
                 </TouchableWithoutFeedback>
 
-                <View style={{ marginTop:isTablet? moderateScale(10): '4%', marginLeft: '5%' }}>
+                <View style={{ marginTop: isTablet ? moderateScale(10) : '4%', marginLeft: '5%' }}>
                   <TouchableOpacity onPress={() => setShowForgotPassword(true)}>
                     <Text
                       style={{
@@ -309,10 +307,15 @@ const LoginScreen = () => {
                 </View>
               </View>
               <View style={{ marginBottom: '5%' }}>
-                <View style={[Layout.row, styles.termsAndConditions,{
-                  paddingLeft:isTablet? moderateScale(35): '3%',
-
-                }]}>
+                <View
+                  style={[
+                    Layout.row,
+                    styles.termsAndConditions,
+                    {
+                      paddingLeft: isTablet ? moderateScale(35) : '3%',
+                    },
+                  ]}
+                >
                   <Text
                     style={[
                       Fonts.fontSizeSmall,
@@ -320,7 +323,7 @@ const LoginScreen = () => {
                       {
                         color: Colors.white,
                         textAlign: 'center',
-                        marginRight:isTablet? moderateScale(3): '2%',
+                        marginRight: isTablet ? moderateScale(3) : '2%',
                         opacity: 0.7,
                       },
                     ]}
@@ -328,7 +331,7 @@ const LoginScreen = () => {
                     By logging in, you agree to
                   </Text>
                   <TouchableOpacity
-                    style={{ marginRight:isTablet? moderateScale(3): '2%' }}
+                    style={{ marginRight: isTablet ? moderateScale(3) : '2%' }}
                     // onPress={() => setModalVisible(true)}
                     onPress={openTermsAndCondition}
                   >
@@ -341,7 +344,11 @@ const LoginScreen = () => {
                   <Text
                     style={[
                       Fonts.fontSizeSmall,
-                      { color: Colors.white, opacity: 0.7, marginRight:isTablet? moderateScale(3): '2%' },
+                      {
+                        color: Colors.white,
+                        opacity: 0.7,
+                        marginRight: isTablet ? moderateScale(3) : '2%',
+                      },
                     ]}
                   >
                     and
@@ -357,7 +364,7 @@ const LoginScreen = () => {
 
                 <View
                   style={{
-                    marginTop:isTablet? moderateScale(10): '5%',
+                    marginTop: isTablet ? moderateScale(10) : '5%',
                     paddingHorizontal: '4%',
                   }}
                 >
@@ -369,11 +376,15 @@ const LoginScreen = () => {
                       !textInputValues.password.trim()
                     }
                   >
-                    <PrimaryGradient styleProp={[styles.loginButton, Layout.justifyContentCenter,
-                      {
-                        height:isTablet?moderateScale(38): 48,
-                      }
-                    ]}>
+                    <PrimaryGradient
+                      styleProp={[
+                        styles.loginButton,
+                        Layout.justifyContentCenter,
+                        {
+                          height: isTablet ? moderateScale(38) : 48,
+                        },
+                      ]}
+                    >
                       {isLoading ? (
                         <ActivityIndicator size="large" color={Colors.black} />
                       ) : (

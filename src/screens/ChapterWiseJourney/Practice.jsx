@@ -566,6 +566,8 @@ const Practice = () => {
                       Layout.justifyContentCenter,
                       {
                         backgroundColor: Colors.CardBackgroundColor,
+                        width: '25%',
+                        alignSelf: 'flex-end',
                       },
                     ]}
                     onPress={() => handleNextQuestion()}
