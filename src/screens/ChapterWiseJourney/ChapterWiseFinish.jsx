@@ -48,7 +48,7 @@ const ChapterWiseFinish = () => {
     setLoading(true);
     try {
       const res = await summaryReport(subjectId, gradeId);
-      console.log('summaryReportGenerate', JSON.stringify(res.data, 2, 4));
+      // console.log('summaryReportGenerate', JSON.stringify(res.data, 2, 4));
       const subjectSummary = res.data.find((val) => val.subjectCode === subjectId);
       if (subjectSummary) {
         setSummaryImage(subjectSummary);

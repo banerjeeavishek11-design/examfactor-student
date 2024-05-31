@@ -23,9 +23,7 @@ const mathjaxStyles = {
 
 const QuestionTable = ({ content }) => {
   const { Layout, Fonts } = useTheme();
-  useEffect(() => {
-    // console.log('table content', content);
-  }, [content]);
+  useEffect(() => {}, [content]);
   const isTablet = Dimensions.get('window').width >= 600;
 
   const titleStyle = [

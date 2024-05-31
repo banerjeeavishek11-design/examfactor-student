@@ -1,237 +1,225 @@
-import { StyleSheet, Text, View, Image, ScrollView } from 'react-native';
-import React from 'react';
-import { TouchableOpacity } from 'react-native-gesture-handler';
-import { Colors } from '../../theme/Variables';
-import { useTheme } from '../../hooks';
-import { useNavigation, useRoute } from '@react-navigation/native';
+import React, { useEffect, useState } from 'react';
+import {
+  StyleSheet,
+  Text,
+  View,
+  Image,
+  ScrollView,
+  TouchableOpacity,
+  Dimensions,
+} from 'react-native';
 import Entypo from 'react-native-vector-icons/Entypo';
 import AntDesign from 'react-native-vector-icons/AntDesign';
-import { Dimensions } from 'react-native';
 import { moderateScale } from 'react-native-size-matters';
-// import YourCurrentProgressData from '../../data/yourCurrentProgress';
+import { useNavigation, useRoute } from '@react-navigation/native';
+import { Colors } from '../../theme/Variables';
+import { useTheme } from '../../hooks';
+import { notifyMessage } from '../../utils/error-toast-API';
+import { neoChaptersListForProgressData } from '../../services/practiceService';
 
 const YourCurrentProgress = () => {
   const route = useRoute();
-  const { yourCurrentProgressdata, subjectWiseSubTopicInfos } = route.params;
+  const { chaptersStatusInfoData, subjectWiseSubTopicInfos, subjectId } = route.params;
   const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
-  const [chapterList, setChapterList] = React.useState([]);
+  const [chapterList, setChapterList] = useState([]);
+  const [masterData, setMasterData] = useState([]);
+  const [openChapters, setOpenChapters] = useState({});
+  const [topics, setTopics] = useState({});
+  // const [isLoading, setIsLoading] = useState(false);
   const isTablet = Dimensions.get('window').width >= 600;
 
+  useEffect(() => {
+    getChapterList(subjectId).catch(notifyMessage);
+    setChapterList(chaptersStatusInfoData);
+  }, [subjectId]);
 
-  React.useEffect(() => {
-    setChapterList(yourCurrentProgressdata);
-  }, [yourCurrentProgressdata]);
+  const getChapterList = async (subjectId) => {
+    try {
+      const res = await neoChaptersListForProgressData(subjectId);
+      setMasterData(res.data.units || []);
+    } catch (error) {
+      notifyMessage('Something went wrong while fetching chapters');
+      navigation.goBack();
+    }
+  };
 
-  const handleAccordionPress = (chapterId) => {
-    const modList = chapterList.map((chapter) => {
-      if (chapter.id === chapterId) {
-        chapter.isOpen = !chapter.isOpen;
+  const handleAccordionPress = (unitId, chapterId) => {
+    setOpenChapters((prev) => ({ ...prev, [chapterId]: !prev[chapterId] }));
+
+    if (!topics[chapterId]) {
+      const unit = masterData.find((unit) => unit.unitId === unitId);
+      const chapter = unit?.chapters.find((chapter) => chapter.chapterId === chapterId);
+      if (chapter) {
+        setTopics((prevTopics) => {
+          const updatedTopics = { ...prevTopics, [chapterId]: chapter.topics };
+          return updatedTopics;
+        });
       }
-      return chapter;
-    });
-    setChapterList(modList);
+    }
   };
 
   return (
     <View style={styles.container}>
-      <View
-        style={[
-          Layout.paddingForFullScreen,
-          isTablet && {
-            paddingTop: '2%',
-          },
-        ]}
-      >
-        <View style={[Layout.rowHCenter, Layout.justifyContentBetween, Layout.display]}>
+      <View style={[Layout.paddingForFullScreen, isTablet && { paddingTop: '2%' }]}>
+        <View style={[Layout.rowHCenter, Layout.justifyContentBetween]}>
           <TouchableOpacity onPress={() => navigation.goBack()}>
-            <View style={[Layout.row, Layout.alignItemsCenter, { display: 'flex' }]}>
+            <View style={[Layout.row, Layout.alignItemsCenter]}>
               <Image
-                style={{
-                  width: 7,
-                  height: 11,
-                  top: -1,
-                  tintColor: Colors.streakTextColor,
-                }}
+                style={styles.backArrow}
                 source={Images.header.backArrow}
                 resizeMode={'contain'}
               />
-              <Text
-                style={[
-                  Fonts.fontSizeExtraSmall,
-                  Fonts.fontWeightLarge,
-                  { color: Colors.streakTextColor, marginLeft: '7%' },
-                ]}
-              >
+              <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, styles.backText]}>
                 Back
               </Text>
             </View>
           </TouchableOpacity>
         </View>
-        <View
-          style={[
-            styles.titleContainer,
-            isTablet && {
-              marginTop: moderateScale(15),
-            },
-          ]}
-        >
+        <View style={[styles.titleContainer, isTablet && { marginTop: moderateScale(15) }]}>
           <Text style={styles.title}>Your Current Progress</Text>
         </View>
-        <ScrollView contentContainerStyle={{ paddingBottom: '25%' }}>
-          <View>
-            {chapterList.map((chap, i) => (
-              <View
-                key={i}
+        <ScrollView contentContainerStyle={styles.scrollViewContent}>
+          {chapterList.map((chap, i) => (
+            <View
+              key={i}
+              style={[
+                isTablet ? styles.chapterContainerTab : styles.chapterContainer,
+                Layout.fullWidth,
+                Layout.autoHeight,
+              ]}
+            >
+              <TouchableOpacity
                 style={[
-                  Layout.fullWidth,
-                  Layout.autoHeight,
-                  {
-                    backgroundColor: Colors.CardBackgroundColor,
-                    borderRadius: 14,
-                    marginTop: isTablet ? '2%' : '5%',
-                    paddingVertical: isTablet ? '2%' : '5%',
-                    paddingHorizontal: isTablet ? '1%' : '2%',
-                  },
+                  styles.accordionHeader,
+                  { marginBottom: openChapters[chap.chapterId] ? '5%' : '' },
                 ]}
+                onPress={() => handleAccordionPress(chap.unitId, chap.chapterId)}
               >
+                <Text style={styles.chapterName}>
+                  Ch{i + 1}: {chap.chapter}
+                </Text>
+                <Entypo
+                  name={openChapters[chap.chapterId] ? 'chevron-up' : 'chevron-down'}
+                  color={'white'}
+                  size={20}
+                />
+              </TouchableOpacity>
+              {openChapters[chap.chapterId] && (
                 <View>
-                  <TouchableOpacity
-                    style={{
-                      marginBottom: chap.isOpen ? '5%' : '',
-                      marginLeft: '2%',
-                      flexDirection: 'row',
-                      justifyContent: 'flex-start',
-                      alignItems: 'center',
-                      gap: 5,
-                      borderWidth: 1,
-                      borderColor: 'transparent',
-                    }}
-                    onPress={() => handleAccordionPress(chap.id)}
-                  >
-                    <Text style={styles.chapterName}>
-                      Ch{i + 1}: {chap.chapter}
-                    </Text>
-                    {chap.isOpen ? (
-                      <Entypo name="chevron-up" color={'white'} size={20} />
-                    ) : (
-                      <Entypo name="chevron-down" color={'white'} size={20} />
-                    )}
-                  </TouchableOpacity>
-                  {chap.isOpen ? (
-                    <View>
-                      {chap.topicsList?.map((ele) => (
-                        <View
-                          key={ele.topicId}
-                          style={[Layout.row, { marginLeft: '2%', width: '90%' }]}
-                        >
+                  {topics[chap.chapterId]?.map((ele) => (
+                    <View key={ele.topicId} style={styles.topicContainer}>
+                      <View
+                        style={[
+                          styles.topicIndicator,
+                          {
+                            // backgroundColor: ele.completedStatus === 2 ? '#3DD598' : '#4E4E58'
+                            backgroundColor: '#3DD598',
+                          },
+                        ]}
+                      />
+                      <View>
+                        <View style={styles.topicRow}>
                           <View
-                            style={{
-                              width: 2,
-                              height: '100%',
-                              marginLeft: 11,
-                              backgroundColor: ele.completedStatus === 2 ? '#3DD598' : '#4E4E58',
-                              borderRadius: 10,
-                            }}
-                          ></View>
+                            style={[
+                              styles.stepperBox,
+                              {
+                                // borderColor: ele.completedStatus === 0 ? '#3DD598' : 'transparent',
+                                borderColor: '#3DD598',
+                                // backgroundColor:
+                                //   ele.completedStatus === 2
+                                //     ? '#3DD598'
+                                //     : Colors.CardBackgroundColor,
+                                backgroundColor: '#3DD598',
+                              },
+                            ]}
+                          >
+                            <AntDesign name="check" color={'black'} size={18} />
+                            {/* {ele.completedStatus === 2 ? (
+                              <AntDesign name="check" color={'black'} size={18} />
+                            ) : ele.completedStatus === 1 ? (
+                              <Image
+                                source={Images.practiceJourney.stepperAnimatedIcon}
+                                style={styles.stepperAnimatedIcon}
+                              />
+                            ) : null} */}
+                          </View>
+                          <Text
+                            style={[Fonts.fontSizeSmall, Fonts.fontWeightTiny, styles.topicName]}
+                          >
+                            {ele.displayNames[0].name}
+                          </Text>
+                        </View>
+                        {ele?.subTopics?.map((item, index) => {
+                          const subTopicInfo = subjectWiseSubTopicInfos.find(
+                            (info) => info.subTopicId === item.subTopicId
+                          );
 
-                          <View style={{ marginBottom: 0 }}>
+                          return (
                             <View
+                              key={item.displaySeq}
                               style={[
-                                Layout.row,
-                                {
-                                  // justifyContent: "flex-start",
-                                  gap: 10,
-                                  right: 13,
-                                },
+                                styles.subTopicRow,
+                                { marginBottom: index === ele?.subTopics?.length - 1 ? '10%' : 0 },
                               ]}
                             >
                               <View
-                                style={[
-                                  styles.stepperBox,
-                                  {
-                                    borderColor:
-                                      ele.completedStatus === 0 ? '#3DD598' : 'transparent',
-                                    backgroundColor:
-                                      ele.completedStatus === 2
-                                        ? '#3DD598'
-                                        : Colors.CardBackgroundColor,
-                                  },
-                                ]}
-                              >
-                                {ele.completedStatus == 2 ? (
-                                  <AntDesign name="check" color={'black'} size={18} />
-                                ) : ele.completedStatus === 1 ? (
-                                  <Image
-                                    source={Images.practiceJourney.stepperAnimatedIcon}
-                                    style={[{ width: 60, height: 62 }]}
-                                  />
-                                ) : null}
-                              </View>
-                              <View style={{ width: '85%' }}>
-                                <Text
-                                  style={[
-                                    Fonts.fontSizeSmall,
-                                    Fonts.fontWeightTiny,
-                                    { color: Colors.white },
-                                  ]}
-                                >
-                                  {ele.displayNames[0].name}
-                                </Text>
-                              </View>
-                            </View>
-                            {ele?.subTopics?.map((item, i) => (
+                                style={{
+                                  width: 7,
+                                  height: 7,
+                                  alignSelf: 'center',
+                                  justifyContent: 'center',
+                                  backgroundColor: '#3DD598',
+                                  borderRadius: 999,
+                                }}
+                              ></View>
+
                               <View
-                                key={item.displaySeq}
                                 style={[
                                   Layout.rowHCenter,
                                   {
-                                    justifyContent: 'flex-start',
-                                    right: 4.5,
-                                    marginTop: '6%',
-                                    marginBottom: i === ele?.subTopics?.length - 1 ? '10%' : 0,
+                                    alignItems: 'center',
+                                    justifyContent: 'center',
+                                    marginLeft: '6%',
                                   },
                                 ]}
                               >
                                 <View
                                   style={{
-                                    width: 7,
-                                    height: 7,
-                                    backgroundColor: '#3DD598',
-                                    borderRadius: 999,
+                                    flexDirection: 'row',
+                                    alignItems: 'center',
                                   }}
-                                ></View>
-
-                                <View style={[Layout.rowHCenter, { marginLeft: '8%' }]}>
+                                >
                                   <Text
                                     style={[
                                       Fonts.fontSizeSmall,
                                       Fonts.fontWeightSmall,
                                       {
-                                        color: item.completedStatus === 2 ? '#3DD598' : '#D5AA3D',
-                                        marginTop: '2%',
+                                        marginRight: 5,
+                                        color:
+                                          subTopicInfo && subTopicInfo.completed
+                                            ? '#3DD598'
+                                            : '#D5AA3D',
                                       },
                                     ]}
                                   >
                                     {item?.displayNames[0].name}
                                   </Text>
-                                  <View style={{ marginLeft: '2%', marginTop: '2%' }}>
-                                    {item.strongArea ? (
-                                      <AntDesign name="star" color={'#FFAB48'} size={14} />
-                                    ) : null}
-                                  </View>
+                                  {subTopicInfo && !subTopicInfo.weak && (
+                                    <AntDesign name="star" color={'#FFAB48'} size={14} />
+                                  )}
                                 </View>
                               </View>
-                            ))}
-                          </View>
-                        </View>
-                      ))}
+                            </View>
+                          );
+                        })}
+                      </View>
                     </View>
-                  ) : null}
+                  ))}
                 </View>
-              </View>
-            ))}
-          </View>
+              )}
+            </View>
+          ))}
         </ScrollView>
       </View>
     </View>
@@ -253,6 +241,53 @@ const styles = StyleSheet.create({
     fontSize: 25,
     fontWeight: 'bold',
   },
+  scrollViewContent: {
+    paddingBottom: '25%',
+  },
+  chapterContainerTab: {
+    backgroundColor: Colors.CardBackgroundColor,
+    borderRadius: 14,
+    marginTop: '2%',
+    paddingVertical: '2%',
+    paddingHorizontal: '1%',
+  },
+  chapterContainer: {
+    backgroundColor: Colors.CardBackgroundColor,
+    borderRadius: 14,
+    marginTop: '5%',
+    paddingVertical: '5%',
+    paddingHorizontal: '2%',
+  },
+  accordionHeader: {
+    marginLeft: '2%',
+    flexDirection: 'row',
+    justifyContent: 'flex-start',
+    alignItems: 'center',
+    gap: 5,
+    borderWidth: 1,
+    borderColor: 'transparent',
+  },
+  chapterName: {
+    color: Colors.white,
+    fontSize: 20,
+    fontWeight: 'bold',
+  },
+  topicContainer: {
+    flexDirection: 'row',
+    marginLeft: '2%',
+    width: '90%',
+  },
+  topicIndicator: {
+    width: 2,
+    height: '100%',
+    marginLeft: 11,
+    borderRadius: 10,
+  },
+  topicRow: {
+    flexDirection: 'row',
+    gap: 10,
+    right: 13,
+  },
   stepperBox: {
     width: 25,
     height: 25,
@@ -261,14 +296,38 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
   },
-  stepperBoxVerticalLine: {
-    width: 1,
-    height: 70,
-    backgroundColor: '#3DD598',
+  stepperAnimatedIcon: {
+    width: 60,
+    height: 62,
   },
-  chapterName: {
+  topicName: {
     color: Colors.white,
-    fontSize: 20,
-    fontWeight: 'bold',
+  },
+  subTopicRow: {
+    flexDirection: 'row',
+    justifyContent: 'flex-start',
+    marginTop: '6%',
+    left: -4,
+  },
+  subTopicIndicator: {
+    width: 7,
+    height: 7,
+    backgroundColor: '#3DD598',
+    borderRadius: 999,
+  },
+  subTopicNameContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginLeft: '8%',
+  },
+  backArrow: {
+    width: 7,
+    height: 11,
+    top: -1,
+    tintColor: Colors.streakTextColor,
+  },
+  backText: {
+    color: Colors.streakTextColor,
+    marginLeft: '7%',
   },
 });

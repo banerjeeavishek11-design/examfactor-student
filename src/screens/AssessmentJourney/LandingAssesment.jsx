@@ -161,7 +161,7 @@ const ClassWork = () => {
                 <View>
                   {yetToStartData.map((item, index) => {
                     return (
-                      <TouchableOpacity
+                      <View
                         key={index}
                         style={[
                           Layout.fullWidth,
@@ -174,12 +174,6 @@ const ClassWork = () => {
                             marginTop: isTablet ? moderateScale(15) : '3%',
                           },
                         ]}
-                        onPress={() =>
-                          navigation.navigate('Instructions', {
-                            assessmentId: item?.assessmentId,
-                            assessmentName: item?.assessmentName,
-                          })
-                        }
                       >
                         <View>
                           <Text
@@ -205,8 +199,7 @@ const ClassWork = () => {
                             Live on {moment(item.startTestDateTime).format('MMM D, YYYY')}
                           </Text>
                         </View>
-                        <AntDesign name="arrowright" color={'#27D4FA'} size={20} />
-                      </TouchableOpacity>
+                      </View>
                     );
                   })}
                 </View>

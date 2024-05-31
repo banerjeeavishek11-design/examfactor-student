@@ -18,6 +18,13 @@ export const neoChaptersList = async (token, subjectId) => {
   });
 };
 
+export const neoChaptersListForProgressData = async (subjectId) => {
+  return await api.get(`${masterDataService}/v1/subjects/${subjectId}`, {
+    params: {
+      query: 'mapped_diagnostic_subtopic',
+    },
+  });
+};
 export const diagnosticworks = async (token, _subjectId) => {
   return await api.get(`${studentService}/v1/diagnosticworks`, {
     params: {

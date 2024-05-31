@@ -78,15 +78,6 @@ const DiagnosTicsAssessment = () => {
     getQuestionsList().catch(notifyMessage);
   }, []);
 
-  // useEffect(() => {
-  //   if (viewSolution && sView.current) {
-  //     console.log('solution', solution);
-  //     setTimeout(() => {
-  //       sView.current.scrollToEnd();
-  //     }, 200);
-  //   }
-  // }, [viewSolution]);
-
   useEffect(() => {
     if (question) {
       setquestionId(question.id);
@@ -173,7 +164,6 @@ const DiagnosTicsAssessment = () => {
       // const res = await verifyAnswer(accessToken, pracId, 'reattempt', {
       //   duration: 0,
       // });
-      // console.log('reattempt: ', res.data);
       // setLoading(false);
       // setTimeSpent(0);
     } catch (error) {
@@ -294,8 +284,8 @@ const DiagnosTicsAssessment = () => {
             contentContainerStyle={[
               Layout.paddingForFullScreen,
               isTablet && {
-                width: '80%',
-                alignSelf: 'center',
+                // alignItems: 'center',
+                width: isTablet ? '80%' : '100%',
               },
             ]}
             overScrollMode="never"
@@ -539,7 +529,7 @@ const DiagnosTicsAssessment = () => {
             <View
               style={[
                 Layout.paddingForFullScreen,
-                styles.footerContainer,
+                styles.footerContainerTab,
                 {
                   flexDirection: 'row',
                   borderTopWidth: 1,
@@ -907,8 +897,15 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
   },
+  footerContainerTab: {
+    // position: 'absolute',
+    bottom: 0,
+    width: '100%',
+    // paddingBottom: 8,
+    // backgroundColor: 'red',
+  },
   footerContainer: {
-    // position: "absolute",
+    position: 'absolute',
     bottom: 0,
     width: '100%',
     // paddingBottom: 8,

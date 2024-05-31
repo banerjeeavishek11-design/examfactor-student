@@ -23,11 +23,9 @@ const CheckBoxOptions = ({ options, setOptions, isSubmitted }) => {
   const { Layout, Images, Fonts } = useTheme();
 
   useEffect(() => {
-    console.log('options', options);
     if (isSubmitted) {
       const temp = [...options];
       const modOptions = temp.map((option) => {
-        console.log(getBorderColor(option, isSubmitted));
         option.borderColor = getBorderColor(option, isSubmitted);
         return option;
       });

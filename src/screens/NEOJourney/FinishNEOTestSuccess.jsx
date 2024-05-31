@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { StyleSheet, Text, View, Image, TouchableOpacity, Dimensions } from 'react-native';
+import { StyleSheet, Text, View, Image, TouchableOpacity, Dimensions, Alert } from 'react-native';
 import React, { useEffect } from 'react';
 import { useTheme } from '../../hooks';
 import { Colors, Opacity } from '../../theme/Variables';
@@ -21,17 +21,16 @@ const FinishNEOTestSuccess = () => {
   const [subjectWiseSubTopicInfos, setsubjectWiseSubTopicInfos] = useState([]);
   const [diagnosticStrongAreaCount, setdiagnosticStrongAreaCount] = useState(0);
   const [diagnosticWeakAreaCount, setdiagnosticWeakAreaCount] = useState(0);
-  const [yourCurrentProgressdata, setyourCurrentProgressdata] = useState([]);
+  const [chaptersStatusInfoData, setchaptersStatusInfoData] = useState([]);
 
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const { sectionId, subjectId, chapterId, subjectName, gradeId } = route.params;
   const isTablet = Dimensions.get('window').width >= 600;
 
-
   useEffect(() => {
     summaryReport(subjectId, gradeId)
       .then((res) => {
-        setyourCurrentProgressdata(res.data[0].chaptersStatusInfo);
+        setchaptersStatusInfoData(res.data[0].chaptersStatusInfo);
         const resp = res.data.filter((dt) => dt.subjectCode === subjectId);
         const obj = resp[0] || {};
 
@@ -39,17 +38,19 @@ const FinishNEOTestSuccess = () => {
           completionPercentage,
           previousAchievableScore,
           subjectWiseSubTopicInfos,
+          // chaptersStatusInfo,
           diagnosticStrongAreaCount,
           diagnosticWeakAreaCount,
         } = obj;
         setcompletionPercentage(completionPercentage);
         setpreviousAchievableScore(previousAchievableScore);
         setsubjectWiseSubTopicInfos(subjectWiseSubTopicInfos);
+        // setchaptersStatusInfoData(chaptersStatusInfo);
         setdiagnosticStrongAreaCount(diagnosticStrongAreaCount);
         setdiagnosticWeakAreaCount(diagnosticWeakAreaCount);
       })
       .catch(notifyMessage);
-  });
+  }, []);
 
   return (
     <View style={[Layout.container]}>
@@ -219,10 +220,11 @@ const FinishNEOTestSuccess = () => {
                 { backgroundColor: Colors.buttonBackgroundColor },
               ]}
               onPress={() => {
-                if (yourCurrentProgressdata) {
+                if (chaptersStatusInfoData && subjectWiseSubTopicInfos && subjectId) {
                   navigation.navigate('YourCurrentProgress', {
-                    yourCurrentProgressdata,
+                    chaptersStatusInfoData,
                     subjectWiseSubTopicInfos,
+                    subjectId,
                   });
                 } else {
                   notifyMessage('Notification', 'Your current progress data not found');
