@@ -598,10 +598,14 @@ const NotificationToDoTab = () => {
                               style={[
                                 Layout.rowHCenter,
                                 Layout.justifyContentBetween,
-                                { width: '100%', paddingRight: 12, paddingBottom: 8 },
+                                {
+                                  width: '100%',
+                                  paddingRight: 12,
+                                  paddingBottom: 8,
+                                },
                               ]}
                             >
-                              <View style={{ width: '80%' }}>
+                              <View style={{ width: '80%', marginBottom: 20 }}>
                                 <Text
                                   style={[
                                     Fonts.fontSizeTiny,
