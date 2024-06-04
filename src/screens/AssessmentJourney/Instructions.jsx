@@ -37,7 +37,7 @@ const Instructions = () => {
     try {
       const apiParams = { assessmentId: assessmentId };
       const res = await getAssessmentsByAssessmentIdB2b(accessToken, apiParams);
-      console.log(res.data?.assessment.instructions);
+      // console.log(res.data?.assessment.instructions);
       setinstructions(res.data?.assessment.instructions);
       setassessmentDetails(res?.data);
       setstudentAssessmentId(res.data.id);
@@ -59,17 +59,21 @@ const Instructions = () => {
   return (
     <View style={styles.container}>
       <StatusBar backgroundColor="#0D0D1B" barStyle="light-content" />
-      <View style={[{ display: 'flex', flex: 1, alignItems:'center' }]}>
+      <View style={[{ display: 'flex', flex: 1, alignItems: 'center' }]}>
         {/* {isLoading ? (
           <View style={styles.loader}>
             <ActivityIndicator size="large" color={Colors.buttonBackgroundColor} />
           </View>
         ) : ( */}
-        <View style={[Layout.paddingForFullScreen,
-          isTablet && {
-            width: '80%',
-            paddingTop: moderateScale(10)
-          }]}>
+        <View
+          style={[
+            Layout.paddingForFullScreen,
+            isTablet && {
+              width: '80%',
+              paddingTop: moderateScale(10),
+            },
+          ]}
+        >
           <View
             style={[
               Layout.rowHCenter,
@@ -144,7 +148,7 @@ const Instructions = () => {
               showsVerticalScrollIndicator={false}
               contentContainerStyle={{ paddingBottom: '10%' }}
             >
-              <View style={{ marginLeft:isTablet? moderateScale(4): '2%' }}>
+              <View style={{ marginLeft: isTablet ? moderateScale(4) : '2%' }}>
                 <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightLarge, { color: Colors.white }]}>
                   Read the instruction carefully before attempting the questions
                 </Text>
@@ -164,11 +168,11 @@ const Instructions = () => {
                   style={[
                     Layout.rowHCenter,
                     Layout.justifyContentBetween,
-                    { width:isTablet? '33%': '96%', marginTop: '5%' },
+                    { width: isTablet ? '33%' : '96%', marginTop: '5%' },
                   ]}
                 >
                   <View>
-                    <View style={[Layout.rowHCenter, { gap:isTablet? moderateScale(8): 6 }]}>
+                    <View style={[Layout.rowHCenter, { gap: isTablet ? moderateScale(8) : 6 }]}>
                       <Image
                         source={Images.instructions.notAnswered}
                         style={{ width: 20, height: 20 }}
@@ -184,7 +188,15 @@ const Instructions = () => {
                         Not answered
                       </Text>
                     </View>
-                    <View style={[Layout.rowHCenter, { gap:isTablet? moderateScale(8):  6, top:isTablet? moderateScale(8):  5 }]}>
+                    <View
+                      style={[
+                        Layout.rowHCenter,
+                        {
+                          gap: isTablet ? moderateScale(8) : 6,
+                          top: isTablet ? moderateScale(8) : 5,
+                        },
+                      ]}
+                    >
                       <Image
                         source={Images.instructions.notVisited}
                         style={{ width: 20, height: 20 }}
@@ -200,7 +212,15 @@ const Instructions = () => {
                         Not visited
                       </Text>
                     </View>
-                    <View style={[Layout.rowHCenter, { gap:isTablet? moderateScale(8):  6, top:isTablet? moderateScale(15):  10 }]}>
+                    <View
+                      style={[
+                        Layout.rowHCenter,
+                        {
+                          gap: isTablet ? moderateScale(8) : 6,
+                          top: isTablet ? moderateScale(15) : 10,
+                        },
+                      ]}
+                    >
                       <Image
                         source={Images.instructions.current}
                         style={{ width: 20, height: 20 }}
@@ -219,7 +239,7 @@ const Instructions = () => {
                   </View>
 
                   <View>
-                    <View style={[Layout.rowHCenter, { gap:isTablet? moderateScale(8):  6 }]}>
+                    <View style={[Layout.rowHCenter, { gap: isTablet ? moderateScale(8) : 6 }]}>
                       <Image
                         source={Images.instructions.attempted}
                         style={{ width: 20, height: 20 }}
@@ -235,7 +255,15 @@ const Instructions = () => {
                         Attempted
                       </Text>
                     </View>
-                    <View style={[Layout.rowHCenter, { gap:isTablet? moderateScale(8):  6, top:isTablet? moderateScale(8):  5 }]}>
+                    <View
+                      style={[
+                        Layout.rowHCenter,
+                        {
+                          gap: isTablet ? moderateScale(8) : 6,
+                          top: isTablet ? moderateScale(8) : 5,
+                        },
+                      ]}
+                    >
                       <Image
                         source={Images.instructions.markedAndAnswered}
                         style={{ width: 20, height: 20 }}
@@ -251,7 +279,15 @@ const Instructions = () => {
                         Marked & answered
                       </Text>
                     </View>
-                    <View style={[Layout.rowHCenter, { gap:isTablet? moderateScale(8):  6, top:isTablet? moderateScale(15):  10 }]}>
+                    <View
+                      style={[
+                        Layout.rowHCenter,
+                        {
+                          gap: isTablet ? moderateScale(8) : 6,
+                          top: isTablet ? moderateScale(15) : 10,
+                        },
+                      ]}
+                    >
                       <Image
                         source={Images.instructions.marked}
                         style={{ width: 20, height: 20 }}
@@ -295,8 +331,7 @@ const Instructions = () => {
             ]}
           >
             {assessmentDetails && (
-              <TouchableOpacity
-                onPress={goToAssessmentScreen}>
+              <TouchableOpacity onPress={goToAssessmentScreen}>
                 <View
                   style={[
                     Layout.row,
@@ -317,7 +352,6 @@ const Instructions = () => {
                     ]}
                   >
                     START ASSESSMENT
-
                   </Text>
                   <Image
                     style={{

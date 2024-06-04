@@ -107,7 +107,7 @@ const ExperienceBottomSheet = (props) => {
     await ratingApp(accessToken, rating)
       .then((res) => {
         setSubmittedRating(res.data);
-        console.log('res.data', res.data);
+        // console.log('res.data', res.data);
         if (type === 'ASSESSMENT') {
           navigation.replace('FinishTestSuccess', {
             totalTime,
@@ -122,7 +122,7 @@ const ExperienceBottomSheet = (props) => {
       .catch((error) => {
         console.log('errorFromRating', error);
       });
-    console.log(rating);
+    // console.log(rating);
   };
 
   const handleOutsideTap = () => {

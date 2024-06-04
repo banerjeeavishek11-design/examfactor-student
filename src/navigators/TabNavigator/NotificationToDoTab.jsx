@@ -591,6 +591,7 @@ const NotificationToDoTab = () => {
                             default:
                               topicBackgroundColor = '#09070E';
                           }
+
                           return (
                             <View
                               key={el?.topicId}

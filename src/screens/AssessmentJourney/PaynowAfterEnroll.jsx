@@ -1,3 +1,7 @@
+/* eslint-disable @typescript-eslint/no-misused-promises */
+/* eslint-disable @typescript-eslint/require-await */
+/* eslint-disable @typescript-eslint/no-floating-promises */
+/* eslint-disable @typescript-eslint/no-unused-vars */
 import {
   StyleSheet,
   Text,
@@ -18,9 +22,8 @@ import { useSelector } from 'react-redux';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { getProductsByProductId } from '../../services/productService';
-import { saveOrdersAfterPay, savePurchaseProduct } from '../../services/orderService';
+import { saveOrdersAfterPay } from '../../services/orderService';
 import { notifyMessage } from '../../utils/error-toast-API';
-import { HeaderCoin } from '../../components';
 
 const PaynowAfterEnroll = () => {
   const { Layout, Images, Fonts } = useTheme();
@@ -48,7 +51,7 @@ const PaynowAfterEnroll = () => {
           ? selectedCoupon.discountValue.maximumDiscountedAmount
           : discountedValue;
       setCouponDiscount(discount);
-      console.log('selectedCoupon', selectedCoupon);
+      // console.log('selectedCoupon', selectedCoupon);
     } else {
       setCouponDiscount(0);
     }
@@ -252,7 +255,7 @@ const PaynowAfterEnroll = () => {
                   </Text>
                 </View>
               </TouchableOpacity>
-                </View>
+            </View>
             <Text
               style={[
                 Fonts.fontSizeTiny,

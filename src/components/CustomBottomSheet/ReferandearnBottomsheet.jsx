@@ -1,3 +1,5 @@
+/* eslint-disable @typescript-eslint/no-misused-promises */
+/* eslint-disable @typescript-eslint/no-floating-promises */
 import React, { useEffect, useState } from 'react';
 import { View, Modal, StyleSheet, TouchableOpacity, Text, Image, Dimensions } from 'react-native';
 import { Colors } from '../../theme/Variables';
@@ -39,12 +41,12 @@ const ReferandearnBottomsheet = (props) => {
     await getReferralDetails(accessToken)
       .then((res) => {
         setReferralDetails(res.data);
-        console.log('resFromReferral', res.data);
+        // console.log('resFromReferral', res.data);
       })
       .catch((error) => {
-        console.log('errorFromFetchCoinDetails', error);
+        // console.log('errorFromFetchCoinDetails', error);
         if (error.code === 'invalid_grant') {
-          console.log('errorFromFetchCoinDetails', error);
+          // console.log('errorFromFetchCoinDetails', error);
           useNavigation.reset({
             index: 0,
             routes: [{ name: 'Login' }],

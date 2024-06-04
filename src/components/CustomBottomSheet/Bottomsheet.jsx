@@ -141,7 +141,7 @@ const Bottomsheet = ({ isBottomSheetVisible, onDismiss /* , children */, height 
                   <CommonButton
                     title={ele.title}
                     subTitle={ele.subtitle}
-                    onPress={() => console.log('category')}
+                    // onPress={() => console.log('category')}
                     icon={
                       <Rightarrow
                         name="arrowright"
@@ -166,7 +166,7 @@ const Bottomsheet = ({ isBottomSheetVisible, onDismiss /* , children */, height 
                   <CommonButton
                     title={ele.title}
                     subTitle={ele.subtitle}
-                    onPress={() => console.log('category')}
+                    // onPress={() => console.log('category')}
                     icon={
                       <Rightarrow
                         name="arrowright"
@@ -191,7 +191,7 @@ const Bottomsheet = ({ isBottomSheetVisible, onDismiss /* , children */, height 
                   <CommonButton
                     title={ele.title}
                     subTitle={ele.subtitle}
-                    onPress={() => console.log('category')}
+                    // onPress={() => console.log('category')}
                     icon={
                       <Rightarrow
                         name="arrowright"

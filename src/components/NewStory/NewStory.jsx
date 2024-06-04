@@ -1,5 +1,7 @@
+/* eslint-disable @typescript-eslint/no-floating-promises */
+/* eslint-disable @typescript-eslint/no-unused-vars */
 import React, { useState, useEffect } from 'react';
-import { View, StyleSheet, Image, Text, TouchableOpacity, ActivityIndicator } from 'react-native';
+import { View, StyleSheet, Text, TouchableOpacity, ActivityIndicator } from 'react-native';
 import InstaStory from 'react-native-insta-story';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import { Colors } from '../../theme/Variables';
@@ -74,7 +76,7 @@ const NewStory = ({ refresh }) => {
       setStory(modData);
       setLoader(false);
     } catch (error) {
-      console.log('story list error', error);
+      // console.log('story list error', error);
       setLoader(false);
       if (error?.response?.status === 401 || error.code === 'invalid_grant') {
         navigation.reset({

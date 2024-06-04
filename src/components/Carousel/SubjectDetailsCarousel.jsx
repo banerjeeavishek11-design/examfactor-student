@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-floating-promises */
 import { StyleSheet, View, Dimensions, FlatList, Image, TouchableOpacity } from 'react-native';
 import React, { useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
@@ -21,7 +22,7 @@ const SubjectDetailsCarousel = ({ refresh, openPayment }) => {
   const [selectedIndex, setSelectedIndex] = React.useState(0);
   const [subjectCarouselData, setSubjecCarouselData] = useState([]);
   const flatListRef = React.useRef(null);
-  const { Layout, Images, Fonts } = useTheme();
+  const { Layout } = useTheme();
   const selectedGoals = useSelector((state) => state.myGoalData.chooseMyGoalDataContainer);
 
   useEffect(() => {
@@ -76,11 +77,11 @@ const SubjectDetailsCarousel = ({ refresh, openPayment }) => {
     const accessToken = await AsyncStorage.getItem('accessToken');
     await carouselList(accessToken, params)
       .then((res) => {
-        console.log('banner carousel', subjectCarouselData);
+        // console.log('banner carousel', subjectCarouselData);
         setSubjecCarouselData(res.data.content);
       })
       .catch((error) => {
-        console.log('setSubjecCarouselData', error);
+        // console.log('setSubjecCarouselData', error);
         if (error.code === 'invalid_grant') {
           navigation.reset({
             index: 0,
@@ -88,7 +89,7 @@ const SubjectDetailsCarousel = ({ refresh, openPayment }) => {
           });
           AsyncStorage.removeItem('accessToken');
         }
-        console.log('carousel', error);
+        // console.log('carousel', error);
       });
   };
 
@@ -147,7 +148,7 @@ const SubjectDetailsCarousel = ({ refresh, openPayment }) => {
           <FlatList
             ref={flatListRef}
             data={subjectCarouselData}
-            renderItem={({ item, index }) => {
+            renderItem={({ item }) => {
               return (
                 <View
                   style={{

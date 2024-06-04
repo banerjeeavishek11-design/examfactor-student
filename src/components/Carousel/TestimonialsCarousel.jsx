@@ -1,27 +1,18 @@
-import {
-  StyleSheet,
-  Text,
-  View,
-  Dimensions,
-  FlatList,
-  Image,
-  TouchableOpacity,
-  ImageBackground,
-} from 'react-native';
+/* eslint-disable @typescript-eslint/no-floating-promises */
+/* eslint-disable @typescript-eslint/no-unused-vars */
+import { StyleSheet, Text, View, Dimensions, FlatList, Image, ImageBackground } from 'react-native';
 import React, { useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { useNavigation } from '@react-navigation/native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { testimonialList } from '../../services/testimonialService';
-import HTMLView from 'react-native-htmlview';
 import { useTheme } from '../../hooks';
-import { Colors, Opacity } from '../../theme/Variables';
+import { Colors } from '../../theme/Variables';
 import Icon from 'react-native-vector-icons/FontAwesome';
-import RenderHTML from 'react-native-render-html';
 import { notifyMessage } from '../../utils/error-toast-API';
 
 const { width } = Dimensions.get('window');
-const SPACING = 3;
+// const SPACING = 3;
 const ITEM_LENGTH = width * 0.92;
 const BORDER_RADIUS = 16;
 
@@ -76,7 +67,7 @@ const TestimonialsCarousel = ({ rating, refresh }) => {
         setSubjecCarouselData(res.data.content);
       })
       .catch((error) => {
-        console.log(error);
+        // console.log(error);
         if (error?.response?.status === 401 || error.code === 'invalid_grant') {
           navigation.reset({
             index: 0,
@@ -95,7 +86,7 @@ const TestimonialsCarousel = ({ rating, refresh }) => {
       <FlatList
         data={subjectCarouselData}
         renderItem={({ item, index }) => {
-          result = item.summary?.replace(/(<([^>]+)>)/gi, '');
+          // result = item.summary?.replace(/(<([^>]+)>)/gi, '');
           const capitalizedTesimonialTypeName =
             item?.testimonialType?.charAt(0).toUpperCase() +
             item?.testimonialType?.slice(1).toLowerCase();
@@ -166,7 +157,7 @@ const TestimonialsCarousel = ({ rating, refresh }) => {
                     { color: Colors.white, opacity: 0.7 },
                   ]}
                 >
-                  {result}
+                  {/* {result} */}
                 </Text>
               </View>
             </View>

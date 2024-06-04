@@ -1,7 +1,8 @@
+/* eslint-disable @typescript-eslint/no-misused-promises */
+/* eslint-disable @typescript-eslint/no-unused-vars */
 import React, { useState, useEffect } from 'react';
 import {
   View,
-  Button,
   Modal,
   StyleSheet,
   TouchableOpacity,
@@ -97,7 +98,7 @@ const RateUsBottomSheet = (props) => {
     await ratingApp(accessToken, rating)
       .then((res) => {
         setSubmittedRating(res.data);
-        console.log('res.data', res.data);
+        // console.log('res.data', res.data);
         setRateUsBottomsheet(false);
         setSelectedIssues([]);
         setSubmittedRating(0);
@@ -119,7 +120,7 @@ const RateUsBottomSheet = (props) => {
       <Modal visible={rateUsBottomSheet} animationType="slide" transparent={true}>
         <KeyboardAvoidingView
           behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-          style={ isTablet? styles.modalTabContainer : styles.modalContainer}
+          style={isTablet ? styles.modalTabContainer : styles.modalContainer}
         >
           <View
             style={[

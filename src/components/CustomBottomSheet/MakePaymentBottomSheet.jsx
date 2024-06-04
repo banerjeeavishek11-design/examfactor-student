@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-floating-promises */
 import React, { useEffect, useState } from 'react';
 import { View, Modal, StyleSheet, TouchableOpacity, Text, ActivityIndicator } from 'react-native';
 import { Colors, Opacity } from '../../theme/Variables';
@@ -57,7 +58,7 @@ const MakePaymentBottomSheet = (props) => {
         state: 'PUBLISHED',
         sort: 'rowCreatedDate dsc',
       });
-      console.log('product price', res.data);
+      // console.log('product price', res.data);
       res.data.content.sort((a, b) => a.displayOrder - b.displayOrder);
       setPlansOptions(
         res.data.content.map((val) => {
@@ -73,7 +74,7 @@ const MakePaymentBottomSheet = (props) => {
       );
       setLoading(false);
     } catch (error) {
-      console.log('product list error', error);
+      // console.log('product list error', error);
       setLoading(false);
       if (error?.response?.status === 401 || error.code === 'invalid_grant') {
         navigation.reset({
@@ -115,7 +116,7 @@ const MakePaymentBottomSheet = (props) => {
   useEffect(() => {
     if (showPlanDetails && planOptions.length) {
       const tableofContents = planOptions[selectedPlan].summary.replace(/\n|&nbsp;/g, '');
-      console.log('tableofContentsfromuseeffect', tableofContents);
+      // console.log('tableofContentsfromuseeffect', tableofContents);
       setTableofContentsHtml(tableofContents);
     }
   }, [showPlanDetails, planOptions]);
