@@ -16,6 +16,7 @@ const CarouselCards = () => {
   const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
   const flatListRef = useRef(null);
+  const isTablet = Dimensions.get('window').width >= 600;
 
   const handleEndReached = () => {
     if (!shouldNavigateToLogin) {
@@ -124,7 +125,7 @@ const CarouselCards = () => {
                 borderRadius: selectedIndex == index ? 5 : 4,
                 backgroundColor: selectedIndex == index ? '#FFFFFF' : 'gray',
                 marginLeft: 5,
-                // marginTop:'5%'
+                marginTop: isTablet ? 0 : '5%',
               }}
             ></View>
           );
@@ -168,7 +169,7 @@ const CarouselCardItem = ({ item }) => {
         style={[
           {
             width: '100%',
-            marginTop: '10%',
+            marginTop: isTablet ? '3%' : '10%',
           },
         ]}
       >
@@ -195,7 +196,7 @@ const CarouselCardItem = ({ item }) => {
         <View
           style={{
             width: '70%',
-            marginTop: '3%',
+            marginTop: isTablet ? moderateScale(5) : '3%',
             minHeight: 50,
             alignSelf: 'center',
           }}

@@ -388,7 +388,7 @@ const Report = () => {
                             { color: Colors.white },
                           ]}
                         >
-                          {`${Math.max(reportDetailsData?.percentage || 0, 0)}%`}
+                          {`${Math.max(reportDetailsData?.percentage || 0, 0).toFixed(2)}%`}
                         </Text>
                       </View>
                     </View>
@@ -617,7 +617,7 @@ const Report = () => {
                             { color: Colors.white, opacity: Opacity.opacity },
                           ]}
                         >
-                          Percentage
+                          Percentageyy
                         </Text>
                         <Text
                           style={[
@@ -626,7 +626,7 @@ const Report = () => {
                             { color: Colors.white },
                           ]}
                         >
-                          {`${Math.max(reportDetailsData?.percentage || 0, 0)}%`}
+                          {`${Math.max(reportDetailsData?.percentage || 0, 0).toFixed(2)}%`}
                         </Text>
                       </View>
                     </View>

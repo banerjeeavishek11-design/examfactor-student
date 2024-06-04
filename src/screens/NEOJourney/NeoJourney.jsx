@@ -216,6 +216,7 @@ const NeoJourney = () => {
       })
       .catch((error) => {
         notifyMessage('Something went wrong while fetching chapters');
+        setIsLoading(false);
         navigation.goBack();
       });
   };
@@ -234,6 +235,7 @@ const NeoJourney = () => {
       })
       .catch((error) => {
         notifyMessage('Something went wrong while fetching diagnosticworks');
+        setPayLoading(false);
         navigation.goBack();
       });
   };
@@ -261,6 +263,7 @@ const NeoJourney = () => {
       })
       .catch((error) => {
         notifyMessage('Something went wrong while fetching diagnostics details');
+        setChapLoading(false);
       });
   };
 
@@ -432,7 +435,7 @@ const NeoJourney = () => {
           <ActivityIndicator size="large" color={Colors.buttonBackgroundColor} />
         </View>
       ) : filteredUnits == null || filteredUnits.length === 0 ? (
-        <View style={{ flex: 1, alignItems: 'center',justifyContent:'center' }}>
+        <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
           <Text
             style={[
               Fonts.fontSizeTiny,
@@ -449,7 +452,7 @@ const NeoJourney = () => {
             <View style={[Layout.display, Layout.row]}>
               <View
                 style={{
-                  marginBottom:'auto',
+                  marginBottom: 'auto',
                   marginTop: moderateScale(10),
                   padding: isTablet ? moderateScale(0) : '4%', marginLeft: isTablet ? moderateScale(33) : 0, width: isTablet ? '52.5%' : '100%',
                   paddingTop: isTablet ? moderateScale(5) : 0
@@ -650,7 +653,7 @@ const NeoJourney = () => {
               </View>
               <View
                 style={{
-                  padding: '4%',paddingTop: moderateScale(0), paddingLeft: '2%', width: '44.5%',
+                  padding: '4%', paddingTop: moderateScale(0), paddingLeft: '2%', width: '44.5%',
                 }}
               >
                 <View
@@ -665,7 +668,7 @@ const NeoJourney = () => {
                   ]}>
                   <View>
                     <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge, { color: Colors.white }]}>
-                      Ch {selectedChapter?.displaySeq}:{selectedChapter.displayNames[0].name} 
+                      Ch {selectedChapter?.displaySeq}:{selectedChapter.displayNames[0].name}
                     </Text>
                   </View>
                   <View
@@ -701,7 +704,7 @@ const NeoJourney = () => {
                       {
                         backgroundColor: Colors.CardBackgroundColor,
                         borderRadius: 14,
-                        marginTop:isTablet? moderateScale(3): '5%',
+                        marginTop: isTablet ? moderateScale(3) : '5%',
                       },
                     ]}
                   >
@@ -740,7 +743,7 @@ const NeoJourney = () => {
                                     style={[
                                       styles.stepperBox,
                                       {
-                                        borderColor: ele.state === undefined || ele.state === 'INPROGRESS' ? '#4E4E58' : '#3DD598' ,
+                                        borderColor: ele.state === undefined || ele.state === 'INPROGRESS' ? '#4E4E58' : '#3DD598',
                                         backgroundColor:
                                           ele.state === 'COMPLETED'
                                             ? '#3DD598'

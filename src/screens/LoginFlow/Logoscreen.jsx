@@ -1,4 +1,4 @@
-import { Text, View, Image } from 'react-native';
+import { Text, View, Image, Dimensions } from 'react-native';
 import React, { useEffect } from 'react';
 import { Colors } from '../../theme/Variables';
 import { useTheme } from '../../hooks';
@@ -7,11 +7,13 @@ import { notifyMessage } from '../../utils/error-toast-API';
 import { MMKV } from 'react-native-mmkv';
 import _package from '../../../package.json';
 import current from '../../../env.current.json';
+import { moderateScale } from 'react-native-size-matters';
 
 const storage = new MMKV();
 
 const Logoscreen = ({ navigation }) => {
   const { Layout, Images, Fonts } = useTheme();
+  const isTablet = Dimensions.get('window').width >= 600;
 
   // useEffect(() => {
   //   const timer = setTimeout(() => {
@@ -79,40 +81,104 @@ const Logoscreen = ({ navigation }) => {
 
   return (
     <View style={[Layout.container]}>
-      <View style={{ alignItems: 'center', justifyContent: 'center', flex: 1 }}>
-        <Image style={{ width: 110, height: 110 }} source={Images.logo} resizeMode={'contain'} />
-        <Text
-          style={[
-            Fonts.fontSizeExtraLarge,
-            Fonts.fontWeightLarge,
-            Layout.textAlignCenter,
-            { color: Colors.white, marginTop: '5%' },
-          ]}
+      {isTablet ? (
+        <View
+          style={{
+            alignItems: 'center',
+            justifyContent: 'center',
+            flex: 1,
+          }}
         >
-          ExamFactor
-        </Text>
-        <Text
-          style={[
-            Fonts.fontSizeLarge,
-            Fonts.fontWeightRegular,
-            Layout.textAlignCenter,
-            { color: Colors.white, marginTop: '1%' },
-          ]}
-        >
-          Learner
-        </Text>
-        <Text
-          style={[
-            Fonts.fontSizeSmall,
-            Colors.buttonTextColor,
-            Fonts.fontWeightRegular,
-            Layout.textAlignCenter,
-            { color: Colors.white, marginTop: '0.5%' },
-          ]}
-        >
-          {_package.version} {current.current !== 'prod' ? ` (${current.current})` : ''}
-        </Text>
-      </View>
+          <View
+            style={{
+              alignItems: 'center',
+              justifyContent: 'center',
+              flex: 0.8,
+              flexDirection: 'row',
+            }}
+          >
+            <Image
+              style={{ width: 98, height: 98, right: moderateScale(15) }}
+              source={Images.logo}
+              resizeMode={'contain'}
+            />
+            <View>
+              <Text
+                style={[
+                  // Fonts.fontSizeExtraLarge,
+                  Fonts.fontWeightLarge,
+                  Layout.textAlignCenter,
+                  { fontSize: 37, color: Colors.white, marginTop: '5%' },
+                ]}
+              >
+                ExamFactor
+              </Text>
+              <Text
+                style={[
+                  Fonts.fontSizeLarge,
+                  Fonts.fontWeightRegular,
+                  Layout.textAlignCenter,
+                  { color: Colors.white, marginTop: '1%' },
+                ]}
+              >
+                Learner
+              </Text>
+            </View>
+          </View>
+          <View
+            style={{
+              marginTop: moderateScale(10),
+            }}
+          >
+            <Text
+              style={[
+                Fonts.fontSizeSmall,
+                Colors.buttonTextColor,
+                Fonts.fontWeightRegular,
+                Layout.textAlignCenter,
+                { color: Colors.white, marginTop: '0.5%' },
+              ]}
+            >
+              {_package.version} {current.current !== 'prod' ? ` (${current.current})` : ''}
+            </Text>
+          </View>
+        </View>
+      ) : (
+        <View style={{ alignItems: 'center', justifyContent: 'center', flex: 1 }}>
+          <Image style={{ width: 110, height: 110 }} source={Images.logo} resizeMode={'contain'} />
+          <Text
+            style={[
+              Fonts.fontSizeExtraLarge,
+              Fonts.fontWeightLarge,
+              Layout.textAlignCenter,
+              { color: Colors.white, marginTop: '5%' },
+            ]}
+          >
+            ExamFactor
+          </Text>
+          <Text
+            style={[
+              Fonts.fontSizeLarge,
+              Fonts.fontWeightRegular,
+              Layout.textAlignCenter,
+              { color: Colors.white, marginTop: '1%' },
+            ]}
+          >
+            Learner
+          </Text>
+          <Text
+            style={[
+              Fonts.fontSizeSmall,
+              Colors.buttonTextColor,
+              Fonts.fontWeightRegular,
+              Layout.textAlignCenter,
+              { color: Colors.white, marginTop: '0.5%' },
+            ]}
+          >
+            {_package.version} {current.current !== 'prod' ? ` (${current.current})` : ''}
+          </Text>
+        </View>
+      )}
     </View>
   );
 };
