@@ -112,7 +112,6 @@ const RateUsBottomSheet = (props) => {
       .catch((error) => {
         console.log('errorFromRating', error);
       });
-    console.log(rating);
   };
 
   return (

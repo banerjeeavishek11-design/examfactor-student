@@ -1,13 +1,17 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, Image } from 'react-native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { LandingAssessment, Home, LandingPractice, LandingReport } from '../../screens';
 import { Bellshape } from '../../components';
 import { useTheme } from '../../hooks';
-import { BackHandler, Alert } from 'react-native';
 import WebEngage from 'react-native-webengage';
+import { useNavigation } from '@react-navigation/native';
+import { MMKV } from 'react-native-mmkv';
 
 var webengage = new WebEngage();
+const storage = new MMKV();
+let subscriptionPrice;
+
 const Tab = createBottomTabNavigator();
 const S = StyleSheet.create({
   container: {
@@ -31,7 +35,48 @@ const S = StyleSheet.create({
 
 const TabBar = (props) => {
   const { Layout, Images, Fonts } = useTheme();
-  // console.log('props',props.state.index )
+  const navigation = useNavigation();
+
+  const goToPracticeTab = () => {
+    const showDetails = storage.getString('studentlogindetails');
+    const studentDetailsAfterParse = showDetails ? JSON.parse(showDetails) : null;
+    const studentPaymentMode = studentDetailsAfterParse?.contractMode;
+    subscriptionPrice = studentDetailsAfterParse?.subscriptionPrice;
+    const contractStartDate = new Date(studentDetailsAfterParse?.contractStartDate);
+    const contractEndDate = new Date(studentDetailsAfterParse?.contractEndDate);
+    const currentDate = new Date();
+    if (
+      studentPaymentMode === 'INDIVIDUAL' ||
+      (currentDate >= contractStartDate && currentDate <= contractEndDate)
+    ) {
+      navigation.navigate('PaynowAfterEnroll', {
+        subscriptionPrice: subscriptionPrice,
+      });
+    } else {
+      props.navigation.jumpTo('PracticeTab');
+    }
+  };
+
+  const goToClassWork = () => {
+    const showDetails = storage.getString('studentlogindetails');
+    const studentDetailsAfterParse = showDetails ? JSON.parse(showDetails) : null;
+    const studentPaymentMode = studentDetailsAfterParse?.contractMode;
+    subscriptionPrice = studentDetailsAfterParse?.subscriptionPrice;
+    const contractStartDate = new Date(studentDetailsAfterParse?.contractStartDate);
+    const contractEndDate = new Date(studentDetailsAfterParse?.contractEndDate);
+    const currentDate = new Date();
+    if (
+      studentPaymentMode === 'INDIVIDUAL' ||
+      (currentDate >= contractStartDate && currentDate <= contractEndDate)
+    ) {
+      navigation.navigate('PaynowAfterEnroll', {
+        subscriptionPrice: subscriptionPrice,
+      });
+    } else {
+      props.navigation.jumpTo('AssessmentTab');
+    }
+  };
+
   return (
     <View style={S.container}>
       <TouchableOpacity
@@ -77,15 +122,7 @@ const TabBar = (props) => {
             />
           </View>
           <View style={[Layout.alignItemsCenter, {}]}>
-            <TouchableOpacity
-              onPress={() => {
-                props.navigation.jumpTo('PracticeTab');
-                webengage.track('practice_button_clicked', {
-                  practice_button_clicked: 'clicked',
-                });
-              }}
-              style={{ top: -45 }}
-            >
+            <TouchableOpacity onPress={goToPracticeTab} style={{ top: -45 }}>
               {props.state.index === 3 ? (
                 <Image
                   style={{ width: 55, height: 55 }}
@@ -110,50 +147,12 @@ const TabBar = (props) => {
                 Practice
               </Text>
             </TouchableOpacity>
-            {/* <TouchableOpacity
-              onPress={() => {
-                props.navigation.jumpTo("AssessmentTab");
-                webengage.track("practice_button_clicked", {
-                  practice_button_clicked: "clicked",
-                });
-              }}
-              style={{ top: -45 }}
-            >
-              {props.state.index === 2 ? (
-                <Image
-                  style={{ width: 55, height: 55 }}
-                  source={require("../../theme/assets/images/practiceactive.png")}
-                  resizeMode="contain"
-                />
-              ) : (
-                <Image
-                  style={{ width: 55, height: 55 }}
-                  source={require("../../theme/assets/images/practiceinactive.png")}
-                  resizeMode="contain"
-                />
-              )}
-              <Text
-                style={[
-                  Fonts.fontSizeSmall,
-                  Fonts.fontWeightLarge,
-                  Layout.textAlignCenter,
-                  { color: props.state.index === 2 ? "#fff" : "#77747D" },
-                ]}
-              >
-                Test
-              </Text>
-            </TouchableOpacity> */}
           </View>
         </View>
       </View>
       <TouchableOpacity
         style={[Layout.justifyContentCenter, Layout.alignItemsCenter, { width: '30%' }]}
-        onPress={() => {
-          webengage.track('test_button_clicked', {
-            test_button_clicked: 'clicked',
-          });
-          props.navigation.jumpTo('AssessmentTab');
-        }}
+        onPress={goToClassWork}
       >
         <Image
           style={{
@@ -175,40 +174,6 @@ const TabBar = (props) => {
           Class Work
         </Text>
       </TouchableOpacity>
-      {/* <TouchableOpacity
-        style={[
-          Layout.justifyContentCenter,
-          Layout.alignItemsCenter,
-          ,
-          { width: '30%' },
-        ]}
-        onPress={() => {
-          webengage.track('test_button_clicked', {
-            test_button_clicked: 'clicked',
-          });
-          props.navigation.jumpTo('ReportTab');
-        }}
-      >
-        <Image
-          style={{
-            width: 24,
-            height: 24,
-            tintColor: props.state.index === 1 ? '#27D4FA' : 'gray',
-          }}
-          source={require('../../theme/assets/images/assessmenttick.png')}
-          resizeMode="contain"
-        />
-        <Text
-          style={[
-            Fonts.fontSizeSmall,
-            Fonts.fontWeightLarge,
-            Layout.textAlignCenter,
-            { color: props.state.index === 1 ? '#fff' : '#77747D' },
-          ]}
-        >
-          Report
-        </Text>
-      </TouchableOpacity> */}
     </View>
   );
 };

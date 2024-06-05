@@ -62,7 +62,6 @@ const LoginScreen = () => {
     setIsLoading(true);
     data['mode'] = 'USERNAME_PASSWORD';
     // eslint-disable-next-line no-console
-    console.log('LOGIN ::: ', JSON.stringify(data, 1, 2));
     loginByUsername(data)
       .then((res) => {
         storage.set('username', data.userName);
@@ -77,7 +76,6 @@ const LoginScreen = () => {
       })
       .catch((error) => {
         // eslint-disable-next-line no-console
-        console.log('LOGIN ERROR ::: ', JSON.stringify(error, 1, 2));
         if (error?.response?.status === 400 || error.code === 'ERR_BAD_REQUEST') {
           notifyMessage('Invalid UserName Or Passowrd');
         }
@@ -90,6 +88,7 @@ const LoginScreen = () => {
     const accessToken = storage.getString('access_token');
     getStudentDetailsById(accessToken, userName)
       .then((res) => {
+        console.log('res from studentDetails', res.data);
         storage.set('studentDetails', JSON.stringify(res.data.subjectList));
         storage.set('studentlogindetails', JSON.stringify(res.data));
         navigation.reset({
