@@ -123,7 +123,12 @@ const LoginScreen = () => {
       style={{ flex: 1 }}
     >
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ flexGrow: 1 }}>
-        <View style={[Layout.paddingForFullScreen]}>
+        <View style={[Layout.paddingForFullScreen,
+          isTablet&&{
+            width:'55%',
+            alignSelf:'center'
+          }
+        ]}>
           <TouchableWithoutFeedback onPress={handleOutsideTap}>
             <View
               style={{
@@ -135,7 +140,13 @@ const LoginScreen = () => {
                 <View>
                   <Image source={Images.logo} style={styles.logo} />
                 </View>
-                <View style={{ width: '65%' }}>
+                <View style={{
+                  ...(isTablet && {
+                    marginTop: moderateScale(10),
+                  }),
+                  width: '65%',
+                }}
+                >
                   <Text style={[Fonts.fontSizeExtraLarge, Fonts.fontWeightLarge, styles.heading]}>
                     ExamFactor
                   </Text>
@@ -230,7 +241,7 @@ const LoginScreen = () => {
                             Layout.alignItemsCenter,
                             styles.mobileNumberInput,
                             {
-                              marginTop: isTablet ? moderateScale(20) : 12,
+                              marginTop: 12,
                               height: isTablet ? moderateScale(38) : 48,
                               paddingHorizontal: 10,
                               borderColor: errors.userName ? '#FF575F' : 'rgba(255, 255, 255, 0.3)',
@@ -247,7 +258,7 @@ const LoginScreen = () => {
                                 textAlign: 'left',
                                 paddingLeft: '0%',
                                 top: '.6%',
-                                width: isTablet ? '96%' : '93%',
+                                width: '93%',
                               },
                             ]}
                             placeholder="Password"
@@ -312,7 +323,7 @@ const LoginScreen = () => {
                     Layout.row,
                     styles.termsAndConditions,
                     {
-                      paddingLeft: isTablet ? moderateScale(35) : '3%',
+                      paddingLeft: isTablet ? moderateScale(20) : '3%',
                     },
                   ]}
                 >

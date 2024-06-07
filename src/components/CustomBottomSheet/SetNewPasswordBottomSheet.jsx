@@ -135,7 +135,11 @@ const SetNewPasswordBottomSheet = ({
               >
                 Set a new password
               </Text>
-              <View style={{ marginTop: '2%' }}>
+              <View style={{ marginTop: '2%',marginBottom:'2%' }
+            // isTablet && {
+            //   marginBottom: '2%'
+            // }
+            }>
                 <Controller
                   name="newPassword"
                   control={control}
@@ -242,7 +246,7 @@ const SetNewPasswordBottomSheet = ({
                         placeholderTextColor="#94939B"
                         onBlur={onBlur}
                         onChangeText={(value) => {
-                          onChange(value);
+                          onChange(value);F
                           setTextInputValues((prevState) => ({
                             ...prevState,
                             retypenewPassword: value,

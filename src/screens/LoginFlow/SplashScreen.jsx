@@ -13,7 +13,7 @@ const CarouselCards = () => {
   const [selectedIndex, setSelectedIndex] = React.useState(0);
   const [subjectCarouselData, setSubjecCarouselData] = useState([...carouselData]);
   const [shouldNavigateToLogin, setShouldNavigateToLogin] = useState(false);
-  const { Layout, Images, Fonts } = useTheme();
+  const { Layout, Fonts } = useTheme();
   const navigation = useNavigation();
   const flatListRef = useRef(null);
   const isTablet = Dimensions.get('window').width >= 600;
@@ -113,6 +113,9 @@ const CarouselCards = () => {
           Layout.alignItemsCenter,
           Layout.justifyContentCenter,
           styles.pagination,
+          {
+            marginTop: isTablet ? '1.5%' : '5%',
+          },
         ]}
       >
         {subjectCarouselData.map((item, index) => {
@@ -138,8 +141,7 @@ const CarouselCards = () => {
 export default CarouselCards;
 
 const CarouselCardItem = ({ item }) => {
-  const { Layout, Images, Fonts } = useTheme();
-  const navigation = useNavigation();
+  const { Fonts } = useTheme();
   const isTablet = Dimensions.get('window').width >= 600;
 
   return (
@@ -175,8 +177,8 @@ const CarouselCardItem = ({ item }) => {
       >
         <View
           style={{
-            width: '80%',
-            marginTop: '3%',
+            width: isTablet ? '27%' : '80%',
+            marginTop: isTablet ? '1%' : '3%',
             minHeight: 50,
             alignSelf: 'center',
           }}
@@ -195,7 +197,7 @@ const CarouselCardItem = ({ item }) => {
         </View>
         <View
           style={{
-            width: '70%',
+            width: isTablet ? '18%' : '70%',
             marginTop: isTablet ? moderateScale(5) : '3%',
             minHeight: 50,
             alignSelf: 'center',
@@ -248,7 +250,6 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
-    marginTop: '5%',
     marginBottom: '10%',
   },
   paginationItem: {

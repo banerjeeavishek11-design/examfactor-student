@@ -27,7 +27,7 @@ const ChapterInsightCarousel = ({
   const [selectedIndex, setSelectedIndex] = React.useState(0);
   const { Layout } = useTheme();
   const isTablet = Dimensions.get('window').width >= 600;
-
+  const allItemsEmpty = data.every((item) => item.length === 0);
   return (
     <View style={styles.container}>
       <FlatList
@@ -66,33 +66,36 @@ const ChapterInsightCarousel = ({
           setSelectedIndex(newIndex);
         }}
       />
-      <View
-        style={[
-          Layout.row,
-          Layout.alignItemsCenter,
-          Layout.justifyContentCenter,
-          styles.pagination,
-          {
-            marginTop: isTablet ? moderateScale(9) : '5%',
-          },
-        ]}
-      >
-        {data.map((item, index) => {
-          return (
-            <View
-              key={index}
-              style={{
-                marginTop: 5,
-                width: selectedIndex === index ? 20 : 8,
-                height: selectedIndex === index ? 10 : 8,
-                borderRadius: selectedIndex === index ? 5 : 4,
-                backgroundColor: selectedIndex === index ? '#FFFFFF' : 'gray',
-                marginLeft: 5,
-              }}
-            ></View>
-          );
-        })}
-      </View>
+      {!allItemsEmpty && (
+        <View
+          style={[
+            Layout.row,
+            Layout.alignItemsCenter,
+            Layout.justifyContentCenter,
+            styles.pagination,
+            {
+              marginTop: isTablet ? moderateScale(9) : '5%',
+            },
+          ]}
+        >
+          {data &&
+            data.map((item, index) => {
+              return (
+                <View
+                  key={index}
+                  style={{
+                    marginTop: 5,
+                    width: selectedIndex === index ? 20 : 8,
+                    height: selectedIndex === index ? 10 : 8,
+                    borderRadius: selectedIndex === index ? 5 : 4,
+                    backgroundColor: selectedIndex === index ? '#FFFFFF' : 'gray',
+                    marginLeft: 5,
+                  }}
+                ></View>
+              );
+            })}
+        </View>
+      )}
     </View>
   );
 };

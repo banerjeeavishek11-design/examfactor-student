@@ -131,7 +131,15 @@ const Report = () => {
   return (
     <View style={[Layout.container]}>
       <View>
-        <View style={[Layout.paddingForFullScreen, { paddingBottom: '0%' }]}>
+        <View
+          style={[
+            Layout.paddingForFullScreen,
+            isTablet && {
+              paddingTop: '2%',
+            },
+            { paddingBottom: '0%' },
+          ]}
+        >
           <View
             style={[
               Layout.display,

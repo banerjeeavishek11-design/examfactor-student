@@ -118,7 +118,7 @@ const Logoscreen = ({ navigation }) => {
                   Fonts.fontSizeLarge,
                   Fonts.fontWeightRegular,
                   Layout.textAlignCenter,
-                  { color: Colors.white, marginTop: '1%' },
+                  { color: Colors.white, marginTop: 0 },
                 ]}
               >
                 Learner

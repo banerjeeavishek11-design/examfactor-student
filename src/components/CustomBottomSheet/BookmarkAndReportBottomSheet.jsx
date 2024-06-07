@@ -159,7 +159,7 @@ const BookmarkAndReportBottomSheet = (props) => {
               </TouchableOpacity>
             </View>
 
-            <TouchableOpacity
+            {/* <TouchableOpacity
               style={[
                 Layout.fullWidth,
                 Layout.paddingForCard,
@@ -184,7 +184,7 @@ const BookmarkAndReportBottomSheet = (props) => {
                   View instructions
                 </Text>
               </View>
-            </TouchableOpacity>
+            </TouchableOpacity> */}
 
             <TouchableOpacity
               style={[
@@ -243,6 +243,7 @@ const BookmarkAndReportBottomSheet = (props) => {
                   backgroundColor: Colors.CardBackgroundColor,
                   borderRadius: 14,
                   marginTop: '3%',
+                  marginBottom: isTablet ? '2%' : '10%',
                 },
               ]}
               onPress={openReportQuestionBottomSheet}
@@ -318,7 +319,7 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(0, 0, 0, 0.9)',
   },
   bottomSheetContent: {
-    height: 300,
+    height: 'auto',
     borderTopLeftRadius: 10,
     borderTopRightRadius: 10,
     borderTopWidth: 2,

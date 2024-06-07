@@ -104,6 +104,8 @@ const NEOInsights = () => {
                         <Text
                           style={[
                             styles.buttonText,
+                            Fonts.fontSizeTiny,
+                            Fonts.fontWeightLarge,
                             index === selectedIdx && styles.activeButtonText,
                           ]}
                         >
