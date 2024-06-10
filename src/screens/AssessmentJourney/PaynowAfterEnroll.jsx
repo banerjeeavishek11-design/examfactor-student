@@ -24,6 +24,9 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { getProductsByProductId } from '../../services/productService';
 import { saveOrdersAfterPay } from '../../services/orderService';
 import { notifyMessage } from '../../utils/error-toast-API';
+import { MMKV } from 'react-native-mmkv';
+
+const storage = new MMKV();
 
 const PaynowAfterEnroll = () => {
   const { Layout, Images, Fonts } = useTheme();
@@ -101,36 +104,37 @@ const PaynowAfterEnroll = () => {
   //   }
   // };
 
-  const handleBuyNow = async () => {
-    const orderDetails = {
-      orderItems: [
-        {
-          type: 'PRODUCT',
-          quantity: 1,
-        },
-      ],
+  const handleBuyNow = () => {
+    let orderDetails = {
       paymentGateway: 'RAZORPAY',
-      redirectUrl: 'examfactor://PaymentCompleted',
+      gstPercentage: 18,
     };
-    await saveOrdersAfterPay(orderDetails)
+    // await saveOrdersAfterPay(orderDetails)
+    //   .then((res) => {
+    //     console.log('savePurchasedProductAfterPay', res.data);
+    //     // navigation.navigate('PaymentGateway', {
+    //     //   payment: res.data,
+    //     // });
+    //   })
+    //   .catch(async (error) => {
+    //     console.log('saveOrdersAfterPay error', error);
+    //     if (error?.response?.status === 401 || error.code === 'invalid_grant') {
+    //       navigation.reset({
+    //         index: 0,
+    //         routes: [{ name: 'Login' }],
+    //       });
+    //       await AsyncStorage.removeItem('accessToken');
+    //       notifyMessage('Login required');
+    //     } else {
+    //       notifyMessage('Something went wrong while Buy Now');
+    //     }
+    //   });
+    saveOrdersAfterPay(orderDetails)
       .then((res) => {
-        console.log('savePurchasedProductAfterPay', res.data);
-        navigation.navigate('PaymentGateway', {
-          payment: res.data,
-        });
+        console.log('res after payment', res.data);
       })
-      .catch(async (error) => {
-        console.log('saveOrdersAfterPay error', error);
-        if (error?.response?.status === 401 || error.code === 'invalid_grant') {
-          navigation.reset({
-            index: 0,
-            routes: [{ name: 'Login' }],
-          });
-          await AsyncStorage.removeItem('accessToken');
-          notifyMessage('Login required');
-        } else {
-          notifyMessage('Something went wrong while Buy Now');
-        }
+      .catch((error) => {
+        console.log('error from payment', error);
       });
   };
 

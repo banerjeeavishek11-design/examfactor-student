@@ -1,14 +1,8 @@
 import api from './axios.config';
-import { host, orderService } from '../environment/Environment';
+import { orderService } from '../environment/Environment';
 
-export const saveOrdersAfterPay = async (token, orderDetails) => {
-  return await api.post(`${orderService}/v1/orders`, orderDetails, {
-    headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${token}`,
-      Host: host,
-    },
-  });
+export const saveOrdersAfterPay = async (orderDetails) => {
+  return await api.post(`${orderService}/v1/b2b/orders`, orderDetails);
 };
 
 export const savePurchaseProduct = async (token, orderId, requiredBody) => {
@@ -17,7 +11,6 @@ export const savePurchaseProduct = async (token, orderId, requiredBody) => {
     headers: {
       'Content-Type': 'application/json',
       Authorization: `Bearer ${token}`,
-      Host: host,
     },
   });
 };
@@ -30,7 +23,6 @@ export const paymentStatus = async (token, orderId) => {
     headers: {
       'Content-Type': 'application/json',
       Authorization: `Bearer ${token}`,
-      Host: host,
     },
   });
 };
@@ -40,7 +32,6 @@ export const retryPaymentByOrderId = async (token, orderId) => {
     headers: {
       'Content-Type': 'application/json',
       Authorization: `Bearer ${token}`,
-      Host: host,
     },
   });
 };

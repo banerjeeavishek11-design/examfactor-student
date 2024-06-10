@@ -66,8 +66,9 @@ const TabBar = (props) => {
     const contractEndDate = new Date(studentDetailsAfterParse?.contractEndDate);
     const currentDate = new Date();
     if (
-      studentPaymentMode === 'INDIVIDUAL' ||
-      (currentDate >= contractStartDate && currentDate <= contractEndDate)
+      studentPaymentMode === 'INDIVIDUAL' &&
+      currentDate >= contractStartDate &&
+      currentDate <= contractEndDate
     ) {
       navigation.navigate('PaynowAfterEnroll', {
         subscriptionPrice: subscriptionPrice,
