@@ -51,7 +51,7 @@ const Notification = (props) => {
   const getNotification = () => {
     const accessToken = storage.getString('access_token');
     getNotificationApi(accessToken)
-      .then((res) => {
+      .then(() => {
         navigation.goBack();
         return true;
       })
@@ -59,13 +59,6 @@ const Notification = (props) => {
         notifyMessage('Something Went Wrong', error);
       });
   };
-
-  // const backAction = () => {
-  //   // Perform the desired action here (e.g., API call)
-  //   ToastAndroid.show('Back', ToastAndroid.LONG);
-  //   navigation.goBack();
-  //   return true;
-  // };
 
   useEffect(() => {
     const backHandler = BackHandler.addEventListener('hardwareBackPress', () => {
