@@ -12,129 +12,35 @@ import {
   ScrollView,
 } from 'react-native';
 import { TouchableOpacity } from 'react-native-gesture-handler';
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { Colors, Opacity } from '../../theme/Variables';
 import { useTheme } from '../../hooks';
 import { useRoute } from '@react-navigation/native';
-import Ionicons from 'react-native-vector-icons/Ionicons';
 import { useNavigation } from '@react-navigation/native';
-import { useSelector } from 'react-redux';
-import AntDesign from 'react-native-vector-icons/AntDesign';
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import { getProductsByProductId } from '../../services/productService';
 import { saveOrdersAfterPay } from '../../services/orderService';
 import { notifyMessage } from '../../utils/error-toast-API';
-import { MMKV } from 'react-native-mmkv';
-
-const storage = new MMKV();
 
 const PaynowAfterEnroll = () => {
   const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
-  const { subscriptionPrice } = useRoute().params;
-  const [isChecked, setIsChecked] = useState(false);
-  const [productInfo, setProductInfo] = useState([]);
-
+  const { subscriptionPrice, navigationFrom } = useRoute().params;
   const [isLoading, setIsLoading] = useState(true);
-
-  // const goToProductInfositeAfterEnrollment = async (productId) => {
-  //   const accessToken = await AsyncStorage.getItem('accessToken');
-  //   const selectedAddOn = addOn
-  //     ?.filter((item) => item.selected)
-  //     .map((item) => ({
-  //       type: 'ADD-ON',
-  //       id: item.id,
-  //       quantity: 1,
-  //     }));
-  //   const orderDetails = {
-  //     couponId: selectedCoupon?.id ? selectedCoupon.id : '',
-  //     redeemCoin: usedCoin,
-  //     orderItems: [
-  //       {
-  //         type: 'PRODUCT',
-  //         id: productId,
-  //         quantity: 1,
-  //       },
-  //       ...(selectedAddOn ?? []),
-  //     ],
-  //     paymentGateway: 'RAZORPAY',
-  //   };
-  //   saveOrdersAfterPay(accessToken, orderDetails)
-  //     .then((res) => {
-  //       handleOrderStatus(res.data.status, res.data);
-  //     })
-  //     .catch((error) => {
-  //       if (error?.response?.status === 401 || error.code === 'invalid_grant') {
-  //         navigation.reset({
-  //           index: 0,
-  //           routes: [{ name: 'Login' }],
-  //         });
-  //         AsyncStorage.removeItem('accessToken');
-  //         notifyMessage('Login required');
-  //       } else {
-  //         notifyMessage(error.response.data.message);
-  //       }
-  //     });
-  // };
-
-  // const handleOrderStatus = (status, data) => {
-  //   switch (status) {
-  //     case 'coin-success':
-  //       navigation.navigate('PaymentCompleted', {
-  //         orderId: data?.id,
-  //         transactionId: '',
-  //         orderStatus: status,
-  //         productId: productId,
-  //       });
-  //       break;
-  //     case 'zero-order':
-  //       navigation.navigate('PaymentCompleted', {
-  //         orderId: data?.id,
-  //         transactionId: '',
-  //         orderStatus: status,
-  //         productId: productId,
-  //       });
-  //       break;
-  //     case 'success':
-  //       navigation.navigate('PaymentGateway', {
-  //         payment: data,
-  //         productId: productId,
-  //       });
-  //       break;
-  //   }
-  // };
 
   const handleBuyNow = () => {
     let orderDetails = {
       paymentGateway: 'RAZORPAY',
       gstPercentage: 18,
     };
-    // await saveOrdersAfterPay(orderDetails)
-    //   .then((res) => {
-    //     console.log('savePurchasedProductAfterPay', res.data);
-    //     // navigation.navigate('PaymentGateway', {
-    //     //   payment: res.data,
-    //     // });
-    //   })
-    //   .catch(async (error) => {
-    //     console.log('saveOrdersAfterPay error', error);
-    //     if (error?.response?.status === 401 || error.code === 'invalid_grant') {
-    //       navigation.reset({
-    //         index: 0,
-    //         routes: [{ name: 'Login' }],
-    //       });
-    //       await AsyncStorage.removeItem('accessToken');
-    //       notifyMessage('Login required');
-    //     } else {
-    //       notifyMessage('Something went wrong while Buy Now');
-    //     }
-    //   });
     saveOrdersAfterPay(orderDetails)
       .then((res) => {
         console.log('res after payment', res.data);
+        navigation.navigate('PaymentGateway', {
+          payment: res.data,
+          navigationFrom: navigationFrom,
+        });
       })
       .catch((error) => {
-        console.log('error from payment', error);
+        notifyMessage(error, 'Something went wrong while Buy Now');
       });
   };
 

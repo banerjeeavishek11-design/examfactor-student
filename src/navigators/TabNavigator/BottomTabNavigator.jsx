@@ -10,7 +10,6 @@ import { MMKV } from 'react-native-mmkv';
 
 var webengage = new WebEngage();
 const storage = new MMKV();
-let subscriptionPrice;
 
 const Tab = createBottomTabNavigator();
 const S = StyleSheet.create({
@@ -41,16 +40,20 @@ const TabBar = (props) => {
     const showDetails = storage.getString('studentlogindetails');
     const studentDetailsAfterParse = showDetails ? JSON.parse(showDetails) : null;
     const studentPaymentMode = studentDetailsAfterParse?.contractMode;
-    subscriptionPrice = studentDetailsAfterParse?.subscriptionPrice;
+    const individualPaymentStatus = studentDetailsAfterParse?.individualPaymentStatus,
+      subscriptionPrice = studentDetailsAfterParse?.subscriptionPrice;
     const contractStartDate = new Date(studentDetailsAfterParse?.contractStartDate);
     const contractEndDate = new Date(studentDetailsAfterParse?.contractEndDate);
     const currentDate = new Date();
     if (
-      studentPaymentMode === 'INDIVIDUAL' ||
-      (currentDate >= contractStartDate && currentDate <= contractEndDate)
+      studentPaymentMode === 'INDIVIDUAL' &&
+      individualPaymentStatus === 'INACTIVE' &&
+      currentDate >= contractStartDate &&
+      currentDate <= contractEndDate
     ) {
       navigation.navigate('PaynowAfterEnroll', {
         subscriptionPrice: subscriptionPrice,
+        navigationFrom: 'PracticeTab',
       });
     } else {
       props.navigation.jumpTo('PracticeTab');
@@ -61,17 +64,20 @@ const TabBar = (props) => {
     const showDetails = storage.getString('studentlogindetails');
     const studentDetailsAfterParse = showDetails ? JSON.parse(showDetails) : null;
     const studentPaymentMode = studentDetailsAfterParse?.contractMode;
-    subscriptionPrice = studentDetailsAfterParse?.subscriptionPrice;
+    const individualPaymentStatus = studentDetailsAfterParse?.individualPaymentStatus,
+      subscriptionPrice = studentDetailsAfterParse?.subscriptionPrice;
     const contractStartDate = new Date(studentDetailsAfterParse?.contractStartDate);
     const contractEndDate = new Date(studentDetailsAfterParse?.contractEndDate);
     const currentDate = new Date();
     if (
       studentPaymentMode === 'INDIVIDUAL' &&
+      individualPaymentStatus === 'INACTIVE' &&
       currentDate >= contractStartDate &&
       currentDate <= contractEndDate
     ) {
       navigation.navigate('PaynowAfterEnroll', {
         subscriptionPrice: subscriptionPrice,
+        navigationFrom: 'AssessmentTab',
       });
     } else {
       props.navigation.jumpTo('AssessmentTab');
