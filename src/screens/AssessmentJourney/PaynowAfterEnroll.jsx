@@ -2,15 +2,7 @@
 /* eslint-disable @typescript-eslint/require-await */
 /* eslint-disable @typescript-eslint/no-floating-promises */
 /* eslint-disable @typescript-eslint/no-unused-vars */
-import {
-  StyleSheet,
-  Text,
-  View,
-  Image,
-  // TouchableOpacity,
-  ActivityIndicator,
-  ScrollView,
-} from 'react-native';
+import { StyleSheet, Text, View, Image, ActivityIndicator, ScrollView } from 'react-native';
 import { TouchableOpacity } from 'react-native-gesture-handler';
 import React, { useState } from 'react';
 import { Colors, Opacity } from '../../theme/Variables';
@@ -33,7 +25,6 @@ const PaynowAfterEnroll = () => {
     };
     saveOrdersAfterPay(orderDetails)
       .then((res) => {
-        console.log('res after payment', res.data);
         navigation.navigate('PaymentGateway', {
           payment: res.data,
           navigationFrom: navigationFrom,

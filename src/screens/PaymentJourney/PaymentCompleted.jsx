@@ -76,7 +76,6 @@ const PaymentFailure = () => {
       }
     } catch (error) {
       setIsLoading(false);
-      console.log('error from retry payment', error);
       notifyMessage('Something went wrong while fetching payment status');
     }
   };
