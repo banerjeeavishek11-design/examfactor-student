@@ -7,6 +7,7 @@ import { AirbnbRating } from 'react-native-ratings';
 import { testimonialList } from '../../services/testimonialService';
 import { notifyMessage } from '../../utils/error-toast-API';
 import { ActivityIndicator } from 'react-native-paper';
+import { moderateScale } from 'react-native-size-matters';
 
 const { width } = Dimensions.get('window');
 // const SPACING = 3;
@@ -335,6 +336,7 @@ const styles = StyleSheet.create({
     shadowRadius: 4.65,
     elevation: 7,
     height: 199,
+    width: moderateScale(290),
   },
   header: {
     color: '#222',

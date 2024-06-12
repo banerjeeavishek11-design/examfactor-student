@@ -1,4 +1,4 @@
-import { StyleSheet, Text, View, Image, Pressable, Dimensions } from 'react-native';
+import { StyleSheet, Text, View, Image, Pressable, Dimensions, BackHandler } from 'react-native';
 import { TouchableOpacity } from 'react-native-gesture-handler';
 import React, { useState, useEffect } from 'react';
 import { Colors, Opacity } from '../../theme/Variables';
@@ -21,6 +21,7 @@ import {
 } from '../../store/notiChapterDetailsCompleted';
 import { setNotiHomeWorkData } from '../../store/notiHomeworkData';
 import { getClassWork } from '../../services/getClassWorkService';
+import { getNotificationApi } from '../../services/notificationService';
 
 const Tab = createMaterialTopTabNavigator();
 const storage = new MMKV();
@@ -45,6 +46,28 @@ const Notification = (props) => {
   const [subjectIdIni, setSubjectIdIni] = useState('');
 
   const isTablet = Dimensions.get('window').width >= 600;
+
+  //notification
+  const getNotification = () => {
+    const accessToken = storage.getString('access_token');
+    getNotificationApi(accessToken)
+      .then(() => {
+        navigation.goBack();
+        return true;
+      })
+      .catch((error) => {
+        notifyMessage('Something Went Wrong', error);
+      });
+  };
+
+  useEffect(() => {
+    const backHandler = BackHandler.addEventListener('hardwareBackPress', () => {
+      getNotification();
+      return true; // Prevent default back action
+    });
+
+    return () => backHandler.remove();
+  }, []);
 
   // useEffect(() => {
   //   if (selectedSubject?.subjectId)
@@ -183,18 +206,6 @@ const Notification = (props) => {
       });
   };
 
-  //notification
-  // const getNotification = () => {
-  //   const accessToken = storage.getString('access_token');
-  //   getNotificationApi(accessToken)
-  //     .then((res) => {
-  //       console.log('noti 55 ', res.data);
-  //     })
-  //     .catch((error) => {
-  //       notifyMessage('Something Went Wrong', error);
-  //     });
-  // };
-
   const getClassWorkDetails = (subjectId) => {
     const params = {
       subjectId: subjectId,
@@ -220,7 +231,7 @@ const Notification = (props) => {
     <View>
       <View style={[isTablet ? Layout.paddingForFullScreenTab : Layout.paddingForFullScreen]}>
         <View style={[Layout.rowHCenter, Layout.justifyContentBetween, Layout.display]}>
-          <TouchableOpacity onPress={() => navigation.goBack()}>
+          <TouchableOpacity onPress={getNotification}>
             <View style={[Layout.row, Layout.alignItemsCenter, { display: 'flex' }]}>
               <Image
                 style={{

@@ -137,7 +137,14 @@ const SetNewPasswordBottomSheet = ({
               >
                 Set a new password
               </Text>
-              <View style={{ marginTop: '2%' }}>
+              <View
+                style={
+                  { marginTop: '2%', marginBottom: '2%' }
+                  // isTablet && {
+                  //   marginBottom: '2%'
+                  // }
+                }
+              >
                 <Controller
                   name="newPassword"
                   control={control}

@@ -1,14 +1,16 @@
 import { StyleSheet, Text, View, Image, TouchableOpacity, Dimensions } from 'react-native';
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Colors } from '../../theme/Variables';
 import { useTheme } from '../../hooks';
-import { useNavigation, DrawerActions } from '@react-navigation/native';
+import { useNavigation } from '@react-navigation/native';
 // import { getCoin } from '../../services/coinService';
 // import { storeAllCoin } from '../../store/coinStore';
 // import { useDispatch } from 'react-redux';
 // import { notifyMessage } from '../../utils/error-toast-API';
 // import {showloginAllDetails} from '../../store/loginAllDetails'
 import { MMKV } from 'react-native-mmkv';
+import { notifyMessage } from '../../utils/error-toast-API';
+import { getHomeWork } from '../../services/homeWorkService';
 
 const storage = new MMKV();
 const Header = () => {
@@ -21,14 +23,12 @@ const Header = () => {
   const studentloginAlldetails = storage.getString('studentlogindetails');
   const studentAllDetails = studentloginAlldetails ? JSON.parse(studentloginAlldetails) : null;
 
+  const [notiData, setNotiData] = useState([]);
+
   // const loginDetailss = useSelector((state) => state.loginAllDetails.loginalldetails);
   // const loginDetailss = useSelector((state) => state);
 
   // console.log('studentAllDetailssssssssssssssssssssssss',studentAllDetails);
-
-  useEffect(() => {
-    // getAllCoin();
-  }, []);
 
   // useEffect(() => {
   //   if (refresh) {
@@ -72,6 +72,27 @@ const Header = () => {
     navigation.navigate('Notification');
   };
 
+  useEffect(() => {
+    getHomeWorkDetailsAll();
+  }, []);
+
+  //get homeWork for all
+  const getHomeWorkDetailsAll = () => {
+    const params = {
+      // subjectId: subjectId,
+      notification: true,
+      status: 'INPROGRESS',
+    };
+    const accessToken = storage.getString('access_token');
+    getHomeWork(accessToken, params)
+      .then((res) => {
+        setNotiData(res?.data[0]);
+      })
+      .catch((error) => {
+        notifyMessage('Something Went Wrong', error);
+      });
+  };
+
   return (
     <View style={[isTablet ? Layout.paddingForFullScreenTab : Layout.paddingForFullScreen]}>
       <View
@@ -100,12 +121,9 @@ const Header = () => {
           <TouchableOpacity
             style={{ borderColor: 'transparent', borderWidth: 1, bottom: 3 }}
             onPress={goToNotificationScreen}
-            // onPress={()=> Alert("Go to notifications")}
           >
             <View style={[styles.container]}>
-              <View style={styles.badge}>
-                {/* <Text style={styles.badgeText}>{coinVal}</Text> */}
-              </View>
+              {notiData && Object.keys(notiData).length > 0 && <View style={styles.badge} />}
               <Image style={styles.icon} source={Images.header.notification} resizeMode="contain" />
             </View>
           </TouchableOpacity>
