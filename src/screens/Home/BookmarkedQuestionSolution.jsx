@@ -1,5 +1,5 @@
-import { Image, StyleSheet, Text, View } from 'react-native';
-import React, { useEffect, useState } from 'react';
+import { Dimensions, Image, StyleSheet, Text, View } from 'react-native';
+import React from 'react';
 import { useTheme } from '../../hooks';
 import { ScrollView, TouchableOpacity } from 'react-native-gesture-handler';
 import { Colors, Opacity } from '../../theme/Variables';
@@ -7,11 +7,14 @@ import { useNavigation, useRoute } from '@react-navigation/native';
 import { ContentParser, MathJax } from '../../components';
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
 import { Divider } from 'react-native-paper';
+import { moderateScale } from 'react-native-size-matters';
 
 const BookmarkedQuestionSolution = () => {
   const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
   const route = useRoute();
+  const isTablet = Dimensions.get('window').width >= 600;
+
   const { questions } = route.params;
   const mmlOptions = {
     styles: {
@@ -116,7 +119,9 @@ const BookmarkedQuestionSolution = () => {
                     <View>
                       <View
                         style={[
-                          styles.SectionStyle,
+                          isTablet
+                            ? [styles.SectionStyleTab, { width: moderateScale(320) }]
+                            : styles.SectionStyle,
                           {
                             borderColor: item.correct ? '#3DD598' : Colors.white,
                           },
@@ -200,12 +205,12 @@ const BookmarkedQuestionSolution = () => {
           <View
             style={[
               Layout.fullWidth,
-              Layout.paddingForCard,
+              isTablet ? Layout.paddingForFullScreenTab : Layout.paddingForCard,
               Layout.autoHeight,
               {
                 backgroundColor: Colors.CardBackgroundColor,
                 borderRadius: 14,
-                marginTop: '3%',
+                marginTop: isTablet ? moderateScale(10) : '3%',
               },
             ]}
             pointerEvents="none"
@@ -230,12 +235,12 @@ const BookmarkedQuestionSolution = () => {
           <View
             style={[
               Layout.fullWidth,
-              Layout.paddingForCard,
+              isTablet ? Layout.paddingForFullScreenTab : Layout.paddingForCard,
               Layout.autoHeight,
               {
                 backgroundColor: Colors.CardBackgroundColor,
                 borderRadius: 14,
-                marginTop: '5%',
+                marginTop: isTablet ? moderateScale(10) : '5%',
               },
             ]}
           >
@@ -266,14 +271,14 @@ const BookmarkedQuestionSolution = () => {
                 {questions?.difficultyLevel}
               </Text>
             </View>
-            <Divider style={{ marginTop: '4%' }} />
+            <Divider style={{ marginTop: isTablet ? '2%' : '4%' }} />
             <View
               style={[
                 Layout.display,
                 Layout.row,
                 Layout.justifyContentBetween,
                 Layout.alignItemsCenter,
-                { marginTop: '4%' },
+                { marginTop: isTablet ? '2%' : '4%' },
               ]}
             >
               <Text
@@ -295,14 +300,15 @@ const BookmarkedQuestionSolution = () => {
                 {questions?.totalAttemptCount}
               </Text>
             </View>
-            <Divider style={{ marginTop: '4%' }} />
+            <Divider style={{ marginTop: isTablet ? '2%' : '4%' }} />
+
             <View
               style={[
                 Layout.display,
                 Layout.row,
                 Layout.justifyContentBetween,
                 Layout.alignItemsCenter,
-                { marginTop: '4%' },
+                { marginTop: isTablet ? '2%' : '4%' },
               ]}
             >
               <Text
@@ -324,14 +330,15 @@ const BookmarkedQuestionSolution = () => {
                 {questions?.correctCount}
               </Text>
             </View>
-            <Divider style={{ marginTop: '4%' }} />
+            <Divider style={{ marginTop: isTablet ? '2%' : '4%' }} />
+
             <View
               style={[
                 Layout.display,
                 Layout.row,
                 Layout.justifyContentBetween,
                 Layout.alignItemsCenter,
-                { marginTop: '4%' },
+                { marginTop: isTablet ? '2%' : '4%' },
               ]}
             >
               <Text
@@ -372,5 +379,16 @@ const styles = StyleSheet.create({
     margin: 6,
     marginLeft: 0,
     justifyContent: 'center',
+  },
+  SectionStyleTab: {
+    borderWidth: 1,
+    minHeight: 57,
+    maxHeight: 'auto',
+    flex: 1,
+    borderRadius: 10,
+    margin: 6,
+    marginLeft: 0,
+    justifyContent: 'center',
+    alignItems: 'center',
   },
 });

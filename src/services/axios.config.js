@@ -59,7 +59,7 @@ function generateCurlCommand(request) {
     const { url, method, headers, data: _bodyInit } = request;
     const body = JSON.parse(_bodyInit);
 
-    console.log({ url, method, headers, body });
+    // console.log({ url, method, headers, body });
 
     let curlCommand = `curl -X ${method} \\\n`;
     for (const [headerName, headerValue] of Object.entries(headers.map)) {

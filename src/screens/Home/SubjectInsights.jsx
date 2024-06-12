@@ -214,7 +214,15 @@ const SubjectInsights = () => {
 
   return (
     <View style={[Layout.container]}>
-      <View style={[Layout.paddingForFullScreen, { paddingBottom: '0%' }]}>
+      <View
+        style={[
+          Layout.paddingForFullScreen,
+          isTablet && {
+            paddingTop: '2%',
+          },
+          { paddingBottom: '0%' },
+        ]}
+      >
         <View
           style={[
             Layout.row,
@@ -251,9 +259,10 @@ const SubjectInsights = () => {
       <View style={[Layout.paddingForFullScreen, { paddingBottom: '0%', paddingTop: '2%' }]}>
         <ScrollView ref={scrollViewRef} horizontal={true} showsHorizontalScrollIndicator={false}>
           <View style={[Layout.row]}>
-            {subjectData.length > 0 ? (
-              <>
-                {subjectData.map((subject, _ind) => {
+            {/* {subjectData.length > 0 ? ( */}
+            <>
+              {subjectData &&
+                subjectData.map((subject, _ind) => {
                   const isSelected =
                     selectedSubject && subject.subjectId === selectedSubject.subjectId;
                   return (
@@ -282,10 +291,10 @@ const SubjectInsights = () => {
                     </TouchableOpacity>
                   );
                 })}
-              </>
-            ) : (
-              <ActivityIndicator />
-            )}
+            </>
+            {/* // ) : (
+            //   <ActivityIndicator />
+            // )} */}
           </View>
         </ScrollView>
       </View>

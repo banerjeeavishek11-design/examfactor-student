@@ -287,6 +287,7 @@ const DiagnosTicsAssessment = () => {
                 // alignItems: 'center',
                 width: isTablet ? '80%' : '100%',
               },
+              { paddingBottom: isTablet ? 0 : 20 },
             ]}
             overScrollMode="never"
           >
@@ -905,7 +906,7 @@ const styles = StyleSheet.create({
     // backgroundColor: 'red',
   },
   footerContainer: {
-    position: 'absolute',
+    // position: 'absolute',
     bottom: 0,
     width: '100%',
     // paddingBottom: 8,

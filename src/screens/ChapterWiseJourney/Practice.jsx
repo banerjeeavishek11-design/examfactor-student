@@ -63,6 +63,8 @@ const Practice = () => {
     useState(false);
   const [viewSolution, setViewSolution] = useState(false);
   const [chapterNameShow, setChapterName] = useState('');
+  const [movedToNextSubTopic, setmovedToNextSubTopic] = useState(false);
+  const [reattemptedAllowed, setreattemptedAllowed] = useState(false);
 
   const isTablet = Dimensions.get('window').width >= 600;
 
@@ -147,14 +149,8 @@ const Practice = () => {
         timeSpent: questionTimeSpent,
       });
 
-      if (!res?.data) {
-        console.log('::: Practice ::: - Verify answer response not available');
-      }
-      /* console.log('::::');
-      console.log(res.data);
-      console.log('::: NEXT QUESTION :::', !!res.data?.question);
-      console.log('::: STATUS :::', res.data.status); */
-
+      setreattemptedAllowed(res.data?.reattemptedAllowed || false);
+      setmovedToNextSubTopic(res.data?.movedToNextSubtopic || false);
       setNextQuestion(res.data?.question);
       setSolution(res.data.lastQuestion?.solution || {});
       setStatus(res.data.status);
@@ -165,14 +161,13 @@ const Practice = () => {
         res.data || {};
       setInsight(getInsights(difficultyLevel, totalAttemptCount, correctCount));
       setAnsStatus({
-        answered: res.data.answered,
-        correctCount: res.data.correctCount,
-        incorrectCount: res.data.incorrectCount,
-        reattemptedAllowed: res.data.reattemptedAllowed,
-        skippedCount: res.data.skippedCount,
+        answered: res.data?.answered,
+        correctCount: res.data?.correctCount,
+        incorrectCount: res.data?.incorrectCount,
+        reattemptedAllowed: res.data?.reattemptedAllowed,
+        skippedCount: res.data?.skippedCount,
       });
     } catch (error) {
-      console.log(error);
       notifyMessage(error?.response?.data?.message, error);
       navigation.goBack();
     }
@@ -186,7 +181,6 @@ const Practice = () => {
       const res = await verifyAnswer(accessToken, pracIdLocal, 'reattempt', {
         duration: 0,
       });
-
       setLoading(false);
       setQuestionTimeSpent(0);
     } catch (error) {
@@ -201,12 +195,8 @@ const Practice = () => {
     const answerChoices = question?.answerChoices;
     if (!question?.answerChoices) {
       notifyMessage('Answer choices not received from server.');
-      console.log('::: Question :::', question);
       return;
     }
-    /* console.log('------------------ Rendering answer keys --------------');
-    console.log(JSON.stringify(answerChoices, 2, 4));
-    console.log('------------------ Rendering answer keys END--------------'); */
     const modified = answerChoices?.map((ans) => {
       return {
         id: ans.id + id,
@@ -256,7 +246,10 @@ const Practice = () => {
 
   const handleNextQuestion = () => {
     setViewSolution(false);
+
     if (status === 'COMPLETED' || !nextQuestion) {
+      setfinishNEOJourneyBottomSheetVisible(true);
+    } else if (reattemptedAllowed && movedToNextSubTopic) {
       setfinishNEOJourneyBottomSheetVisible(true);
     } else {
       startQuestionTimer();
@@ -265,6 +258,15 @@ const Practice = () => {
       setCheckedAnswer(false);
       isCheckAnswerEnabled();
     }
+  };
+
+  const handleResumeNextQuestion = () => {
+    setViewSolution(false);
+    startQuestionTimer();
+    setQuestion({ ...nextQuestion });
+    createOptionStructure(nextQuestion);
+    setCheckedAnswer(false);
+    isCheckAnswerEnabled();
   };
 
   const handleViewSolution = () => {
@@ -296,8 +298,6 @@ const Practice = () => {
     }
     return '';
   };
-
-  console.log('---');
 
   return (
     <View style={[Layout.container]}>
@@ -582,7 +582,6 @@ const Practice = () => {
                       {status === 'COMPLETED' || !question ? 'Finish Practice' : 'Next Question'}
                     </Text>
                   </TouchableOpacity>
-                  <Text style={{ fontSize: 11, color: 'white' }}>{nextQuestion?.id}</Text>
                 </View>
               ) : (
                 <View>
@@ -690,9 +689,6 @@ const Practice = () => {
                       )}
                     </TouchableOpacity>
                   </View>
-                  <Text style={{ fontSize: 12, color: 'white' }}>
-                    {question?.id}-{status}
-                  </Text>
                 </View>
               )}
             </View>
@@ -722,7 +718,6 @@ const Practice = () => {
                       {status === 'COMPLETED' || !question ? 'Finish Practice' : 'Next Question'}
                     </Text>
                   </TouchableOpacity>
-                  <Text style={{ fontSize: 11, color: 'white' }}>{nextQuestion?.id}</Text>
                 </View>
               ) : (
                 <View>
@@ -759,9 +754,6 @@ const Practice = () => {
                       </Text>
                     )}
                   </TouchableOpacity>
-                  <Text style={{ fontSize: 12, color: 'white' }}>
-                    {question?.id}-{status}
-                  </Text>
                 </View>
               )}
             </View>
@@ -782,11 +774,13 @@ const Practice = () => {
         setfinishNEOJourneyBottomSheetVisible={setfinishNEOJourneyBottomSheetVisible}
         finishNEOJourneyBottomSheetVisible={finishNEOJourneyBottomSheetVisible}
         reAttempt={handleReattempt}
+        nextQuestion={handleResumeNextQuestion}
         practiceId={practiceIdFromParam || pracIdLocal}
         ansStats={ansStats}
         status={status}
         subjectId={subjectId}
         gradeId={gradeId}
+        reattemptedAllowed={reattemptedAllowed}
         /* duration={questionTimeSpent} */
         getDuration={getQuestionTimeSpent}
       />

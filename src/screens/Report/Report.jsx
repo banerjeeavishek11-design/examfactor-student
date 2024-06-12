@@ -1,3 +1,4 @@
+/*eslint-disable indent */
 import {
   StyleSheet,
   Text,
@@ -131,7 +132,15 @@ const Report = () => {
   return (
     <View style={[Layout.container]}>
       <View>
-        <View style={[Layout.paddingForFullScreen, { paddingBottom: '0%' }]}>
+        <View
+          style={[
+            Layout.paddingForFullScreen,
+            isTablet && {
+              paddingTop: '2%',
+            },
+            { paddingBottom: '0%' },
+          ]}
+        >
           <View
             style={[
               Layout.display,
@@ -1069,8 +1078,8 @@ const Report = () => {
                                   {reportDetailsData?.previuosAttemptSummary?.percentage != null &&
                                   reportDetailsData.previuosAttemptSummary.percentage >= 0
                                     ? Number(
-                                      reportDetailsData.previuosAttemptSummary.percentage
-                                    ).toFixed(2)
+                                        reportDetailsData.previuosAttemptSummary.percentage
+                                      ).toFixed(2)
                                     : '0.00'}
                                 </Text>
                               </View>
@@ -1489,8 +1498,8 @@ const Report = () => {
                                 {reportDetailsData?.previuosAttemptSummary?.percentage != null &&
                                 reportDetailsData.previuosAttemptSummary.percentage >= 0
                                   ? Number(
-                                    reportDetailsData.previuosAttemptSummary.percentage
-                                  ).toFixed(2)
+                                      reportDetailsData.previuosAttemptSummary.percentage
+                                    ).toFixed(2)
                                   : '0.00'}
                                 %
                               </Text>

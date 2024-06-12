@@ -5,6 +5,7 @@ import { useTheme } from '../../hooks';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import { ScrollView } from 'react-native-gesture-handler';
 import Ionicons from 'react-native-vector-icons/Ionicons';
+import { moderateScale } from 'react-native-size-matters';
 
 const BookmarkQuestionsFilterBottomsheet = (props) => {
   const {
@@ -58,7 +59,7 @@ const BookmarkQuestionsFilterBottomsheet = (props) => {
               Layout.paddingForCard,
               {
                 backgroundColor: Colors.bottomTabBackgroundColor,
-                paddingBottom: '10%',
+                paddingBottom: isTablet ? '5%' : '10%',
               },
             ]}
           >
@@ -112,6 +113,9 @@ const BookmarkQuestionsFilterBottomsheet = (props) => {
                             Layout.alignItemsCenter,
                             Layout.justifyContentBetween,
                             { width: '100%' },
+                            isTablet && {
+                              marginTop: '3%',
+                            },
                           ]}
                         >
                           <View style={{ width: '90%' }}>
@@ -148,7 +152,14 @@ const BookmarkQuestionsFilterBottomsheet = (props) => {
                 })}
               </View>
             </ScrollView>
-            <View style={[styles.buttonContainer]}>
+            <View
+              style={[
+                styles.buttonContainer,
+                {
+                  marginTop: isTablet ? moderateScale(20) : 15,
+                },
+              ]}
+            >
               <TouchableOpacity
                 style={[styles.button]}
                 onPress={() => setBookmarkQuestionsFilterBottomsheetVisible(false)}
@@ -230,7 +241,6 @@ const styles = StyleSheet.create({
   buttonContainer: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    marginTop: 15,
   },
   button: {
     flex: 1,
