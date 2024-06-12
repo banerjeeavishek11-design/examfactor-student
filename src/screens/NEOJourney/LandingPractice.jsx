@@ -17,6 +17,22 @@ const LandingPractice = () => {
   const navigation = useNavigation();
   const isTablet = Dimensions.get('window').width >= 600;
 
+  // useFocusEffect(
+  //   React.useCallback(() => {
+  //     const showDetails = storage.getString('studentlogindetails');
+  //     const studentDetailsAfterparse = showDetails ? JSON.parse(showDetails) : null;
+  //     console.log('studentDetailsAfterparse?.contractMode',studentDetailsAfterparse?.contractMode)
+  //     // setStudentDetails(studentDetailsAfterparse?.contractMode);
+  //     if (studentDetailsAfterparse?.contractMode === 'INDIVIDUAL') {
+  //       navigation.navigate('PaynowAfterEnroll');
+  //     } else {
+  //       navigation.navigate('PracticeTab');
+  //     }
+  //   }, [])
+  // );
+
+  // console.log('showDetails outside', studentDetails?.contractMode);
+
   const handleStartChapterWise = () => {
     // await analytics().logEvent('practice_tools', {
     //   module_name: 'chapter wise',

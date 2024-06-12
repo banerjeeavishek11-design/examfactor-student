@@ -52,6 +52,7 @@ import {
   BookmarkedQuestionSolution,
   SaptarshiLoginScreen,
   SideBarAuthedScreen,
+  PaymentGateway,
   // NotificationTab
   // LoginScreen
 } from '../screens';
@@ -408,14 +409,14 @@ const ApplicationNavigator = () => {
               drawerContentContainerStyle: { paddingVertical: 20 },
             }}
           />
-          {/* <Stack.Screen
+          <Stack.Screen
             name="PaymentGateway"
             component={PaymentGateway}
             options={{
-              drawerLabelStyle: { fontWeight: "bold", fontSize: 16 },
+              drawerLabelStyle: { fontWeight: 'bold', fontSize: 16 },
               drawerContentContainerStyle: { paddingVertical: 20 },
             }}
-          /> */}
+          />
           <Stack.Screen
             name="PaymentCompleted"
             component={PaymentCompleted}

@@ -11,7 +11,7 @@ const ITEM_LENGTH = width * 1;
 
 const CarouselCards = () => {
   const [selectedIndex, setSelectedIndex] = React.useState(0);
-  const [subjectCarouselData, setSubjecCarouselData] = useState([...carouselData]);
+  const [subjectCarouselData] = useState([...carouselData]);
   const [shouldNavigateToLogin, setShouldNavigateToLogin] = useState(false);
   const { Layout, Fonts } = useTheme();
   const navigation = useNavigation();

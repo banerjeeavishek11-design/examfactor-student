@@ -1,5 +1,5 @@
 /* eslint-disable indent */
-import { StyleSheet, Text, View, Modal, TouchableOpacity, Image, Dimensions } from 'react-native';
+import { StyleSheet, Text, View, Modal, TouchableOpacity, Dimensions } from 'react-native';
 import React, { useState, useEffect } from 'react';
 import { Colors } from '../../theme/Variables';
 import { useTheme } from '../../hooks';
@@ -36,7 +36,7 @@ const BookmarkAndReportBottomSheet = (props) => {
   } = props;
   const studentloginAlldetails = storage.getString('studentlogindetails');
   const studentAllDetails = studentloginAlldetails ? JSON.parse(studentloginAlldetails) : null;
-  const { Layout, Images, Fonts } = useTheme();
+  const { Layout, Fonts } = useTheme();
   const isTablet = Dimensions.get('window').width >= 600;
   const [
     assessmentGeneralInstrucitionsBottomSheetVisible,

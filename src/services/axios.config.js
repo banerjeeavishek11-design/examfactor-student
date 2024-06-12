@@ -105,10 +105,6 @@ function prepareCurlRequestFromAxiosError(errorResponse) {
 
 api.interceptors.response.use(
   (response) => {
-    // console.log('response :::: ', response.config.url);
-    // console.log(JSON.stringify(response?.config, 1, 2));
-    // console.log('-----------------------------------------');
-    // console.log(JSON.stringify(response?.data, 1, 2));
     return response;
   },
   async (error) => {
@@ -116,7 +112,6 @@ api.interceptors.response.use(
     if (error?.response && error.response?.status === 401) {
       const { refresh } = getAccessToken();
       try {
-        // console.log('refresh token will be utilized :::: ', refresh);
         const rfData = await refreshToken({ refreshToken: refresh });
         // console.log('rfData :::: ', rfData);
         if (rfData && rfData?.status === 200 && rfData?.data) {
@@ -131,7 +126,6 @@ api.interceptors.response.use(
 
         throw new Error('Refresh token error');
       } catch (ex) {
-        // console.log('Refresh token ex :::: ', ex);
         storage.clearAll();
         notifyMessage('Token Expired, Login required');
         setTimeout(() => {
@@ -141,15 +135,7 @@ api.interceptors.response.use(
       }
     } else {
       const _error = error.response;
-      // console.log('---------------- DEBUG INFO -----------------------');
-      // console.log(`API FAILED for ${_error.config.url}`);
-      // console.log(JSON.stringify(_error.config, 1, 2));
-      // console.log('CURL: ---------------------------------------------');
-      // console.log(generateCurlCommand({ ..._error.config, headers: _error.request._headers }));
-      // console.log('OUTPUT: ---------------------------------------------');
-      // console.log(_error.data);
-      // console.log('---------------- END DEBUG INFO -----------------------');
-
+      console.log(_error.data);
       return Promise.reject(error);
     }
   }

@@ -75,7 +75,6 @@ const PracticeTestRefreshBottomSheet = (props) => {
               style={{ marginTop: '3%' }}
               onPress={() => {
                 resetTopic(getTopicId);
-                console.log('btn click');
               }}
             >
               <PrimaryGradient

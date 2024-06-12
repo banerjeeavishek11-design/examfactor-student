@@ -1,5 +1,5 @@
 import { Dimensions, Image, StyleSheet, Text, View } from 'react-native';
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import { useTheme } from '../../hooks';
 import { ScrollView, TouchableOpacity } from 'react-native-gesture-handler';
 import { Colors, Opacity } from '../../theme/Variables';

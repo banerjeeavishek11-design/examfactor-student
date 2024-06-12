@@ -1,4 +1,4 @@
-import { StyleSheet, Text, View, Image, ScrollView, Dimensions } from 'react-native';
+import { StyleSheet, Text, View, Image, ScrollView } from 'react-native';
 import { TouchableOpacity } from 'react-native-gesture-handler';
 import React, { useState, useRef } from 'react';
 import { Colors } from '../../theme/Variables';
@@ -10,7 +10,6 @@ import { CommonButton } from '../../theme';
 
 const NEOInsights = () => {
   const { Layout, Images, Fonts } = useTheme();
-  const isTablet = Dimensions.get('window').width >= 600;
   const navigation = useNavigation();
   const route = useRoute();
   const scrollViewRef = useRef(null);
