@@ -125,7 +125,7 @@ const SetNewPasswordBottomSheet = ({
                   style={styles.slideIndicator}
                   onPress={() => setOpensetNewPasswordBottomSheet(false)}
                 >
-                  <Text style={[Fonts.fontSizeRegular, { color: 'white' }]}>-</Text>
+                  {/* <Text style={[Fonts.fontSizeRegular, { color: 'white' }]}>-</Text> */}
                 </TouchableOpacity>
               </View>
               <Text
