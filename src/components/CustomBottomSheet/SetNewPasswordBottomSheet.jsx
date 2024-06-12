@@ -103,7 +103,7 @@ const SetNewPasswordBottomSheet = ({
         <KeyboardAvoidingView
           behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
           enabled={true}
-          style={isTablet ? styles.modalTabContainer : styles.modalContainer}>
+          style={isTablet ? styles.modalTabContainer : styles.modalContainer}
         >
           <TouchableWithoutFeedback onPress={handleOutsideTap}>
             <View
@@ -116,14 +116,16 @@ const SetNewPasswordBottomSheet = ({
                   justifyContent: 'center',
                   borderBottomEndRadius: 10,
                   borderBottomStartRadius: 10,
-                }, { backgroundColor: '#1C1827', padding: '4%' }]}
+                },
+                { backgroundColor: '#1C1827', padding: '4%' },
+              ]}
             >
               <View style={styles.center}>
                 <TouchableOpacity
                   style={styles.slideIndicator}
                   onPress={() => setOpensetNewPasswordBottomSheet(false)}
                 >
-                  <Text style={[Fonts.fontSizeRegular, { color: 'white' }]}>-</Text>
+                  {/* <Text style={[Fonts.fontSizeRegular, { color: 'white' }]}>-</Text> */}
                 </TouchableOpacity>
               </View>
               <Text
