@@ -50,6 +50,7 @@ const LoginScreen = () => {
   const { Fonts, Images, Layout } = useTheme();
   const dispatch = useDispatch();
   const [showPassword, setShowPassword] = useState(false);
+  const [showError, setShowError] = useState(false);
 
   const {
     control,
@@ -77,9 +78,10 @@ const LoginScreen = () => {
       .catch((error) => {
         // eslint-disable-next-line no-console
         if (error?.response?.status === 400 || error.code === 'ERR_BAD_REQUEST') {
-          notifyMessage('Invalid UserName Or Passowrd');
+          // notifyMessage('Invalid UserName Or Passowrd');
+          setShowError(true);
         }
-        notifyMessage('Internal error. Please try after sometime');
+        // notifyMessage('Internal error. Please try after sometime');
         setIsLoading(false);
       });
   };
@@ -212,6 +214,7 @@ const LoginScreen = () => {
                                 userName: value.trim(),
                               }));
                             }}
+                            onFocus={() => setShowError(false)}
                             value={textInputValues.userName}
                           />
                         </View>
@@ -276,6 +279,7 @@ const LoginScreen = () => {
                               }));
                             }}
                             value={textInputValues.password}
+                            onFocus={() => setShowError(false)}
                           />
 
                           <TouchableOpacity onPress={() => setShowPassword(!showPassword)}>
@@ -305,6 +309,22 @@ const LoginScreen = () => {
                     )}
                   </View>
                 </TouchableWithoutFeedback>
+
+                {showError && (
+                  <View
+                    style={{ marginTop: isTablet ? moderateScale(10) : '2%', marginLeft: '5%' }}
+                  >
+                    <Text
+                      style={{
+                        fontSize: moderateScale(12),
+                        fontWeight: '400',
+                        color: '#FF575F',
+                      }}
+                    >
+                      Invalid UserName or Password
+                    </Text>
+                  </View>
+                )}
 
                 <View style={{ marginTop: isTablet ? moderateScale(10) : '4%', marginLeft: '5%' }}>
                   <TouchableOpacity onPress={() => setShowForgotPassword(true)}>
