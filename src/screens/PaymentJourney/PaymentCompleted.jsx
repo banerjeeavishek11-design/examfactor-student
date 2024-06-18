@@ -13,8 +13,12 @@ import {
 } from '../../services/orderService';
 import { notifyMessage } from '../../utils/error-toast-API';
 import WebEngage from 'react-native-webengage';
+import { MMKV } from 'react-native-mmkv';
+import { jwtDecode } from 'jwt-decode';
+import { getStudentDetailsById } from '../../services/getStudentDetailsService';
 
 var webengage = new WebEngage();
+const storage = new MMKV();
 
 const PaymentFailure = () => {
   const { Layout, Images, Fonts } = useTheme();
@@ -22,6 +26,8 @@ const PaymentFailure = () => {
   const navigation = useNavigation();
   const { orderId, transactionId, orderStatus, navigationFrom } = useRoute().params;
   const [order, setOrder] = useState(null);
+  const access_token = storage.getString('access_token');
+  const decodedPayload = jwtDecode(access_token);
 
   useEffect(() => {
     savePurchasedProductAfterPay().catch(notifyMessage);
@@ -57,9 +63,27 @@ const PaymentFailure = () => {
       const res = await paymentStatus(orderId);
       setOrder(res.data);
       setIsLoading(false);
+      setTimeout(() => {
+        getStudentDetails(decodedPayload.preferred_username);
+      }, 1000);
     } catch (error) {
       notifyMessage('Something went wrong while fetching payment status');
     }
+  };
+
+  const getStudentDetails = (userName) => {
+    getStudentDetailsById(userName)
+      .then(() => {
+        const studentLoginDetails = JSON.parse(storage.getString('studentlogindetails') || '{}');
+        studentLoginDetails.individualPaymentStatus = 'ACTIVE';
+        storage.set('studentlogindetails', JSON.stringify(studentLoginDetails));
+        // storage.set('studentlogindetails', JSON.stringify(res.data));
+        setIsLoading(false);
+      })
+      .catch((error) => {
+        notifyMessage('Something Went Wrong', error);
+        setIsLoading(false);
+      });
   };
 
   const retryPayment = async (orderId) => {

@@ -87,10 +87,9 @@ const LoginScreen = () => {
   };
 
   const getStudentDetails = (userName) => {
-    const accessToken = storage.getString('access_token');
-    getStudentDetailsById(accessToken, userName)
+    getStudentDetailsById(userName)
       .then((res) => {
-        console.log('res from studentDetails', res.data);
+        // console.log('res from studentDetails', res.data);
         storage.set('studentDetails', JSON.stringify(res.data.subjectList));
         storage.set('studentlogindetails', JSON.stringify(res.data));
         navigation.reset({
