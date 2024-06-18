@@ -73,11 +73,8 @@ const PaymentFailure = () => {
 
   const getStudentDetails = (userName) => {
     getStudentDetailsById(userName)
-      .then(() => {
-        const studentLoginDetails = JSON.parse(storage.getString('studentlogindetails') || '{}');
-        studentLoginDetails.individualPaymentStatus = 'ACTIVE';
-        storage.set('studentlogindetails', JSON.stringify(studentLoginDetails));
-        // storage.set('studentlogindetails', JSON.stringify(res.data));
+      .then((res) => {
+        storage.set('studentlogindetails', JSON.stringify(res.data));
         setIsLoading(false);
       })
       .catch((error) => {
