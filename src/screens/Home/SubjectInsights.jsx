@@ -134,16 +134,16 @@ const SubjectInsights = () => {
 
   const barChartDataArray = [];
   const scoreArray = [];
-  const timeSpentArray = [];
+  const timeSpentInMinutesArray = [];
 
   chaptersStatusInfo.forEach((cs) => {
     const score = chapterScoreMap[cs.chapterId]?.score || 0;
     const timespent = chapterScoreMap[cs.chapterId]?.timeSpent || 0;
     scoreArray.push(score);
-    timeSpentArray.push(timespent);
+    timeSpentInMinutesArray.push(timespent / 60);
   });
 
-  barChartDataArray.push(scoreArray, timeSpentArray);
+  barChartDataArray.push(scoreArray, timeSpentInMinutesArray);
 
   const goToAssessmentInsightsScreen = () => {
     // setIsLoading(true);

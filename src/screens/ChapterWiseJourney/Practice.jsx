@@ -31,6 +31,7 @@ import { MMKV } from 'react-native-mmkv';
 let interval;
 
 const storage = new MMKV();
+let questionTimeSpent = 0;
 const Practice = () => {
   const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
@@ -44,7 +45,7 @@ const Practice = () => {
 
   // --------------------
   /* const [questionTimeSpent, setQuestionTimeSpent] = useState(0); */
-  let questionTimeSpent = 0;
+
   const setQuestionTimeSpent = (t) => {
     questionTimeSpent = t;
   };
@@ -55,6 +56,7 @@ const Practice = () => {
   const [nextQuestion, setNextQuestion] = useState();
   const [solution, setSolution] = useState('');
   const [status, setStatus] = useState('');
+  const [practiceType, setPracticeType] = useState('');
   const [pracIdLocal, setPracId] = useState(0);
   const [insight, setInsight] = useState([]);
   const [ansStats, setAnsStatus] = useState();
@@ -78,6 +80,18 @@ const Practice = () => {
     categoryId,
     practiceState,
   } = useRoute().params;
+
+  useEffect(() => {
+    interval = setInterval(() => {
+      setQuestionTimeSpent(questionTimeSpent + 1);
+      console.log('----', questionTimeSpent, status, reattemptedAllowed, movedToNextSubTopic);
+      // console.log(status)
+    }, 1000);
+    return () => {
+      // questionTimeSpent = 0;
+      clearInterval(interval);
+    };
+  });
 
   useEffect(() => {
     const fetchData = async () => {
@@ -127,7 +141,9 @@ const Practice = () => {
         createOptionStructure(quizData.data.question);
         setPracId(practiceIdFromParam ? practiceIdFromParam : quizData?.data?.practiceId || '');
         setLoading(false);
-        startQuestionTimer();
+        setPracticeType(quizData.data.practiceType);
+        setmovedToNextSubTopic(quizData.data?.movedToNextSubtopic || false);
+        setQuestionTimeSpent(0);
       }
     } catch (error) {
       setLoading(false);
@@ -139,7 +155,6 @@ const Practice = () => {
   const handleCheckAnswer = async (ansId) => {
     setBtnLoader(true);
     setPauseGlobalTimer(true);
-    stopQuestionTimer();
     const accessToken = storage.getString('access_token');
     const ansIds = options.filter((option) => option.isSelected).map((option) => option.ansId);
     try {
@@ -154,6 +169,7 @@ const Practice = () => {
       setNextQuestion(res.data?.question);
       setSolution(res.data.lastQuestion?.solution || {});
       setStatus(res.data.status);
+      setPracticeType(res.data.practiceType);
       setBtnLoader(false);
       setPauseGlobalTimer(false);
       setCheckedAnswer(true);
@@ -178,11 +194,21 @@ const Practice = () => {
     handleClearResponse();
     const accessToken = storage.getString('access_token');
     try {
-      const res = await verifyAnswer(accessToken, pracIdLocal, 'reattempt', {
-        duration: 0,
+      const quizData = await verifyAnswer(accessToken, pracIdLocal, 'reattempt', {
+        duration: questionTimeSpent,
+        timeSpent: questionTimeSpent,
       });
+      if (quizData?.data) {
+        setChapterName(quizData?.data?.question?.topic);
+        setQuestion(quizData.data.question);
+        createOptionStructure(quizData.data.question);
+        setPracId(practiceIdFromParam ? practiceIdFromParam : quizData?.data?.practiceId || '');
+        setLoading(false);
+        setPracticeType(quizData.data.practiceType);
+        setmovedToNextSubTopic(quizData.data?.movedToNextSubtopic || false);
+        setQuestionTimeSpent(0);
+      }
       setLoading(false);
-      setQuestionTimeSpent(0);
     } catch (error) {
       setLoading(false);
       notifyMessage(error.response.data.message);
@@ -212,17 +238,19 @@ const Practice = () => {
   };
 
   // to start the timer
-  const startQuestionTimer = () => {
+  /* const startQuestionTimer = () => {
+    console.log('Timer stared ... ');
+    questionTimeSpent = 0;
     interval = setInterval(() => {
-      setQuestionTimeSpent((prev) => prev + 1);
+      setQuestionTimeSpent(questionTimeSpent + 1);
+      console.log('----', questionTimeSpent);
     }, 1000);
-  };
+  }; */
 
   // to stop the timer
-  const stopQuestionTimer = () => {
-    setQuestionTimeSpent(0);
+  /* const stopQuestionTimer = () => {
     clearInterval(interval);
-  };
+  }; */
 
   const handleClearResponse = () => {
     const temp = [...options];
@@ -247,12 +275,10 @@ const Practice = () => {
   const handleNextQuestion = () => {
     setViewSolution(false);
 
-    if (status === 'COMPLETED' || !nextQuestion) {
-      setfinishNEOJourneyBottomSheetVisible(true);
-    } else if (reattemptedAllowed && movedToNextSubTopic) {
+    if (status === 'COMPLETED' || !nextQuestion || (reattemptedAllowed && movedToNextSubTopic)) {
       setfinishNEOJourneyBottomSheetVisible(true);
     } else {
-      startQuestionTimer();
+      setQuestionTimeSpent(0);
       setQuestion({ ...nextQuestion });
       createOptionStructure(nextQuestion);
       setCheckedAnswer(false);
@@ -262,7 +288,7 @@ const Practice = () => {
 
   const handleResumeNextQuestion = () => {
     setViewSolution(false);
-    startQuestionTimer();
+    setQuestionTimeSpent(0);
     setQuestion({ ...nextQuestion });
     createOptionStructure(nextQuestion);
     setCheckedAnswer(false);
@@ -386,7 +412,7 @@ const Practice = () => {
                   <Text
                     style={[Fonts.fontSizeTiny, Fonts.fontWeightRegular, { color: Colors.white }]}
                   >
-                    Question {question.questionSerialNo}
+                    Question {/* question.questionSerialNo */}
                   </Text>
                 </View>
               )}
@@ -778,9 +804,11 @@ const Practice = () => {
         practiceId={practiceIdFromParam || pracIdLocal}
         ansStats={ansStats}
         status={status}
+        nextQuestionData={nextQuestion}
         subjectId={subjectId}
         gradeId={gradeId}
         reattemptedAllowed={reattemptedAllowed}
+        movedToNextSubTopic={movedToNextSubTopic}
         /* duration={questionTimeSpent} */
         getDuration={getQuestionTimeSpent}
       />

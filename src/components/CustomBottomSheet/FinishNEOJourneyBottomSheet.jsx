@@ -18,7 +18,7 @@ import { Dimensions } from 'react-native';
 
 const storage = new MMKV();
 
-const ReferandearnBottomsheet = (props) => {
+const FinishNEOJourneyBottomSheet = (props) => {
   const {
     setfinishNEOJourneyBottomSheetVisible,
     finishNEOJourneyBottomSheetVisible,
@@ -33,6 +33,7 @@ const ReferandearnBottomsheet = (props) => {
     sectionId,
     duration,
     getDuration,
+    nextQuestionData,
   } = props;
   const isTablet = Dimensions.get('window').width >= 600;
   const { Layout, Images, Fonts } = useTheme();
@@ -53,7 +54,8 @@ const ReferandearnBottomsheet = (props) => {
   }, [finishNEOJourneyBottomSheetVisible, status]);
 
   useEffect(() => {
-    if (status === 'COMPLETED' && ansStats?.answered) setStats({ ...ansStats });
+    if ((status === 'COMPLETED' || !nextQuestionData) && ansStats?.answered)
+      setStats({ ...ansStats });
   }, [status, ansStats]);
 
   // const handleFinish = () => {
@@ -68,8 +70,10 @@ const ReferandearnBottomsheet = (props) => {
 
   const handleResume = () => {
     setfinishNEOJourneyBottomSheetVisible(false);
-    if (status !== 'COMPLETED') {
+    if (status !== 'COMPLETED' && nextQuestionData) {
       nextQuestion();
+    } else {
+      finishPractice().catch(notifyMessage);
     }
   };
 
@@ -308,7 +312,7 @@ const ReferandearnBottomsheet = (props) => {
                     },
                   ]}
                 >
-                  {reattemptedAllowed && (
+                  {reattemptedAllowed ? (
                     <TouchableOpacity
                       style={[
                         styles.previousAndNextBtn,
@@ -329,64 +333,77 @@ const ReferandearnBottomsheet = (props) => {
                         Reattempt
                       </Text>
                     </TouchableOpacity>
-                  )}
-                  {/* {!status === 'COMPLETED' && ( */}
-                  <TouchableOpacity
-                    style={[
-                      styles.previousAndNextBtn,
-                      { backgroundColor: Colors.CardBackgroundColor },
-                    ]}
-                    onPress={handleResume}
-                  >
-                    <Text
+                  ) : (
+                    <TouchableOpacity
                       style={[
                         Fonts.fontSizeTiny,
                         Fonts.fontWeightRegular,
                         {
-                          color: Colors.buttonBackgroundColor,
-                        },
-                      ]}
-                    >
-                      Resume
-                    </Text>
-                  </TouchableOpacity>
-                  {/* )} */}
-                  {!reattemptedAllowed && (
-                    <TouchableOpacity
-                      // style={[
-                      //   styles.previousAndNextBtn,
-                      //   !stats.reattemptedAllowed && Layout.fullWidth,
-                      //   {
-                      //     backgroundColor: Colors.buttonBackgroundColor,
-                      //     marginLeft: stats.reattemptedAllowed ? 10 : 0,
-                      //   },
-                      // ]}
-                      style={[
-                        styles.previousAndNextBtn,
-                        {
-                          backgroundColor: Colors.buttonBackgroundColor,
+                          marginLeft: '6%',
+                          color: Colors.black,
                         },
                       ]}
                       onPress={() => {
                         finishPractice().catch(notifyMessage);
                       }}
-                      disabled={btnLoader}
                     >
-                      {btnLoader ? (
-                        <ActivityIndicator />
-                      ) : (
-                        <Text
-                          style={[
-                            Fonts.fontSizeTiny,
-                            Fonts.fontWeightRegular,
-                            { color: Colors.black },
-                          ]}
-                        >
-                          Finish
-                        </Text>
-                      )}
+                      <Text
+                        style={[
+                          Fonts.fontSizeTiny,
+                          Fonts.fontWeightRegular,
+                          {
+                            color: Colors.buttonBackgroundColor,
+                          },
+                        ]}
+                      >
+                        Finish
+                      </Text>
                     </TouchableOpacity>
                   )}
+                  {status !== 'COMPLETED' && nextQuestionData && (
+                    <TouchableOpacity
+                      style={[
+                        styles.previousAndNextBtn,
+                        { backgroundColor: Colors.CardBackgroundColor },
+                      ]}
+                      onPress={handleResume}
+                    >
+                      <Text
+                        style={[
+                          Fonts.fontSizeTiny,
+                          Fonts.fontWeightRegular,
+                          {
+                            color: Colors.buttonBackgroundColor,
+                          },
+                        ]}
+                      >
+                        Resume
+                      </Text>
+                    </TouchableOpacity>
+                  )}
+                  {/* nextQuestionData && (
+                    <TouchableOpacity
+                      style={[
+                        styles.previousAndNextBtn,
+                        { backgroundColor: Colors.CardBackgroundColor },
+                      ]}
+                      onPress={() => {
+                        finishPractice().catch(notifyMessage);
+                      }}
+                    >
+                      <Text
+                        style={[
+                          Fonts.fontSizeTiny,
+                          Fonts.fontWeightRegular,
+                          {
+                            color: Colors.buttonBackgroundColor,
+                          },
+                        ]}
+                      >
+                        Finish
+                      </Text>
+                    </TouchableOpacity>
+                  ) */}
                 </View>
               </>
             )}
@@ -510,4 +527,4 @@ const styles = StyleSheet.create({
   },
 });
 
-export default ReferandearnBottomsheet;
+export default FinishNEOJourneyBottomSheet;
