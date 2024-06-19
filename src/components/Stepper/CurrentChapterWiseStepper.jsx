@@ -176,7 +176,8 @@ const ChapterWiseStepper = (props) => {
                       { color: '#FFFFFF' },
                     ]}
                   >
-                    T{data.index || ''}: {topicDetails.topicDesc} {topicDetails.topicId}
+                    T{data.index || ''}: {topicDetails.topicDesc}
+                    {/*  {topicDetails.topicId} */}
                   </Text>
                 </TouchableOpacity>
 

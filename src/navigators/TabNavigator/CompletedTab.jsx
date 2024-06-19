@@ -83,7 +83,7 @@ const CompletedTab = () => {
                         { color: Colors.white },
                       ]}
                     >
-                      {`C${ele?.displaySeq}:`} {ele.chapterDesc}
+                      {/* `C${ele?.displaySeq}:` */} {ele.chapterDesc}
                     </Text>
                     <Text
                       style={[

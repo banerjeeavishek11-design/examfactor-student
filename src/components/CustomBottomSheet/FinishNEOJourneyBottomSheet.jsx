@@ -316,7 +316,11 @@ const FinishNEOJourneyBottomSheet = (props) => {
                     <TouchableOpacity
                       style={[
                         styles.previousAndNextBtn,
-                        { backgroundColor: Colors.buttonBackgroundColor },
+                        {
+                          backgroundColor: Colors.buttonBackgroundColor,
+                          flex: 1,
+                          marginHorizontal: 8,
+                        },
                       ]}
                       onPress={handleReAttempt}
                     >
@@ -325,7 +329,6 @@ const FinishNEOJourneyBottomSheet = (props) => {
                           Fonts.fontSizeTiny,
                           Fonts.fontWeightRegular,
                           {
-                            marginLeft: '6%',
                             color: Colors.black,
                           },
                         ]}
@@ -336,11 +339,11 @@ const FinishNEOJourneyBottomSheet = (props) => {
                   ) : (
                     <TouchableOpacity
                       style={[
-                        Fonts.fontSizeTiny,
-                        Fonts.fontWeightRegular,
+                        styles.previousAndNextBtn,
                         {
-                          marginLeft: '6%',
-                          color: Colors.black,
+                          backgroundColor: Colors.buttonBackgroundColor,
+                          flex: 1,
+                          marginHorizontal: 8,
                         },
                       ]}
                       onPress={() => {
@@ -352,7 +355,7 @@ const FinishNEOJourneyBottomSheet = (props) => {
                           Fonts.fontSizeTiny,
                           Fonts.fontWeightRegular,
                           {
-                            color: Colors.buttonBackgroundColor,
+                            color: Colors.black,
                           },
                         ]}
                       >
@@ -381,29 +384,6 @@ const FinishNEOJourneyBottomSheet = (props) => {
                       </Text>
                     </TouchableOpacity>
                   )}
-                  {/* nextQuestionData && (
-                    <TouchableOpacity
-                      style={[
-                        styles.previousAndNextBtn,
-                        { backgroundColor: Colors.CardBackgroundColor },
-                      ]}
-                      onPress={() => {
-                        finishPractice().catch(notifyMessage);
-                      }}
-                    >
-                      <Text
-                        style={[
-                          Fonts.fontSizeTiny,
-                          Fonts.fontWeightRegular,
-                          {
-                            color: Colors.buttonBackgroundColor,
-                          },
-                        ]}
-                      >
-                        Finish
-                      </Text>
-                    </TouchableOpacity>
-                  ) */}
                 </View>
               </>
             )}
