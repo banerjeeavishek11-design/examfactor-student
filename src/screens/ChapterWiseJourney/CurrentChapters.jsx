@@ -169,7 +169,7 @@ const CurrentChapters = () => {
         }, {});
 
         setPracticeProgress(subTopicMap || {});
-        setSelectedTopicIds(progressData.data.content[0]?.selectedTopicIds || []);
+        // setSelectedTopicIds(progressData.data.content[0]?.selectedTopicIds || []);
       }
       setLoading(false);
     } catch (error) {

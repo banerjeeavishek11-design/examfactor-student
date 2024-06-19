@@ -127,7 +127,7 @@ const ToDoTab = () => {
                           { color: Colors.white },
                         ]}
                       >
-                        {`/* C${chap?.displaySeq}: */`} {chap.chapterDesc}
+                        {/* `C${chap?.displaySeq}:` */} {chap.chapterDesc}
                       </Text>
                       <Text
                         style={[
