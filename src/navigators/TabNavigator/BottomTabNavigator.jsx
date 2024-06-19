@@ -40,9 +40,6 @@ const TabBar = (props) => {
     const studentPaymentMode = studentDetailsAfterParse?.contractMode;
     const individualPaymentStatus = studentDetailsAfterParse?.individualPaymentStatus,
       subscriptionPrice = studentDetailsAfterParse?.subscriptionPrice;
-    // const contractStartDate = new Date(studentDetailsAfterParse?.contractStartDate);
-    // const contractEndDate = new Date(studentDetailsAfterParse?.contractEndDate);
-    // const currentDate = new Date();
     if (studentPaymentMode === 'INDIVIDUAL' && individualPaymentStatus === 'INACTIVE') {
       navigation.navigate('PaynowAfterEnroll', {
         subscriptionPrice: subscriptionPrice,
@@ -59,9 +56,6 @@ const TabBar = (props) => {
     const studentPaymentMode = studentDetailsAfterParse?.contractMode;
     const individualPaymentStatus = studentDetailsAfterParse?.individualPaymentStatus,
       subscriptionPrice = studentDetailsAfterParse?.subscriptionPrice;
-    // const contractStartDate = new Date(studentDetailsAfterParse?.contractStartDate);
-    // const contractEndDate = new Date(studentDetailsAfterParse?.contractEndDate);
-    // const currentDate = new Date();
     if (studentPaymentMode === 'INDIVIDUAL' && individualPaymentStatus === 'INACTIVE') {
       navigation.navigate('PaynowAfterEnroll', {
         subscriptionPrice: subscriptionPrice,

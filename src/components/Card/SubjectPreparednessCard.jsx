@@ -6,17 +6,30 @@ import { useNavigation } from '@react-navigation/native';
 import Concentrix from '../Concentrix/Concentrix';
 import Progressbar from '../Progressbar/Progressbar';
 import { moderateScale } from 'react-native-size-matters';
+import { MMKV } from 'react-native-mmkv';
 
 const SubjectPreparednessCard = ({ item, hideAttemptHomework }) => {
   const navigation = useNavigation();
   const { Fonts } = useTheme();
   const isTablet = Dimensions.get('window').width >= 600;
+  const storage = new MMKV();
 
   const handleImproveScore = () => {
-    navigation.navigate('ChapterWisePreparation', {
-      // subjectCode: item.subjectCode,
-      subjectCode: 'Physics',
-    });
+    const showDetails = storage.getString('studentlogindetails');
+    const studentDetailsAfterParse = showDetails ? JSON.parse(showDetails) : null;
+    const studentPaymentMode = studentDetailsAfterParse?.contractMode;
+    const individualPaymentStatus = studentDetailsAfterParse?.individualPaymentStatus,
+      subscriptionPrice = studentDetailsAfterParse?.subscriptionPrice;
+    if (studentPaymentMode === 'INDIVIDUAL' && individualPaymentStatus === 'INACTIVE') {
+      navigation.navigate('PaynowAfterEnroll', {
+        subscriptionPrice: subscriptionPrice,
+        navigationFrom: 'PracticeTab',
+      });
+    } else {
+      navigation.navigate('ChapterWisePreparation', {
+        subjectCode: 'Physics',
+      });
+    }
   };
 
   return (
