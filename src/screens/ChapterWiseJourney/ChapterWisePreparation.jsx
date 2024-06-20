@@ -52,7 +52,7 @@ const ChapterWisePreparation = (props) => {
   const [locked, setLocked] = useState(true);
   const [loading, setLoading] = useState(false);
   const [searchText, setSearchText] = useState('');
-  const routeParams = useRoute().params;
+  const subjectName = useRoute().params;
 
   const scrollViewRef = useRef(null);
   let lockedIndex = 1;
@@ -72,11 +72,11 @@ const ChapterWisePreparation = (props) => {
     const showDetails = storage.getString('studentlogindetails');
     const subjectDetails = showDetails ? JSON.parse(showDetails) : null;
     setSubjectList(subjectDetails?.subjectList);
-    setSelectedSubject(subjectDetails?.subjectList[0]);
+    setSelectedSubject(subjectName);
     setGradeId(subjectDetails?.gradeId);
     setSectionId(subjectDetails?.partnerSectionId);
     getChapter(
-      subjectDetails?.subjectList[0]?.subjectId,
+      subjectName?.subjectCode?.subjectCode,
       subjectDetails?.gradeId,
       subjectDetails?.partnerSectionId
     );
@@ -291,7 +291,9 @@ const ChapterWisePreparation = (props) => {
             }}
           >
             {subjectList.map((subject, sli) => {
-              const isSelected = selectedSubject && subject.subjectId === selectedSubject.subjectId;
+              const isSelected =
+                subject.subjectId === selectedSubject.subjectCode?.subjectCode ||
+                subject.subjectId === selectedSubject.subjectId;
               return (
                 <TouchableOpacity
                   key={subject.subjectId}
@@ -308,7 +310,8 @@ const ChapterWisePreparation = (props) => {
                 >
                   <Text
                     style={[
-                      selectedSubject === subject?.name
+                      selectedSubject.subjectCode?.subjectCode === subject?.subjectId ||
+                      subject.subjectId === selectedSubject.subjectId
                         ? { color: Colors.buttonBorderColor }
                         : styles.buttonText,
                       Fonts.fontWeightLarge,
@@ -444,7 +447,7 @@ export default ActivateTopTabNavigator;
 
 const styles = StyleSheet.create({
   loader: {
-    marginTop: '50%',
+    Top: '100%',
     justifyContent: 'center',
     alignItems: 'center',
   },

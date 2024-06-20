@@ -2,6 +2,7 @@ import {
   ActivityIndicator,
   Dimensions,
   ScrollView,
+  StyleSheet,
   Text,
   TouchableOpacity,
   View,
@@ -85,7 +86,7 @@ const ToDoTab = () => {
               alignItems: 'center',
             }}
           >
-            <ActivityIndicator size="large" color="white" />
+            <ActivityIndicator size="large" color="white" style={styles.loader} />
           </View>
         ) : (
           <View>
@@ -268,3 +269,11 @@ const ToDoTab = () => {
 };
 
 export default ToDoTab;
+
+const styles = StyleSheet.create({
+  loader: {
+    marginTop: '50%',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+});
