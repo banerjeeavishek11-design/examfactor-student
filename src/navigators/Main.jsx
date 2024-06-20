@@ -1,55 +1,11 @@
-import React, { useState, useEffect } from 'react';
-import {
-  Category,
-  LandingAssessment,
-  ProductInfositeBeforeEnroll,
-  ProductInfositeAfterEnroll,
-  Instructions,
-  CountdownScreen,
-  Story,
-  Coins,
-  Home,
-  CouponsDetails,
-  SubjectInsights,
-  NEOInsights,
-  AssessmentInsights,
-  Login,
-  ProductPurchased,
-  Recommended,
-  FinishTestSuccess,
-  ProfileDetails,
-  ReportScreen,
-  LeaderboardScreen,
-  SolutionScreen,
-  SupportScreen,
-  AppGuideScreen,
-  ApiScreen,
-  BookmarkedQuestions,
-  NEOJourneyInstructions,
-  NEOJourney,
-  LandingPractice,
-  Forgot,
-  Practice,
-  FinishNEOTestSuccess,
-  BlogsScreen,
-  CurrentChapters,
-  ChapterWiseJourneyInstructions,
-  PayNowScreen,
-  ChapterWisePreparation,
-  ChapterwiseReport,
-  PaynowAfterEnroll,
-  LogoScreen,
-  SplashScreen,
-} from '../screens';
+import React, { useEffect } from 'react';
 import { createStackNavigator } from '@react-navigation/stack';
-import { useNavigation } from '@react-navigation/native';
-import { useSelector, useDispatch } from 'react-redux';
 
 const Stack = createStackNavigator();
 
 const MainNavigator = () => {
-  const navigation = useNavigation();
-  const dispatch = useDispatch();
+  /* const navigation = useNavigation();
+  const dispatch = useDispatch(); */
 
   useEffect(() => {
     // getStudentSelectedGoal();

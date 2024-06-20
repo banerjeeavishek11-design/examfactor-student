@@ -81,7 +81,7 @@ const DiagnosticChapterCompleteBottomSheet = (props) => {
                 “Chapter-wise” Journey!
               </Text>
             </View>
-            <View style={[Layout.rowHCenter, { width: '50%', marginTop: 10 }]}>
+            {/* <View style={[Layout.rowHCenter, { width: '50%', marginTop: 10 }]}>
               <TouchableOpacity disabled={true}>
                 <Text
                   style={[
@@ -94,7 +94,7 @@ const DiagnosticChapterCompleteBottomSheet = (props) => {
                 </Text>
               </TouchableOpacity>
               <AntDesign name="right" size={10} color="#27D4FA" />
-            </View>
+            </View> */}
             <Text
               style={[
                 Fonts.fontSizeTiny,
@@ -190,7 +190,13 @@ const DiagnosticChapterCompleteBottomSheet = (props) => {
               </View>
             </View>
 
-            <TouchableOpacity disabled={true} style={{ opacity: 0.5 }}>
+            <TouchableOpacity
+              /* disabled={true} */
+              style={{ opacity: 0.5 }}
+              onPress={() => {
+                setDiagnosticChapterCompleteBottomSheet(false);
+              }}
+            >
               <PrimaryGradient styleProp={[styles.button]}>
                 <Text
                   style={[
@@ -199,7 +205,7 @@ const DiagnosticChapterCompleteBottomSheet = (props) => {
                     { color: Colors.homeScreenSmallBtnText },
                   ]}
                 >
-                  Next Chapter
+                  Finish Chapter
                 </Text>
               </PrimaryGradient>
             </TouchableOpacity>

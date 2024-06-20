@@ -93,7 +93,7 @@ const CompletedTab = () => {
                       ]}
                     >
                       {/* {`Estimate time:${ele.time}`} */}
-                      {`Estimate time: ${ele.estimatedDuration} hours`}
+                      {`Estimate time: ${ele.estimatedDuration} min`}
                     </Text>
                   </View>
                 </View>
