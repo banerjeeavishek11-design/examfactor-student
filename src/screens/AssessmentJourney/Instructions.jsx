@@ -5,14 +5,41 @@ import { Colors, Opacity } from '../../theme/Variables';
 import { useTheme } from '../../hooks';
 import { useNavigation } from '@react-navigation/native';
 import { ScrollView, TouchableOpacity } from 'react-native-gesture-handler';
-import { MMKV } from 'react-native-mmkv';
-import { getAssessmentsByAssessmentIdB2b } from '../../services/assessmentService';
+import {
+  getAssessmentsByAssessmentId,
+  getAssessmentsByAssessmentIdB2b,
+} from '../../services/assessmentService';
 import { useRoute } from '@react-navigation/native';
 import { notifyMessage } from '../../utils/error-toast-API';
 import { moderateScale } from 'react-native-size-matters';
+// import HTMLView from 'react-native-htmlview';
 
-const storage = new MMKV();
 const windowWidth = Dimensions.get('window').width;
+// const customStyles = {
+//   p: {
+//     // Add your custom styles for the span tag here
+//     fontSize: 12,
+//     fontWeight: '400',
+//     color: 'white',
+//     marginTop: '2%',
+//     textAlign: 'left',
+//     // marginTop: 0,
+//   },
+//   li: {
+//     color: 'white',
+//   },
+//   ul: {
+//     color: 'white',
+//   },
+//   ol: {
+//     color: 'white',
+//   },
+//   'img[src="https://lh4.googleusercontent.com/OqmT1i0fdOvt0sBMdhW3N6FpI_FRY-4RZSaEycgInNgw-ASoArpxpdHdStkXmHFFOuyEBCJyqd6JqVMaBpmDFO7-CHxvCO24o43HLV8mEH0kujUDnJu4X06MLK056WgWtunCJmPM9EAuPPtNmiTXMKY"]':
+//     {
+//       maxWidth: 20, // Customize the maximum width
+//       height: 20,
+//     },
+// };
 
 const Instructions = () => {
   const { Layout, Images, Fonts } = useTheme();
@@ -20,27 +47,37 @@ const Instructions = () => {
   const route = useRoute();
   const navigation = useNavigation();
   const { assessmentId, assessmentName } = route.params;
-  const [assessmentDetails, setassessmentDetails] = useState('');
   const [instructions, setinstructions] = useState('');
-  const [studentAssessmentId, setstudentAssessmentId] = useState('');
-  // const [instructions] = useState(
-  //   ' <p>This assessment consists of 50 questions and 5 sections.Each of 4 section consists of total of questions reSpectively.Your clock will be set at the server. The countdown timer at the top right corner of screen will display the remaining time available for you to complete the examination.No negative markingAll questions are of different type.All answers will be autosaved. </p>'
-  // );
 
   useEffect(() => {
-    getAssessmentQuestionData().catch(notifyMessage);
-  }, []);
+    getAssessmentInstructionById().catch(notifyMessage);
+  }, [assessmentId]);
 
-  const getAssessmentQuestionData = async () => {
-    // const accessToken = await AsyncStorage.getItem('accessToken');
-    const accessToken = storage.getString('access_token');
+  const getAssessmentInstructionById = async () => {
+    let queryParams = {
+      mode: 'INSTRUCTION',
+    };
+    await getAssessmentsByAssessmentId(queryParams, assessmentId)
+      .then((res) => {
+        setinstructions(res.data.instructions);
+      })
+      .catch((error) => {
+        console.log('assessmentInstruction', error);
+        if (error?.response?.status === 400) {
+          notifyMessage('Assessment already submitted');
+        }
+      });
+  };
+
+  const goToAssessmentScreen = async () => {
     try {
       const apiParams = { assessmentId: assessmentId };
-      const res = await getAssessmentsByAssessmentIdB2b(accessToken, apiParams);
-      // console.log(res.data?.assessment.instructions);
-      setinstructions(res.data?.assessment.instructions);
-      setassessmentDetails(res?.data);
-      setstudentAssessmentId(res.data.id);
+      const res = await getAssessmentsByAssessmentIdB2b(apiParams);
+      navigation.replace('CountdownScreen', {
+        assessmentDetails: res?.data,
+        assessmentId: res.data.id,
+        assessmentName: assessmentName,
+      });
     } catch (error) {
       if (error?.response?.status === 400) {
         notifyMessage('Assessment already submitted');
@@ -48,23 +85,10 @@ const Instructions = () => {
     }
   };
 
-  const goToAssessmentScreen = () => {
-    navigation.replace('CountdownScreen', {
-      assessmentDetails,
-      assessmentId: studentAssessmentId,
-      assessmentName: assessmentName,
-    });
-  };
-
   return (
     <View style={styles.container}>
       <StatusBar backgroundColor="#0D0D1B" barStyle="light-content" />
       <View style={[{ display: 'flex', flex: 1, alignItems: 'center' }]}>
-        {/* {isLoading ? (
-          <View style={styles.loader}>
-            <ActivityIndicator size="large" color={Colors.buttonBackgroundColor} />
-          </View>
-        ) : ( */}
         <View
           style={[
             Layout.paddingForFullScreen,
@@ -74,14 +98,7 @@ const Instructions = () => {
             },
           ]}
         >
-          <View
-            style={[
-              Layout.rowHCenter,
-              Layout.justifyContentBetween,
-              Layout.display,
-              // {backgroundColor:'red'}
-            ]}
-          >
+          <View style={[Layout.rowHCenter, Layout.justifyContentBetween, Layout.display]}>
             <TouchableOpacity onPress={() => navigation.goBack()}>
               <View style={[Layout.row, Layout.alignItemsCenter, { display: 'flex' }]}>
                 <Image
@@ -114,7 +131,6 @@ const Instructions = () => {
               { color: Colors.white, marginTop: 25 },
             ]}
           >
-            {/* 2.1 Science - Thermodynamics */}
             {assessmentName}
           </Text>
 
@@ -162,7 +178,7 @@ const Instructions = () => {
                     textAlign: 'left',
                   }}
                 >
-                  {instructions && instructions}
+                  {instructions}
                 </Text>
                 <View
                   style={[
@@ -330,70 +346,72 @@ const Instructions = () => {
               },
             ]}
           >
-            {assessmentDetails && (
-              <TouchableOpacity onPress={goToAssessmentScreen}>
-                <View
-                  style={[
-                    Layout.row,
-                    Layout.alignItemsCenter,
-                    Layout.justifyContentCenter,
-                    {
-                      backgroundColor: Colors.buttonTextColor,
-                      paddingVertical: moderateScale(8),
-                      borderRadius: moderateScale(5),
-                    },
-                  ]}
-                >
-                  <Text
-                    style={[
-                      Fonts.fontSizeExtraSmall,
-                      Fonts.fontWeightLarge,
-                      { color: Colors.homeScreenSmallBtnText },
-                    ]}
-                  >
-                    START ASSESSMENT
-                  </Text>
-                  <Image
-                    style={{
-                      width: moderateScale(15),
-                      height: moderateScale(15),
-                      bottom: 1,
-                      marginLeft: '7%',
-                      tintColor: Colors.homeScreenSmallBtnText,
-                    }}
-                    source={Images.loginScreenImage.rightArrow}
-                    resizeMode={'contain'}
-                  />
-                </View>
-              </TouchableOpacity>
-            )}
-          </View>
-        ) : (
-          <View style={[styles.footerContainer]}>
-            {assessmentDetails && (
-              <TouchableOpacity
+            <TouchableOpacity
+              onPress={() => {
+                goToAssessmentScreen().catch(notifyMessage);
+              }}
+            >
+              <View
                 style={[
-                  styles.enrollBtn,
+                  Layout.row,
                   Layout.alignItemsCenter,
                   Layout.justifyContentCenter,
-                  { backgroundColor: Colors.buttonBackgroundColor },
-                  { width: windowWidth - 32 },
+                  {
+                    backgroundColor: Colors.buttonTextColor,
+                    paddingVertical: moderateScale(8),
+                    borderRadius: moderateScale(5),
+                  },
                 ]}
-                onPress={goToAssessmentScreen}
               >
-                {/* <PrimaryGradient styleProp={[styles.enrollBtn, Layout.alignItemsCenter, Layout.justifyContentCenter,]}> */}
                 <Text
                   style={[
-                    Fonts.fontSizeRegular,
+                    Fonts.fontSizeExtraSmall,
                     Fonts.fontWeightLarge,
                     { color: Colors.homeScreenSmallBtnText },
                   ]}
                 >
                   START ASSESSMENT
                 </Text>
-                {/* </PrimaryGradient> */}
-              </TouchableOpacity>
-            )}
+                <Image
+                  style={{
+                    width: moderateScale(15),
+                    height: moderateScale(15),
+                    bottom: 1,
+                    marginLeft: '7%',
+                    tintColor: Colors.homeScreenSmallBtnText,
+                  }}
+                  source={Images.loginScreenImage.rightArrow}
+                  resizeMode={'contain'}
+                />
+              </View>
+            </TouchableOpacity>
+          </View>
+        ) : (
+          <View style={[styles.footerContainer]}>
+            <TouchableOpacity
+              style={[
+                styles.enrollBtn,
+                Layout.alignItemsCenter,
+                Layout.justifyContentCenter,
+                { backgroundColor: Colors.buttonBackgroundColor },
+                { width: windowWidth - 32 },
+              ]}
+              onPress={() => {
+                goToAssessmentScreen().catch(notifyMessage);
+              }}
+            >
+              {/* <PrimaryGradient styleProp={[styles.enrollBtn, Layout.alignItemsCenter, Layout.justifyContentCenter,]}> */}
+              <Text
+                style={[
+                  Fonts.fontSizeRegular,
+                  Fonts.fontWeightLarge,
+                  { color: Colors.homeScreenSmallBtnText },
+                ]}
+              >
+                START ASSESSMENT
+              </Text>
+              {/* </PrimaryGradient> */}
+            </TouchableOpacity>
           </View>
         )}
         {/* )} */}
