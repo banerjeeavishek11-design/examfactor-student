@@ -52,7 +52,8 @@ const ChapterWisePreparation = (props) => {
   const [locked, setLocked] = useState(true);
   const [loading, setLoading] = useState(false);
   const [searchText, setSearchText] = useState('');
-  const subjectName = useRoute().params;
+  const params = useRoute().params;
+  const subjectCodeFromParam = params?.subjectItem;
 
   const scrollViewRef = useRef(null);
   let lockedIndex = 1;
@@ -72,14 +73,13 @@ const ChapterWisePreparation = (props) => {
     const showDetails = storage.getString('studentlogindetails');
     const subjectDetails = showDetails ? JSON.parse(showDetails) : null;
     setSubjectList(subjectDetails?.subjectList);
-    setSelectedSubject(subjectName);
+    const selectedSub = subjectCodeFromParam
+      ? subjectDetails?.subjectList.find((s) => s.subjectId === subjectCodeFromParam.subjectCode)
+      : subjectDetails?.subjectList[0];
+    setSelectedSubject(selectedSub);
     setGradeId(subjectDetails?.gradeId);
     setSectionId(subjectDetails?.partnerSectionId);
-    getChapter(
-      subjectName?.subjectCode?.subjectCode,
-      subjectDetails?.gradeId,
-      subjectDetails?.partnerSectionId
-    );
+    getChapter(selectedSub?.subjectId, subjectDetails?.gradeId, subjectDetails?.partnerSectionId);
   }, []);
 
   //filtering the data by subject Id
@@ -292,8 +292,8 @@ const ChapterWisePreparation = (props) => {
           >
             {subjectList.map((subject, sli) => {
               const isSelected =
-                subject.subjectId === selectedSubject.subjectCode?.subjectCode ||
-                subject.subjectId === selectedSubject.subjectId;
+                subject.subjectId === selectedSubject?.subjectCode?.subjectCode ||
+                subject.subjectId === selectedSubject?.subjectId;
               return (
                 <TouchableOpacity
                   key={subject.subjectId}
@@ -310,8 +310,8 @@ const ChapterWisePreparation = (props) => {
                 >
                   <Text
                     style={[
-                      selectedSubject.subjectCode?.subjectCode === subject?.subjectId ||
-                      subject.subjectId === selectedSubject.subjectId
+                      selectedSubject?.subjectCode?.subjectCode === subject?.subjectId ||
+                      subject.subjectId === selectedSubject?.subjectId
                         ? { color: Colors.buttonBorderColor }
                         : styles.buttonText,
                       Fonts.fontWeightLarge,

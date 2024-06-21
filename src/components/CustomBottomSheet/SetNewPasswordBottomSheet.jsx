@@ -31,6 +31,7 @@ const storage = new MMKV();
 const SetNewPasswordBottomSheet = ({
   setOpensetNewPasswordBottomSheet,
   opensetNewPasswordBottomSheet,
+  getStudentDetails,
 }) => {
   const navigation = useNavigation();
   const { Layout, Fonts } = useTheme();
@@ -71,6 +72,7 @@ const SetNewPasswordBottomSheet = ({
         const decodedPayload = jwtDecode(accessToken);
         getTeacheDetails(decodedPayload.preferred_username);
         setOpensetNewPasswordBottomSheet(false);
+        getStudentDetails();
       })
       .catch((error) => {
         if (error?.response?.status === 400 || error.code === 'ERR_BAD_REQUEST') {

@@ -13,6 +13,7 @@ const DiagnosticChapterCompleteBottomSheet = (props) => {
     setDiagnosticChapterCompleteBottomSheet,
     diagnosticChapterCompleteBottomSheet,
     ansStats,
+    finishDiagnostics,
   } = props;
   const isTablet = Dimensions.get('window').width >= 600;
   const { Layout, Images, Fonts } = useTheme();
@@ -194,6 +195,7 @@ const DiagnosticChapterCompleteBottomSheet = (props) => {
               /* disabled={true} */
               style={{ opacity: 0.5 }}
               onPress={() => {
+                finishDiagnostics();
                 setDiagnosticChapterCompleteBottomSheet(false);
               }}
             >

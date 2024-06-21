@@ -123,7 +123,16 @@ const Header = () => {
             onPress={goToNotificationScreen}
           >
             <View style={[styles.container]}>
-              {notiData && Object.keys(notiData).length > 0 && <View style={styles.badge} />}
+              {/* notiData && Object.keys(notiData).length > 0 && <View style={styles.badge} /> */}
+              <View
+                style={[
+                  styles.badge,
+                  {
+                    backgroundColor:
+                      !notiData || Object.keys(notiData).length === 0 ? 'transparent' : '#F63434',
+                  },
+                ]}
+              />
               <Image style={styles.icon} source={Images.header.notification} resizeMode="contain" />
             </View>
           </TouchableOpacity>

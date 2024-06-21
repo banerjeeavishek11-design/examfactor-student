@@ -447,6 +447,7 @@ const LoginScreen = () => {
           <SetNewPasswordBottomSheet
             setOpensetNewPasswordBottomSheet={setOpensetNewPasswordBottomSheet}
             opensetNewPasswordBottomSheet={opensetNewPasswordBottomSheet}
+            getStudentDetails={() => getStudentDetails(textInputValues.userName)}
           />
           <ForgotPasswordBottomSheet
             visible={showForgotPassword}
