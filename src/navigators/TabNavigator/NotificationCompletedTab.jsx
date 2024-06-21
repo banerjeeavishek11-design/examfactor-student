@@ -14,7 +14,9 @@ import { useSelector } from 'react-redux';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import moment from 'moment';
 import { useNavigation } from '@react-navigation/native';
+import { MMKV } from 'react-native-mmkv';
 
+const storage = new MMKV();
 const NotificationCompletedTab = () => {
   const { Layout, Fonts } = useTheme();
 
@@ -105,6 +107,25 @@ const NotificationCompletedTab = () => {
     }
   }, [chapterToDoData, notiFilterHomeWorkData]);
 
+  const handleGoToInstructionScreen = (item) => {
+    const showDetails = storage.getString('studentlogindetails');
+    const studentDetailsAfterParse = showDetails ? JSON.parse(showDetails) : null;
+    const studentPaymentMode = studentDetailsAfterParse?.contractMode;
+    const individualPaymentStatus = studentDetailsAfterParse?.individualPaymentStatus,
+      subscriptionPrice = studentDetailsAfterParse?.subscriptionPrice;
+    if (studentPaymentMode === 'INDIVIDUAL' && individualPaymentStatus === 'INACTIVE') {
+      navigation.navigate('PaynowAfterEnroll', {
+        subscriptionPrice: subscriptionPrice,
+        navigationFrom: 'AssessmentTab',
+      });
+    } else {
+      navigation.navigate('Instructions', {
+        assessmentId: item?.assessmentId,
+        assessmentName: item?.assessmentName,
+      });
+    }
+  };
+
   return (
     <View
       style={[
@@ -156,12 +177,7 @@ const NotificationCompletedTab = () => {
                             paddingRight: '2%',
                           },
                         ]}
-                        onPress={() =>
-                          navigation.navigate('Instructions', {
-                            assessmentId: item?.assessmentId,
-                            assessmentName: item?.assessmentName,
-                          })
-                        }
+                        onPress={() => handleGoToInstructionScreen(item)}
                       >
                         <View>
                           <Text
