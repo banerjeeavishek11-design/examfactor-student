@@ -7,7 +7,7 @@
     "ios": "react-native run-ios",
     "lint": "eslint src --ext .js,.jsx,.ts,.tsx",
     "format": "prettier",
-    "start": "react-native start",
+    "start": "node init && react-native start",
     "test": "jest",
     "type-check": "tsc",
     "test:report": "jest --collectCoverage --coverageDirectory=\"./coverage\" --ci --reporters=default --reporters=jest-junit --coverage",
