@@ -222,6 +222,9 @@ const YourCurrentProgress = () => {
           ))}
         </ScrollView>
       </View>
+      <TouchableOpacity style={styles.bottomButton} onPress={() => navigation.navigate('HomeTab')}>
+        <Text style={styles.bottomButtonText}>Go To Home</Text>
+      </TouchableOpacity>
     </View>
   );
 };
@@ -233,6 +236,23 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: Colors.screenBackgroundColor,
   },
+  bottomButton: {
+    position: 'absolute',
+    bottom: 1,
+    left: 0,
+    right: 0,
+    backgroundColor: Colors.buttonBackgroundColor,
+    height: 50,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: 8,
+  },
+  bottomButtonText: {
+    color: '#31313F',
+    fontSize: 16,
+    fontWeight: '700',
+    fontFamily: 'Poppins',
+  },
   titleContainer: {
     marginTop: '5%',
   },
@@ -242,7 +262,7 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
   },
   scrollViewContent: {
-    paddingBottom: '25%',
+    paddingBottom: '45%',
   },
   chapterContainerTab: {
     backgroundColor: Colors.CardBackgroundColor,
@@ -259,6 +279,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: '2%',
   },
   accordionHeader: {
+    width: '100%',
     marginLeft: '2%',
     flexDirection: 'row',
     justifyContent: 'flex-start',
@@ -268,6 +289,7 @@ const styles = StyleSheet.create({
     borderColor: 'transparent',
   },
   chapterName: {
+    maxWidth: '90%',
     color: Colors.white,
     fontSize: 20,
     fontWeight: 'bold',

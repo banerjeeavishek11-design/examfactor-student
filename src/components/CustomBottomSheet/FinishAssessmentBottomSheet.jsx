@@ -261,7 +261,7 @@ const FinishAssessmentBottomSheet = (props) => {
                         </Text>
                       </View>
                     </View>
-                    <Divider style={{ marginTop: '2%' }} />
+                    {/* <Divider style={{ marginTop: '2%' }} />
                     <View
                       style={[
                         Layout.display,
@@ -302,7 +302,7 @@ const FinishAssessmentBottomSheet = (props) => {
                           {markedAndAnswered?.length || '-'}
                         </Text>
                       </View>
-                    </View>
+                    </View> */}
                   </View>
                 )}
               </View>

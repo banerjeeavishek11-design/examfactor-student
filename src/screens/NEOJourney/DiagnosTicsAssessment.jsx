@@ -311,7 +311,7 @@ const DiagnosTicsAssessment = () => {
                   Layout.justifyContentBetween,
                   Layout.row,
                   {
-                    width: isTablet ? moderateScale(125) : '50%',
+                    width: isTablet ? moderateScale(125) : '57%',
                     height: 'auto',
                     backgroundColor: Colors.categoryScreenbuttonBackgroundColor,
                     borderRadius: 16,

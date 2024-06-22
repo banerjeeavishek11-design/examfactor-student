@@ -74,7 +74,7 @@ const ChapterInsightCarousel = ({
             Layout.justifyContentCenter,
             styles.pagination,
             {
-              marginTop: isTablet ? moderateScale(9) : '5%',
+              marginTop: isTablet ? moderateScale(9) : 8,
             },
           ]}
         >
@@ -84,7 +84,6 @@ const ChapterInsightCarousel = ({
                 <View
                   key={index}
                   style={{
-                    marginTop: 5,
                     width: selectedIndex === index ? 20 : 8,
                     height: selectedIndex === index ? 10 : 8,
                     borderRadius: selectedIndex === index ? 5 : 4,

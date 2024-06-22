@@ -1,4 +1,13 @@
-import { StyleSheet, Text, View, Image, Pressable, Dimensions, BackHandler } from 'react-native';
+import {
+  StyleSheet,
+  Text,
+  View,
+  Image,
+  Pressable,
+  Dimensions,
+  BackHandler,
+  Alert,
+} from 'react-native';
 import { TouchableOpacity } from 'react-native-gesture-handler';
 import React, { useState, useEffect } from 'react';
 import { Colors, Opacity } from '../../theme/Variables';
@@ -32,7 +41,7 @@ const Notification = (props) => {
   // const [loading, setLoading] = useState(false);
   // const [searchText, setSearchText] = useState('');
 
-  const [selectedSubject, setSelectedSubject] = useState();
+  const [selectedSubject, setSelectedSubject] = useState('All');
   // const scrollViewRef = useRef(null);
 
   const [selectedTab, setSelectedTab] = useState('Home Work');
@@ -76,19 +85,18 @@ const Notification = (props) => {
   useEffect(() => {
     const showDetails = storage.getString('studentlogindetails');
     const subjectDetails = showDetails ? JSON.parse(showDetails) : null;
-    // setSubjectList([
-    //   { displaySeq: '0', active: true, name: 'All', subjectId: '' },
-    //   ...(subjectDetails && subjectDetails.subjectList ? subjectDetails.subjectList : []),
-    // ]);
-    setSubjectList(subjectDetails.subjectList);
-    setSelectedSubject(subjectDetails?.subjectList[0]?.name);
-    getChapter(subjectDetails?.subjectList[0]?.subjectId);
-    setSubjectIdIni(subjectDetails?.subjectList[0]?.subjectId);
-    // getClassWorkDetails(subjectDetails?.subjectList[0]?.subjectId);
 
+    const subjects = [
+      { displaySeq: '0', active: true, name: 'All', subjectId: '' },
+      ...(subjectDetails && subjectDetails.subjectList ? subjectDetails.subjectList : []),
+    ];
+
+    setSubjectList(subjects);
+    setSelectedSubject('All');
+    setSubjectIdIni('');
+    getChapterAll();
     setGradeId(subjectDetails?.gradeId);
     setSectionId(subjectDetails?.partnerSectionId);
-    // getNotification();
   }, []);
 
   //filtering the data by subject Id
@@ -148,6 +156,7 @@ const Notification = (props) => {
   const getChapterAll = () => {
     const accessToken = storage.getString('access_token');
     dispatch(setLoader(true));
+    // let subjectId;
     getChapterDetails(accessToken)
       .then((res) => {
         getHomeWorkDetailsAll();
@@ -287,7 +296,7 @@ const Notification = (props) => {
                 ]}
                 onPress={() => {
                   setSelectedSubject(subject?.name);
-                  if (subject?.subjectId === 'All') {
+                  if (subject === 'All') {
                     getChapterAll();
                   } else {
                     getChapter(subject?.subjectId);

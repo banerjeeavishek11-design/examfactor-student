@@ -9,7 +9,7 @@ import {
   ActivityIndicator,
   Dimensions,
 } from 'react-native';
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 // import { TouchableOpacity } from 'react-native-gesture-handler';
 import { Colors, Opacity } from '../../theme/Variables';
 import { useTheme } from '../../hooks';
@@ -38,7 +38,7 @@ const Solution = () => {
   const [questionSolution, setQuestionsolution] = useState([]);
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const [questionContent, setQuestionContent] = useState([]);
-
+  const scrollViewRef = useRef(null);
   const viewReportDetails = useSelector((state) => state.viewReportData.viewReportContainer);
 
   const mmlOptions = {
@@ -185,11 +185,11 @@ const Solution = () => {
   };
 
   const renderOption = (optionContent) => {
-    const content = optionContent?.map((val) => {
+    const content = optionContent?.map((val, index) => {
       if (val?.contentType === 'IMAGE') {
         return (
           <Image
-            key={val.data}
+            key={`image-${index}`}
             source={{
               uri: val.data,
             }}
@@ -206,7 +206,7 @@ const Solution = () => {
       } else if (val?.contentType === 'TEXT') {
         return (
           <MathJax
-            key={val.data}
+            key={`text-${index}`}
             mathJaxOptions={mmlOptions}
             html={`<div>${val.data}</div>`}
             style={[mathjaxStyles.mathjaxContainer]}
@@ -223,12 +223,18 @@ const Solution = () => {
     if (index < questionSolution.length - 1) {
       setCurrentQuestionIndexFromSolution((prev) => prev + 1);
     }
+    if (scrollViewRef.current) {
+      scrollViewRef.current.scrollTo({ y: 0, animated: true });
+    }
   };
 
   const handlePrev = () => {
     const index = currentQuestionIndexFromSolution;
     if (index > 0) {
       setCurrentQuestionIndexFromSolution((prev) => prev - 1);
+    }
+    if (scrollViewRef.current) {
+      scrollViewRef.current.scrollTo({ y: 0, animated: true });
     }
   };
 
@@ -241,7 +247,7 @@ const Solution = () => {
           <ActivityIndicator size="large" color={Colors.buttonBackgroundColor} />
         </View>
       ) : (
-        <ScrollView overScrollMode="never">
+        <ScrollView ref={scrollViewRef} overScrollMode="never">
           <View style={[Layout.paddingForFullScreen]}>
             <View
               style={[
@@ -423,15 +429,15 @@ const Solution = () => {
                                   borderColor: isCorrect(item)?.color,
                                   borderWidth: 2,
                                   borderRadius: 100,
-                                  width: 18,
-                                  height: 18,
+                                  width: 20,
+                                  height: 22,
                                   justifyContent: 'center',
                                   alignItems: 'center',
                                 }}
                               >
                                 <FontAwesome
                                   name={isCorrect(item).icon}
-                                  size={12}
+                                  size={10}
                                   color={isCorrect(item)?.color}
                                 />
                               </View>
@@ -489,9 +495,10 @@ const Solution = () => {
                 .solution &&
                 questionsSolutions &&
                 questionsSolutions.map((qcon, index) => (
-                  <View key={index}>
+                  <View key={`${index}-${qcon}`}>
                     {qcon.startsWith('https:') ? (
                       <Image
+                        key={`image-${index}-${qcon}`}
                         source={{ uri: qcon }}
                         style={{
                           width: '100%',
@@ -504,6 +511,7 @@ const Solution = () => {
                       />
                     ) : (
                       <MathJax
+                        key={`mathjax-${index}-${qcon}`}
                         mathJaxOptions={mmlOptions}
                         html={`<div>${qcon}</div>`}
                         style={[mathjaxStyles.mathjaxContainer]}

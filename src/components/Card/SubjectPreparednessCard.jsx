@@ -54,7 +54,7 @@ const SubjectPreparednessCard = ({ item, hideAttemptHomework }) => {
       </Text>
 
       <View>
-        <Concentrix scorePercentage={item ? item?.achievableScore.toFixed(2) : null} />
+        <Concentrix scorePercentage={item ? parseFloat(item.achievableScore).toString() : null} />
       </View>
       <Progressbar percentage={item?.completionPercentage || 0} />
       {hideAttemptHomework ? null : (

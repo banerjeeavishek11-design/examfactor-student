@@ -264,7 +264,7 @@ const BookmarkAndReportBottomSheet = (props) => {
             </TouchableOpacity>
           </View>
         </View>
-        <Toast config={toastConfig} />
+        {/* <Toast config={toastConfig} /> */}
       </Modal>
       {type === 'ASSESSMENT' && (
         <AssessmentGeneralInstructions

@@ -18,6 +18,8 @@ const S = StyleSheet.create({
     height: 55,
     backgroundColor: '#1C1827',
     alignItems: 'center',
+    borderTopStartRadius: 10,
+    borderTopEndRadius: 10,
   },
   tabButton: {
     flex: 1,

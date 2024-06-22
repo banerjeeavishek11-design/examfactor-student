@@ -401,7 +401,7 @@ const Report = () => {
                         </Text>
                       </View>
                     </View>
-                    <Divider style={{ marginTop: '3%' }} />
+                    {/* <Divider style={{ marginTop: '3%' }} />
                     <View
                       style={[
                         Layout.display,
@@ -442,7 +442,7 @@ const Report = () => {
                           {reportDetailsData?.percentile || '-'}
                         </Text>
                       </View>
-                    </View>
+                    </View> */}
                   </View>
                 </View>
               ) : (
@@ -626,7 +626,7 @@ const Report = () => {
                             { color: Colors.white, opacity: Opacity.opacity },
                           ]}
                         >
-                          Percentageyy
+                          Percentage
                         </Text>
                         <Text
                           style={[
@@ -639,8 +639,8 @@ const Report = () => {
                         </Text>
                       </View>
                     </View>
-                    <Divider style={{ marginTop: '5%' }} />
-                    <View
+                    {/* <Divider style={{ marginTop: '5%' }} /> */}
+                    {/* <View
                       style={[
                         Layout.display,
                         Layout.row,
@@ -680,7 +680,7 @@ const Report = () => {
                           {reportDetailsData?.percentile || '-'}
                         </Text>
                       </View>
-                    </View>
+                    </View> */}
                   </View>
                 </View>
               )}

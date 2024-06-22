@@ -169,7 +169,7 @@ const ProfileDetails = () => {
     <View style={[Layout.container]}>
       {loading ? (
         <View style={styles.loader}>
-          <ActivityIndicator size="large" color="green" />
+          <ActivityIndicator size="large" color="#27D4FA" />
         </View>
       ) : (
         <ScrollView>
@@ -419,7 +419,7 @@ const ProfileDetails = () => {
                   Fonts.fontWeightSmall,
                   {
                     color: Colors.white,
-                    opacity: Opacity.opacity,
+                    opacity: 0.7,
                   },
                 ]}
               >
@@ -545,7 +545,9 @@ const ProfileDetails = () => {
                         {profile?.firstName} {profile?.lastName || ''}
                       </Text>
                     </View>
-                    <Divider style={{ marginTop: isTablet ? moderateScale(7) : '4%' }} />
+                    <Divider
+                      style={{ opacity: 0.4, marginTop: isTablet ? moderateScale(7) : '4%' }}
+                    />
                     <View
                       style={[
                         Layout.display,
@@ -571,7 +573,9 @@ const ProfileDetails = () => {
                         {profile?.userName}
                       </Text>
                     </View>
-                    <Divider style={{ marginTop: isTablet ? moderateScale(7) : '4%' }} />
+                    <Divider
+                      style={{ opacity: 0.4, marginTop: isTablet ? moderateScale(7) : '4%' }}
+                    />
 
                     <View
                       style={[
@@ -597,7 +601,9 @@ const ProfileDetails = () => {
                         {formattedDate || '--'}
                       </Text>
                     </View>
-                    <Divider style={{ marginTop: isTablet ? moderateScale(7) : '4%' }} />
+                    <Divider
+                      style={{ opacity: 0.4, marginTop: isTablet ? moderateScale(7) : '4%' }}
+                    />
 
                     <View
                       style={[
@@ -624,7 +630,9 @@ const ProfileDetails = () => {
                         {profile?.gender || '--'}
                       </Text>
                     </View>
-                    <Divider style={{ marginTop: isTablet ? moderateScale(7) : '4%' }} />
+                    <Divider
+                      style={{ opacity: 0.4, marginTop: isTablet ? moderateScale(7) : '4%' }}
+                    />
 
                     <View
                       style={[
@@ -651,7 +659,9 @@ const ProfileDetails = () => {
                         {'--'}
                       </Text>
                     </View>
-                    <Divider style={{ marginTop: isTablet ? moderateScale(7) : '4%' }} />
+                    <Divider
+                      style={{ opacity: 0.4, marginTop: isTablet ? moderateScale(7) : '4%' }}
+                    />
 
                     {/* <View
                     style={[
@@ -718,7 +728,9 @@ const ProfileDetails = () => {
                         </Text>
                       </View>
                     </View>
-                    <Divider style={{ marginTop: isTablet ? moderateScale(7) : '4%' }} />
+                    <Divider
+                      style={{ opacity: 0.4, marginTop: isTablet ? moderateScale(7) : '4%' }}
+                    />
 
                     <View
                       style={[
@@ -744,7 +756,9 @@ const ProfileDetails = () => {
                         {encryptNumber(profile?.parentMobileNumber) || '--'}
                       </Text>
                     </View>
-                    <Divider style={{ marginTop: isTablet ? moderateScale(7) : '4%' }} />
+                    <Divider
+                      style={{ opacity: 0.4, marginTop: isTablet ? moderateScale(7) : '4%' }}
+                    />
 
                     <View
                       style={[
@@ -848,7 +862,9 @@ const ProfileDetails = () => {
                       </Text>
                     </View>
                   </View>
-                  <Divider style={{ marginTop: isTablet ? moderateScale(7) : '4%' }} />
+                  <Divider
+                    style={{ opacity: 0.4, marginTop: isTablet ? moderateScale(7) : '4%' }}
+                  />
                   <View
                     style={[
                       Layout.display,
@@ -874,7 +890,9 @@ const ProfileDetails = () => {
                       ---
                     </Text>
                   </View>
-                  <Divider style={{ marginTop: isTablet ? moderateScale(7) : '4%' }} />
+                  <Divider
+                    style={{ opacity: 0.4, marginTop: isTablet ? moderateScale(7) : '4%' }}
+                  />
                   <View
                     style={[
                       Layout.display,
@@ -900,7 +918,9 @@ const ProfileDetails = () => {
                       ---
                     </Text>
                   </View>
-                  <Divider style={{ marginTop: isTablet ? moderateScale(7) : '4%' }} />
+                  <Divider
+                    style={{ opacity: 0.4, marginTop: isTablet ? moderateScale(7) : '4%' }}
+                  />
                   <View
                     style={[
                       Layout.display,

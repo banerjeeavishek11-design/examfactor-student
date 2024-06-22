@@ -953,7 +953,7 @@ const SidebarUnAuthed = (props) => {
                 Fonts.fontWeightLarge,
                 {
                   color: Colors.white,
-                  marginTop: 25,
+                  marginTop: 27,
                   opacity: Opacity.opacity,
                 },
               ]}

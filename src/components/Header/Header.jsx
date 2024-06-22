@@ -119,7 +119,7 @@ const Header = () => {
         </View>
         <View style={[Layout.rowHCenter, Layout.justifyContentBetween, Layout.display]}>
           <TouchableOpacity
-            style={{ borderColor: 'transparent', borderWidth: 1, bottom: 3 }}
+            style={{ borderColor: 'transparent', marginRight: 16 }}
             onPress={goToNotificationScreen}
           >
             <View style={[styles.container]}>
@@ -172,8 +172,6 @@ const styles = StyleSheet.create({
   icon: {
     width: 22,
     height: 23,
-
-    marginRight: '4%',
   },
   badge: {
     backgroundColor: '#F63434',

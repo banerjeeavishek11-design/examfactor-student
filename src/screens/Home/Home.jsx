@@ -176,7 +176,7 @@ const Home = () => {
               Layout.row,
               Layout.justifyContentBetween,
               Layout.alignItemsCenter,
-              { marginTop: 15 },
+              { marginTop: 32 },
             ]}
           >
             <View style={{ width: '70%' }}>
@@ -202,7 +202,7 @@ const Home = () => {
                   SEE DETAILS
                 </Text>
                 <Image
-                  style={{ width: 7, height: 11, top: -1 }}
+                  style={{ width: 7, height: 11, top: -1.5 }}
                   source={Images.assessment.seeAllArrow}
                   resizeMode="contain"
                 />
@@ -210,7 +210,11 @@ const Home = () => {
             </TouchableOpacity>
           </View>
 
-          <View style={{ marginTop: isTablet ? moderateScale(10) : 0 }}>
+          <View
+            style={{
+              marginTop: isTablet ? moderateScale(10) : 0,
+            }}
+          >
             <SubjectPreparednessCarousel
               refresh={refreshing}
               setSelectedSubjectCode={setSelectedSubjectCode}
@@ -224,7 +228,7 @@ const Home = () => {
               Layout.paddingForCard,
               {
                 minHeight: 166,
-                marginTop: isTablet ? moderateScale(1) : '8%',
+                marginTop: isTablet ? moderateScale(1) : 32,
               },
             ]}
           >

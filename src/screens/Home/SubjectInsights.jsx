@@ -732,7 +732,7 @@ const SubjectInsights = () => {
                     styles.timeSpentCard,
                     Layout.fullWidth,
                     Layout.autoHeight,
-                    { backgroundColor: Colors.CardBackgroundColor, height: 170 },
+                    { backgroundColor: Colors.CardBackgroundColor, height: 'auto' },
                   ]}
                 >
                   <Text
@@ -741,14 +741,7 @@ const SubjectInsights = () => {
                     Time spent
                   </Text>
 
-                  <View
-                    style={[
-                      Layout.display,
-                      Layout.row,
-                      Layout.alignItemsCenter,
-                      { marginTop: '3%' },
-                    ]}
-                  >
+                  <View style={[Layout.display, Layout.row, Layout.alignItemsCenter]}>
                     <Feather name="arrow-down" color={'#FFAB48'} size={18} />
                     <Text
                       style={[
@@ -1010,14 +1003,15 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   button: {
-    height: 42,
+    height: 52,
     borderRadius: 12,
     backgroundColor: Colors.CardBackgroundColor,
-    paddingLeft: 22,
-    paddingRight: 22,
+    paddingLeft: 20,
+    paddingRight: 20,
     alignItems: 'center',
     justifyContent: 'center',
     margin: 10,
+    marginHorizontal: 8,
     marginTop: 0,
     marginLeft: 0,
     borderWidth: 1,
@@ -1046,7 +1040,8 @@ const styles = StyleSheet.create({
   horizontalLine: {
     width: '100%',
     height: 1,
-    backgroundColor: Colors.textGray,
+    opacity: 0.2,
+    backgroundColor: 'white',
     marginTop: '3%',
   },
   horizontalLineTab: {

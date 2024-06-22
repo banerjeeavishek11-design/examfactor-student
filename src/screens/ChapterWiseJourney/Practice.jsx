@@ -539,32 +539,37 @@ const Practice = () => {
                   </Text>
                 </View>
                 <View style={[styles.cardContainer, styles.insightContainer]}>
-                  {insight.map((val, index) => (
-                    <View
-                      key={`insight-${index}`}
-                      style={[
-                        styles.insightContent,
-                        index !== insight.length - 1 && styles.borderBottom,
-                      ]}
-                    >
-                      <Text
+                  {insight.map((val, index) => {
+                    if (!val.title || !val.value) {
+                      return null; // Hide the item if title or value is not available
+                    }
+                    return (
+                      <View
+                        key={`insight-${index}`}
                         style={[
-                          Fonts.fontSizeSmall,
-                          { color: Colors.white, opacity: Opacity.opacity },
+                          styles.insightContent,
+                          index !== insight.length - 1 && styles.borderBottom,
                         ]}
                       >
-                        {val.title}
-                      </Text>
-                      <Text
-                        style={[
-                          Fonts.fontSizeSmall,
-                          { color: Colors.white, opacity: Opacity.opacity },
-                        ]}
-                      >
-                        {val.value}
-                      </Text>
-                    </View>
-                  ))}
+                        <Text
+                          style={[
+                            Fonts.fontSizeSmall,
+                            { color: Colors.white, opacity: Opacity.opacity },
+                          ]}
+                        >
+                          {val.title}
+                        </Text>
+                        <Text
+                          style={[
+                            Fonts.fontSizeSmall,
+                            { color: Colors.white, opacity: Opacity.opacity },
+                          ]}
+                        >
+                          {val.value}
+                        </Text>
+                      </View>
+                    );
+                  })}
                 </View>
               </View>
             )}

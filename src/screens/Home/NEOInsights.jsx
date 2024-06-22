@@ -149,7 +149,7 @@ export default NEOInsights;
 
 const styles = StyleSheet.create({
   button: {
-    height: 42,
+    height: 52,
     borderRadius: 12,
     backgroundColor: Colors.CardBackgroundColor,
     paddingLeft: 22,

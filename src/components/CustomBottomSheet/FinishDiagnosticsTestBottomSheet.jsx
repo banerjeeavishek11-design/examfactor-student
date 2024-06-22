@@ -290,7 +290,10 @@ const FinishDiagnosticsTestBottomSheet = (props) => {
                   Layout.alignItemsCenter,
                   Layout.justifyContentBetween,
                   Layout.fullWidth,
-                  { marginVertical: '10%', flex: 1 },
+                  { marginVertical: '10%' },
+                  isTablet && {
+                    flex: 1,
+                  },
                 ]}
               >
                 {/* {stats.reattemptedAllowed && (

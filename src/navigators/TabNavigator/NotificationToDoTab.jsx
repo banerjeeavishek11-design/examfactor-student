@@ -120,7 +120,7 @@ const NotificationToDoTab = () => {
     <View
       style={[
         isTablet ? Layout.paddingForFullScreenTab : Layout.paddingForFullScreen,
-        { paddingTop: '0%' },
+        { paddingTop: 0, marginTop: -5 },
       ]}
     >
       <ScrollView showsVerticalScrollIndicator={false}>
@@ -711,11 +711,11 @@ export default NotificationToDoTab;
 
 const styles = StyleSheet.create({
   divider: {
-    height: 0.5,
+    height: 0.7,
     width: '130%',
     left: -50,
     right: 50,
     backgroundColor: '#232330',
-    borderWidth: 1,
+    // borderWidth: 1,
   },
 });

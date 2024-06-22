@@ -13,13 +13,11 @@ const ReportsChart = () => {
   const [correct, setCorrect] = useState(0);
   const [inCorrect, setIncorrect] = useState(0);
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  const [unAttemptedCount, setUnAttemptedCount] = useState(0);
   const [notVisited, setNotVisited] = useState(0);
 
   useEffect(() => {
     setCorrect(viewReportDetails?.correctCount);
     setIncorrect(viewReportDetails?.incorrectCount);
-    setUnAttemptedCount(viewReportDetails?.unAttemptedCount);
     setNotVisited(
       viewReportDetails?.numberOfQuestions -
         (viewReportDetails?.answeredCount || 0 + viewReportDetails?.unAttemptedCount || 0)
@@ -179,35 +177,6 @@ const ReportsChart = () => {
             Incorrect ({viewReportDetails?.incorrectCount || 0})
           </Text>
         </View>
-        <View style={[Layout.rowHCenter, { left: 5, marginTop: '10%' }]}>
-          <View
-            style={[
-              {
-                width: 15,
-                height: 8,
-                borderRadius: 16,
-                backgroundColor: '#FFC542',
-              },
-            ]}
-          ></View>
-          <Text
-            style={[
-              isTablet ? Fonts.fontSizeTiny : Fonts.fontSizeSmall,
-
-              Fonts.fontWeightSmall,
-              {
-                color: Colors.white,
-                opacity: Opacity.opacity,
-                left: 5,
-                // paddingLeft:2
-              },
-            ]}
-          >
-            {/* Unattempted ({viewReportDetails?.unAttemptedCount || 0}) */}
-            Unattempted (0)
-          </Text>
-        </View>
-
         <View style={[Layout.rowHCenter, { left: 5, marginTop: '10%' }]}>
           <View
             style={[

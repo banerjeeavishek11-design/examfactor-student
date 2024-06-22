@@ -12,8 +12,9 @@ const storage = new MMKV();
 
 // const SLIDER_WIDTH = Dimensions.get("window").width;
 // const ITEM_WIDTH = Math.round(SLIDER_WIDTH);
+const SEPARATOR_WIDTH = 3;
 const { width } = Dimensions.get('window');
-const ITEM_LENGTH = width * 0.92;
+const ITEM_LENGTH = width * 0.92 - SEPARATOR_WIDTH;
 const TAB_ITEM_LENGTH = width * 0.733;
 
 const isTablet = Dimensions.get('window').width >= 600;
@@ -71,7 +72,7 @@ const SubjectPreparednessCarousel = ({ refresh, setSelectedSubjectCode }) => {
     return temp;
   };
   const renderSeparator = () => {
-    return <View style={isTablet && { width: moderateScale(4) }} />;
+    return <View style={{ width: isTablet ? moderateScale(4) : SEPARATOR_WIDTH }} />;
   };
   return (
     <View>
@@ -79,7 +80,7 @@ const SubjectPreparednessCarousel = ({ refresh, setSelectedSubjectCode }) => {
         <View
           style={{
             height: 300,
-            width: '92%',
+            width: '90%',
             justifyContent: 'center',
             alignItems: 'center',
           }}
@@ -130,7 +131,6 @@ const SubjectPreparednessCarousel = ({ refresh, setSelectedSubjectCode }) => {
                 <View
                   key={index}
                   style={{
-                    marginTop: 10,
                     width: selectedIndex == index ? 20 : 8,
                     height: selectedIndex == index ? 10 : 8,
                     borderRadius: selectedIndex == index ? 5 : 4,
@@ -157,7 +157,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
-    marginTop: isTablet ? moderateScale(8) : '5%',
-    marginBottom: isTablet ? '5%' : '10%',
+    marginTop: isTablet ? moderateScale(8) : 8,
+    marginBottom: isTablet ? '5%' : 0,
   },
 });

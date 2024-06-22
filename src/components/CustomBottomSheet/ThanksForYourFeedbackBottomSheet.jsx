@@ -3,6 +3,7 @@ import { View, Modal, StyleSheet, TouchableOpacity, Text, Image, Dimensions } fr
 import { Colors, Opacity } from '../../theme/Variables';
 import { useTheme } from '../../hooks';
 import AntDesign from 'react-native-vector-icons/AntDesign';
+import PrimaryGradient from '../LinearGradient/PrimaryGradient';
 
 const ThanksForYourFeedbackBottomSheet = (props) => {
   const { thanksForYourFeedbackBottomSheetVisible, setThanksForYourFeedbackBottomSheetVisible } =
@@ -60,11 +61,11 @@ const ThanksForYourFeedbackBottomSheet = (props) => {
               <View style={[Layout.justifyContentCenter, Layout.alignItemsCenter]}>
                 <Image
                   style={{ width: 80, height: 80 }}
-                  source={Images.assessment.finishTestTick}
+                  source={Images.profile.feebback}
                   resizeMode={'contain'}
                 />
               </View>
-              <View style={{ width: '60%', alignSelf: 'center' }}>
+              <View style={{ width: '90%', alignSelf: 'center' }}>
                 <Text
                   style={[
                     Fonts.fontSizeLarge,
@@ -73,7 +74,7 @@ const ThanksForYourFeedbackBottomSheet = (props) => {
                     { color: Colors.white, marginTop: '5%' },
                   ]}
                 >
-                  Thank you for your Valuable time
+                  Thanks for your feedback!
                 </Text>
               </View>
 
@@ -90,19 +91,19 @@ const ThanksForYourFeedbackBottomSheet = (props) => {
                     Layout.textAlignCenter,
                     {
                       color: Colors.white,
-                      width: '75%',
+                      width: '95%',
                       alignSelf: 'center',
                       opacity: Opacity.opacity,
                     },
                   ]}
                 >
-                  We appreciate for your time and effort for us.
+                  Your appreciation motivate us to provide better quality.
                 </Text>
               </View>
 
-              {/* <TouchableOpacity
+              <TouchableOpacity
                 style={styles.buttonContainer}
-                onPress={()=>setThanksForYourFeedbackBottomSheetVisible(false)}
+                onPress={() => setThanksForYourFeedbackBottomSheetVisible(false)}
               >
                 <PrimaryGradient styleProp={[styles.button]}>
                   <View style={[Layout.rowHCenter]}>
@@ -118,11 +119,11 @@ const ThanksForYourFeedbackBottomSheet = (props) => {
                     <Image
                       style={{ width: 23, height: 12, top: -2, left: 5 }}
                       source={Images.homeScreen.referRightArrow}
-                      resizeMode={"contain"}
+                      resizeMode={'contain'}
                     />
                   </View>
                 </PrimaryGradient>
-              </TouchableOpacity> */}
+              </TouchableOpacity>
             </View>
           </View>
         </View>
