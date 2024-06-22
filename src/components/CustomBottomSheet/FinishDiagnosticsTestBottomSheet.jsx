@@ -35,6 +35,7 @@ const FinishDiagnosticsTestBottomSheet = (props) => {
     gradeId,
     sectionId,
     subjectName,
+    finishDiagnostics,
   } = props;
   const isTablet = Dimensions.get('window').width >= 600;
   const { Layout, Images, Fonts } = useTheme();
@@ -73,17 +74,6 @@ const FinishDiagnosticsTestBottomSheet = (props) => {
   }, [diagnosticsId, finishDiagnosticsTestBottomSheet]);
 
   const handleResume = () => {
-    setFinishDiagnosticsTestBottomSheet(false);
-  };
-
-  const finishPractice = () => {
-    navigation.replace('FinishNEOTestSuccess', {
-      sectionId,
-      subjectId,
-      chapterId,
-      subjectName,
-      gradeId,
-    });
     setFinishDiagnosticsTestBottomSheet(false);
   };
 
@@ -363,7 +353,10 @@ const FinishDiagnosticsTestBottomSheet = (props) => {
                       width: isTablet ? (screenWidth - 40) / 5 : (screenWidth - 40) / 2,
                     },
                   ]}
-                  onPress={finishPractice}
+                  onPress={() => {
+                    finishDiagnostics();
+                    setFinishDiagnosticsTestBottomSheet(false);
+                  }}
                   disabled={btnLoader}
                 >
                   {btnLoader ? (

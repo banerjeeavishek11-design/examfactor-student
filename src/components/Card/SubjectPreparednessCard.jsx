@@ -14,7 +14,7 @@ const SubjectPreparednessCard = ({ item, hideAttemptHomework }) => {
   const isTablet = Dimensions.get('window').width >= 600;
   const storage = new MMKV();
 
-  const handleImproveScore = (subjectName) => {
+  const handleImproveScore = (subjectItem) => {
     const showDetails = storage.getString('studentlogindetails');
     const studentDetailsAfterParse = showDetails ? JSON.parse(showDetails) : null;
     const studentPaymentMode = studentDetailsAfterParse?.contractMode;
@@ -27,7 +27,7 @@ const SubjectPreparednessCard = ({ item, hideAttemptHomework }) => {
       });
     } else {
       navigation.navigate('ChapterWisePreparation', {
-        subjectCode: subjectName,
+        subjectItem,
       });
     }
   };

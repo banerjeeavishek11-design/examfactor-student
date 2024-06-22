@@ -6,7 +6,9 @@ import { Colors } from '../../theme/Variables';
 import { useSelector } from 'react-redux';
 import { ActivityIndicator } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
+import { MMKV } from 'react-native-mmkv';
 
+const storage = new MMKV();
 const NotificationToDoTab = () => {
   const { Layout, Fonts } = useTheme();
   const [chapterList, setChapterList] = useState([]);
@@ -95,14 +97,25 @@ const NotificationToDoTab = () => {
   };
 
   const handleChapterSelect = (chaperDetails, subjectId, unitId, chapterId, chapterName) => {
-    navigation.navigate('CurrentChapters', {
-      // chapterId: chapter.chapterid,
-      chaperDetails,
-      subjectId,
-      unitId,
-      chapterId,
-      chapterName,
-    });
+    const showDetails = storage.getString('studentlogindetails');
+    const studentDetailsAfterParse = showDetails ? JSON.parse(showDetails) : null;
+    const studentPaymentMode = studentDetailsAfterParse?.contractMode;
+    const individualPaymentStatus = studentDetailsAfterParse?.individualPaymentStatus,
+      subscriptionPrice = studentDetailsAfterParse?.subscriptionPrice;
+    if (studentPaymentMode === 'INDIVIDUAL' && individualPaymentStatus === 'INACTIVE') {
+      navigation.navigate('PaynowAfterEnroll', {
+        subscriptionPrice: subscriptionPrice,
+        navigationFrom: 'PracticeTab',
+      });
+    } else {
+      navigation.navigate('CurrentChapters', {
+        chaperDetails,
+        subjectId,
+        unitId,
+        chapterId,
+        chapterName,
+      });
+    }
   };
 
   const handleAstimatedTimeFormat = (time) => {

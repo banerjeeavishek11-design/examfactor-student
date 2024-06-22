@@ -105,10 +105,10 @@ function prepareCurlRequestFromAxiosError(errorResponse) {
 
 api.interceptors.response.use(
   (response) => {
-    // console.log('response :::: ', response.config.url);
-    // console.log(JSON.stringify(response?.config, 1, 2));
-    // console.log('-----------------------------------------');
-    // console.log(JSON.stringify(response?.data, 1, 2));
+    console.log('response :::: ', response.config.url);
+    console.log(JSON.stringify(response?.config, 1, 2));
+    console.log('-----------------------------------------');
+    console.log(JSON.stringify(response?.data, 1, 2));
     return response;
   },
   async (error) => {
@@ -140,6 +140,10 @@ api.interceptors.response.use(
     } else {
       const _error = error.response;
       console.log(_error.data);
+      console.log('ERROR :::: ', _error.config.url);
+      console.log(JSON.stringify(_error?.config, 1, 2));
+      console.log('-----------------------------------------');
+      console.log(JSON.stringify(_error?.data, 1, 2));
       return Promise.reject(error);
     }
   }

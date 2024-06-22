@@ -7,7 +7,7 @@ export const getAssessmentsData = async (token, parameters) => {
   });
 };
 
-export const getAssessmentsByAssessmentId = async (token, queryParams, assessmentId) => {
+export const getAssessmentsByAssessmentId = async (queryParams, assessmentId) => {
   return await api.get(`${assessmentService}/v1/assessments/${assessmentId}`, {
     params: queryParams,
   });
@@ -17,6 +17,6 @@ export const getAssessmentsByAssessmentIdAndProductId = async (token, assessment
   return await api.post(`${studentService}/v1/my-assessments`, assessmentIdAndProductId, {});
 };
 
-export const getAssessmentsByAssessmentIdB2b = async (token, assessmentIdObj) => {
+export const getAssessmentsByAssessmentIdB2b = async (assessmentIdObj) => {
   return await api.post(`${studentService}/v1/my-classWork`, assessmentIdObj, {});
 };

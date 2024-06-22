@@ -236,6 +236,16 @@ const DiagnosTicsAssessment = () => {
     }
   };
 
+  const finishDiagnostics = () => {
+    navigation.replace('FinishNEOTestSuccess', {
+      sectionId,
+      subjectId,
+      chapterId,
+      subjectName,
+      gradeId,
+    });
+  };
+
   const handleViewSolution = () => {
     setViewSolution(true);
   };
@@ -830,6 +840,7 @@ const DiagnosTicsAssessment = () => {
       <FinishDiadnosticsTestBottomSheet
         setFinishDiagnosticsTestBottomSheet={setFinishDiagnosticsTestBottomSheet}
         finishDiagnosticsTestBottomSheet={finishDiagnosticsTestBottomSheet}
+        finishDiagnostics={finishDiagnostics}
         diagnosticsId={pracId}
         chapterId={chapterId}
         subjectId={subjectId}
@@ -841,6 +852,7 @@ const DiagnosTicsAssessment = () => {
         <DiagnosticChapterCompleteBottomSheet
           setDiagnosticChapterCompleteBottomSheet={setDiagnosticChapterCompleteBottomSheet}
           diagnosticChapterCompleteBottomSheet={diagnosticChapterCompleteBottomSheet}
+          finishDiagnostics={finishDiagnostics}
           ansStats={ansStats}
         />
       ) : null}
