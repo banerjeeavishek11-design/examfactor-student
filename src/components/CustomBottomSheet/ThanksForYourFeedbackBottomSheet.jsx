@@ -3,7 +3,7 @@ import { View, Modal, StyleSheet, TouchableOpacity, Text, Image, Dimensions } fr
 import { Colors, Opacity } from '../../theme/Variables';
 import { useTheme } from '../../hooks';
 import AntDesign from 'react-native-vector-icons/AntDesign';
-import PrimaryGradient from '../LinearGradient/PrimaryGradient';
+// import PrimaryGradient from '../LinearGradient/PrimaryGradient';
 
 const ThanksForYourFeedbackBottomSheet = (props) => {
   const { thanksForYourFeedbackBottomSheetVisible, setThanksForYourFeedbackBottomSheetVisible } =
@@ -101,7 +101,7 @@ const ThanksForYourFeedbackBottomSheet = (props) => {
                 </Text>
               </View>
 
-              <TouchableOpacity
+              {/* <TouchableOpacity
                 style={styles.buttonContainer}
                 onPress={() => setThanksForYourFeedbackBottomSheetVisible(false)}
               >
@@ -123,7 +123,7 @@ const ThanksForYourFeedbackBottomSheet = (props) => {
                     />
                   </View>
                 </PrimaryGradient>
-              </TouchableOpacity>
+              </TouchableOpacity> */}
             </View>
           </View>
         </View>

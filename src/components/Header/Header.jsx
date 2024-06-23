@@ -119,7 +119,7 @@ const Header = () => {
         </View>
         <View style={[Layout.rowHCenter, Layout.justifyContentBetween, Layout.display]}>
           <TouchableOpacity
-            style={{ borderColor: 'transparent', marginRight: 16 }}
+            style={{ borderColor: 'transparent', marginRight: 16, borderWidth: 1, bottom: 3 }}
             onPress={goToNotificationScreen}
           >
             <View style={[styles.container]}>
