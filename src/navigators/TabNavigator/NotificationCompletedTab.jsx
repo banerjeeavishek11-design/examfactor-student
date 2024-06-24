@@ -130,7 +130,9 @@ const NotificationCompletedTab = () => {
     <View
       style={[
         isTablet ? Layout.paddingForFullScreenTab : Layout.paddingForFullScreen,
-        { paddingTop: '0%' },
+        {
+          paddingTop: 0,
+        },
       ]}
     >
       <ScrollView showsVerticalScrollIndicator={false}>
@@ -157,7 +159,7 @@ const NotificationCompletedTab = () => {
                     { color: Colors.streakTextColor },
                   ]}
                 >
-                  Today
+                  TODAY
                 </Text>
                 <View>
                   {todayData.map((item, index) => {
@@ -172,8 +174,8 @@ const NotificationCompletedTab = () => {
                           {
                             backgroundColor: Colors.CardBackgroundColor,
                             borderRadius: 14,
-                            marginTop: '3%',
-                            marginBottom: '2%',
+                            marginTop: isTablet ? '2%' : '3%',
+                            marginBottom: isTablet ? 0 : '2%',
                             paddingRight: '2%',
                           },
                         ]}
@@ -220,7 +222,7 @@ const NotificationCompletedTab = () => {
                     { color: Colors.streakTextColor },
                   ]}
                 >
-                  Yesterday
+                  YESTERDAY
                 </Text>
                 <View>
                   {yesterdayData.map((item, index) => {
@@ -280,7 +282,7 @@ const NotificationCompletedTab = () => {
             )}
 
             {earlierData?.length > 0 && (
-              <View style={{ marginTop: '5%' }}>
+              <View>
                 <Text
                   style={[
                     Fonts.fontSizeTiny,
@@ -288,7 +290,7 @@ const NotificationCompletedTab = () => {
                     { color: Colors.streakTextColor },
                   ]}
                 >
-                  Earlier
+                  EARLIER
                 </Text>
                 <View>
                   {earlierData.map((item, index) => {
@@ -301,8 +303,9 @@ const NotificationCompletedTab = () => {
                           {
                             backgroundColor: Colors.CardBackgroundColor,
                             borderRadius: 14,
-                            marginTop: '3%',
-                            marginBottom: '2%',
+                            marginTop: isTablet ? '2%' : '3%',
+                            marginBottom: isTablet ? 0 : '2%',
+                            paddingRight: '2%',
                           },
                         ]}
                       >

@@ -1,13 +1,4 @@
-import {
-  StyleSheet,
-  Text,
-  View,
-  Image,
-  Pressable,
-  Dimensions,
-  BackHandler,
-  Alert,
-} from 'react-native';
+import { StyleSheet, Text, View, Image, Pressable, Dimensions, BackHandler } from 'react-native';
 import { TouchableOpacity } from 'react-native-gesture-handler';
 import React, { useState, useEffect } from 'react';
 import { Colors, Opacity } from '../../theme/Variables';
@@ -322,7 +313,7 @@ const Notification = (props) => {
         <View
           style={{
             marginTop: isTablet ? '2%' : '4%',
-            paddingBottom: isTablet ? 0 : '4%',
+            // paddingBottom: isTablet ? 0 : '4%',
           }}
         >
           {/* <Text style={{ color: "white", fontSize: 20, textAlign: "center" }}>

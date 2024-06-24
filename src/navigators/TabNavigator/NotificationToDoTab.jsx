@@ -133,7 +133,7 @@ const NotificationToDoTab = () => {
     <View
       style={[
         isTablet ? Layout.paddingForFullScreenTab : Layout.paddingForFullScreen,
-        { paddingTop: 0, marginTop: -5 },
+        { paddingTop: 0 },
       ]}
     >
       <ScrollView showsVerticalScrollIndicator={false}>
